@@ -1,0 +1,9 @@
+node_modules
+api
+dist
+dist-ssr
+.env
+.env.*
+.git
+.gitignore
+*.log

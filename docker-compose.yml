@@ -1,0 +1,64 @@
+name: listify
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: listify_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: listify
+      POSTGRES_PASSWORD: listify_secret
+      POSTGRES_DB: listify
+    ports:
+      - "5433:5432"
+    volumes:
+      - listify_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U listify -d listify"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile.dev
+    container_name: listify_api
+    restart: unless-stopped
+    env_file: ./api/.env
+    environment:
+      # Inside the Docker network Postgres is reachable as `db:5432`,
+      # not as localhost:5433.
+      DATABASE_URL: postgresql://listify:listify_secret@db:5432/listify
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./api:/app
+      - api_node_modules:/app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "npm run db:migrate && npm run dev"
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: listify_web
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - web_node_modules:/app/node_modules
+    depends_on:
+      - api
+    command: npm run dev -- --host 0.0.0.0
+
+volumes:
+  # Reuse the volume created by the old api/docker-compose.yml so existing
+  # local data is not lost.
+  listify_pgdata:
+    name: api_listify_pgdata
+  api_node_modules:
+  web_node_modules:
