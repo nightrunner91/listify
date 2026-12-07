@@ -72,6 +72,37 @@ Listify integrates with several high-quality external APIs to provide instant au
 - **npm** >= 9.0.0
 - **PostgreSQL** (running locally or via Docker)
 
+### Quick Start with Docker (Recommended)
+
+Requires only Docker with the Compose plugin. Node.js and PostgreSQL are **not** needed on the host.
+
+```bash
+cp api/.env.example api/.env   # then fill in the secrets / API keys
+docker compose up --build
+```
+
+| Service  | URL                     |
+| :------- | :---------------------- |
+| Frontend | http://localhost:5173   |
+| API      | http://localhost:3001   |
+| Postgres | `localhost:5433`        |
+
+The API waits for Postgres and applies migrations automatically on every start. Source folders are bind-mounted, so hot reload works for both the frontend and the backend.
+
+```bash
+docker compose up -d --build   # start in the background
+docker compose logs -f         # follow logs
+docker compose down            # stop (database data is preserved)
+docker compose down -v         # stop and delete the database volume
+```
+
+> [!NOTE]
+> After changing `package.json` in the root or in `api/`, rebuild the images: `docker compose up -d --build`.
+
+### Manual Setup (without Docker)
+
+The steps below run everything directly on the host.
+
 ### 1. Clone & Install
 
 ```bash
