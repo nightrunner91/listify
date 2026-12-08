@@ -49,7 +49,7 @@ const isPublic = computed(() => user.value?.isPublic ?? false)
 
 const profileUrl = computed(() => {
   if (!user.value?.id) return ''
-  const base = window.location.origin + window.location.pathname
+  const base = window.location.origin + '/cabinet/'
   const identifier = user.value.handle || user.value.id.substring(0, 8)
   return `${base}#/u/${identifier}`
 })

@@ -1,87 +1,835 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.ico">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Listify</title>
-    <style>
-      :root {
-        --preloader-bg: #ffffff;
-        --preloader-color: #121212;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --preloader-bg: #121212;
-          --preloader-color: #ffffff;
-        }
-      }
-      body {
-        margin: 0;
-        background-color: var(--preloader-bg);
-      }
-      .preloader-container {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        background-color: var(--preloader-bg);
-      }
-      .preloader-circle {
-        width: 48px;
-        height: 48px;
-        background-color: var(--preloader-color);
-        border-radius: 50%;
-        animation: pulse 1.5s ease-in-out infinite;
-        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-      }
-      .preloader-brand {
-        margin-top: 24px;
-        font-family: 'Onest', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        font-weight: 500;
-        font-size: 1.75rem;
-        line-height: 1.6;
-        letter-spacing: normal;
-        animation: fade 1.5s ease-in-out infinite;
-      }
-      .preloader-brand .prefix {
-        color: #0AC0C0;
-      }
-      .preloader-brand .suffix {
-        color: var(--preloader-color);
-        opacity: 0.82;
-      }
-      @media (prefers-color-scheme: dark) {
-        .preloader-circle {
-          box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
-        }
-      }
-      @keyframes pulse {
-        0% { transform: scale(0.85); opacity: 0.4; }
-        50% { transform: scale(1.15); opacity: 1; }
-        100% { transform: scale(0.85); opacity: 0.4; }
-      }
-      @keyframes fade {
-        0% { opacity: 0.5; }
-        50% { opacity: 1; }
-        100% { opacity: 0.5; }
-      }
-    </style>
-  </head>
-  <body>
-    <div id="app">
-      <div class="preloader-container">
-        <div class="preloader-circle"></div>
-        <div class="preloader-brand">
-          <span class="prefix">Li</span><span class="suffix">stify</span>
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Listify: a private media tracker for collectors</title>
+<meta name="description" content="Keep games, films, TV shows, anime, manga, books and music in one private list, and export the collection as JSON or CSV whenever you want.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Listify: a private media tracker for collectors">
+<meta property="og:description" content="Seven categories, eight languages, no ads and no trackers. Keep your collection in one private list and export it whenever you want.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="theme-color" content="#f4f4f1">
+<!-- <link rel="canonical" href="https://listify-me.up.railway.app/"> -->
+<script>if (location.hash.startsWith('#/')) location.replace('/cabinet/' + location.hash)</script>
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/icons/icon.css">
+<style>
+@font-face { font-family: "Onest"; src: url("/assets/fonts/OnestRegular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Onest"; src: url("/assets/fonts/OnestMedium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+:root {
+  --p-bg: #f4f4f1; --p-surface: #ffffff; --p-ink: #121212; --p-muted: #6b6b6b;
+  --p-accent: #0ac0c0; --p-accent-ink: #111111; --p-action: #121212; --p-action-ink: #f4f4f1;
+  --p-inv-bg: #121212; --p-inv-surface: #1e1e1e; --p-inv-ink: #f4f4f1; --p-inv-muted: #959593;
+  --p-inv-accent: #0ac0c0; --p-inv-accent-ink: #111111; --p-inv-action: #0ac0c0; --p-inv-action-ink: #111111;
+  --font-display: "Onest", system-ui, sans-serif; --font-text: "Onest", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400; --display-tracking: -0.035em; --display-tracking-xl: -0.04em;
+  /* the lit ground behind the UI panels: the brand's own teal, held pale */
+  --ground-bg: #e6eeec; --ground-surface: #fbfdfc; --ground-accent: #0ac0c0; --ground-ink: #121212;
+  --g-grain: none; --g-noise-mul: none; --g-noise-soft: none; --g-noise-scr: none;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="/assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/letters-assemble/moment.js">
+<link rel="modulepreload" href="/assets/moments/liquid-type/moment.js">
+<style>
+/* ---------------------------------------------------------------- the app in the page
+   Every picture on this page is the product's own interface, drawn as live HTML at true size.
+   The app is dark; the page around it is paper. Sizes inside .ui are the app's own (13px base). */
+.lf-dark { --fx-bg: #17171a; --fx-surface: #1e1e22; --fx-ink: #f2f2ee; --fx-muted: #9b9ba1; --fx-accent: #0ac0c0; --fx-accent-ink: #111111; --ui-radius: 12px; color: #f2f2ee; }
+
+.lf-bar { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 14px; border-bottom: 1px solid rgb(255 255 255 / .08); flex: none; }
+.lf-brand { font-size: 13px; font-weight: 500; letter-spacing: -0.01em; color: #f2f2ee; }
+.lf-brand span { color: #0ac0c0; }
+.lf-avatar { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #2a2a30; color: #d9d9d4; font-size: 11px; font-weight: 500; }
+
+/* the hero's window */
+.hero__media--ui { background: #17171a; border: 1px solid #26262c; box-shadow: 0 1px 2px rgb(0 0 0 / .12), 0 34px 70px -36px rgb(0 0 0 / .55); }
+.lf-hero { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+.lf-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 52px; background: linear-gradient(transparent, #17171a 82%); pointer-events: none; }
+.lf-hero__body { padding: 20px 18px 0; }
+.lf-home__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 14px; }
+.lf-home__title { font-size: 19px; font-weight: 500; letter-spacing: -0.02em; }
+.lf-home__meta { font-size: 12px; color: var(--fx-muted); }
+.lf-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.lf-cat { display: grid; grid-template-columns: 3px minmax(0, 1fr) auto; align-items: center; gap: 10px; height: 82px; padding: 0 12px; border: 1px solid rgb(255 255 255 / .09); border-radius: 10px; }
+.lf-cat i { width: 3px; height: 30px; border-radius: 2px; background: var(--c); }
+.lf-cat span { font-size: 14px; font-weight: 500; color: #e8e8e3; }
+.lf-cat b { font-size: 14px; font-weight: 400; color: var(--fx-muted); }
+.lf-tl { margin-top: 22px; }
+.lf-label { display: block; margin-bottom: 8px; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: #9a9aa2; }
+.lf-tl__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid rgb(255 255 255 / .06); }
+.lf-tl__row span { font-size: 12.5px; color: #c9c9c4; }
+.lf-tl__row span b { font-weight: 500; color: #f0f0eb; }
+.lf-tl__row time { font-size: 11px; color: #9a9aa2; }
+
+/* the collection window: list beside the open record */
+.app.lf-app { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: 32px; background: #17171a; border: 1px solid #2a2a30; border-radius: 20px; overflow: hidden; box-shadow: 0 1px 2px rgb(0 0 0 / .14), 0 30px 60px -34px rgb(0 0 0 / .38); }
+.lf-app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.lf-app > .app__pane + .app__pane { border-left: 1px solid rgb(255 255 255 / .09); }
+.lf-app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 40px; background: linear-gradient(transparent, #17171a); pointer-events: none; z-index: 3; }
+@media (max-width: 1279px) { .lf-app .lf-row:nth-child(n+8) { display: none; } }
+.lf-list { height: 100%; display: flex; flex-direction: column; }
+.lf-list__bar { height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid rgb(255 255 255 / .08); flex: none; }
+.lf-list__crumb { font-size: 12px; color: #8f8f95; }
+.lf-list__crumb b { font-weight: 500; color: #f0f0eb; }
+.lf-list__body { display: grid; grid-template-columns: 160px minmax(0, 1fr); flex: 1; min-height: 0; }
+.lf-side { padding: 12px 8px; border-right: 1px solid rgb(255 255 255 / .07); }
+.lf-side__label { padding: 8px 8px 6px; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: #94949b; }
+.lf-nav { display: flex; align-items: center; justify-content: space-between; gap: 6px; height: 30px; padding: 0 8px; border-radius: 7px; font-size: 12.5px; color: #b9b9b4; }
+.lf-nav b { font-size: 11px; font-weight: 400; color: #94949b; }
+.lf-nav.is-on { color: #f2f2ee; font-weight: 500; box-shadow: inset 2px 0 0 #0ac0c0; }
+.lf-nav.is-on i { width: 6px; height: 6px; border-radius: 50%; background: #79e2ff; flex: none; }
+.lf-nav > span { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.lf-list__main { min-width: 0; }
+.lf-list__cols { display: grid; grid-template-columns: minmax(0, 1fr) 54px 84px; gap: 8px; padding: 10px 14px 8px; font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: #94949b; }
+.lf-list__cols span:last-child { text-align: right; }
+.lf-rowset { padding: 0 8px; }
+.lf-row { display: grid; grid-template-columns: minmax(0, 1fr) 54px 84px; gap: 8px; align-items: center; height: 43px; padding: 0 6px; border-radius: 8px; }
+.lf-row.is-on { box-shadow: inset 2px 0 0 #0ac0c0; }
+.lf-row__t { display: grid; min-width: 0; gap: 1px; }
+.lf-row__t b { font-size: 12.5px; font-weight: 500; color: #e9e9e4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lf-row__t small { font-size: 10.5px; color: #9a9aa2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lf-e { justify-self: start; padding: 2px 5px; border-radius: 4px; background: rgb(255 255 255 / .06); font-size: 10.5px; color: #a9a9ae; }
+.lf-st { display: inline-flex; align-items: center; justify-content: flex-end; gap: 5px; font-size: 11px; color: #a9a9ae; white-space: nowrap; }
+.lf-st i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; flex: none; }
+.lf-st[data-s="on"] { color: #0ac0c0; }
+.lf-st[data-s="done"] { color: #7cc8a4; }
+.lf-st[data-s="plan"] { color: #9b9ba1; }
+.lf-st[data-s="hold"] { color: #d8a35d; }
+
+.lf-open { height: 100%; display: flex; flex-direction: column; }
+.lf-open__bar { height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid rgb(255 255 255 / .08); flex: none; }
+.lf-open__bar .lf-more { margin-left: auto; display: flex; gap: 4px; }
+.lf-icobtn { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; color: #86868c; }
+.lf-icobtn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.lf-open__body { padding: 20px 22px; min-height: 0; }
+.lf-open__kicker { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #9a9aa2; }
+.lf-open__title { margin-top: 6px; font-size: 26px; font-weight: 500; letter-spacing: -0.03em; color: #f4f4ef; }
+.lf-open__meta { margin-top: 4px; font-size: 12.5px; color: #a5a5ac; }
+.lf-chiprow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.lf-chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border-radius: 6px; background: rgb(255 255 255 / .06); font-size: 11.5px; color: #b7b7b2; }
+.lf-chip i { width: 5px; height: 5px; border-radius: 50%; background: #0ac0c0; }
+.lf-chip--live { background: rgb(10 192 192 / .13); color: #64dcdc; }
+.lf-ep { margin-top: 18px; padding: 14px 14px 12px; border: 1px solid rgb(255 255 255 / .08); border-radius: 10px; background: #1c1c20; }
+.lf-ep__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lf-ep__label { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: #9a9aa2; }
+.lf-ep__value { display: flex; align-items: center; gap: 10px; }
+.lf-step { display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid rgb(255 255 255 / .12); border-radius: 6px; color: #c4c4bf; }
+.lf-step svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.lf-ep__num { min-width: 76px; text-align: center; font-size: 20px; font-weight: 500; letter-spacing: -0.02em; color: #f4f4ef; }
+.lf-ep__num small { font-size: 12px; font-weight: 400; color: #a5a5ac; letter-spacing: 0; }
+.lf-ep__bar { position: relative; height: 4px; margin-top: 12px; border-radius: 2px; background: #2c2c33; overflow: hidden; }
+.lf-ep__bar i { position: absolute; inset: 0 30% 0 0; background: #0ac0c0; border-radius: 2px; }
+.lf-ep__foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 11px; color: #9a9aa2; }
+.lf-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.lf-field { padding: 9px 10px; border: 1px solid rgb(255 255 255 / .07); border-radius: 8px; }
+.lf-field small { display: block; font-size: 10.5px; color: #9a9aa2; }
+.lf-field > span { display: block; margin-top: 3px; font-size: 12.5px; color: #e2e2dd; }
+.lf-field .lf-stars { display: flex; margin-top: 4px; }
+.lf-stars { display: flex; gap: 3px; margin-top: 4px; }
+.lf-stars svg { width: 12px; height: 12px; fill: #0ac0c0; }
+.lf-stars svg.is-off { fill: rgb(255 255 255 / .16); }
+.lf-note { margin-top: 14px; padding: 11px 12px; border-left: 2px solid #2f2f36; font-size: 12.5px; line-height: 1.5; color: #a9a9ae; }
+.lf-open__foot { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+.lf-uibtn { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: 7px; font-size: 12.5px; font-weight: 500; }
+.lf-uibtn--primary { background: #0ac0c0; color: #101010; }
+.lf-uibtn--ghost { border: 1px solid rgb(255 255 255 / .14); color: #dcdcd7; }
+.lf-uibtn svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+
+/* card screens: a flush crop of the app inside a card panel */
+.lf-screen { height: 100%; display: flex; flex-direction: column; background: #17171a; color: #f2f2ee; }
+.lf-screen--fill { position: absolute; inset: 0; overflow: hidden; }
+.nav__menu .panel { --p-h: 170px; background: #17171a; }
+#how .panel { --p-h: 320px; }
+#features .panel { --p-h: 300px; }
+@media (max-width: 639px) { #how .panel, #features .panel { --p-h: 200px; } }
+.lf-screen__pad { padding: 16px; display: grid; gap: 12px; align-content: start; }
+.lf-mini-search { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border: 1px solid rgb(255 255 255 / .12); border-radius: 8px; background: #1e1e22; font-size: 12.5px; color: #e6e6e1; }
+.lf-mini-search svg { width: 13px; height: 13px; fill: none; stroke: #86868c; stroke-width: 1.6; stroke-linecap: round; }
+.lf-mini-search .caret { width: 1px; height: 14px; background: #0ac0c0; margin-left: -2px; }
+.lf-results { display: grid; border: 1px solid rgb(255 255 255 / .1); border-radius: 8px; overflow: hidden; background: #1c1c20; }
+.lf-result { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 10px; border-top: 1px solid rgb(255 255 255 / .06); }
+.lf-result:first-child { border-top: 0; box-shadow: inset 2px 0 0 #0ac0c0; }
+.lf-result span { font-size: 12.5px; color: #e6e6e1; }
+.lf-result small { display: block; margin-top: 1px; font-size: 10.5px; color: #9a9aa2; }
+.lf-result b { font-size: 10px; font-weight: 500; letter-spacing: .04em; color: #9a9aa2; }
+
+.lf-mini-record { padding: 12px; border: 1px solid rgb(255 255 255 / .08); border-radius: 9px; background: #1c1c20; }
+.lf-mini-record__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lf-mini-record__title { font-size: 14px; font-weight: 500; color: #f0f0eb; }
+.lf-mini-record__meta { margin-top: 2px; font-size: 11px; color: #9a9aa2; }
+.lf-mini-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid rgb(255 255 255 / .06); }
+.lf-mini-row:first-of-type { margin-top: 8px; }
+.lf-mini-row small { font-size: 11px; color: #9a9aa2; }
+.lf-mini-row span { font-size: 12px; color: #dddDD8; }
+
+/* the export dialog */
+.lf-dialog { margin: 0 14px; padding: 14px; border: 1px solid rgb(255 255 255 / .1); border-radius: 10px; background: #1d1d21; }
+.lf-dialog__title { font-size: 14px; font-weight: 500; }
+.lf-dialog__sub { margin-top: 2px; font-size: 11px; color: #9a9aa2; }
+.lf-checks { display: grid; gap: 7px; margin-top: 12px; }
+.lf-check { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #c9c9c4; }
+.lf-check i { display: grid; place-items: center; width: 15px; height: 15px; border-radius: 4px; background: #0ac0c0; flex: none; }
+.lf-check i svg { width: 9px; height: 9px; fill: none; stroke: #101010; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lf-check b { margin-left: auto; font-weight: 400; color: #9a9aa2; }
+.lf-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 12px; padding: 3px; border-radius: 7px; background: #141417; }
+.lf-seg span { display: grid; place-items: center; height: 26px; border-radius: 5px; font-size: 11.5px; color: #a5a5ac; }
+.lf-seg span.is-on { color: #f0f0eb; font-weight: 500; box-shadow: inset 0 -2px 0 #0ac0c0; }
+.lf-dialog__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.lf-dialog__foot small { font-size: 10.5px; color: #9a9aa2; }
+
+/* small screens on the feature cards */
+.lf-catrows { display: grid; }
+.lf-catrow { display: flex; align-items: center; gap: 8px; height: 27px; border-top: 1px solid rgb(255 255 255 / .05); font-size: 12px; color: #cfcfca; }
+.lf-catrow:first-child { border-top: 0; }
+.lf-catrow i { width: 6px; height: 6px; border-radius: 50%; background: var(--c, #9b9ba1); flex: none; }
+.lf-catrow b { margin-left: auto; font-weight: 400; color: #9a9aa2; }
+.lf-custom { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; border: 1px solid rgb(255 255 255 / .08); border-radius: 9px; background: #1c1c20; }
+.lf-custom b { display: block; font-size: 12px; font-weight: 500; color: #ecece7; }
+.lf-custom small { display: block; margin-top: 2px; font-size: 10.5px; color: #9a9aa2; }
+.lf-custom span { font-size: 10.5px; color: #9a9aa2; }
+
+.lf-bigep { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lf-bigep__num { font-size: 34px; font-weight: 500; letter-spacing: -0.04em; color: #f4f4ef; }
+.lf-bigep__num small { font-size: 14px; font-weight: 400; color: #9a9aa2; letter-spacing: 0; }
+.lf-bigep__label { font-size: 11px; color: #9a9aa2; }
+.lf-bigep__bar { position: relative; height: 5px; margin-top: 12px; border-radius: 3px; background: #2b2b31; overflow: hidden; }
+.lf-bigep__bar i { position: absolute; inset: 0 0 0 0; width: 70%; background: #0ac0c0; }
+
+.lf-profile { display: grid; gap: 10px; }
+.lf-profile__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.lf-profile__row span { font-size: 12.5px; color: #e6e6e1; }
+.lf-profile__row small { display: block; font-size: 10.5px; color: #9a9aa2; }
+.lf-switch { position: relative; width: 34px; height: 20px; border-radius: 10px; background: #0ac0c0; flex: none; }
+.lf-switch i { position: absolute; top: 3px; right: 3px; width: 14px; height: 14px; border-radius: 50%; background: #101010; }
+.lf-url { display: flex; align-items: center; gap: 7px; padding: 8px 9px; border: 1px solid rgb(255 255 255 / .1); border-radius: 7px; background: #1c1c20; font-size: 11px; color: #a9a9ae; }
+.lf-url b { font-weight: 400; color: #9a9aa2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lf-url svg { width: 12px; height: 12px; fill: none; stroke: #7f7f85; stroke-width: 1.5; flex: none; margin-left: auto; }
+
+.lf-upnext { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgb(255 255 255 / .08); }
+.lf-upnext__row { display: flex; align-items: center; gap: 10px; height: 27px; font-size: 11.5px; color: #c9c9c4; }
+.lf-upnext__row b { min-width: 30px; font-weight: 500; color: #f0f0eb; }
+.lf-upnext__row span { color: #9a9aa2; }
+.lf-upnext__row small { margin-left: auto; font-size: 10.5px; color: #9a9aa2; }
+.lf-langs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; }
+.lf-lang { display: flex; align-items: center; gap: 8px; height: 26px; font-size: 11.5px; color: #b7b7b2; }
+.lf-lang b { font-size: 10px; font-weight: 500; color: #94949b; }
+.lf-lang.is-on { color: #f0f0eb; font-weight: 500; }
+.lf-lang.is-on::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #0ac0c0; margin-left: auto; }
+
+/* ---------------------------------------------------------------- source */
+.footer__legal { justify-content: flex-start; column-gap: 24px; }
+.lf-more { margin-top: 32px; }
+#collection .section-head { margin-bottom: 0; }
+#privacy { overflow: clip; }
+#privacy .mo-la__sub { color: var(--ink); }
+.lf-issue { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-body); }
+.lf-issue .ic { width: 24px; height: 24px; }
+.lf-term__bar { border-bottom: 0; background: #1b1b1f; }
+.lf-source-rows { margin-top: 40px; }
+.lf-source-rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+.lf-rowset { padding-bottom: 56px; }
+.lf-term__body p { overflow-wrap: anywhere; }
+.lf-nav, .lf-nav > span, .lf-row, .lf-st { overflow: hidden; }
+.lf-nav > span { min-width: 0; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.lf-st { text-overflow: ellipsis; }
+/* the app screens at a short desktop: the open record keeps its top, drops the note */
+@media (max-height: 830px) and (min-width: 1024px) { .lf-note, .lf-fields { display: none; } .lf-open__foot { margin-top: 12px; } }
+@media (max-width: 639px) { .lf-note { display: none; } #collection .lf-open__foot { margin-top: 8px; } }
+/* the hero's window on a tablet and a phone: the categories fill it, the timeline waits */
+@media (max-width: 1023px), (max-height: 840px) { .lf-tl { display: none; } .lf-hero::after { display: none; } }
+@media (max-width: 639px) {
+  .lf-hero .lf-bar { height: 38px; }
+  .lf-hero__body { padding: 12px 12px 0; }
+  .lf-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; }
+  .lf-cat { height: 34px; padding: 0 8px; border: 0; border-radius: 6px; gap: 7px; }
+  .lf-cat i { height: 14px; }
+  .lf-cat span, .lf-cat b { font-size: 12px; }
+  .lf-home__head { padding-bottom: 6px; }
+  .lf-home__title { font-size: 16px; }
+  #source .wrap { align-content: space-between; }
+  .footer__col:last-of-type { display: none; }
+}
+/* tablets: the feature and step cards two up, the last across the row */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #how .card.span-4, #features .card.span-4 { grid-column: auto / span 6; }
+  #how .card.span-4:nth-child(3), #features .card.span-4:nth-child(3) { grid-column: 1 / -1; }
+  #how .panel, #features .panel { --p-h: 232px; }
+  .lf-screen__pad { padding: 12px; }
+  .lf-catrow { height: 22px; }
+  .lf-upnext { display: none; }
+  .lf-profile .lf-profile__row:nth-last-child(-n+2) { display: none; }
+  .lf-dialog { padding: 10px; }
+  .lf-checks { gap: 5px; }
+  .lf-dialog__sub, .lf-dialog__foot small { display: none; }
+  .lf-term__body { font-size: 12.5px; line-height: 1.9; }
+  .lf-tech { margin-top: 20px; }
+  .lf-source-rows { margin-top: 24px; }
+  #source .wrap { align-content: space-between; }
+  #source .wrap > .span-6 { grid-column: auto / span 6; }
+  #source .wrap > .span-6.start-7 { grid-column: 7 / span 6; }
+  #source .lf-source-rows { grid-column: 1 / -1; }
+  .footer .footer__col { grid-column: auto / span 4; }
+}
+/* phones: two screens for the long sections, one for the close */
+@media (max-width: 639px) {
+  #how, #features, #source { --hm: 2; }
+  #how .panel { --p-h: 300px; }
+  #features .panel { --p-h: 310px; }
+  .faq > .faq__item { padding: 12px 0; }
+  .footer__lede { display: none; }
+  .footer__legal { flex-direction: column; align-items: flex-start; gap: 0; }
+  .footer__legal > :last-child { display: none; }
+}
+.lf-term { border: 1px solid #2a2a30; border-radius: 16px; background: #151518; overflow: hidden; box-shadow: 0 1px 2px rgb(0 0 0 / .14), 0 26px 54px -30px rgb(0 0 0 / .34); }
+.lf-term__bar { display: flex; align-items: center; gap: 12px; height: 42px; padding: 0 14px; border-bottom: 1px solid rgb(255 255 255 / .08); }
+.lf-term__bar span { font-size: 11.5px; color: #9a9aa2; }
+.lf-term__body { padding: 20px 20px 22px; font: 400 13.5px/2 var(--font-mono); color: #c9c9c4; }
+.lf-term__body p { margin: 0; }
+.lf-term__body .cm { color: #9a9aa2; }
+.lf-term__body .pr { color: #0ac0c0; user-select: none; }
+.lf-term__body .ok { color: #7cc8a4; }
+.lf-term__body .dim { color: #8a8a90; }
+.lf-tech { display: flex; flex-wrap: wrap; align-items: center; gap: 26px; margin-top: 28px; }
+.lf-tech a { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink); }
+.lf-tech a span { font-size: 13px; color: var(--muted); }
+@media (max-width: 639px) { .lf-tech a { min-height: 44px; } }
+.lf-tech .ic { width: 22px; height: 22px; object-fit: contain; }
+.lf-tech .ic-wide { width: 40px; }
+
+/* ---------------------------------------------------------------- small print */
+@media (max-width: 639px) {
+  .hero-copy .btn-row { align-items: flex-start; }
+  .hero-copy .btn-row > .btn { width: 100%; }
+}
+@media (max-width: 359px) {
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav:not(.is-open) .nav__toggle { margin-left: auto; }
+}
+.lf-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .lf-app.lf-app { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .lf-list__body { grid-template-columns: 118px minmax(0, 1fr); }
+  .lf-side .lf-nav b, .lf-side .lf-side__label:last-of-type, .lf-side .lf-nav:last-child { display: none; }
+  .lf-list__cols, .lf-row { grid-template-columns: minmax(0, 1fr) 84px; }
+  .lf-list__cols span:nth-child(2), .lf-e { display: none; }
+}
+@media (max-width: 1023px) {
+  .lf-app.lf-app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .lf-app > .app__pane--list { max-height: 246px; }
+  .lf-note { display: none; }
+  .lf-app > .app__pane--list::after { display: none; }
+  .lf-side { display: none; }
+  .lf-list__body { grid-template-columns: minmax(0, 1fr); }
+  .lf-app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid rgb(255 255 255 / .09); }
+  .lf-open__title { font-size: 24px; }
+}
+@media (max-width: 639px) {
+  .lf-app.lf-app { grid-template-rows: minmax(0, 1fr); }
+  .lf-app > .app__pane--list { display: none; }
+  .lf-app > .app__pane + .app__pane { border-top: 0; }
+  .lf-fields { grid-template-columns: 1fr 1fr; }
+  .lf-tech { gap: 16px; }
+}
+</style>
+</head>
+<body class="bg-paper bg-topglow">
+<!-- type: software
+     deal: hero split (text span-5, UI span-6 start-7), nav nav-mega, close close-type, footer footer-dark,
+           rhythm surface-pairs (one .ground-surface band), buttons pill, mark ring,
+           grounds paper + topglow
+     palette: the client's own (paper #f4f4f1, ink #121212, teal #0ac0c0), type Onest, radius soft
+     moments: letters-assemble (privacy statement, scroll), liquid-type (closing headline, pointer)
+     pictures: the product's own UI as live HTML at true size; real tech icons in the source section -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Listify</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#collection">Collection <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Track</p>
+              <a href="#collection">Seven categories<span>Games, films, books and music</span></a>
+              <a href="#features">Episodes and ratings<span>Season and episode fields</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Keep</p>
+              <a href="#how">Export and import<span>JSON or CSV files</span></a>
+              <a href="#privacy">Privacy<span>No ads or trackers</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#collection">
+              <div class="panel"><div class="ui lf-dark lf-screen lf-screen--fill"><div class="lf-screen__pad">
+                <div class="lf-cat"><i style="--c:#79e2ff"></i><span>TV Shows</span><b>112</b></div>
+                <div class="lf-cat"><i style="--c:#ffb672"></i><span>Films</span><b>650</b></div>
+                <div class="lf-cat"><i style="--c:#ff7b72"></i><span>Games</span><b>219</b></div>
+              </div></div></div>
+              <span class="t-card">My Collection</span>
+              <span class="t-small muted">1,155 records in seven categories</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#features">Features</a></div>
+      <div class="nav__item"><a class="nav__link" href="#privacy">Privacy</a></div>
+      <div class="nav__item"><a class="nav__link" href="#source">Source</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="/cabinet/#/login">Sign in</a>
+      <a class="btn btn--primary" href="/cabinet/#/register">Create an account</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO: split, text on span-5, the live "My Collection" window on span-6 start-7 -->
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-5">
+          <h1 id="hero-h">A private media tracker for collectors.</h1>
+          <p class="hero__lead">Keep games, films, TV shows, anime, manga, books and music in one list. Add a title from 4 catalogs, track your progress, and export everything as JSON or CSV.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/cabinet/#/register">Create an account</a>
+            <a class="link" href="#collection">See what it tracks</a>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>Categories</dt><dd>7</dd></div>
+            <div><dt>Languages</dt><dd>8</dd></div>
+            <div><dt>Price</dt><dd>Free to use</dd></div>
+          </dl>
+        </div>
+        <div class="hero-visual hero__media hero__media--ui span-6 start-7">
+          <div class="ui lf-dark lf-hero" role="img" aria-label="The Listify app on My Collection: 1,155 records across seven categories, with a recent activity list">
+            <div class="lf-bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="lf-brand"><span>Li</span>stify</span>
+              <span class="ui-spacer"></span>
+              <span class="lf-avatar">S</span>
+            </div>
+            <div class="lf-hero__body">
+              <div class="lf-home__head">
+                <span class="lf-home__title">My Collection</span>
+                <span class="lf-home__meta">1,155 records</span>
+              </div>
+              <div class="lf-cats">
+                <div class="lf-cat"><i style="--c:#ff7b72"></i><span>Games</span><b>219</b></div>
+                <div class="lf-cat"><i style="--c:#79e2ff"></i><span>TV Shows</span><b>112</b></div>
+                <div class="lf-cat"><i style="--c:#ffb672"></i><span>Films</span><b>650</b></div>
+                <div class="lf-cat"><i style="--c:#d87d7d"></i><span>Anime</span><b>106</b></div>
+                <div class="lf-cat"><i style="--c:#7c9df5"></i><span>Manga</span><b>15</b></div>
+                <div class="lf-cat"><i style="--c:#5cb969"></i><span>Books</span><b>53</b></div>
+                <div class="lf-cat"><i style="--c:#cdd87d"></i><span>Music</span><b>0</b></div>
+                <div class="lf-cat"><i style="--c:#a1a8b2"></i><span>My PC Setup 2025</span><b>19</b></div>
+              </div>
+              <div class="lf-tl">
+                <span class="lf-label">Recent activity</span>
+                <div class="lf-tl__row"><span>Watched S02E07 of <b>Severance</b></span><time>2 hours ago</time></div>
+                <div class="lf-tl__row"><span>Rated <b>Hades</b></span><time>Yesterday</time></div>
+                <div class="lf-tl__row"><span>Added <b>Piranesi</b> to Books</span><time>3 days ago</time></div>
+                <div class="lf-tl__row"><span>Finished <b>Outer Wilds</b></span><time>Last week</time></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+  </section>
+
+  <!-- COLLECTION: the app frame, the list beside the open record -->
+  <section class="section" id="collection" aria-labelledby="collection-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="collection-h">Your media collection in one window.</h2>
+          </div>
+        </div>
+        <div class="span-6 start-7">
+          <p class="t-lead">Every category, every list and every record on one screen. Open a title to change its status, rate it or move to the next episode.</p>
+        </div>
+      </div>
+      <div class="ui app lf-app fill" role="img" aria-label="The Listify app on the TV Shows category: a sidebar of categories, a list of ten shows with season and episode progress, and the open record for Severance at season 2, episode 7">
+        <div class="app__pane app__pane--list">
+          <div class="lf-list">
+            <div class="lf-list__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="lf-list__crumb">Listify <b>/ TV Shows</b></span>
+            </div>
+            <div class="lf-list__body">
+              <div class="lf-side">
+                <div class="lf-side__label">Categories</div>
+                <div class="lf-nav"><span>Games</span><b>219</b></div>
+                <div class="lf-nav is-on"><span><i></i>TV Shows</span><b>112</b></div>
+                <div class="lf-nav"><span>Films</span><b>650</b></div>
+                <div class="lf-nav"><span>Anime</span><b>106</b></div>
+                <div class="lf-nav"><span>Manga</span><b>15</b></div>
+                <div class="lf-nav"><span>Books</span><b>53</b></div>
+                <div class="lf-nav"><span>Music</span><b>0</b></div>
+                <div class="lf-side__label">Custom lists</div>
+                <div class="lf-nav"><span>My PC Setup 2025</span><b>19</b></div>
+              </div>
+              <div class="lf-list__main">
+                <div class="lf-list__cols"><span>Title</span><span>S-E</span><span>Status</span></div>
+                <div class="lf-rowset">
+                  <div class="lf-row is-on"><span class="lf-row__t"><b>Severance</b><small>2022 · Apple TV+</small></span><span class="lf-e">S2 E7</span><span class="lf-st" data-s="on"><i></i>Watching</span></div>
+                  <div class="lf-row"><span class="lf-row__t"><b>The Bear</b><small>2022 · FX</small></span><span class="lf-e">S3 E10</span><span class="lf-st" data-s="done"><i></i>Watched</span></div>
+                  <div class="lf-row"><span class="lf-row__t"><b>Andor</b><small>2022 · Disney+</small></span><span class="lf-e">S2 E8</span><span class="lf-st" data-s="on"><i></i>Watching</span></div>
+                  <div class="lf-row"><span class="lf-row__t"><b>Shōgun</b><small>2024 · FX</small></span><span class="lf-e">S1 E10</span><span class="lf-st" data-s="done"><i></i>Watched</span></div>
+                  <div class="lf-row"><span class="lf-row__t"><b>Dark</b><small>2017 · Netflix</small></span><span class="lf-e">S3 E8</span><span class="lf-st" data-s="done"><i></i>Watched</span></div>
+                  <div class="lf-row"><span class="lf-row__t"><b>The Leftovers</b><small>2014 · HBO</small></span><span class="lf-e">S2 E4</span><span class="lf-st" data-s="hold"><i></i>On hold</span></div>
+                  <div class="lf-row"><span class="lf-row__t"><b>Better Call Saul</b><small>2015 · AMC</small></span><span class="lf-e">S4 E6</span><span class="lf-st" data-s="hold"><i></i>On hold</span></div>
+                  <div class="lf-row"><span class="lf-row__t"><b>Chernobyl</b><small>2019 · HBO</small></span><span class="lf-e">S1 E5</span><span class="lf-st" data-s="done"><i></i>Watched</span></div>
+                  <div class="lf-row"><span class="lf-row__t"><b>Twin Peaks</b><small>1990 · ABC</small></span><span class="lf-e">S2 E9</span><span class="lf-st" data-s="plan"><i></i>Plan</span></div>
+                  <div class="lf-row"><span class="lf-row__t"><b>Fleabag</b><small>2016 · BBC Three</small></span><span class="lf-e">S2 E6</span><span class="lf-st" data-s="plan"><i></i>Plan</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open">
+          <div class="lf-open">
+            <div class="lf-open__bar">
+              <span class="lf-brand"><span>Li</span>stify</span>
+              <span class="lf-list__crumb">TV Shows <b>/ Severance</b></span>
+              <span class="lf-more">
+                <span class="lf-icobtn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 11.5v2h2L12 6l-2-2-7.5 7.5z"/><path d="M10 4l2 2"/></svg></span>
+                <span class="lf-icobtn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.6 9.5h5.8L11.5 4"/></svg></span>
+              </span>
+            </div>
+            <div class="lf-open__body">
+              <div class="lf-open__kicker">TV show</div>
+              <div class="lf-open__title">Severance</div>
+              <div class="lf-open__meta">2022 · Apple TV+ · Mystery, drama</div>
+              <div class="lf-chiprow">
+                <span class="lf-chip lf-chip--live"><i></i>Watching now</span>
+                <span class="lf-chip">2 seasons</span>
+                <span class="lf-chip">Liked</span>
+              </div>
+              <div class="lf-ep">
+                <div class="lf-ep__head">
+                  <span class="lf-ep__label">Current episode</span>
+                  <span class="lf-ep__value">
+                    <span class="lf-step"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.5v7"/></svg></span>
+                    <span class="lf-ep__num">S02 <small>E</small>07</span>
+                    <span class="lf-step"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6 2.5 9.5 6 6 9.5"/></svg></span>
+                  </span>
+                </div>
+                <div class="lf-ep__bar"><i></i></div>
+                <div class="lf-ep__foot"><span>7 of 10 this season</span><span>Next: E08</span></div>
+              </div>
+              <div class="lf-fields">
+                <div class="lf-field"><small>Rating</small><span class="lf-stars" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.4 7.5 4.4l3.3.5-2.4 2.3.6 3.3L6 8.9 3 10.5l.6-3.3L1.2 4.9l3.3-.5z"/></svg><svg viewBox="0 0 12 12"><path d="M6 1.4 7.5 4.4l3.3.5-2.4 2.3.6 3.3L6 8.9 3 10.5l.6-3.3L1.2 4.9l3.3-.5z"/></svg><svg viewBox="0 0 12 12"><path d="M6 1.4 7.5 4.4l3.3.5-2.4 2.3.6 3.3L6 8.9 3 10.5l.6-3.3L1.2 4.9l3.3-.5z"/></svg><svg viewBox="0 0 12 12"><path d="M6 1.4 7.5 4.4l3.3.5-2.4 2.3.6 3.3L6 8.9 3 10.5l.6-3.3L1.2 4.9l3.3-.5z"/></svg><svg class="is-off" viewBox="0 0 12 12"><path d="M6 1.4 7.5 4.4l3.3.5-2.4 2.3.6 3.3L6 8.9 3 10.5l.6-3.3L1.2 4.9l3.3-.5z"/></svg></span></div>
+                <div class="lf-field"><small>Started</small><span>4 Jan 2026</span></div>
+                <div class="lf-field"><small>Updated</small><span>2 hours ago</span></div>
+              </div>
+              <div class="lf-note">Second run. The elevator test in episode 7 is still the best hour of television.</div>
+              <div class="lf-open__foot">
+                <span class="lf-uibtn lf-uibtn--primary">Next episode <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6 2.5 9.5 6 6 9.5"/></svg></span>
+                <span class="lf-uibtn lf-uibtn--ghost">Add a note</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW: three steps, each one real screen of the app -->
+  <section class="section" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="how-h">Add a title in 3 steps.</h2>
+          <p>Search a catalog, set where you are, then keep it in your collection.</p>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-4">
+            <h3>Find the title in 4 catalogs.</h3>
+            <p>Type a name. Results come from RAWG, TMDB, Jikan and iTunes as you type.</p>
+            <div class="panel panel--flush"><div class="ui lf-dark lf-screen lf-screen--fill" role="img" aria-label="The add-record search with the query severance and three matching results from TMDB">
+              <div class="lf-screen__pad">
+                <div class="lf-mini-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>severance<span class="caret"></span></div>
+                <div class="lf-results">
+                  <div class="lf-result"><span>Severance<small>2022 · TV show</small></span><b>TMDB</b></div>
+                  <div class="lf-result"><span>Severance<small>2006 · Film</small></span><b>TMDB</b></div>
+                  <div class="lf-result"><span>Severance<small>2023 · Game</small></span><b>RAWG</b></div>
+                </div>
+              </div>
+            </div></div>
+          </article>
+          <article class="card card--row card--open span-4">
+            <h3>Set the status and season.</h3>
+            <p>Choose a status, rate the title, and track the season and episode you are on.</p>
+            <div class="panel panel--flush"><div class="ui lf-dark lf-screen lf-screen--fill" role="img" aria-label="A record row for Severance with four stars, the status Watching now and the episode fields S02 and E07">
+              <div class="lf-screen__pad">
+                <div class="lf-mini-record">
+                  <div class="lf-mini-record__top">
+                    <div><div class="lf-mini-record__title">Severance</div><div class="lf-mini-record__meta">2022 · Apple TV+</div></div>
+                    <span class="lf-stars" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.4 7.5 4.4l3.3.5-2.4 2.3.6 3.3L6 8.9 3 10.5l.6-3.3L1.2 4.9l3.3-.5z"/></svg><svg viewBox="0 0 12 12"><path d="M6 1.4 7.5 4.4l3.3.5-2.4 2.3.6 3.3L6 8.9 3 10.5l.6-3.3L1.2 4.9l3.3-.5z"/></svg><svg viewBox="0 0 12 12"><path d="M6 1.4 7.5 4.4l3.3.5-2.4 2.3.6 3.3L6 8.9 3 10.5l.6-3.3L1.2 4.9l3.3-.5z"/></svg><svg viewBox="0 0 12 12"><path d="M6 1.4 7.5 4.4l3.3.5-2.4 2.3.6 3.3L6 8.9 3 10.5l.6-3.3L1.2 4.9l3.3-.5z"/></svg><svg class="is-off" viewBox="0 0 12 12"><path d="M6 1.4 7.5 4.4l3.3.5-2.4 2.3.6 3.3L6 8.9 3 10.5l.6-3.3L1.2 4.9l3.3-.5z"/></svg></span>
+                  </div>
+                  <div class="lf-mini-row"><small>Status</small><span class="lf-chip lf-chip--live"><i></i>Watching now</span></div>
+                  <div class="lf-mini-row"><small>Season</small><span>S02</span></div>
+                  <div class="lf-mini-row"><small>Episode</small><span>E07</span></div>
+                </div>
+              </div>
+            </div></div>
+          </article>
+          <article class="card card--row card--open span-4">
+            <h3>Take your media with you.</h3>
+            <p>Export the whole collection as JSON or CSV. Import a file and it merges into what you have.</p>
+            <div class="panel panel--flush"><div class="ui lf-dark lf-screen lf-screen--fill" role="img" aria-label="The export dialog with all categories selected, the JSON format chosen and a button to export 1,155 records">
+              <div class="lf-screen__pad">
+                <div class="lf-dialog">
+                  <div class="lf-dialog__title">Export collection</div>
+                  <div class="lf-dialog__sub">A local copy for backup or migration.</div>
+                  <div class="lf-checks">
+                    <div class="lf-check"><i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="m2 5.2 2.1 2.1L8 3.2"/></svg></i>Games<b>219</b></div>
+                    <div class="lf-check"><i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="m2 5.2 2.1 2.1L8 3.2"/></svg></i>TV Shows<b>112</b></div>
+                    <div class="lf-check"><i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="m2 5.2 2.1 2.1L8 3.2"/></svg></i>Films<b>650</b></div>
+                    <div class="lf-check"><i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="m2 5.2 2.1 2.1L8 3.2"/></svg></i>Custom lists<b>1</b></div>
+                  </div>
+                  <div class="lf-seg"><span class="is-on">JSON</span><span>CSV</span></div>
+                  <div class="lf-dialog__foot"><small>1,155 records</small><span class="lf-uibtn lf-uibtn--primary">Export</span></div>
+                </div>
+              </div>
+            </div></div>
+          </article>
+        </div>
+        <p class="lf-more"><a class="link" href="#collection">See the collection</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES: three tiles, each a screen of the app -->
+  <section class="section" id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="features-h">The 3 features you use every day. <span class="muted">Lists, episodes and one profile.</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-4">
+          <h3>Keep a media list for anything.</h3>
+          <p>Seven categories, plus private custom lists for everything else.</p>
+          <div class="panel panel--flush"><div class="ui lf-dark lf-screen lf-screen--fill" role="img" aria-label="The category list with seven categories and one private custom list called My PC Setup 2025">
+            <div class="lf-screen__pad">
+              <div class="lf-catrows">
+                <span class="lf-catrow"><i style="--c:#ff7b72"></i>Games<b>219</b></span>
+                <span class="lf-catrow"><i style="--c:#79e2ff"></i>TV Shows<b>112</b></span>
+                <span class="lf-catrow"><i style="--c:#ffb672"></i>Films<b>650</b></span>
+                <span class="lf-catrow"><i style="--c:#d87d7d"></i>Anime<b>106</b></span>
+                <span class="lf-catrow"><i style="--c:#7c9df5"></i>Manga<b>15</b></span>
+                <span class="lf-catrow"><i style="--c:#5cb969"></i>Books<b>53</b></span>
+                <span class="lf-catrow"><i style="--c:#cdd87d"></i>Music<b>0</b></span>
+              </div>
+              <div class="lf-custom"><div><b>My PC Setup 2025</b><small>19 items · Updated 7 days ago</small></div><span>Private</span></div>
+            </div>
+          </div></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Track every season and episode.</h3>
+          <p>Season and episode fields for TV shows and anime, one step from the list.</p>
+          <div class="panel panel--flush"><div class="ui lf-dark lf-screen lf-screen--fill" role="img" aria-label="The episode control for Severance showing season 2 episode 7, a progress bar and the next episode">
+            <div class="lf-screen__pad">
+              <div class="lf-mini-record">
+                <div class="lf-bigep">
+                  <div><div class="lf-bigep__label">Severance · season 2</div><div class="lf-bigep__num">E07 <small>of 10</small></div></div>
+                  <span class="lf-step"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6 2.5 9.5 6 6 9.5"/></svg></span>
+                </div>
+                <div class="lf-bigep__bar"><i></i></div>
+              </div>
+              <div class="lf-profile__row"><small>Next episode</small><span>E08 · 47 min</span></div>
+              <div class="lf-upnext">
+                <span class="lf-label">Up next</span>
+                <div class="lf-upnext__row"><b>E08</b><span>47 min</span><small>Watching now</small></div>
+                <div class="lf-upnext__row"><b>E09</b><span>49 min</span><small>Next week</small></div>
+              </div>
+            </div>
+          </div></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Share a profile, or keep it private.</h3>
+          <p>A public profile when you want one. Custom lists stay private.</p>
+          <div class="panel panel--flush"><div class="ui lf-dark lf-screen lf-screen--fill" role="img" aria-label="The public profile setting switched on, with the public URL listify-me.up.railway.app/cabinet/hash/u/reader">
+            <div class="lf-screen__pad">
+              <div class="lf-profile">
+                <div class="lf-profile__row"><div><span>Public profile</span><small>Anyone with the link can see it</small></div><span class="lf-switch"><i></i></span></div>
+                <div class="lf-url"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5 9.5 6.5M7 4l1-1a2.6 2.6 0 0 1 3.7 3.7l-1 1M9 12l-1 1a2.6 2.6 0 0 1-3.7-3.7l1-1"/></svg><b>listify-me.up.railway.app/cabinet/#/u/reader</b><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.5"/><path d="M11 5V3.5H3.5V11H5"/></svg></div>
+                <div class="lf-profile__row"><small>Custom lists</small><span>Always private</span></div>
+                <div class="lf-profile__row"><small>Records shown</small><span>1,155</span></div>
+                <div class="lf-profile__row"><small>Handle</small><span>@reader</span></div>
+                <div class="lf-profile__row"><small>Public since</small><span>12 Nov 2025</span></div>
+              </div>
+            </div>
+          </div></div>
+        </article>
+      </div>
+      <p class="lf-more"><a class="link" href="#privacy">Read about privacy</a></p>
+    </div>
+  </section>
+
+  <!-- PRIVACY: the statement, the page's type moment (letters assemble on scroll) -->
+  <section class="section statement ground-surface" id="privacy" data-moment="letters-assemble" aria-labelledby="privacy-h">
+    <div class="wrap">
+      <h2 class="mo-la__type" id="privacy-h">Your media list stays yours.</h2>
+      <p class="mo-la__sub">Listify shows no ads and runs no trackers, and nothing is sold or shared with a third party. Your collection lives on the server, and you can export it as JSON or CSV at any time.</p>
+    </div>
+  </section>
+
+  <!-- SOURCE: run it yourself -->
+  <section class="section" id="source" aria-labelledby="source-h">
+    <div class="wrap grid grid--middle">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="source-h">Run it on your own server. <span class="muted">AGPL-3.0, Docker Compose, your own database.</span></h2>
+          <p>Listify is open source. Clone the repository, add your API keys, and start the frontend, the API and PostgreSQL with one command.</p>
+        </div>
+        <div class="lf-tech">
+          <a href="https://vuejs.org/"><img class="ic ic-40" src="/assets/icons/vue.svg" loading="lazy" alt="Vue.js" width="40" height="35"><span>Vue</span></a>
+          <a href="https://fastify.dev/"><img class="ic ic-40 ic-ink" src="/assets/icons/fastify.svg" loading="lazy" alt="Fastify" width="40" height="26"><span>Fastify</span></a>
+          <a href="https://www.postgresql.org/"><img class="ic ic-40" src="/assets/icons/postgres.svg" loading="lazy" alt="PostgreSQL" width="39" height="40"><span>PostgreSQL</span></a>
+          <a href="https://orm.drizzle.team/"><img class="ic ic-40 ic-wide" src="/assets/icons/drizzle-orm.svg" loading="lazy" alt="Drizzle" width="40" height="21"><span>Drizzle</span></a>
+        </div>
+        <p style="margin-top: 28px"><a class="link" href="https://github.com/nightrunner91/listify">View the source</a></p>
+      </div>
+      <div class="span-6 start-7">
+        <div class="ui lf-term" role="img" aria-label="A terminal running the Listify quick start: clone the repository, copy the environment file, start Docker Compose">
+          <div class="lf-term__bar">
+            <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>listify — zsh</span>
+          </div>
+          <div class="lf-term__body">
+            <p><span class="cm"># clone, then add RAWG and TMDB keys to api/.env</span></p>
+            <p><span class="pr">$</span> git clone https://github.com/nightrunner91/listify.git</p>
+            <p><span class="pr">$</span> cd listify</p>
+            <p><span class="pr">$</span> cp api/.env.example api/.env</p>
+            <p><span class="pr">$</span> docker compose up --build</p>
+            <p class="ok">api  | migrations applied</p>
+            <p class="ok">api  | listening on http://localhost:3001</p>
+            <p class="ok">web  | VITE ready in 412 ms</p>
+            <p class="ok">web  | Local: http://localhost:5173</p>
+            <p class="dim">db   | postgres 16 on localhost:5433</p>
+            <p><span class="pr">$</span> docker compose logs -f</p>
+          </div>
+        </div>
+      </div>
+      <ul class="rows span-12 lf-source-rows">
+        <li><span class="rows__name">Requirements<small>Docker with the Compose plugin</small></span><span class="rows__value">Nothing on the host</span></li>
+        <li><span class="rows__name">API keys<small>RAWG and TMDB for search</small></span><span class="rows__value">Jikan and iTunes need none</span></li>
+        <li><span class="rows__name">Licence<small>Fork it, change it, run it</small></span><span class="rows__value">AGPL-3.0</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ: every answer open -->
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="faq-h">Questions before you start.</h2>
+          <p class="t-small muted">Something missing? <a class="link lf-issue" href="https://github.com/nightrunner91/listify/issues"><img class="ic" src="/assets/icons/github.svg" loading="lazy" alt="" width="16" height="16">Open an issue</a></p>
+        </div>
+      </div>
+      <div class="span-6 start-7 faq">
+        <div class="faq__item">
+          <h3>What can I track in 7 categories?</h3>
+          <p>Games, TV shows, films, anime, manga, books and music, with a season and episode for TV.</p>
+        </div>
+        <div class="faq__item">
+          <h3>Is the media tracker free?</h3>
+          <p>The hosted instance is free to use. Create an account and add your first title.</p>
+        </div>
+        <div class="faq__item">
+          <h3>Can I export my media?</h3>
+          <p>Export it as JSON or CSV at any time. An import merges into your collection.</p>
+        </div>
+        <div class="faq__item">
+          <h3>Does Listify sell my media data?</h3>
+          <p>No ads, no trackers and no third-party sharing. The public profile is opt-in.</p>
+        </div>
+        <div class="faq__item">
+          <h3>Can I host the media tracker?</h3>
+          <p>Yes. It is open source under AGPL-3.0 and starts with Docker Compose.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CLOSE + FOOTER: close-type on the dark ground, the closing headline ripples under the pointer -->
+<footer class="footer closing footer--dark ground-inverse" id="start" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h" data-moment="liquid-type">Start a collection you own.</h2>
+        <p class="t-lead">Free to use. Create an account and add your first title.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="/cabinet/#/register">Create an account<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Listify</a>
+          <p class="footer__lede">A private media tracker. Seven categories, eight languages, one list.</p>
+        </div>
+        <div class="span-3 footer__col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="#collection">Collection</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#faq">Questions</a></li>
+          </ul>
+        </div>
+        <div class="span-3 footer__col">
+          <h3>Project</h3>
+          <ul>
+            <li><a href="#source">Self-hosting</a></li>
+            <li><a href="https://github.com/nightrunner91/listify">GitHub</a></li>
+            <li><a href="https://github.com/nightrunner91/listify/blob/main/LICENSE">AGPL-3.0</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Account</h3>
+          <ul>
+            <li><a href="/cabinet/#/login">Sign in</a></li>
+            <li><a href="/cabinet/#/register">Create an account</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Listify</span>
+        <a href="#privacy">Privacy</a>
+        <a href="https://github.com/nightrunner91/listify/blob/main/LICENSE">AGPL-3.0</a>
+        <span>Interface shown from Listify 1.4.0</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+</body>
 </html>

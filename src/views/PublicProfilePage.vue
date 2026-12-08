@@ -6,9 +6,7 @@ import {
   onMounted,
   onUnmounted
 } from 'vue'
-import {
-  useRoute, useRouter 
-} from 'vue-router'
+import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import {
   NAvatar,
@@ -42,7 +40,9 @@ const {
   t, locale
 } = useI18n()
 const route = useRoute()
-const router = useRouter()
+
+/** @description Back to the public landing page, outside the app's hash router */
+const goHome = () => { window.location.assign('/') }
 const gridStore = useGridStore()
 const themeVars = useThemeVars()
 
@@ -215,7 +215,7 @@ watch(
     <n-layout-header
       bordered
       class="public-profile__navbar w-100 d-flex justify-content-center align-items-center h-56"
-      @click="router.push('/')"
+      @click="goHome"
     >
       <div class="d-flex fz-20 font-weight-500 no-select">
         <span :style="{ color: logoColor }">Li</span>

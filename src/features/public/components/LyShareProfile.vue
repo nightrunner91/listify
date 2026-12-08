@@ -48,14 +48,14 @@ const isPublic = computed(() => user.value?.isPublic ?? false)
 /**
  * @description The base URL prefix shown in the input (read-only portion)
  */
-const BASE_PREFIX = 'listify-me.up.railway.app/#/u/'
+const BASE_PREFIX = 'listify-me.up.railway.app/cabinet/#/u/'
 
 /**
  * @description Generates the shareable public profile URL using the user's handle or short UUID
  */
 const profileUrl = computed(() => {
   if (!user.value?.id) return ''
-  const base = window.location.origin + window.location.pathname
+  const base = window.location.origin + '/cabinet/'
   const identifier = user.value.handle || user.value.id.substring(0, 8)
   return `${base}#/u/${identifier}`
 })

@@ -10,6 +10,14 @@ import vue from '@vitejs/plugin-vue'
 export default defineConfig({
   plugins: [vue()],
   base: '/',
+  build: {
+    rollupOptions: {
+      input: {
+        landing: fileURLToPath(new URL('./index.html', import.meta.url)),
+        cabinet: fileURLToPath(new URL('./cabinet/index.html', import.meta.url)),
+      },
+    },
+  },
   server: {port: 5173,},
   css: {
     preprocessorOptions: {

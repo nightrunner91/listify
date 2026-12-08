@@ -89,6 +89,8 @@ docker compose up --build
 
 The API waits for Postgres and applies migrations automatically on every start. Source folders are bind-mounted, so hot reload works for both the frontend and the backend.
 
+The public landing page is served at `/`. The application and your collection live at `/cabinet/`; its routes stay in the hash (`/cabinet/#/start`, `/cabinet/#/register`), and old `/#/...` links redirect there.
+
 ```bash
 docker compose up -d --build   # start in the background
 docker compose logs -f         # follow logs
