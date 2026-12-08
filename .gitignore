@@ -29,3 +29,7 @@ coverage
 *.sw?
 .agents/ai_agent_credentials.json
 /.playwright-mcp
+
+# Local tooling artifacts
+.taste-skill/
+.tours/
