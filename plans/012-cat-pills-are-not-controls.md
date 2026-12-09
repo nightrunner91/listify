@@ -1,6 +1,6 @@
 # 012 — Stop the decorative pills from answering the pointer
 
-- **Status**: DONE
+- **Status**: REVERTED (author request)
 - **Commit**: 05849a7
 - **Severity**: LOW
 - **Category**: Purpose & frequency (1), Accessibility (6)

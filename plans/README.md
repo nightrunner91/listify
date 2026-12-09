@@ -5,7 +5,8 @@ Audit of `index.html` (landing) at commit `f8bab32`, executed in two batches:
 - Batch 1 (`05849a7`): 001–007, the tab state, the scroll loop, the reduced-motion nav, the
   screen crossfade, the tab pill, the card spotlight and the still-picture caret.
 - Batch 2: 008–012, the bar's tuck timing, the deleted dot entrance, the terminal's frame loop,
-  the token alignment and the decorative pills.
+  the token alignment and the decorative pills. 009 and 012 were reverted afterwards at the
+  author's request; the code is back to the dot stagger and the pill hover.
 
 | # | Title | Severity | Status |
 |---|---|---|---|
@@ -17,10 +18,10 @@ Audit of `index.html` (landing) at commit `f8bab32`, executed in two batches:
 | 006 | [Move the card spotlight to one frame, and let reduced motion have none](006-pointer-spotlight-on-a-frame.md) | MEDIUM | DONE |
 | 007 | [Stop the caret in a still picture](007-stop-the-static-caret.md) | MEDIUM | DONE |
 | 008 | [Tuck the bar on token time, without re-blurring a hidden layer](008-nav-tuck-on-token-time.md) | MEDIUM | DONE |
-| 009 | [Delete the seven-dot entrance nobody can see](009-delete-the-cat-pop.md) | MEDIUM | DONE |
+| 009 | [Delete the seven-dot entrance nobody can see](009-delete-the-cat-pop.md) | MEDIUM | REVERTED |
 | 010 | [Type the terminal on animation frames, not on a 16ms timer](010-terminal-typing-on-frames.md) | LOW | DONE |
 | 011 | [Align the page's hand-typed motion to the shared tokens](011-align-the-page-to-the-motion-tokens.md) | LOW | DONE |
-| 012 | [Stop the decorative pills from answering the pointer](012-cat-pills-are-not-controls.md) | LOW | DONE |
+| 012 | [Stop the decorative pills from answering the pointer](012-cat-pills-are-not-controls.md) | LOW | REVERTED |
 
 ## Recommended order
 

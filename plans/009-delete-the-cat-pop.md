@@ -1,6 +1,6 @@
 # 009 — Delete the seven-dot entrance nobody can see
 
-- **Status**: DONE
+- **Status**: REVERTED (author request)
 - **Commit**: 05849a7
 - **Severity**: MEDIUM
 - **Category**: Purpose & frequency (1), Cohesion (7), Physicality (3)
