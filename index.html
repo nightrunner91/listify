@@ -454,12 +454,12 @@
 .lf-format span + span { border-left: 1px solid #e2e2e8; }
 .lf-format svg { width: 12px; height: 12px; }
 .lf-modal__note { margin-top: 9px; font-size: 10.5px; line-height: 1.5; color: #9a9aa2; }
-#how .lf-modal__note { display: none; }
-#how .lf-modal__head { padding: 11px 16px 4px; }
-#how .lf-modal__body { padding: 0 16px 12px; }
-#how .lf-sub { margin: 7px 0 5px; }
-#how .lf-checks { gap: 5px 12px; }
-#how .lf-format span { height: 26px; }
+#features .lf-modal__note { display: none; }
+#features .lf-modal__head { padding: 11px 16px 4px; }
+#features .lf-modal__body { padding: 0 16px 12px; }
+#features .lf-sub { margin: 7px 0 5px; }
+#features .lf-checks { gap: 5px 12px; }
+#features .lf-format span { height: 26px; }
 
 /* share profile */
 .lf-share { display: grid; gap: 12px; }
@@ -493,11 +493,11 @@
 
 /* the source terminal keeps its dark surface */
 .footer__legal { justify-content: flex-start; column-gap: 24px; }
-.lf-more { margin-top: 32px; }
+.lf-more { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
 /* these sections grow with their content instead of laying it over the section below */
-#how, #features { height: auto; min-height: 100svh; }
+#features { height: auto; min-height: 100svh; }
 #privacy { overflow: clip; }
-#faq .section-head > h2 { margin-bottom: 12px; }
+#faq .section-head > h2 { margin-bottom: 36px; }
 .lf-issue { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-body); justify-self: start; }
 .lf-issue .ic { width: 18px; height: 18px; }
 /* the questions, drawn after aceternity's accordion: rows parted by one hairline, the question held in
@@ -583,9 +583,7 @@
 
 /* ---------------------------------------------------------------- responsive */
 @media (min-width: 1024px) {
-  #how .grid > .card.span-4,
   #features .grid > .card.span-4 { grid-column: auto / span 4; }
-  #how .panel { --p-h: 300px; }
   #features .panel { --p-h: 340px; }
 }
 .lf-frag__body--center { display: flex; align-items: center; justify-content: center; }
@@ -595,12 +593,9 @@
 }
 @media (min-width: 640px) and (max-width: 1023px) {
   .lf-frag__body { padding: 10px 12px; }
-  #how .panel { --p-h: 300px; }
   #features .panel { --p-h: 340px; }
 }
 @media (max-width: 1023px) {
-  main > .hero.hero--stage { min-height: 100svh; }
-  #how .panel { --p-h: 300px; }
   #features .panel { --p-h: 340px; }
   /* the row folds into two lines: index and title with the stars under them, the season/episode
      control and the status in the right column, as a narrow app screen shows it */
@@ -749,22 +744,48 @@ body.bg-topglow::before {
   .bento > .lf-more { padding: 20px 0 0; }
 }
 
-/* ---------------------------------------------------------------- hero stage
-   The words centred over one full-width window; the window carries on under the fold, so the
-   hero is two screens (--h: 2). Two tabs swap the window's screens over the app's one sidebar;
-   the stage is the page's lit halftone ground and a fine grain sits over the window. */
-/* the hero is two whole screens: the words' block and the window inside one .hero-text, centred in
-   the screen pair; on a tall display it stops at 1760px, so the words never float a third of a
-   screen under the header */
-main > .hero.hero--stage { height: auto; min-height: min(calc(2 * 100svh), 1760px); display: grid; align-content: center; }
-main > .hero.hero--stage > .wrap { height: auto; }
-.hero-text--stage { display: flex; flex-direction: column; }
-.hero-copy--stage { display: flex; flex-direction: column; align-items: center; max-width: 960px; margin-inline: auto; text-align: center; }
+/* ---------------------------------------------------------------- the opening, then the window
+   The first screen is the words alone — eyebrow, headline, lead, calls to action — held in the middle
+   of the lit paper, so the page opens with air and nothing else. The section after it is the window:
+   three tabs over one full-width app screen that ends at the fold and fades into the paper. That
+   section pins and the wheel steps it through Dashboard, Collection and List, then lets the page go
+   on as usual (see the script at the foot); the stage is the page's lit halftone ground and a fine
+   grain sits over the window. */
+main > .hero.hero--intro {
+  height: 100svh;
+  min-height: 0;
+  padding: calc(var(--nav) + var(--hgap)) 0 var(--hpadb);
+}
+main > .hero.hero--intro > .wrap {
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.hero-text--stage { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 0; }
+.hero-copy--stage { display: flex; flex-direction: column; align-items: center; max-width: 980px; margin-inline: auto; text-align: center; }
 .hero-copy--stage .eyebrow { flex-direction: column; align-items: center; gap: 10px; color: var(--ink); }
 .hero-copy--stage h1 { max-width: 18ch; text-wrap: balance; }
-.hero-copy--stage > * + * { margin-top: var(--s-4); }
-.hero-copy--stage > .btn-row { margin-top: var(--s-6); justify-content: center; column-gap: var(--s-7); }
-.hero-stage { display: flex; flex-direction: column; align-items: stretch; margin-top: var(--s-7); }
+.hero-copy--stage > * + * { margin-top: var(--s-3); }
+.hero-copy--stage > .btn-row { margin-top: var(--s-7); justify-content: center; column-gap: var(--s-7); }
+
+/* the window: one sticky screen of tabs and app, plus two screens of wheel travel under the pin */
+main > section#showcase {
+  height: calc(100svh + 2 * var(--hero-step, 72svh));
+  min-height: 0;
+  padding: 0;
+  position: relative;
+}
+main > section#showcase > .wrap {
+  position: sticky;
+  top: 0;
+  flex: 0 0 auto;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--nav) + 12px);
+  padding-bottom: 18px;
+}
+.hero-stage { display: flex; flex-direction: column; align-items: stretch; flex: 1 1 auto; min-height: 0; margin-top: 0; position: relative; }
 .hero-stage__tabs {
   position: relative;
   align-self: center;
@@ -823,6 +844,24 @@ html[data-motion="off"] .hero-tabs__thumb { transition: none; }
   margin-top: var(--s-4);
   padding: 20px;
   border-radius: var(--stage-r);
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+}
+/* the window ends above the fold and a paper fog carries it away instead of a hard edge */
+.hero-stage__fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  height: clamp(90px, 18%, 190px);
+  pointer-events: none;
+  border-radius: 0 0 calc(var(--stage-r) - 2px) calc(var(--stage-r) - 2px);
+  background: linear-gradient(to bottom,
+    transparent 0%,
+    color-mix(in oklab, var(--p-bg) 55%, transparent) 46%,
+    var(--p-bg) 92%);
 }
 .hero-stage__frame::after {
   content: "";
@@ -839,7 +878,7 @@ html[data-motion="off"] .hero-tabs__thumb { transition: none; }
   mask-image: radial-gradient(115% 105% at 50% 30%, #000 32%, transparent 94%);
 }
 /* the app at landing scale: one sidebar for both screens, the two pages stacked in one cell */
-.lf-app--stage { height: 100%; border-radius: 16px; }
+.lf-app--stage { flex: 1 1 auto; height: auto; min-height: 0; border-radius: 16px; }
 .lf-app--stage .lf-top { height: 52px; padding: 0 18px; gap: 18px; }
 .lf-app--stage .lf-logo { font-size: 19px; }
 .lf-app--stage .lf-top__ic svg { width: 18px; height: 18px; }
@@ -877,8 +916,8 @@ html[data-motion="off"] .hero-tabs__thumb { transition: none; }
 .lf-app--stage .lf-status svg { width: 13px; height: 13px; }
 /* the two screens sit in one cell: the resting one keeps its box, so the window's height is the
    taller screen's and nothing jumps on a switch; it fades, nothing moves (MO-62) */
-.hero-stage .lf-page { opacity: 1; visibility: visible; transition: opacity 260ms var(--ease), visibility 0s; }
-.hero-stage .lf-page[aria-hidden="true"] { opacity: 0; visibility: hidden; transition: opacity 260ms var(--ease), visibility 0s 260ms; }
+.hero-stage .lf-page { opacity: 1; visibility: visible; transform: none; transition: opacity 480ms var(--ease), transform 480ms var(--ease), visibility 0s; }
+.hero-stage .lf-page[aria-hidden="true"] { opacity: 0; visibility: hidden; transform: translateY(14px) scale(.994); transition: opacity 480ms var(--ease), transform 480ms var(--ease), visibility 0s 480ms; }
 @media (prefers-reduced-motion: reduce) {
   .hero-stage .lf-page { transition: none; }
 }
@@ -890,12 +929,12 @@ html[data-motion="off"] .hero-stage .lf-page { transition: none; }
 }
 @media (max-width: 1023px) {
   .hero-copy--stage h1 { max-width: 22ch; }
-  .hero-stage { margin-top: var(--s-6); }
   .hero-stage__frame { padding: 14px; }
   .lf-app--stage .lf-page { padding: 18px; }
   .lf-app--stage .lf-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 639px) {
+  main > .hero.hero--intro { height: auto; min-height: 100svh; }
   .hero-stage__frame { padding: 10px; }
   .hero-stage__tabs { width: 100%; justify-content: center; }
   .hero-tab { flex: 1 1 0; padding: 0 8px; font-size: 13px; }
@@ -905,6 +944,20 @@ html[data-motion="off"] .hero-stage .lf-page { transition: none; }
   .lf-app--stage .lf-card:last-child { grid-column: span 2; }
   .lf-app--stage .lf-sider { display: none; }
   .lf-app--stage .lf-shell--wide { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* a short desktop window: the words step back so the opening screen still breathes */
+@media (min-width: 1024px) and (max-height: 900px) {
+  .hero-copy--stage h1 { font-size: clamp(38px, 6svh, 56px); }
+  .hero-copy--stage .hero__lead { font-size: var(--t-body); }
+  .hero-copy--stage > .btn-row { margin-top: var(--s-6); }
+}
+/* no pinning where the screen cannot spare the travel or motion is not wanted: the window is one
+   screen and the tabs do the switching by hand */
+@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
+  main > section#showcase { height: auto; }
+  main > section#showcase > .wrap { position: static; height: auto; padding-top: calc(var(--nav) + 40px); padding-bottom: 24px; }
+  .hero-stage__frame { flex: 0 0 auto; height: min(68svh, 600px); max-height: none; }
 }
 
 /* a small colour key: the seven categories, out of the app and onto the page */
@@ -947,18 +1000,17 @@ html[data-motion="off"] .hero-stage .lf-page { transition: none; }
 }
 .bento > .card > h3 { font-size: 22px; line-height: 1.24; }
 /* the line under each headline steps back: it explains the card, it never competes with the title */
-#how .bento > .card > p,
 #features .bento > .card > p { color: var(--muted); }
 .bento > .lf-more { grid-column: 1 / -1; margin: 0; padding: 24px 0 0; border-top: 1px solid var(--line); }
 .bento > .lf-more a { margin-top: 0; }
 /* the panel's ground takes a hue per column, and a fine halftone over it; the hover edge takes the
    saturated hue of the app's category key (games red, TV blue, films amber, anime pink, manga violet) */
-#how .bento > :nth-child(1) { --ground-bg: #dcefeb; --ground-surface: #edf8f4; --ground-accent: #0f766e; --mcard-c: #20b5f0; }
-#how .bento > :nth-child(2) { --ground-bg: #efe5cf; --ground-surface: #f9f3e4; --ground-accent: #e2a33e; --mcard-c: #f0a020; }
-#how .bento > :nth-child(3) { --ground-bg: #dde8f3; --ground-surface: #eff5fb; --ground-accent: #4f9de0; --mcard-c: #9574f7; }
-#features .bento > :nth-child(1) { --ground-bg: #dcefeb; --ground-surface: #edf8f4; --ground-accent: #0f766e; --mcard-c: #db574e; }
-#features .bento > :nth-child(2) { --ground-bg: #f1e0e8; --ground-surface: #faf2f6; --ground-accent: #e6649e; --mcard-c: #20b5f0; }
-#features .bento > :nth-child(3) { --ground-bg: #e9e8d6; --ground-surface: #f6f5e8; --ground-accent: #a8b82c; --mcard-c: #e6649e; }
+#features .bento > :nth-child(1) { --ground-bg: #dcefeb; --ground-surface: #edf8f4; --ground-accent: #0f766e; --mcard-c: #20b5f0; }
+#features .bento > :nth-child(2) { --ground-bg: #efe5cf; --ground-surface: #f9f3e4; --ground-accent: #e2a33e; --mcard-c: #f0a020; }
+#features .bento > :nth-child(3) { --ground-bg: #dde8f3; --ground-surface: #eff5fb; --ground-accent: #4f9de0; --mcard-c: #9574f7; }
+#features .bento > :nth-child(4) { --ground-bg: #dcefeb; --ground-surface: #edf8f4; --ground-accent: #0f766e; --mcard-c: #db574e; }
+#features .bento > :nth-child(5) { --ground-bg: #f1e0e8; --ground-surface: #faf2f6; --ground-accent: #e6649e; --mcard-c: #20b5f0; }
+#features .bento > :nth-child(6) { --ground-bg: #e9e8d6; --ground-surface: #f6f5e8; --ground-accent: #a8b82c; --mcard-c: #e6649e; }
 .card .panel::before {
   background:
     radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--ink) 9%, transparent) 1px, transparent 1.1px) 0 0 / 5px 5px repeat,
@@ -968,7 +1020,6 @@ html[data-motion="off"] .hero-stage .lf-page { transition: none; }
 @media (min-width: 1024px) and (max-width: 1439px) {
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bento > .card { grid-column: auto / span 1; }
-  .bento > .card:nth-child(3) { grid-column: 1 / -1; }
 }
 @media (max-width: 1023px) {
   .bento { grid-template-columns: minmax(0, 1fr); }
@@ -1061,7 +1112,7 @@ html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
 .nav__link::before, .nav__link[aria-current="page"]::after { display: none; }
 .nav__item:hover > .nav__link, .nav__item:focus-within > .nav__link,
 .nav__link:hover, .nav__link:focus-visible { background: color-mix(in oklab, var(--ink) 6%, transparent); }
-.nav__actions > .nav__link { padding-inline: var(--s-3); height: var(--btn-h); }
+.nav__actions > .nav__link { padding-inline: calc(var(--s-3) * 2); height: var(--btn-h); }
 /* the text link under a primary is the brand's colour when hovered, not just a darker underline */
 .link { transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease); }
 .link:hover { color: var(--accent); text-decoration-color: currentColor; }
@@ -1155,30 +1206,41 @@ html[data-motion="off"] .cat-strip i { animation: none; }
 html[data-motion="off"] .card--open::after { display: none; }
 html:not([data-motion="off"]) .card--open:not(.m-nolift):hover > .panel { transform: none; box-shadow: none; }
 
-/* the privacy statement: three short theses instead of a paragraph */
+/* the privacy statement: three short theses, each with its own mark */
 .mo-la__points {
   display: grid;
-  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-6) var(--gutter);
   margin-top: calc(var(--s-6) * 3);
   padding: 0;
   list-style: none;
 }
 .mo-la__points li {
-  position: relative;
-  padding-left: 20px;
-  font-size: var(--t-lead);
-  line-height: 1.45;
-  color: var(--ink);
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+  padding-top: var(--s-4);
+  border-top: 1px solid color-mix(in oklab, var(--ink) 14%, transparent);
 }
-.mo-la__points li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: .56em;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
+.mo-la__ic {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: color-mix(in oklab, #0f766e 11%, #fff);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, #0f766e 16%, transparent);
+  color: var(--accent);
+}
+.mo-la__ic svg { width: 23px; height: 23px; }
+.mo-la__copy { display: grid; gap: 6px; }
+.mo-la__copy b { font-size: var(--t-lead); font-weight: 500; color: var(--ink); }
+.mo-la__copy span { font-size: var(--t-body); line-height: 1.5; color: var(--muted); max-width: 34ch; }
+@media (max-width: 1023px) {
+  .mo-la__points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .mo-la__points { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
 }
 .mo-la__accent { color: var(--accent); }
 /* the statement's type, as moments/letters-assemble set it; the page now reveals it word by word */
@@ -1258,11 +1320,13 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
   <symbol id="i-heart" viewBox="0 0 256 256"><path d="M128,216S28,160,28,92A52,52,0,0,1,128,64h0A52,52,0,0,1,228,92C228,160,128,216,128,216Z"/></symbol>
   <symbol id="i-star" viewBox="0 0 256 256"><path d="M128 24l31.4 63.7 70.3 10.2-50.9 49.6 12 70-62.8-33-62.8 33 12-70L26.3 97.9l70.3-10.2z"/></symbol>
   <symbol id="i-moon" viewBox="0 0 256 256"><path d="M216.3,150.8a96,96,0,1,1-111.1-111.1,8,8,0,0,1,9.2,10.9A80,80,0,0,0,205.4,141.6a8,8,0,0,1,10.9,9.2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><rect x="40" y="88" width="176" height="128" rx="8"/><path d="M88,88V56a40,40,0,0,1,80,0V88"/><circle cx="128" cy="152" r="12"/></g></symbol>
 </svg>
 <!-- type: software
-     deal: hero stage (words centred, one full-width window under them, two tabs, the window carrying
-           on under the fold; the hero is two screens), nav nav-mega, close close-type, footer footer-dark,
-           rhythm surface-pairs (one .ground-surface band), buttons pill, mark ring,
+     deal: hero opening (the words alone on the first screen), then a window stage (three tabs over one
+           full-width app screen ending at the fold; that section pins and steps the window on scroll),
+           nav nav-mega, close close-type,
+           footer footer-dark, rhythm surface-pairs (one .ground-surface band), buttons pill, mark ring,
            grounds paper + topglow + dotted stages
      palette: warm paper #f8f7f3, ink #141412, teal #0f766e, warm black #171614; stages take the
               category hues (TV blue, film amber, anime pink, manga violet) at paper strength
@@ -1284,9 +1348,9 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
 </header>
 
 <main id="top">
-  <!-- HERO: the words centred over one full-width window; the window carries on under the fold.
-       Two tabs swap its screens (the app's sidebar stays where it is). -->
-  <section class="hero hero--stage" data-enter aria-labelledby="hero-h">
+  <!-- HERO: the opening screen is the words alone — eyebrow, headline, lead, calls to action —
+       held in the middle of the lit paper, so the page opens with air and nothing else. -->
+  <section class="hero hero--intro" data-enter aria-labelledby="hero-h">
     <div class="wrap">
       <div class="hero-text hero-text--stage">
         <div class="hero-copy hero-copy--stage">
@@ -1295,10 +1359,18 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
           <p class="hero__lead">Games, films, TV shows, anime, manga, books and music in one private list. Export it all as JSON or CSV any time.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="/cabinet/#/register">Create an account</a>
-            <a class="link" href="#how">See what it tracks</a>
+            <a class="link" href="#features">See what it tracks</a>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- THE WINDOW: three tabs over one full-width screen of the app. The section pins and the wheel
+       steps through Dashboard, Collection and List; after the last step the page goes on as usual. -->
+  <section class="hero--stage" id="showcase" aria-labelledby="showcase-h">
+    <h2 class="sr-only" id="showcase-h">A look inside Listify</h2>
+    <div class="wrap">
         <div class="hero-stage">
           <div class="hero-stage__tabs" role="group" aria-label="Screens of the app">
             <span class="hero-tabs__thumb" aria-hidden="true"></span>
@@ -1520,21 +1592,20 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
                 </div>
               </div>
             </div>
+            <div class="hero-stage__fade" aria-hidden="true"></div>
           </div>
         </div>
-      </div>
     </div>
   </section>
 
-  <!-- HOW: three steps, each one real screen of the app -->
-  <section class="section" id="how" aria-labelledby="how-h">
+  <!-- FEATURES: six tiles in one bento, each a screen of the app -->
+  <section class="section" id="features" aria-labelledby="features-h">
     <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 id="how-h">Add a title in 3 steps.</h2>
-          <p>Search a catalog, set where you are, then keep it in your collection.</p>
-        </div>
-        <div class="grid bento">
+      <div class="section-head">
+        <h2 id="features-h">Everything in one list. <span class="muted">Add, track, share.</span></h2>
+        <p>Search a catalog, set where you are, then keep it in your collection. Episodes, custom lists and a profile come with it.</p>
+      </div>
+      <div class="grid bento">
                     <article class="card card--row card--open">
             <h3>Find the title in 4 catalogs.</h3>
             <p>Type a name. Results come from RAWG, TMDB, Jikan and iTunes as you type.</p>
@@ -1620,20 +1691,7 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
               </div>
             </div></div>
           </article>
-        <p class="lf-more"><a class="link" href="#top">See the collection</a></p>
-      </div>
-    </div>
-    </div>
-  </section>
-
-  <!-- FEATURES: three tiles, each a screen of the app -->
-  <section class="section" id="features" aria-labelledby="features-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="features-h">The 3 features you use every day. <span class="muted">Lists, episodes and one profile.</span></h2>
-      </div>
-      <div class="grid bento">
-                <article class="card card--row card--open">
+        <article class="card card--row card--open">
           <h3>Keep a media list for anything.</h3>
           <p>Seven categories, plus custom lists for everything else.</p>
           <div class="panel panel--flush"><div class="ui lf-frag" role="img" aria-label="The My Collection page with seven category cards and the custom list My PC Setup 2025">
@@ -1702,8 +1760,8 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
             </div>
           </div></div>
         </article>
-      <p class="lf-more"><a class="link" href="#privacy">Read about privacy</a></p>
-    </div>
+        <p class="lf-more"><a class="link" href="#top">See the collection</a><a class="link" href="#privacy">Read about privacy</a></p>
+      </div>
     </div>
   </section>
 
@@ -1712,9 +1770,18 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
     <div class="wrap">
       <h2 class="mo-la__type" id="privacy-h">Your media list stays <span class="mo-la__accent">yours.</span></h2>
       <ul class="mo-la__points">
-        <li>No ads, no trackers, nothing sold or shared.</li>
-        <li>Your collection stays on the server, under your account.</li>
-        <li>Export it as JSON or CSV whenever you want.</li>
+        <li>
+          <span class="mo-la__ic" aria-hidden="true"><svg viewBox="0 0 256 256"><use href="#i-prohibit"/></svg></span>
+          <div class="mo-la__copy"><b>No ads, no trackers</b><span>Nothing is sold or shared with anyone, ever.</span></div>
+        </li>
+        <li>
+          <span class="mo-la__ic" aria-hidden="true"><svg viewBox="0 0 256 256"><use href="#i-lock"/></svg></span>
+          <div class="mo-la__copy"><b>Stays on the server</b><span>Your collection stays on the server, under your account.</span></div>
+        </li>
+        <li>
+          <span class="mo-la__ic" aria-hidden="true"><svg viewBox="0 0 256 256"><use href="#i-json"/></svg></span>
+          <div class="mo-la__copy"><b>Yours to take</b><span>Export it as JSON or CSV whenever you want.</span></div>
+        </li>
       </ul>
     </div>
   </section>
@@ -1823,7 +1890,6 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
           <ul>
             <li><a href="#top">Collection</a></li>
             <li><a href="#features">Features</a></li>
-            <li><a href="#how">How it works</a></li>
             <li><a href="#faq">Questions</a></li>
           </ul>
         </div>
@@ -1857,13 +1923,18 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
 <script type="module" src="/assets/motion/motion.js"></script>
 <script type="module" src="/assets/layout/layout.js"></script>
 <script type="module">
-/* the hero's three screens: the pressed button shows its panel, the app's sidebar follows it, and one
-   thumb slides under the pressed word so the pick's fill travels instead of jumping between boxes */
+/* the hero's three screens: one thumb slides under the pressed word so the pick's fill travels instead
+   of jumping between boxes. On a desktop the hero pins for two extra screens and the wheel steps the
+   window through Dashboard, Collection and List; the last step lets the page go on as usual. */
+const heroSection = document.querySelector('.hero--stage');
 const heroTabsWrap = document.querySelector('.hero-stage__tabs');
 const heroThumb = heroTabsWrap?.querySelector('.hero-tabs__thumb');
 const heroTabs = [...document.querySelectorAll('.hero-tab')];
 const heroPages = heroTabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
 const heroNav = [...document.querySelectorAll('.hero-stage .lf-nav[data-screen]')];
+const heroStill = matchMedia('(prefers-reduced-motion: reduce)');
+const heroNarrow = matchMedia('(max-width: 1023px)');
+let heroIndex = 0;
 
 function placeHeroThumb(animate = true) {
   const active = heroTabs.find(tab => tab.getAttribute('aria-pressed') === 'true');
@@ -1880,6 +1951,7 @@ function placeHeroThumb(animate = true) {
 }
 
 function selectHeroTab(index) {
+  heroIndex = index;
   heroTabs.forEach((tab, i) => {
     const on = i === index;
     tab.setAttribute('aria-pressed', String(on));
@@ -1889,13 +1961,57 @@ function selectHeroTab(index) {
   heroNav.forEach(item => item.classList.toggle('is-on', item.dataset.screen === screen));
   placeHeroThumb();
 }
-heroTabs.forEach((tab, i) => tab.addEventListener('click', () => selectHeroTab(i)));
+
+/* the scroll travel under the pin: 0 at the first screen, 1 when the last step lets go */
+function heroPinActive() {
+  return heroSection && !heroStill.matches && !heroNarrow.matches &&
+    document.documentElement.dataset.motion !== 'off';
+}
+function heroRange() {
+  if (!heroPinActive()) return 0;
+  return Math.max(0, heroSection.offsetHeight - innerHeight);
+}
+function heroProgress() {
+  const range = heroRange();
+  if (!range) return 0;
+  const top = heroSection.getBoundingClientRect().top;
+  return Math.min(1, Math.max(0, -top / range));
+}
+function heroTabForProgress(p) {
+  return p < 1 / 3 ? 0 : p < 2 / 3 ? 1 : 2;
+}
+
+function heroFollowScroll() {
+  const next = heroTabForProgress(heroProgress());
+  if (next !== heroIndex) selectHeroTab(next);
+}
+
+heroTabs.forEach((tab, i) => tab.addEventListener('click', () => {
+  if (i === heroIndex) return;
+  selectHeroTab(i);
+  const range = heroRange();
+  if (!range) return;
+  /* the wheel owns the pinned hero: a click parks the page at that step instead of flying past it */
+  const stops = [0, 0.5, 0.9];
+  scrollTo({
+    top: heroSection.getBoundingClientRect().top + scrollY + range * stops[i],
+    behavior: heroStill.matches ? 'auto' : 'smooth',
+  });
+}));
 
 if (heroThumb) {
   heroTabsWrap.classList.add('is-dynamic');
   placeHeroThumb(false);
-  addEventListener('resize', () => placeHeroThumb(false), { passive: true });
-  if (document.fonts?.ready) document.fonts.ready.then(() => placeHeroThumb(false));
+  const settle = () => {
+    placeHeroThumb(false);
+    if (heroPinActive()) heroFollowScroll();
+  };
+  addEventListener('resize', settle, { passive: true });
+  heroStill.addEventListener?.('change', settle);
+  heroNarrow.addEventListener?.('change', settle);
+  addEventListener('scroll', heroFollowScroll, { passive: true });
+  if (document.fonts?.ready) document.fonts.ready.then(settle);
+  settle();
 }
 
 /* the privacy statement builds itself word by word once it comes up the screen: a short rise and a
