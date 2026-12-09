@@ -27,14 +27,14 @@
 @font-face { font-family: "Onest"; src: url("/assets/fonts/OnestMedium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 :root {
   --p-bg: #f8f7f3; --p-surface: #fffefb; --p-ink: #141412; --p-muted: #6b6b66;
-  --p-accent: #0ac0c0; --p-accent-ink: #111111; --p-action: #0ac0c0; --p-action-ink: #111111;
+  --p-accent: #0f766e; --p-accent-ink: #ffffff; --p-action: #0f766e; --p-action-ink: #ffffff;
   --p-inv-bg: #171614; --p-inv-surface: #211f1c; --p-inv-ink: #f4f2ec; --p-inv-muted: #a09b90;
-  --p-inv-accent: #0ac0c0; --p-inv-accent-ink: #111111; --p-inv-action: #0ac0c0; --p-inv-action-ink: #111111;
+  --p-inv-accent: #0d9488; --p-inv-accent-ink: #ffffff; --p-inv-action: #0d9488; --p-inv-action-ink: #ffffff;
   --font-display: "Onest", system-ui, sans-serif; --font-text: "Onest", system-ui, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 400; --display-tracking: -0.035em; --display-tracking-xl: -0.04em;
   /* the lit ground behind the UI panels: the brand's own teal, held pale */
-  --ground-bg: #e8efec; --ground-surface: #fbfdfc; --ground-accent: #0ac0c0; --ground-ink: #121212;
+  --ground-bg: #e8efec; --ground-surface: #fbfdfc; --ground-accent: #0f766e; --ground-ink: #121212;
   --g-grain: none; --g-noise-mul: none; --g-noise-soft: none; --g-noise-scr: none;
 }
 </style>
@@ -51,7 +51,7 @@
 /* ---------------------------------------------------------------- the app in the page
    Every picture on this page is the product's own interface, drawn as live HTML at true size.
    The app is light (it ships that way), so the window on the paper is white with the app's own
-   #fafafc chrome, 1px #efeff5 lines and the teal #0ac0c0 used for the current row. Sizes inside
+   #fafafc chrome, 1px #efeff5 lines and the teal #0f766e used for the current row. Sizes inside
    .lf-app are the app's own: 13-14px body, 12px meta. */
 :root {
   --lf-bg: #ffffff;
@@ -62,9 +62,9 @@
   --lf-soft: #4b4b52;
   --lf-muted: #8f8f97;
   --lf-faint: #b3b3ba;
-  --lf-teal: #0ac0c0;
-  --lf-teal-ink: #0b9d9d;
-  --lf-teal-tint: #e8f7f5;
+  --lf-teal: #0f766e;
+  --lf-teal-ink: #0f766e;
+  --lf-teal-tint: #e7f2f0;
   --lf-pink: #ff597a;
   --lf-green: #18a058;
 }
@@ -77,9 +77,9 @@
   --lf-soft: #4b4b52;
   --lf-muted: #8f8f97;
   --lf-faint: #b3b3ba;
-  --lf-teal: #0ac0c0;
-  --lf-teal-ink: #0b9d9d;
-  --lf-teal-tint: #e8f7f5;
+  --lf-teal: #0f766e;
+  --lf-teal-ink: #0f766e;
+  --lf-teal-tint: #e7f2f0;
   --lf-pink: #ff597a;
   --lf-green: #18a058;
   position: relative;
@@ -298,7 +298,7 @@
   height: 6px;
   border-radius: 50%;
   background: var(--lf-teal);
-  box-shadow: 0 0 0 3px #e8f7f5;
+  box-shadow: 0 0 0 3px #e7f2f0;
 }
 .lf-event b { color: #2c2c30; font-weight: 500; }
 .lf-event time { display: block; margin-top: 2px; font-size: 10.5px; color: var(--lf-faint); }
@@ -332,19 +332,28 @@
 .lf-row__idx { align-self: center; margin-top: 0; font-size: 11px; color: #b0b0b7; text-align: center; }
 .lf-row__main { min-width: 0; }
 .lf-row__right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
-/* the wide row, as the app draws it at 1536 and up: index, title, season/episode, stars and heart,
-   status, in one line. Every pair takes the same distance (the row spreads its spare width evenly), so
-   the middle never clusters and the title and status keep the row's ends. Under 1024 the same markup
-   stacks into two lines. */
-.lf-app--stage .lf-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+/* the wide row, as the app draws it at 1536 and up: index and title hold the left edge, the status the
+   right one, and the season/episode control, the stars and the heart take the space between them in
+   three equal bands, so every row reads the same whatever the length of its title. Under 1024 the same
+   markup stacks into two lines. */
+.lf-app--stage .lf-row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 24%) 1fr 1fr 1fr minmax(0, 168px);
+  align-items: center;
+  column-gap: 0;
+}
 .lf-app--stage .lf-row__left,
 .lf-app--stage .lf-row__right { display: contents; }
-.lf-app--stage .lf-row__main { min-width: 0; flex: 0 1 auto; }
-.lf-app--stage .lf-row__se,
-.lf-app--stage .lf-row__metrics,
-.lf-app--stage .lf-row__status { flex: 0 0 auto; }
-.lf-app--stage .lf-row__metrics { display: inline-flex; align-items: center; gap: 24px; }
-.lf-app--stage .lf-row__status { text-align: right; }
+.lf-app--stage .lf-row__idx { grid-column: 1; }
+.lf-app--stage .lf-row__main { grid-column: 2; min-width: 0; padding-right: 20px; }
+.lf-app--stage .lf-row__se { grid-column: 3; justify-self: center; align-self: center; }
+.lf-app--stage .lf-row__metrics {
+  grid-column: 4 / 6;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  place-items: center;
+}
+.lf-app--stage .lf-row__status { grid-column: 6; justify-self: end; text-align: right; }
 .lf-row__title { font-size: 13.5px; font-weight: 500; color: #333338; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lf-row__title--placeholder { color: #b7b7be; font-weight: 400; }
 .lf-row__under { display: flex; align-items: center; gap: 7px; margin-top: 5px; }
@@ -491,22 +500,52 @@
 #faq .section-head > h2 { margin-bottom: 12px; }
 .lf-issue { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-body); justify-self: start; }
 .lf-issue .ic { width: 18px; height: 18px; }
-/* the questions open and close, the first answer open by default; the whole row is the target, not
-   just the words: each summary fills the row and carries the block padding the details used to hold */
-#faq .faq > details { padding: 0; gap: 0; }
+/* the questions, drawn after aceternity's accordion: rows parted by one hairline, the question held in
+   the row's own type, and a plus on the right that folds into a minus as the answer opens; the whole
+   row is the target, not just the words */
+#faq .faq > details { padding: 0; gap: 0; border-bottom: 1px solid var(--line); }
+#faq .faq > details:first-child { border-top: 1px solid var(--line); }
 #faq .faq details > summary {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--s-5);
   width: 100%;
-  min-height: 56px;
-  padding: 15px 0;
+  min-height: 0;
+  padding: 22px 40px 22px 0;
+  font-size: 17px;
+  line-height: 1.4;
   cursor: pointer;
   pointer-events: auto;
+  transition: color 200ms var(--ease);
 }
-#faq .faq details > p { padding-bottom: 18px; }
-#faq .faq details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#faq .faq details > summary:hover { color: var(--accent); }
+/* the plus is one cross of two solid 2px rules in a fixed 16px box, so it lands on whole pixels: no
+   fractional thickness, no radius and no rotation left to soften it. Opening the row takes the upright
+   rule's thickness to zero, leaving the minus. */
+#faq .faq details > summary::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: center, center;
+  background-size: 16px 2px, 2px 16px;
+  transition: background-size 200ms var(--ease);
+  pointer-events: none;
+}
+#faq .faq details[open] > summary::after { background-size: 16px 2px, 0 16px; }
+#faq .faq details > p {
+  max-width: 60ch;
+  padding: 0 40px 22px 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+#faq .faq details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 #faq .faq { interpolate-size: allow-keywords; }
 #faq .faq details::details-content {
   block-size: 0;
@@ -519,31 +558,24 @@
 @media (prefers-reduced-motion: reduce) {
   #faq .faq details::details-content { transition: none; }
 }
-.faq details > summary::after {
-  content: "";
-  flex: none;
-  width: 14px;
-  height: 14px;
-  background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-  transition: transform var(--dur) var(--ease);
-}
-.faq details[open] > summary::after { transform: rotate(180deg); }
 .lf-term { border: 1px solid #2a2a30; border-radius: 16px; background: #151518; overflow: hidden; box-shadow: 0 1px 2px rgb(0 0 0 / .14), 0 26px 54px -30px rgb(0 0 0 / .34); }
 .lf-term__bar { display: flex; align-items: center; gap: 12px; height: 42px; padding: 0 14px; border-bottom: 1px solid rgb(255 255 255 / .08); background: #1b1b1f; }
 .lf-term__bar span { font-size: 11.5px; color: #9a9aa2; }
 .lf-term__body { padding: 20px 20px 22px; font: 400 13.5px/2 var(--font-mono); color: #c9c9c4; }
 .lf-term__body p { margin: 0; overflow-wrap: anywhere; }
 .lf-term__body .cm { color: #9a9aa2; }
-.lf-term__body .pr { color: #0ac0c0; user-select: none; }
+.lf-term__body .pr { color: #2dd4bf; user-select: none; }
 .lf-term__body .ok { color: #7cc8a4; }
 .lf-term__body .dim { color: #8a8a90; }
 .lf-tech { display: flex; flex-wrap: wrap; align-items: center; gap: 26px; margin-top: 28px; }
-.lf-tech a { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink); }
-.lf-tech a span { font-size: 13px; color: var(--muted); }
+.lf-tech a { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink);
+  transition: color var(--dur) var(--ease); }
+.lf-tech a span { font-size: 13px; color: var(--muted); transition: color var(--dur) var(--ease); }
+.lf-tech a:hover { color: var(--accent); }
+.lf-tech a:hover span { color: var(--accent); }
 @media (max-width: 639px) { .lf-tech a { min-height: 44px; } }
-.lf-tech .ic { width: 22px; height: 22px; object-fit: contain; }
+.lf-tech .ic { width: 22px; height: 22px; object-fit: contain; transition: transform var(--dur) var(--ease); }
+.lf-tech a:hover .ic { transform: translateY(-2px); }
 .lf-tech .ic-wide { width: 40px; }
 .lf-source-rows { margin-top: 40px; }
 .lf-source-rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
@@ -575,9 +607,9 @@
   .lf-app--stage .lf-row { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 10px; row-gap: 4px; }
   .lf-app--stage .lf-row__left, .lf-app--stage .lf-row__right { display: contents; }
   .lf-app--stage .lf-row__idx { grid-area: 1 / 1 / 3 / 2; }
-  .lf-app--stage .lf-row__main { grid-area: 1 / 2; }
+  .lf-app--stage .lf-row__main { grid-area: 1 / 2; padding-right: 0; }
   .lf-app--stage .lf-row__se { grid-area: 1 / 3; justify-self: end; align-self: center; }
-  .lf-app--stage .lf-row__metrics { grid-area: 2 / 2; }
+  .lf-app--stage .lf-row__metrics { grid-area: 2 / 2; display: inline-flex; grid-template-columns: none; justify-content: flex-start; gap: 7px; }
   .lf-app--stage .lf-row__status { grid-area: 2 / 3; justify-self: end; align-self: center; }
 }
 @media (max-width: 767px) {
@@ -651,7 +683,7 @@ body.bg-topglow::before {
 
 /* ---------------------------------------------------------------- stages */
 .stage {
-  --stage-a: color-mix(in oklab, #0ac0c0 34%, transparent);
+  --stage-a: color-mix(in oklab, #0f766e 34%, transparent);
   --stage-b: color-mix(in oklab, #7de0d6 46%, transparent);
   --stage-base: #edf4f1;
   position: relative;
@@ -686,20 +718,20 @@ body.bg-topglow::before {
 .stage > * { position: relative; z-index: 1; }
 .stage .lf-app, .stage .lf-term { box-shadow: 0 1px 2px rgb(18 18 18 / .05), 0 26px 54px -30px rgb(18 18 18 / .3); }
 .stage--hero {
-  --stage-a: color-mix(in oklab, #0ac0c0 40%, transparent);
+  --stage-a: color-mix(in oklab, #0f766e 40%, transparent);
   --stage-b: color-mix(in oklab, #25aee4 34%, transparent);
   --stage-base: #ecf4f2;
   padding: 24px 24px 0;
   border-radius: 36px;
 }
 .stage--blue {
-  --stage-a: color-mix(in oklab, #0ac0c0 34%, transparent);
+  --stage-a: color-mix(in oklab, #0f766e 34%, transparent);
   --stage-b: color-mix(in oklab, #20b5f0 34%, transparent);
   --stage-base: #eaf2f3;
 }
 .stage--violet {
   --stage-a: color-mix(in oklab, #9574f7 32%, transparent);
-  --stage-b: color-mix(in oklab, #0ac0c0 28%, transparent);
+  --stage-b: color-mix(in oklab, #0f766e 28%, transparent);
   --stage-base: #efedf7;
 }
 .stage .lf-app { border-radius: 14px; }
@@ -914,14 +946,17 @@ html[data-motion="off"] .hero-stage .lf-page { transition: none; }
   background: linear-gradient(transparent, #fff 82%);
 }
 .bento > .card > h3 { font-size: 22px; line-height: 1.24; }
+/* the line under each headline steps back: it explains the card, it never competes with the title */
+#how .bento > .card > p,
+#features .bento > .card > p { color: var(--muted); }
 .bento > .lf-more { grid-column: 1 / -1; margin: 0; padding: 24px 0 0; border-top: 1px solid var(--line); }
 .bento > .lf-more a { margin-top: 0; }
 /* the panel's ground takes a hue per column, and a fine halftone over it; the hover edge takes the
    saturated hue of the app's category key (games red, TV blue, films amber, anime pink, manga violet) */
-#how .bento > :nth-child(1) { --ground-bg: #dcefeb; --ground-surface: #edf8f4; --ground-accent: #0ac0c0; --mcard-c: #20b5f0; }
+#how .bento > :nth-child(1) { --ground-bg: #dcefeb; --ground-surface: #edf8f4; --ground-accent: #0f766e; --mcard-c: #20b5f0; }
 #how .bento > :nth-child(2) { --ground-bg: #efe5cf; --ground-surface: #f9f3e4; --ground-accent: #e2a33e; --mcard-c: #f0a020; }
 #how .bento > :nth-child(3) { --ground-bg: #dde8f3; --ground-surface: #eff5fb; --ground-accent: #4f9de0; --mcard-c: #9574f7; }
-#features .bento > :nth-child(1) { --ground-bg: #dcefeb; --ground-surface: #edf8f4; --ground-accent: #0ac0c0; --mcard-c: #db574e; }
+#features .bento > :nth-child(1) { --ground-bg: #dcefeb; --ground-surface: #edf8f4; --ground-accent: #0f766e; --mcard-c: #db574e; }
 #features .bento > :nth-child(2) { --ground-bg: #f1e0e8; --ground-surface: #faf2f6; --ground-accent: #e6649e; --mcard-c: #20b5f0; }
 #features .bento > :nth-child(3) { --ground-bg: #e9e8d6; --ground-surface: #f6f5e8; --ground-accent: #a8b82c; --mcard-c: #e6649e; }
 .card .panel::before {
@@ -947,7 +982,7 @@ html[data-motion="off"] .hero-stage .lf-page { transition: none; }
 #privacy.ground-surface {
   background-color: #e7eeeb;
   background-image:
-    radial-gradient(60% 85% at 14% 0%, color-mix(in oklab, #0ac0c0 20%, transparent), transparent 66%),
+    radial-gradient(60% 85% at 14% 0%, color-mix(in oklab, #0f766e 20%, transparent), transparent 66%),
     radial-gradient(52% 80% at 88% 100%, color-mix(in oklab, #20b5f0 16%, transparent), transparent 66%),
     var(--g-dots);
   background-size: auto, auto, 6px 6px;
@@ -955,7 +990,7 @@ html[data-motion="off"] .hero-stage .lf-page { transition: none; }
 }
 .footer--dark {
   background-color: var(--p-inv-bg);
-  background-image: radial-gradient(70% 46% at 50% 0%, color-mix(in oklab, #0ac0c0 24%, transparent), transparent 72%);
+  background-image: radial-gradient(70% 46% at 50% 0%, color-mix(in oklab, #0f766e 24%, transparent), transparent 72%);
   background-size: auto;
   background-repeat: no-repeat;
 }
@@ -963,6 +998,8 @@ html[data-motion="off"] .hero-stage .lf-page { transition: none; }
 /* buttons change colour on hover; they never rise off the page */
 html:not([data-motion="off"]) .btn:hover,
 html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
+/* the filled button lands on ink under the pointer: white on black, the strongest step the page has */
+.btn--primary:hover { background: var(--p-ink); color: #fff; }
 /* the brand is the buttons' fill now, so the focus ring takes the ground's ink: a hairline of ink reads
    on paper and on the dark footer, a teal ring would not */
 :focus-visible { outline-color: var(--ink); }
@@ -980,15 +1017,34 @@ html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
   }
 }
 
+/* the closing headline keeps the display scale it had with the ripple; only the pointer effect is gone.
+   The size answers to the viewport height as well, and the measure takes the words onto two lines, so
+   the headline, its lead, the button and the link columns all sit inside one screen at 1920x1080 and
+   on the shorter laptop windows. */
+.closing #close-h {
+  font-size: clamp(44px, min(9vw, 9.6svh), 150px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin: 0;
+  max-width: 20ch;
+  color: var(--ink);
+}
+@media (max-width: 639px) { .closing #close-h { font-size: clamp(44px, 14vw, 84px); } }
+/* a short desktop window is allowed to grow the closing screen rather than lay its button over the
+   link columns; at 1080 and 900 the fixed one-screen height already holds everything */
+@media (min-width: 1024px) and (max-height: 820px) {
+  footer.closing { height: auto; min-height: 100svh; }
+}
+
 /* ---------------------------------------------------------------- the floating bar
    A glass pill set 12px in from the page edges, the page's dot ground showing
    through it. The mega panel hangs under it, its own rounded slab. */
 .nav {
   inset: 12px 12px auto;
   height: 64px;
-  max-width: calc(var(--container) + 20px);
+  max-width: min(calc(var(--container) - 160px), calc(100% - 2 * var(--gut) - 48px));
   margin-inline: auto;
-  padding-inline: 26px;
+  padding-inline: 26px 9px;
   border: 1px solid color-mix(in oklab, var(--p-ink) 9%, transparent);
   border-radius: 999px;
   background: color-mix(in oklab, var(--p-bg) 74%, transparent);
@@ -1024,7 +1080,7 @@ html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
 @media (max-width: 1023px) {
   /* no backdrop-filter here: it would make the bar the containing block for the
      fixed menu sheet, which then collapses under it */
-  .nav { inset: 8px 8px auto; height: 60px; padding-inline: 16px; background: var(--p-bg);
+  .nav { inset: 8px 8px auto; height: 60px; padding-inline: 16px; background: var(--p-bg); max-width: none;
          -webkit-backdrop-filter: none; backdrop-filter: none; }
   .nav > .wrap.nav__bar { padding-inline: 0; gap: var(--s-2); }
   .nav.is-open .nav__links {
@@ -1071,13 +1127,20 @@ html[data-motion="off"] .cat-strip i { animation: none; }
   position: absolute;
   inset: 0;
   z-index: 5;
-  padding: 2px;
+  padding: 1px;
   border-radius: inherit;
-  background: radial-gradient(360px circle at var(--mcard-x) var(--mcard-y),
-    var(--mcard-c),
-    color-mix(in oklab, var(--mcard-c) 72%, transparent) 40%,
-    color-mix(in oklab, var(--mcard-c) 32%, transparent) 64%,
-    transparent 78%);
+  /* two layers: a compact bright spot that travels with the pointer, over a wide, dim halo that keeps
+     the rest of the edge legible, so the light reads as following the cursor rather than flooding the
+     card's whole outline */
+  background:
+    radial-gradient(240px circle at var(--mcard-x) var(--mcard-y),
+      var(--mcard-c) 0%,
+      color-mix(in oklab, var(--mcard-c) 58%, transparent) 55%,
+      transparent 100%),
+    radial-gradient(520px circle at var(--mcard-x) var(--mcard-y),
+      color-mix(in oklab, var(--mcard-c) 52%, transparent) 0%,
+      color-mix(in oklab, var(--mcard-c) 34%, transparent) 55%,
+      color-mix(in oklab, var(--mcard-c) 20%, transparent) 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -1096,7 +1159,7 @@ html:not([data-motion="off"]) .card--open:not(.m-nolift):hover > .panel { transf
 .mo-la__points {
   display: grid;
   gap: 8px;
-  margin-top: var(--s-6);
+  margin-top: calc(var(--s-6) * 3);
   padding: 0;
   list-style: none;
 }
@@ -1192,8 +1255,8 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
   <symbol id="i-external" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><polyline points="168 48 208 48 208 88"/><line x1="208" y1="48" x2="128" y2="128"/><path d="M208,144v56a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8h56"/></g></symbol>
   <symbol id="i-chev" viewBox="0 0 256 256"><polyline points="96 48 176 128 96 208" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="20"/></symbol>
   <symbol id="i-chev-down" viewBox="0 0 256 256"><polyline points="48 96 128 176 208 96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="20"/></symbol>
-  <symbol id="i-heart" viewBox="0 0 256 256"><path d="M128,216S28,160,28,92A52,52,0,0,1,128,64h0A52,52,0,0,1,228,92C228,160,128,216,128,216Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="14"/></symbol>
-  <symbol id="i-star" viewBox="0 0 256 256"><path d="M128 24l31.4 63.7 70.3 10.2-50.9 49.6 12 70-62.8-33-62.8 33 12-70L26.3 97.9l70.3-10.2z" fill="currentColor"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 256 256"><path d="M128,216S28,160,28,92A52,52,0,0,1,128,64h0A52,52,0,0,1,228,92C228,160,128,216,128,216Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 256 256"><path d="M128 24l31.4 63.7 70.3 10.2-50.9 49.6 12 70-62.8-33-62.8 33 12-70L26.3 97.9l70.3-10.2z"/></symbol>
   <symbol id="i-moon" viewBox="0 0 256 256"><path d="M216.3,150.8a96,96,0,1,1-111.1-111.1,8,8,0,0,1,9.2,10.9A80,80,0,0,0,205.4,141.6a8,8,0,0,1,10.9,9.2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></symbol>
 </svg>
 <!-- type: software
@@ -1201,7 +1264,7 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
            on under the fold; the hero is two screens), nav nav-mega, close close-type, footer footer-dark,
            rhythm surface-pairs (one .ground-surface band), buttons pill, mark ring,
            grounds paper + topglow + dotted stages
-     palette: warm paper #f8f7f3, ink #141412, teal #0ac0c0, warm black #171614; stages take the
+     palette: warm paper #f8f7f3, ink #141412, teal #0f766e, warm black #171614; stages take the
               category hues (TV blue, film amber, anime pink, manga violet) at paper strength
      surface: 6px dot screen on the body, a two-tone halftone wash and a fine grain under the hero's
               window, the block rows share one rounded bento; the bar is a floating glass pill
@@ -1239,9 +1302,9 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
         <div class="hero-stage">
           <div class="hero-stage__tabs" role="group" aria-label="Screens of the app">
             <span class="hero-tabs__thumb" aria-hidden="true"></span>
-            <button class="hero-tab" id="tab-collection" type="button" aria-pressed="true" aria-controls="panel-collection" data-screen="collection">My Collection</button>
-            <button class="hero-tab" id="tab-shows" type="button" aria-pressed="false" aria-controls="panel-shows" data-screen="shows">TV Shows</button>
-            <button class="hero-tab" id="tab-lists" type="button" aria-pressed="false" aria-controls="panel-lists" data-screen="lists">Custom Lists</button>
+            <button class="hero-tab" id="tab-collection" type="button" aria-pressed="true" aria-controls="panel-collection" data-screen="collection">Dashboard</button>
+            <button class="hero-tab" id="tab-shows" type="button" aria-pressed="false" aria-controls="panel-shows" data-screen="shows">Collection</button>
+            <button class="hero-tab" id="tab-lists" type="button" aria-pressed="false" aria-controls="panel-lists" data-screen="lists">List</button>
           </div>
 
           <div class="stage stage--hero hero-stage__frame">
@@ -1326,7 +1389,7 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
                           <span class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">1</span><span class="lf-se__l">E</span><span class="lf-se__v">8</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span>
                         </div>
                         <div class="lf-row__right">
-                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg></span><svg class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart"/></svg></span><span class="lf-status lf-row__status is-live"><svg viewBox="0 0 256 256"><use href="#i-eye"/></svg>Watching Now</span>
+                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span><svg class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart"/></svg></span><span class="lf-status lf-row__status is-live"><svg viewBox="0 0 256 256"><use href="#i-eye"/></svg>Watching Now</span>
                         </div>
                       </div>
                       <div class="lf-row">
@@ -1336,7 +1399,7 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
                           <span class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">2</span><span class="lf-se__l">E</span><span class="lf-se__v">8</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span>
                         </div>
                         <div class="lf-row__right">
-                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span></span><span class="lf-status lf-row__status"><svg viewBox="0 0 256 256"><use href="#i-bookmark"/></svg>Plan to Watch</span>
+                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg></span></span><span class="lf-status lf-row__status"><svg viewBox="0 0 256 256"><use href="#i-bookmark"/></svg>Plan to Watch</span>
                         </div>
                       </div>
                       <div class="lf-row">
@@ -1376,7 +1439,7 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
                           <span class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">3</span><span class="lf-se__l">E</span><span class="lf-se__v">8</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span>
                         </div>
                         <div class="lf-row__right">
-                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg></span><svg class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart"/></svg></span><span class="lf-status lf-row__status"><svg viewBox="0 0 256 256"><use href="#i-checks"/></svg>Watched All</span>
+                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span><svg class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart"/></svg></span><span class="lf-status lf-row__status"><svg viewBox="0 0 256 256"><use href="#i-checks"/></svg>Watched All</span>
                         </div>
                       </div>
                       <div class="lf-row">
@@ -1386,7 +1449,7 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
                           <span class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">2</span><span class="lf-se__l">E</span><span class="lf-se__v">9</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span>
                         </div>
                         <div class="lf-row__right">
-                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span><svg class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart"/></svg></span><span class="lf-status lf-row__status"><svg viewBox="0 0 256 256"><use href="#i-checks"/></svg>Watched All</span>
+                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg></span><svg class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart"/></svg></span><span class="lf-status lf-row__status"><svg viewBox="0 0 256 256"><use href="#i-checks"/></svg>Watched All</span>
                         </div>
                       </div>
                       <div class="lf-row">
@@ -1396,7 +1459,7 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
                           <span class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">5</span><span class="lf-se__l">E</span><span class="lf-se__v">16</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span>
                         </div>
                         <div class="lf-row__right">
-                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg></span></span><span class="lf-status lf-row__status"><svg viewBox="0 0 256 256"><use href="#i-checks"/></svg>Watched All</span>
+                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span></span><span class="lf-status lf-row__status"><svg viewBox="0 0 256 256"><use href="#i-checks"/></svg>Watched All</span>
                         </div>
                       </div>
                       <div class="lf-row">
@@ -1406,7 +1469,7 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
                           <span class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">1</span><span class="lf-se__l">E</span><span class="lf-se__v">5</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span>
                         </div>
                         <div class="lf-row__right">
-                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg></span><svg class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart"/></svg></span><span class="lf-status lf-row__status"><svg viewBox="0 0 256 256"><use href="#i-checks"/></svg>Watched All</span>
+                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span><svg class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart"/></svg></span><span class="lf-status lf-row__status"><svg viewBox="0 0 256 256"><use href="#i-checks"/></svg>Watched All</span>
                         </div>
                       </div>
                       <div class="lf-row">
@@ -1417,6 +1480,16 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
                         </div>
                         <div class="lf-row__right">
                           <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span></span><span class="lf-status lf-row__status"><svg viewBox="0 0 256 256"><use href="#i-prohibit"/></svg>Dropped</span>
+                        </div>
+                      </div>
+                      <div class="lf-row">
+                        <div class="lf-row__left">
+                          <span class="lf-row__idx">12</span>
+                          <div class="lf-row__main"><div class="lf-row__title">Slow Horses</div></div>
+                          <span class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">4</span><span class="lf-se__l">E</span><span class="lf-se__v">6</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span>
+                        </div>
+                        <div class="lf-row__right">
+                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span><svg class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart"/></svg></span><span class="lf-status lf-row__status is-live"><svg viewBox="0 0 256 256"><use href="#i-tv"/></svg>Watching Ongoing</span>
                         </div>
                       </div>
                     </div>
@@ -1436,7 +1509,12 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
                       <div class="lf-crow"><span class="lf-crow__idx">5</span><span class="lf-crow__title">Samsung 990 Pro</span><span class="lf-crow__note">SSD</span></div>
                       <div class="lf-crow"><span class="lf-crow__idx">6</span><span class="lf-crow__title">Audioengine A2+</span><span class="lf-crow__note">Speakers</span></div>
                       <div class="lf-crow"><span class="lf-crow__idx">7</span><span class="lf-crow__title">Philips Hue Play</span><span class="lf-crow__note">Lighting</span></div>
-                      <div class="lf-crow lf-crow--add"><span class="lf-crow__idx">8</span><span class="lf-crow__title">Add a record</span><span class="lf-listrow__add"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></div>
+                      <div class="lf-crow"><span class="lf-crow__idx">8</span><span class="lf-crow__title">Stream Deck XL</span><span class="lf-crow__note">Controller</span></div>
+                      <div class="lf-crow"><span class="lf-crow__idx">9</span><span class="lf-crow__title">MX Master 3S</span><span class="lf-crow__note">Mouse</span></div>
+                      <div class="lf-crow"><span class="lf-crow__idx">10</span><span class="lf-crow__title">Elgato Key Light</span><span class="lf-crow__note">Lighting</span></div>
+                      <div class="lf-crow"><span class="lf-crow__idx">11</span><span class="lf-crow__title">Secretlab Magnus Pro</span><span class="lf-crow__note">Desk</span></div>
+                      <div class="lf-crow"><span class="lf-crow__idx">12</span><span class="lf-crow__title">NZXT Kraken 360</span><span class="lf-crow__note">Cooler</span></div>
+                      <div class="lf-crow lf-crow--add"><span class="lf-crow__idx">13</span><span class="lf-crow__title">Add a record</span><span class="lf-listrow__add"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></div>
                     </div>
                   </div>
                 </div>
@@ -1729,7 +1807,7 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
-        <h2 id="close-h" data-moment="liquid-type">Start a collection you own.</h2>
+        <h2 id="close-h">Start a collection you own.</h2>
         <p class="t-lead">Free to use. Create an account and add your first title.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="/cabinet/#/register">Create an account<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
@@ -1929,11 +2007,11 @@ faqItems.forEach(item => item.addEventListener('toggle', () => {
     started = true;
     for (const spec of specs) {
       if (spec.kind === 'out') {
-        await wait(35);
+        await wait(140);
         spec.p.style.visibility = '';
       } else {
-        await wait(spec.kind === 'note' ? 40 : 55);
-        await type(spec, spec.kind === 'note' ? 420 : 320);
+        await wait(spec.kind === 'note' ? 140 : 90);
+        await type(spec, spec.kind === 'note' ? 210 : 160);
       }
     }
   };
