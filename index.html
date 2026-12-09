@@ -526,7 +526,7 @@
   letter-spacing: -0.01em;
   cursor: pointer;
   pointer-events: auto;
-  transition: background-color 200ms var(--ease), color 200ms var(--ease);
+  transition: color var(--m-in) var(--m-ease);
 }
 #faq .faq details > summary:hover { color: var(--ink); }
 #faq .faq__no {
@@ -536,6 +536,7 @@
   font-variant-numeric: tabular-nums;
   color: var(--muted);
   letter-spacing: 0;
+  transition: color var(--m-in) var(--m-ease);
 }
 #faq .faq details > summary:hover .faq__no { color: var(--ink); }
 /* the ringed mark: a crisp, pixel-aligned plus that is swapped for a crisp cross once the row is
@@ -576,6 +577,7 @@
   block-size: 0;
   overflow: clip;
   content-visibility: hidden;
+  /* a disclosure, not a UI state change: the 320ms is deliberate and outside the 300ms budget */
   transition: block-size 320ms var(--ease), content-visibility 320ms;
   transition-behavior: allow-discrete;
 }
@@ -812,9 +814,7 @@ main > .hero.hero--intro > .wrap {
   line-height: 1;
   letter-spacing: 0;
   cursor: default;
-  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
-.cat-pill:hover { border-color: var(--c, var(--accent)); }
 .hero__lead-tail { margin-left: 4px; }
 .hero-copy--stage > .btn-row { margin-top: var(--s-7); justify-content: center; column-gap: var(--s-7); }
 .hero-copy--stage > .btn-row .btn { height: 52px; padding-inline: var(--s-6); font-size: 17px; }
@@ -988,8 +988,8 @@ html[data-motion="off"] .hero-tabs__thumb { transition: none; }
 /* the two screens sit in one cell: the resting one keeps its box, so the window's height is the
    taller screen's and nothing jumps on a switch; it fades, nothing moves (MO-62). The outgoing
    screen clears before the incoming one arrives, so two dense screens never overlap. */
-.hero-stage .lf-page { opacity: 1; visibility: visible; transition: opacity 220ms var(--m-ease-enter) 60ms, visibility 0s; }
-.hero-stage .lf-page[aria-hidden="true"] { opacity: 0; visibility: hidden; transition: opacity 140ms linear, visibility 0s 140ms; }
+.hero-stage .lf-page { opacity: 1; visibility: visible; transition: opacity var(--m-panel) var(--m-ease-enter) 60ms, visibility 0s; }
+.hero-stage .lf-page[aria-hidden="true"] { opacity: 0; visibility: hidden; transition: opacity var(--m-out) linear, visibility 0s var(--m-out); }
 @media (prefers-reduced-motion: reduce) {
   /* system.css already zeroes every transition under reduce; keep the switch explicit here */
   .hero-stage .lf-page,
@@ -1171,7 +1171,7 @@ html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
 .nav {
   inset: 12px 12px auto;
   height: 59px;
-  transition: transform 320ms var(--ease), opacity 220ms var(--ease);
+  transition: transform var(--m-panel) var(--m-ease-enter), opacity var(--m-panel) var(--m-ease-enter);
   max-width: min(calc(var(--container) - 160px), calc(100% - 2 * var(--gut) - 48px));
   margin-inline: auto;
   padding-inline: 26px 9px;
@@ -1183,9 +1183,16 @@ html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), 0 14px 34px -22px rgb(24 24 20 / .38);
 }
 .nav > .wrap.nav__bar { width: 100%; height: 100%; padding-inline: 0; gap: var(--s-7); }
-/* scrolling down tucks the bar above the screen edge; scrolling up brings it back from the top */
-.nav.is-tucked { transform: translateY(calc(-100% - 16px)); }
-@media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
+/* scrolling down tucks the bar above the screen edge; scrolling up brings it back from the top.
+   It leaves on the close token and returns on the panel token; the blur is dropped while it is
+   off-screen, so nothing rasterises a backdrop nobody can see. */
+.nav.is-tucked {
+  transform: translateY(calc(-100% - 16px));
+  transition: transform var(--m-close) var(--m-ease), opacity var(--m-close) var(--m-ease);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media (prefers-reduced-motion: reduce) { .nav, .nav.is-tucked { transition: none; } }
 /* reduced motion keeps the bar: the class may be toggled, it has no effect on the surface */
 @media (prefers-reduced-motion: reduce) { .nav.is-tucked { transform: none; opacity: 1; pointer-events: auto; } }
 /* the logo is the name itself: the first two letters in the brand teal, as in the app */
@@ -1237,22 +1244,6 @@ html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
 
 /* ---------------------------------------------------------------- landing revisions */
 
-/* the seven category dots arrive one after another on load */
-@keyframes cat-pop {
-  from { opacity: 0; transform: scale(.2); }
-  to { opacity: 1; transform: scale(1); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .cat-strip i { animation: cat-pop 300ms var(--ease) both; }
-  .cat-strip i:nth-child(2) { animation-delay: 70ms; }
-  .cat-strip i:nth-child(3) { animation-delay: 140ms; }
-  .cat-strip i:nth-child(4) { animation-delay: 210ms; }
-  .cat-strip i:nth-child(5) { animation-delay: 280ms; }
-  .cat-strip i:nth-child(6) { animation-delay: 350ms; }
-  .cat-strip i:nth-child(7) { animation-delay: 420ms; }
-}
-html[data-motion="off"] .cat-strip i { animation: none; }
-
 /* the open cards carry only one edge: a gradient border that follows the pointer and takes the
    column's own ground hue (teal, amber and blue in the steps; teal, pink and green in the features).
    The card's own border and shadow are gone, so the light never competes with a second outline. */
@@ -1281,11 +1272,11 @@ html[data-motion="off"] .cat-strip i { animation: none; }
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
   opacity: 0;
-  transition: opacity 220ms var(--ease);
+  transition: opacity var(--m-out) var(--m-ease);
   pointer-events: none;
 }
 @media (hover: hover) and (pointer: fine) {
-  .card--open:hover::after { opacity: 1; }
+  .card--open:hover::after { opacity: 1; transition-duration: var(--m-in); }
 }
 html[data-motion="off"] .card--open::after { display: none; }
 @media (prefers-reduced-motion: reduce) { .card--open::after { display: none; } }
@@ -1331,10 +1322,11 @@ html:not([data-motion="off"]) .card--open:not(.m-nolift):hover > .panel { transf
 }
 .mo-la__type .mo-wd { display: inline-block; white-space: nowrap; }
 @media (max-width: 639px) { .mo-la__type { font-size: clamp(48px, 16vw, 96px); } }
+/* a section-long reveal, so the 760ms is deliberate: explanatory motion, not a UI state change */
 .mo-la__type.is-reveal .mo-wd {
-  transition: opacity 760ms cubic-bezier(.22, 1, .36, 1),
-              transform 760ms cubic-bezier(.22, 1, .36, 1),
-              filter 760ms cubic-bezier(.22, 1, .36, 1);
+  transition: opacity 760ms var(--m-ease-enter),
+              transform 760ms var(--m-ease-enter),
+              filter 760ms var(--m-ease-enter);
   transition-delay: calc(var(--i) * 58ms);
 }
 .mo-la__type.is-reveal:not(.is-in) .mo-wd {
@@ -1432,7 +1424,7 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
           <h1 id="hero-h">A private media tracker for collectors.</h1>
           <p class="hero__lead hero__lead--cats">
             <span class="sr-only">Games, films, TV shows, anime, manga, books and music in one private list.</span>
-            <span class="cat-pill" style="--c:#db574e" aria-hidden="true">Games</span><span class="cat-pill" style="--c:#f0a020" aria-hidden="true">Films</span><span class="cat-pill" style="--c:#20b5f0" aria-hidden="true">TV shows</span><span class="cat-pill" style="--c:#e6649e" aria-hidden="true">Anime</span><span class="cat-pill" style="--c:#9574f7" aria-hidden="true">Manga</span><span class="cat-pill" style="--c:#13e344" aria-hidden="true">Books</span><span class="cat-pill" style="--c:#a8b82c" aria-hidden="true">Music</span><span class="hero__lead-tail" aria-hidden="true">in one private list.</span>
+            <span class="cat-pill" aria-hidden="true">Games</span><span class="cat-pill" aria-hidden="true">Films</span><span class="cat-pill" aria-hidden="true">TV shows</span><span class="cat-pill" aria-hidden="true">Anime</span><span class="cat-pill" aria-hidden="true">Manga</span><span class="cat-pill" aria-hidden="true">Books</span><span class="cat-pill" aria-hidden="true">Music</span><span class="hero__lead-tail" aria-hidden="true">in one private list.</span>
           </p>
           <div class="btn-row">
             <a class="btn btn--primary" href="/cabinet/#/register">Create an account</a>
@@ -2324,16 +2316,16 @@ faqItems.forEach(item => item.addEventListener('toggle', () => {
     spec.p.style.visibility = '';
     spec.node.data = '';
     spec.p.append(caret);
-    const started = performance.now();
+    const startedAt = performance.now();
     const text = spec.text;
-    const timer = setInterval(() => {
-      const shown = Math.min(text.length, Math.round((performance.now() - started) / 1000 * cps));
-      spec.node.data = text.slice(0, shown);
-      if (shown < text.length) return;
-      clearInterval(timer);
+    const step = now => {
+      const shown = Math.min(text.length, Math.round((now - startedAt) / 1000 * cps));
+      if (spec.node.data.length !== shown) spec.node.data = text.slice(0, shown);
+      if (shown < text.length) { requestAnimationFrame(step); return; }
       caret.remove();
       resolve();
-    }, 16);
+    };
+    requestAnimationFrame(step);
   });
   const run = async () => {
     if (started) return;
