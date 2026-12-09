@@ -501,54 +501,77 @@
 #faq .section-head > h2 { margin-bottom: 36px; }
 .lf-issue { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-body); justify-self: start; }
 .lf-issue .ic { width: 18px; height: 18px; }
-/* the questions, drawn after aceternity's accordion: rows parted by one hairline, the question held in
-   the row's own type, and a plus on the right that folds into a minus as the answer opens; the whole
-   row is the target, not just the words */
-#faq .faq > details { padding: 0; gap: 0; border-bottom: 1px solid var(--line); }
+/* the questions, drawn after copyhaste.app's FAQ: one rounded card, a numbered row per question with
+   a hairline between them, the row tinting under the pointer, and a ringed plus that turns into a
+   cross as the answer opens. The whole row is the target, not just the words. */
+#faq .faq {
+  interpolate-size: allow-keywords;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 0;
+  overflow: clip;
+}
+#faq .faq > details { padding: 0; gap: 0; border-top: 1px solid var(--line); border-bottom: 0; }
 #faq .faq > details:first-child { border-top: 0; }
-#faq .faq > details:last-child { border-bottom: 0; }
 #faq .faq details > summary {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  gap: 16px;
   width: 100%;
   min-height: 0;
-  padding: 22px 40px 22px 0;
-  font-size: 17px;
-  line-height: 1.4;
+  padding: 22px 66px 22px 24px;
+  font: 500 18px/1.35 var(--font-display);
+  letter-spacing: -0.01em;
   cursor: pointer;
   pointer-events: auto;
-  transition: color 200ms var(--ease);
+  transition: background-color 200ms var(--ease), color 200ms var(--ease);
 }
-#faq .faq details > summary:hover { color: var(--accent); }
-/* the plus is one cross of two solid 2px rules in a fixed 16px box, so it lands on whole pixels: no
-   fractional thickness, no radius and no rotation left to soften it. Opening the row takes the upright
-   rule's thickness to zero, leaving the minus. */
-#faq .faq details > summary::after {
-  content: "";
+#faq .faq details > summary:hover { color: var(--ink); }
+#faq .faq__no {
+  flex: none;
+  padding-top: 3px;
+  font: 500 11px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+#faq .faq details > summary:hover .faq__no { color: var(--ink); }
+/* the ringed mark: a crisp, pixel-aligned plus that is swapped for a crisp cross once the row is
+   open. Drawn as SVG paths with shape-rendering: crispEdges, so neither stroke is smoothed or
+   sits on a half pixel (no rotation, no fractional stroke width). */
+#faq .faq__mark {
   position: absolute;
-  right: 0;
-  top: 50%;
-  width: 16px;
-  height: 16px;
-  margin-top: -8px;
-  background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
-  background-repeat: no-repeat;
-  background-position: center, center;
-  background-size: 16px 2px, 2px 16px;
-  transition: background-size 200ms var(--ease);
+  right: 22px;
+  top: 21px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid color-mix(in oklab, var(--ink) 18%, transparent);
+  border-radius: 50%;
+  color: var(--muted);
+  transition: border-color 200ms var(--ease), color 200ms var(--ease);
   pointer-events: none;
 }
-#faq .faq details[open] > summary::after { background-size: 16px 2px, 0 16px; }
+#faq .faq__mark svg { display: block; shape-rendering: crispEdges; }
+#faq .faq__cross { opacity: 0; }
+#faq .faq details[open] > summary .faq__plus { opacity: 0; }
+#faq .faq details[open] > summary .faq__cross { opacity: 1; }
+#faq .faq details[open] > summary .faq__mark { border-color: var(--accent); color: var(--accent); }
 #faq .faq details > p {
   max-width: 60ch;
-  padding: 0 40px 22px 0;
+  padding: 0 66px 24px 53px;
   color: var(--muted);
   font-size: 15px;
   line-height: 1.6;
 }
-#faq .faq details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-#faq .faq { interpolate-size: allow-keywords; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 10px clamp(16px, 3vw, 28px); }
+#faq .faq details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* on a wide screen the heading holds still while the questions scroll past it */
+@media (min-width: 1024px) {
+  #faq .span-5 > .section-head { position: sticky; top: calc(var(--nav) + 32px); }
+}
 #faq .faq details::details-content {
   block-size: 0;
   overflow: clip;
@@ -559,6 +582,12 @@
 #faq .faq details[open]::details-content { block-size: auto; content-visibility: visible; }
 @media (prefers-reduced-motion: reduce) {
   #faq .faq details::details-content { transition: none; }
+  #faq .faq__mark { transition: none; }
+}
+@media (max-width: 639px) {
+  #faq .faq details > summary { padding: 18px 56px 18px 18px; font-size: 16px; gap: 12px; }
+  #faq .faq details > p { padding: 0 18px 20px 44px; }
+  #faq .faq__mark { right: 16px; top: 17px; }
 }
 .lf-term { border: 1px solid #2a2a30; border-radius: 16px; background: #151518; overflow: hidden; box-shadow: 0 1px 2px rgb(0 0 0 / .14), 0 26px 54px -30px rgb(0 0 0 / .34); }
 .lf-term__bar { display: flex; align-items: center; gap: 12px; height: 42px; padding: 0 14px; border-bottom: 1px solid rgb(255 255 255 / .08); background: #1b1b1f; }
@@ -782,6 +811,7 @@ main > .hero.hero--intro > .wrap {
   font-size: var(--t-label);
   line-height: 1;
   letter-spacing: 0;
+  cursor: default;
   transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 .cat-pill:hover { border-color: var(--c, var(--accent)); }
@@ -799,6 +829,8 @@ main > section#showcase {
   position: relative;
   background: #fff;
   border-radius: 32px 32px 0 0;
+  /* the sheet carries its own light upward, so the hero under it reads as the layer below */
+  box-shadow: 0 -22px 46px -38px rgb(24 24 20 / .3);
 }
 main > section#showcase > .wrap {
   position: sticky;
@@ -807,8 +839,8 @@ main > section#showcase > .wrap {
   height: 100svh;
   display: flex;
   flex-direction: column;
-  padding-top: calc(var(--nav) + 12px);
-  padding-bottom: 18px;
+  padding-top: calc((var(--nav) + 12px) / 2);
+  padding-bottom: 110px;
 }
 /* the opening screen holds still and the window rides up over it: on a desktop the hero stays
    pinned under the panel, which carries the page's paper so it covers the words as it arrives */
@@ -816,8 +848,6 @@ main > section#showcase > .wrap {
   html:not([data-motion="off"]) main > .hero.hero--intro { position: sticky; top: 0; z-index: 0; }
   html:not([data-motion="off"]) main > section#showcase {
     z-index: 1;
-    border: 1px solid color-mix(in oklab, var(--ink) 8%, transparent);
-    border-bottom: 0;
   }
   html:not([data-motion="off"]) #features {
     background-color: var(--p-bg);
@@ -1091,6 +1121,9 @@ html:not([data-motion="off"]) .btn:hover,
 html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
 /* the filled button lands on ink under the pointer: white on black, the strongest step the page has */
 .btn--primary:hover { background: var(--p-ink); color: #fff; }
+/* the bar's primary takes the same pure-black step as the hero's: more specific than the motion
+   sheet's html:not([data-motion="off"]) .btn--primary:hover, which would otherwise win here */
+.nav .nav__actions > .btn--primary:hover { background: #000; color: #fff; }
 /* the brand is the buttons' fill now, so the focus ring takes the ground's ink: a hairline of ink reads
    on paper and on the dark footer, a teal ring would not */
 :focus-visible { outline-color: var(--ink); }
@@ -1132,7 +1165,8 @@ html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
    through it. The mega panel hangs under it, its own rounded slab. */
 .nav {
   inset: 12px 12px auto;
-  height: 64px;
+  height: 59px;
+  transition: transform 320ms var(--ease), opacity 220ms var(--ease);
   max-width: min(calc(var(--container) - 160px), calc(100% - 2 * var(--gut) - 48px));
   margin-inline: auto;
   padding-inline: 26px 9px;
@@ -1144,6 +1178,10 @@ html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), 0 14px 34px -22px rgb(24 24 20 / .38);
 }
 .nav > .wrap.nav__bar { width: 100%; height: 100%; padding-inline: 0; gap: var(--s-7); }
+/* scrolling down tucks the bar above the screen edge; scrolling up brings it back from the top */
+.nav.is-tucked { transform: translateY(calc(-100% - 16px)); }
+@media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .nav.is-tucked { opacity: 0; transform: none; pointer-events: none; } }
 /* the logo is the name itself: the first two letters in the brand teal, as in the app */
 .nav__logo { gap: 0; }
 .nav__logo__pre { color: var(--accent); }
@@ -1171,11 +1209,11 @@ html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
 @media (max-width: 1023px) {
   /* no backdrop-filter here: it would make the bar the containing block for the
      fixed menu sheet, which then collapses under it */
-  .nav { inset: 8px 8px auto; height: 60px; padding-inline: 16px; background: var(--p-bg); max-width: none;
+  .nav { inset: 8px 8px auto; height: 55px; padding-inline: 16px; background: var(--p-bg); max-width: none;
          -webkit-backdrop-filter: none; backdrop-filter: none; }
   .nav > .wrap.nav__bar { padding-inline: 0; gap: var(--s-2); }
   .nav.is-open .nav__links {
-    top: 76px; left: 8px; right: 8px; bottom: 8px;
+    top: 71px; left: 8px; right: 8px; bottom: 8px;
     border: 1px solid var(--line); border-radius: 24px;
     background: var(--p-bg); box-shadow: 0 30px 60px -40px rgb(22 22 18 / .4);
   }
@@ -1792,7 +1830,6 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
             </div>
           </div></div>
         </article>
-        <p class="lf-more"><a class="link" href="#top">See the collection</a><a class="link" href="#privacy">Read about privacy</a></p>
       </div>
     </div>
   </section>
@@ -1874,24 +1911,40 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
       </div>
       <div class="span-6 start-7 faq faq--accordion">
         <details open>
-          <summary>What can I track in 7 categories?</summary>
+          <summary><span class="faq__no" aria-hidden="true">01</span>What can I track in 7 categories?<span class="faq__mark" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path class="faq__plus" d="M7 13h12M13 7v12"/><path class="faq__cross" d="M8 8l10 10M18 8l-10 10"/></svg></span></summary>
           <p>Games, TV shows, films, anime, manga, books and music, with a season and episode for TV.</p>
         </details>
         <details>
-          <summary>Is the media tracker free?</summary>
+          <summary><span class="faq__no" aria-hidden="true">02</span>Is the media tracker free?<span class="faq__mark" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path class="faq__plus" d="M7 13h12M13 7v12"/><path class="faq__cross" d="M8 8l10 10M18 8l-10 10"/></svg></span></summary>
           <p>The hosted instance is free to use. Create an account and add your first title.</p>
         </details>
         <details>
-          <summary>Can I export my media?</summary>
+          <summary><span class="faq__no" aria-hidden="true">03</span>Can I export my media?<span class="faq__mark" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path class="faq__plus" d="M7 13h12M13 7v12"/><path class="faq__cross" d="M8 8l10 10M18 8l-10 10"/></svg></span></summary>
           <p>Export it as JSON or CSV at any time. An import merges into your collection.</p>
         </details>
         <details>
-          <summary>Does Listify sell my media data?</summary>
+          <summary><span class="faq__no" aria-hidden="true">04</span>Does Listify sell my media data?<span class="faq__mark" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path class="faq__plus" d="M7 13h12M13 7v12"/><path class="faq__cross" d="M8 8l10 10M18 8l-10 10"/></svg></span></summary>
           <p>No ads, no trackers and no third-party sharing. The public profile is opt-in.</p>
         </details>
         <details>
-          <summary>Can I host the media tracker?</summary>
+          <summary><span class="faq__no" aria-hidden="true">05</span>Can I host the media tracker?<span class="faq__mark" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path class="faq__plus" d="M7 13h12M13 7v12"/><path class="faq__cross" d="M8 8l10 10M18 8l-10 10"/></svg></span></summary>
           <p>Yes. It is open source under AGPL-3.0 and starts with Docker Compose.</p>
+        </details>
+        <details>
+          <summary><span class="faq__no" aria-hidden="true">06</span>Do I need an account to use it?<span class="faq__mark" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path class="faq__plus" d="M7 13h12M13 7v12"/><path class="faq__cross" d="M8 8l10 10M18 8l-10 10"/></svg></span></summary>
+          <p>Yes. One account holds your collection, ratings and lists, and the same sign-in works on every device. A self-hosted instance keeps the account on your own server.</p>
+        </details>
+        <details>
+          <summary><span class="faq__no" aria-hidden="true">07</span>Where does the metadata come from?<span class="faq__mark" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path class="faq__plus" d="M7 13h12M13 7v12"/><path class="faq__cross" d="M8 8l10 10M18 8l-10 10"/></svg></span></summary>
+          <p>Games, films and TV come from RAWG and TMDB, anime from Jikan, music from iTunes. The API keys stay on the server, never in the browser.</p>
+        </details>
+        <details>
+          <summary><span class="faq__no" aria-hidden="true">08</span>Does it work on a phone?<span class="faq__mark" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path class="faq__plus" d="M7 13h12M13 7v12"/><path class="faq__cross" d="M8 8l10 10M18 8l-10 10"/></svg></span></summary>
+          <p>Yes. The collection, the season tracker and the custom lists reflow to a phone, and the account is the same one you use on a desktop.</p>
+        </details>
+        <details>
+          <summary><span class="faq__no" aria-hidden="true">09</span>Can I delete my account and data?<span class="faq__mark" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path class="faq__plus" d="M7 13h12M13 7v12"/><path class="faq__cross" d="M8 8l10 10M18 8l-10 10"/></svg></span></summary>
+          <p>Yes. Delete the account and the collection, ratings and lists go with it. The settings offer a JSON or CSV export first.</p>
         </details>
       </div>
     </div>
@@ -1951,6 +2004,7 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
 <script type="module" src="/assets/system.js"></script>
 <script type="module" src="/assets/motion/motion.js"></script>
 <script type="module" src="/assets/layout/layout.js"></script>
+<script type="module" src="/src/landing/lenis.js"></script>
 <script type="module">
 /* the hero's three screens: one thumb slides under the pressed word so the pick's fill travels instead
    of jumping between boxes. On a desktop the hero pins for two extra screens and the wheel steps the
@@ -2022,10 +2076,9 @@ heroTabs.forEach((tab, i) => tab.addEventListener('click', () => {
   if (!range) return;
   /* the wheel owns the pinned hero: a click parks the page at that step instead of flying past it */
   const stops = [0, 0.5, 0.9];
-  scrollTo({
-    top: heroSection.getBoundingClientRect().top + scrollY + range * stops[i],
-    behavior: heroStill.matches ? 'auto' : 'smooth',
-  });
+  const top = heroSection.getBoundingClientRect().top + scrollY + range * stops[i];
+  if (window.__lenis) window.__lenis.scrollTo(top, { immediate: heroStill.matches });
+  else scrollTo({ top, behavior: heroStill.matches ? 'auto' : 'smooth' });
 }));
 
 if (heroThumb) {
@@ -2042,6 +2095,44 @@ if (heroThumb) {
   if (document.fonts?.ready) document.fonts.ready.then(settle);
   settle();
 }
+
+/* the floating bar keeps out of the way: it leaves upward on a downward scroll and comes back on
+   the first upward move, and it stays put near the top and while the mobile menu is open. The one
+   exception is the tab player: while its screen is pinned the bar never appears, whichever way the
+   page is scrolled, and the rule above resumes once the reader leaves that section. */
+(() => {
+  const nav = document.querySelector('header.nav');
+  const showcase = document.getElementById('showcase');
+  if (!nav) return;
+  const TOP = 96;
+  const pinned = matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
+  const inTabs = () => {
+    if (!showcase || !pinned.matches || document.documentElement.dataset.motion === 'off') return false;
+    const r = showcase.getBoundingClientRect();
+    return r.top <= 0 && r.bottom >= innerHeight;
+  };
+  let last = scrollY;
+  const run = () => {
+    const y = Math.max(0, scrollY);
+    if (inTabs()) {
+      last = y;
+      nav.classList.add('is-tucked');
+      return;
+    }
+    const dy = y - last;
+    if (Math.abs(dy) < 4) return;
+    last = y;
+    if (y <= TOP || nav.classList.contains('is-open')) {
+      nav.classList.remove('is-tucked');
+      return;
+    }
+    nav.classList.toggle('is-tucked', dy > 0);
+  };
+  addEventListener('scroll', run, { passive: true });
+  addEventListener('resize', run, { passive: true });
+  pinned.addEventListener?.('change', run);
+  run();
+})();
 
 /* the footer's top corners flatten as the page reaches its end, so the dark band lands flush with the
    last screen instead of staying a floating slab under the reader's feet */
