@@ -389,7 +389,7 @@
   overflow: hidden;
 }
 .lf-input.is-focused { border-color: #67c9a1; background: #fff; box-shadow: 0 0 0 2px rgb(24 160 88 / .08); }
-.lf-caret { width: 1px; height: 14px; margin-left: 1px; background: #333; animation: lf-blink 1.1s steps(1) infinite; }
+.lf-caret { width: 1px; height: 14px; margin-left: 1px; background: #333; }
 @keyframes lf-blink { 50% { opacity: 0; } }
 
 /* autocomplete and the status menu, drawn as the app draws them */
@@ -878,7 +878,8 @@ main > section#showcase > .wrap {
   border-radius: 999px;
   background: var(--p-surface);
   box-shadow: 0 1px 2px rgb(18 18 18 / .1), inset 0 0 0 1px color-mix(in oklab, var(--ink) 9%, transparent);
-  transition: transform 420ms cubic-bezier(.22, 1, .36, 1), width 420ms cubic-bezier(.22, 1, .36, 1);
+  transform-origin: 0 50%;
+  transition: transform var(--m-slide) var(--m-ease-io);
   pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) { .hero-tabs__thumb { transition: none; } }
@@ -985,13 +986,17 @@ html[data-motion="off"] .hero-tabs__thumb { transition: none; }
 .lf-app--stage .lf-status { font-size: 12px; }
 .lf-app--stage .lf-status svg { width: 13px; height: 13px; }
 /* the two screens sit in one cell: the resting one keeps its box, so the window's height is the
-   taller screen's and nothing jumps on a switch; it fades, nothing moves (MO-62) */
-.hero-stage .lf-page { opacity: 1; visibility: visible; transform: none; transition: opacity 480ms var(--ease), transform 480ms var(--ease), visibility 0s; }
-.hero-stage .lf-page[aria-hidden="true"] { opacity: 0; visibility: hidden; transform: translateY(14px) scale(.994); transition: opacity 480ms var(--ease), transform 480ms var(--ease), visibility 0s 480ms; }
+   taller screen's and nothing jumps on a switch; it fades, nothing moves (MO-62). The outgoing
+   screen clears before the incoming one arrives, so two dense screens never overlap. */
+.hero-stage .lf-page { opacity: 1; visibility: visible; transition: opacity 220ms var(--m-ease-enter) 60ms, visibility 0s; }
+.hero-stage .lf-page[aria-hidden="true"] { opacity: 0; visibility: hidden; transition: opacity 140ms linear, visibility 0s 140ms; }
 @media (prefers-reduced-motion: reduce) {
-  .hero-stage .lf-page { transition: none; }
+  /* system.css already zeroes every transition under reduce; keep the switch explicit here */
+  .hero-stage .lf-page,
+  .hero-stage .lf-page[aria-hidden="true"] { transition: none; }
 }
-html[data-motion="off"] .hero-stage .lf-page { transition: none; }
+html[data-motion="off"] .hero-stage .lf-page,
+html[data-motion="off"] .hero-stage .lf-page[aria-hidden="true"] { transition: none; }
 @media (max-width: 1279px) {
   .lf-app--stage .lf-page { padding: 20px 22px 24px; }
   .lf-app--stage .lf-h1 { font-size: 28px; }
@@ -1181,7 +1186,8 @@ html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
 /* scrolling down tucks the bar above the screen edge; scrolling up brings it back from the top */
 .nav.is-tucked { transform: translateY(calc(-100% - 16px)); }
 @media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
-@media (prefers-reduced-motion: reduce) { .nav.is-tucked { opacity: 0; transform: none; pointer-events: none; } }
+/* reduced motion keeps the bar: the class may be toggled, it has no effect on the surface */
+@media (prefers-reduced-motion: reduce) { .nav.is-tucked { transform: none; opacity: 1; pointer-events: auto; } }
 /* the logo is the name itself: the first two letters in the brand teal, as in the app */
 .nav__logo { gap: 0; }
 .nav__logo__pre { color: var(--accent); }
@@ -1282,6 +1288,7 @@ html[data-motion="off"] .cat-strip i { animation: none; }
   .card--open:hover::after { opacity: 1; }
 }
 html[data-motion="off"] .card--open::after { display: none; }
+@media (prefers-reduced-motion: reduce) { .card--open::after { display: none; } }
 html:not([data-motion="off"]) .card--open:not(.m-nolift):hover > .panel { transform: none; box-shadow: none; }
 
 /* the privacy statement: three short theses, each with its own mark */
@@ -2019,18 +2026,49 @@ const heroStill = matchMedia('(prefers-reduced-motion: reduce)');
 const heroNarrow = matchMedia('(max-width: 1023px)');
 let heroIndex = 0;
 
+/* one frame for every scroll effect: all reads first, then all writes */
+const frameReads = [];
+const frameWrites = [];
+let frameQueued = false;
+const runFrame = () => {
+  frameQueued = false;
+  for (const read of frameReads) read();
+  for (const write of frameWrites) write();
+};
+const requestFrame = () => {
+  if (frameQueued) return;
+  frameQueued = true;
+  requestAnimationFrame(runFrame);
+};
+addEventListener('scroll', requestFrame, { passive: true });
+addEventListener('resize', requestFrame, { passive: true });
+
+let thumbX = 0;
+let thumbW = 0;
+
 function placeHeroThumb(animate = true) {
   const active = heroTabs.find(tab => tab.getAttribute('aria-pressed') === 'true');
   if (!heroThumb || !active || !heroTabsWrap) return;
-  if (!animate) heroThumb.style.transition = 'none';
   const wrapRect = heroTabsWrap.getBoundingClientRect();
   const tabRect = active.getBoundingClientRect();
-  heroThumb.style.width = `${tabRect.width}px`;
-  heroThumb.style.transform = `translateX(${tabRect.left - wrapRect.left - heroTabsWrap.clientLeft}px)`;
-  if (!animate) {
+  const to = { x: tabRect.left - wrapRect.left - heroTabsWrap.clientLeft, w: tabRect.width };
+  if (!animate || !thumbW) {
+    heroThumb.style.transition = 'none';
+    heroThumb.style.width = `${to.w}px`;
+    heroThumb.style.transform = `translateX(${to.x}px) scaleX(1)`;
     heroThumb.getBoundingClientRect();
     heroThumb.style.transition = '';
+  } else {
+    /* the size is set at once; the pill starts at the old size and place and settles to scale 1 */
+    heroThumb.style.width = `${to.w}px`;
+    heroThumb.style.transition = 'none';
+    heroThumb.style.transform = `translateX(${thumbX}px) scaleX(${thumbW / to.w})`;
+    heroThumb.getBoundingClientRect();
+    heroThumb.style.transition = '';
+    heroThumb.style.transform = `translateX(${to.x}px) scaleX(1)`;
   }
+  thumbX = to.x;
+  thumbW = to.w;
 }
 
 function selectHeroTab(index) {
@@ -2064,10 +2102,28 @@ function heroTabForProgress(p) {
   return p < 1 / 3 ? 0 : p < 2 / 3 ? 1 : 2;
 }
 
-function heroFollowScroll() {
-  const next = heroTabForProgress(heroProgress());
-  if (next !== heroIndex) selectHeroTab(next);
+let heroNext = 0;
+let heroPark = 0;          /* the stop a click is travelling to; 0 when none */
+let heroParkUntil = 0;
+
+/* the pin derives the tab from the travel; a click parks it, and the travel must not talk over it */
+function heroRead() {
+  if (!heroPinActive()) { heroNext = heroIndex; return; }
+  if (heroPark) {
+    if (Math.abs(scrollY - heroPark) <= 2 || performance.now() > heroParkUntil) heroPark = 0;
+    else { heroNext = heroIndex; return; }
+  }
+  heroNext = heroTabForProgress(heroProgress());
 }
+function heroWrite() {
+  if (heroNext !== heroIndex) selectHeroTab(heroNext);
+}
+frameReads.push(heroRead);
+frameWrites.push(heroWrite);
+
+/* real input hands the park back to the reader */
+['wheel', 'touchstart', 'keydown'].forEach(type =>
+  addEventListener(type, () => { heroPark = 0; }, { passive: true }));
 
 heroTabs.forEach((tab, i) => tab.addEventListener('click', () => {
   if (i === heroIndex) return;
@@ -2077,6 +2133,8 @@ heroTabs.forEach((tab, i) => tab.addEventListener('click', () => {
   /* the wheel owns the pinned hero: a click parks the page at that step instead of flying past it */
   const stops = [0, 0.5, 0.9];
   const top = heroSection.getBoundingClientRect().top + scrollY + range * stops[i];
+  heroPark = top;
+  heroParkUntil = performance.now() + 1600;
   if (window.__lenis) window.__lenis.scrollTo(top, { immediate: heroStill.matches });
   else scrollTo({ top, behavior: heroStill.matches ? 'auto' : 'smooth' });
 }));
@@ -2086,12 +2144,11 @@ if (heroThumb) {
   placeHeroThumb(false);
   const settle = () => {
     placeHeroThumb(false);
-    if (heroPinActive()) heroFollowScroll();
+    requestFrame();
   };
   addEventListener('resize', settle, { passive: true });
   heroStill.addEventListener?.('change', settle);
   heroNarrow.addEventListener?.('change', settle);
-  addEventListener('scroll', heroFollowScroll, { passive: true });
   if (document.fonts?.ready) document.fonts.ready.then(settle);
   settle();
 }
@@ -2106,32 +2163,32 @@ if (heroThumb) {
   if (!nav) return;
   const TOP = 96;
   const pinned = matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
-  const inTabs = () => {
-    if (!showcase || !pinned.matches || document.documentElement.dataset.motion === 'off') return false;
-    const r = showcase.getBoundingClientRect();
-    return r.top <= 0 && r.bottom >= innerHeight;
-  };
   let last = scrollY;
-  const run = () => {
+  let tucked = nav.classList.contains('is-tucked');
+  let tuckedNext = tucked;
+  let inTabsNow = false;
+
+  frameReads.push(() => {
     const y = Math.max(0, scrollY);
-    if (inTabs()) {
-      last = y;
-      nav.classList.add('is-tucked');
-      return;
+    inTabsNow = false;
+    if (showcase && pinned.matches && document.documentElement.dataset.motion !== 'off') {
+      const r = showcase.getBoundingClientRect();
+      inTabsNow = r.top <= 0 && r.bottom >= innerHeight;
     }
+    if (inTabsNow) { last = y; tuckedNext = true; return; }
     const dy = y - last;
-    if (Math.abs(dy) < 4) return;
+    if (Math.abs(dy) < 4) { tuckedNext = tucked; return; }
     last = y;
-    if (y <= TOP || nav.classList.contains('is-open')) {
-      nav.classList.remove('is-tucked');
-      return;
-    }
-    nav.classList.toggle('is-tucked', dy > 0);
-  };
-  addEventListener('scroll', run, { passive: true });
-  addEventListener('resize', run, { passive: true });
-  pinned.addEventListener?.('change', run);
-  run();
+    if (y <= TOP || nav.classList.contains('is-open')) { tuckedNext = false; return; }
+    tuckedNext = dy > 0;
+  });
+  frameWrites.push(() => {
+    if (tuckedNext === tucked) return;
+    tucked = tuckedNext;
+    nav.classList.toggle('is-tucked', tucked);
+  });
+  pinned.addEventListener?.('change', requestFrame);
+  requestFrame();
 })();
 
 /* the footer's top corners flatten as the page reaches its end, so the dark band lands flush with the
@@ -2140,14 +2197,26 @@ if (heroThumb) {
   const footer = document.getElementById('start');
   if (!footer) return;
   const FLAT = 240;
-  const round = () => {
-    const gap = Math.max(0, document.documentElement.scrollHeight - (scrollY + innerHeight));
-    const r = Math.min(32, (gap / FLAT) * 32);
-    footer.style.setProperty('--foot-r', `${r.toFixed(2)}px`);
-  };
-  addEventListener('scroll', round, { passive: true });
-  addEventListener('resize', round, { passive: true });
-  round();
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let footR = 32;
+  const writeFoot = () => footer.style.setProperty('--foot-r', `${footR.toFixed(2)}px`);
+  frameReads.push(() => {
+    if (still.matches) return;
+    const gap = Math.max(0, footer.getBoundingClientRect().bottom - innerHeight);
+    footR = Math.min(32, (gap / FLAT) * 32);
+  });
+  frameWrites.push(() => {
+    if (footer.dataset.footR === footR.toFixed(1)) return;
+    footer.dataset.footR = footR.toFixed(1);
+    writeFoot();
+  });
+  still.addEventListener?.('change', () => {
+    if (!still.matches) return;
+    footR = 0;
+    requestFrame();
+  });
+  if (still.matches) { footR = 0; writeFoot(); }
+  requestFrame();
 })();
 
 /* the privacy statement builds itself word by word once it comes up the screen: a short rise and a
@@ -2190,16 +2259,28 @@ if (heroThumb) {
   }
 })();
 
-/* the open cards' edge lights up under the pointer */
-if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+/* the open cards' edge lights up under the pointer: one read and one write per frame at most */
+(() => {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let card = null, px = 0, py = 0, queued = false;
+  const apply = () => {
+    queued = false;
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mcard-x', `${px - rect.left}px`);
+    card.style.setProperty('--mcard-y', `${py - rect.top}px`);
+  };
   document.addEventListener('pointermove', event => {
+    if (still.matches || document.documentElement.dataset.motion === 'off') return;
     const target = event.target instanceof Element ? event.target.closest('.card--open') : null;
     if (!target) return;
-    const rect = target.getBoundingClientRect();
-    target.style.setProperty('--mcard-x', `${event.clientX - rect.left}px`);
-    target.style.setProperty('--mcard-y', `${event.clientY - rect.top}px`);
+    card = target; px = event.clientX; py = event.clientY;
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(apply);
   }, { passive: true });
-}
+})();
 
 /* one answer at a time: opening a question closes the one that was open */
 const faqItems = [...document.querySelectorAll('#faq details')];
@@ -2277,12 +2358,12 @@ faqItems.forEach(item => item.addEventListener('toggle', () => {
   if (term.getBoundingClientRect().top < innerHeight * .92) run();
   // a printed page never waits for the typing: every line stands
   addEventListener('beforeprint', () => { specs.forEach(s => { s.p.style.visibility = ''; }); });
-  // a page whose observer never reports, or a fast scroll past it: the typing starts on the first
-  // scroll that brings the terminal up the screen
-  addEventListener('scroll', () => {
+  // the observer never reports, or a fast scroll past it: the typing starts on the first frame
+  // that brings the terminal up the screen (the shared scroll loop, index.html: the frame queues)
+  frameReads.push(() => {
     if (started) return;
     if (term.getBoundingClientRect().top < innerHeight * .92) { io.disconnect(); run(); }
-  }, { passive: true });
+  });
 })();
 </script>
 </body>
