@@ -496,6 +496,7 @@
 .lf-more { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
 /* these sections grow with their content instead of laying it over the section below */
 #features { height: auto; min-height: 100svh; }
+#features .section-head { max-width: none; }
 #privacy { overflow: clip; }
 #faq .section-head > h2 { margin-bottom: 36px; }
 .lf-issue { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-body); justify-self: start; }
@@ -504,7 +505,8 @@
    the row's own type, and a plus on the right that folds into a minus as the answer opens; the whole
    row is the target, not just the words */
 #faq .faq > details { padding: 0; gap: 0; border-bottom: 1px solid var(--line); }
-#faq .faq > details:first-child { border-top: 1px solid var(--line); }
+#faq .faq > details:first-child { border-top: 0; }
+#faq .faq > details:last-child { border-bottom: 0; }
 #faq .faq details > summary {
   position: relative;
   display: flex;
@@ -546,7 +548,7 @@
   line-height: 1.6;
 }
 #faq .faq details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-#faq .faq { interpolate-size: allow-keywords; }
+#faq .faq { interpolate-size: allow-keywords; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 10px clamp(16px, 3vw, 28px); }
 #faq .faq details::details-content {
   block-size: 0;
   overflow: clip;
@@ -571,11 +573,9 @@
 .lf-tech a { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink);
   transition: color var(--dur) var(--ease); }
 .lf-tech a span { font-size: 13px; color: var(--muted); transition: color var(--dur) var(--ease); }
-.lf-tech a:hover { color: var(--accent); }
-.lf-tech a:hover span { color: var(--accent); }
+.lf-tech a:hover span { color: color-mix(in oklab, var(--muted) 55%, var(--ink)); }
 @media (max-width: 639px) { .lf-tech a { min-height: 44px; } }
-.lf-tech .ic { width: 22px; height: 22px; object-fit: contain; transition: transform var(--dur) var(--ease); }
-.lf-tech a:hover .ic { transform: translateY(-2px); }
+.lf-tech .ic { width: 22px; height: 22px; object-fit: contain; }
 .lf-tech .ic-wide { width: 40px; }
 .lf-source-rows { margin-top: 40px; }
 .lf-source-rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
@@ -765,8 +765,31 @@ main > .hero.hero--intro > .wrap {
 .hero-copy--stage { display: flex; flex-direction: column; align-items: center; max-width: 980px; margin-inline: auto; text-align: center; }
 .hero-copy--stage .eyebrow { flex-direction: column; align-items: center; gap: 10px; color: var(--ink); }
 .hero-copy--stage h1 { max-width: 18ch; text-wrap: balance; }
+@media (min-width: 1024px) { .hero-copy--stage h1 { font-size: clamp(50px, 9.2svh, 110px); } }
 .hero-copy--stage > * + * { margin-top: var(--s-3); }
+.hero-copy--stage .hero__lead { font-size: var(--t-lead); }
+.hero__lead--cats { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 6px; max-width: none; }
+#top .hero__lead--cats { max-width: none; }
+.cat-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in oklab, var(--ink) 13%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--p-surface) 62%, transparent);
+  color: var(--ink);
+  font-size: var(--t-label);
+  line-height: 1;
+  letter-spacing: 0;
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.cat-pill:hover { border-color: var(--c, var(--accent)); }
+.hero__lead-tail { margin-left: 4px; }
 .hero-copy--stage > .btn-row { margin-top: var(--s-7); justify-content: center; column-gap: var(--s-7); }
+.hero-copy--stage > .btn-row .btn { height: 52px; padding-inline: var(--s-6); font-size: 17px; }
+.hero-copy--stage > .btn-row .link { font-size: 17px; }
+#top .hero-copy--stage > .btn-row .btn--primary:hover { background: #000; color: #fff; }
 
 /* the window: one sticky screen of tabs and app, plus two screens of wheel travel under the pin */
 main > section#showcase {
@@ -774,6 +797,8 @@ main > section#showcase {
   min-height: 0;
   padding: 0;
   position: relative;
+  background: #fff;
+  border-radius: 32px 32px 0 0;
 }
 main > section#showcase > .wrap {
   position: sticky;
@@ -784,6 +809,21 @@ main > section#showcase > .wrap {
   flex-direction: column;
   padding-top: calc(var(--nav) + 12px);
   padding-bottom: 18px;
+}
+/* the opening screen holds still and the window rides up over it: on a desktop the hero stays
+   pinned under the panel, which carries the page's paper so it covers the words as it arrives */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) main > .hero.hero--intro { position: sticky; top: 0; z-index: 0; }
+  html:not([data-motion="off"]) main > section#showcase {
+    z-index: 1;
+    border: 1px solid color-mix(in oklab, var(--ink) 8%, transparent);
+    border-bottom: 0;
+  }
+  html:not([data-motion="off"]) #features {
+    background-color: var(--p-bg);
+    background-image: var(--g-dots);
+    background-size: 6px 6px;
+  }
 }
 .hero-stage { display: flex; flex-direction: column; align-items: stretch; flex: 1 1 auto; min-height: 0; margin-top: 0; position: relative; }
 .hero-stage__tabs {
@@ -948,8 +988,7 @@ html[data-motion="off"] .hero-stage .lf-page { transition: none; }
 
 /* a short desktop window: the words step back so the opening screen still breathes */
 @media (min-width: 1024px) and (max-height: 900px) {
-  .hero-copy--stage h1 { font-size: clamp(38px, 6svh, 56px); }
-  .hero-copy--stage .hero__lead { font-size: var(--t-body); }
+  .hero-copy--stage h1 { font-size: clamp(50px, 9.8svh, 92px); }
   .hero-copy--stage > .btn-row { margin-top: var(--s-6); }
 }
 /* no pinning where the screen cannot spare the travel or motion is not wanted: the window is one
@@ -1044,6 +1083,7 @@ html[data-motion="off"] .hero-stage .lf-page { transition: none; }
   background-image: radial-gradient(70% 46% at 50% 0%, color-mix(in oklab, #0f766e 24%, transparent), transparent 72%);
   background-size: auto;
   background-repeat: no-repeat;
+  border-radius: var(--foot-r, 32px) var(--foot-r, 32px) 0 0;
 }
 
 /* buttons change colour on hover; they never rise off the page */
@@ -1210,29 +1250,18 @@ html:not([data-motion="off"]) .card--open:not(.m-nolift):hover > .panel { transf
 .mo-la__points {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-6) var(--gutter);
+  gap: var(--s-7) var(--s-8);
   margin-top: calc(var(--s-6) * 3);
   padding: 0;
   list-style: none;
 }
 .mo-la__points li {
   display: grid;
-  gap: var(--s-4);
+  gap: 0;
   align-content: start;
   padding-top: var(--s-4);
   border-top: 1px solid color-mix(in oklab, var(--ink) 14%, transparent);
 }
-.mo-la__ic {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  background: color-mix(in oklab, #0f766e 11%, #fff);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, #0f766e 16%, transparent);
-  color: var(--accent);
-}
-.mo-la__ic svg { width: 23px; height: 23px; }
 .mo-la__copy { display: grid; gap: 6px; }
 .mo-la__copy b { font-size: var(--t-lead); font-weight: 500; color: var(--ink); }
 .mo-la__copy span { font-size: var(--t-body); line-height: 1.5; color: var(--muted); max-width: 34ch; }
@@ -1354,9 +1383,12 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
     <div class="wrap">
       <div class="hero-text hero-text--stage">
         <div class="hero-copy hero-copy--stage">
-          <p class="eyebrow"><span class="cat-strip" aria-hidden="true"><i style="--c:#db574e"></i><i style="--c:#20b5f0"></i><i style="--c:#e6649e"></i><i style="--c:#f0a020"></i><i style="--c:#9574f7"></i><i style="--c:#13e344"></i><i style="--c:#a8b82c"></i></span><span>Seven categories, one list</span></p>
+          <p class="eyebrow"><span class="cat-strip" aria-hidden="true"><i style="--c:#db574e"></i><i style="--c:#20b5f0"></i><i style="--c:#e6649e"></i><i style="--c:#f0a020"></i><i style="--c:#9574f7"></i><i style="--c:#13e344"></i><i style="--c:#a8b82c"></i></span></p>
           <h1 id="hero-h">A private media tracker for collectors.</h1>
-          <p class="hero__lead">Games, films, TV shows, anime, manga, books and music in one private list. Export it all as JSON or CSV any time.</p>
+          <p class="hero__lead hero__lead--cats">
+            <span class="sr-only">Games, films, TV shows, anime, manga, books and music in one private list.</span>
+            <span class="cat-pill" style="--c:#db574e" aria-hidden="true">Games</span><span class="cat-pill" style="--c:#f0a020" aria-hidden="true">Films</span><span class="cat-pill" style="--c:#20b5f0" aria-hidden="true">TV shows</span><span class="cat-pill" style="--c:#e6649e" aria-hidden="true">Anime</span><span class="cat-pill" style="--c:#9574f7" aria-hidden="true">Manga</span><span class="cat-pill" style="--c:#13e344" aria-hidden="true">Books</span><span class="cat-pill" style="--c:#a8b82c" aria-hidden="true">Music</span><span class="hero__lead-tail" aria-hidden="true">in one private list.</span>
+          </p>
           <div class="btn-row">
             <a class="btn btn--primary" href="/cabinet/#/register">Create an account</a>
             <a class="link" href="#features">See what it tracks</a>
@@ -1603,7 +1635,7 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
     <div class="wrap">
       <div class="section-head">
         <h2 id="features-h">Everything in one list. <span class="muted">Add, track, share.</span></h2>
-        <p>Search a catalog, set where you are, then keep it in your collection. Episodes, custom lists and a profile come with it.</p>
+        <p>Search a catalog, set where you are, then keep it in your collection.</p>
       </div>
       <div class="grid bento">
                     <article class="card card--row card--open">
@@ -1771,15 +1803,12 @@ html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opaci
       <h2 class="mo-la__type" id="privacy-h">Your media list stays <span class="mo-la__accent">yours.</span></h2>
       <ul class="mo-la__points">
         <li>
-          <span class="mo-la__ic" aria-hidden="true"><svg viewBox="0 0 256 256"><use href="#i-prohibit"/></svg></span>
           <div class="mo-la__copy"><b>No ads, no trackers</b><span>Nothing is sold or shared with anyone, ever.</span></div>
         </li>
         <li>
-          <span class="mo-la__ic" aria-hidden="true"><svg viewBox="0 0 256 256"><use href="#i-lock"/></svg></span>
           <div class="mo-la__copy"><b>Stays on the server</b><span>Your collection stays on the server, under your account.</span></div>
         </li>
         <li>
-          <span class="mo-la__ic" aria-hidden="true"><svg viewBox="0 0 256 256"><use href="#i-json"/></svg></span>
           <div class="mo-la__copy"><b>Yours to take</b><span>Export it as JSON or CSV whenever you want.</span></div>
         </li>
       </ul>
@@ -2013,6 +2042,22 @@ if (heroThumb) {
   if (document.fonts?.ready) document.fonts.ready.then(settle);
   settle();
 }
+
+/* the footer's top corners flatten as the page reaches its end, so the dark band lands flush with the
+   last screen instead of staying a floating slab under the reader's feet */
+(() => {
+  const footer = document.getElementById('start');
+  if (!footer) return;
+  const FLAT = 240;
+  const round = () => {
+    const gap = Math.max(0, document.documentElement.scrollHeight - (scrollY + innerHeight));
+    const r = Math.min(32, (gap / FLAT) * 32);
+    footer.style.setProperty('--foot-r', `${r.toFixed(2)}px`);
+  };
+  addEventListener('scroll', round, { passive: true });
+  addEventListener('resize', round, { passive: true });
+  round();
+})();
 
 /* the privacy statement builds itself word by word once it comes up the screen: a short rise and a
    blur that settles, not a letter-by-letter scrub tied to the scrollbar */
