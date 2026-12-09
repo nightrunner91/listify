@@ -131,9 +131,10 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: linear-gradient(160deg, #f1c9a4, #d9a479);
+  background: #efbe86;
+  box-shadow: inset 0 0 0 1px rgb(90 58 30 / .1);
   color: #5a3a1e;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0;
   flex: none;
@@ -244,7 +245,7 @@
   background: #fff;
 }
 .lf-card__label { display: block; font-size: 11.5px; color: var(--lf-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lf-card__num { display: block; margin-top: 5px; font-size: 21px; line-height: 1; font-weight: 500; letter-spacing: -0.035em; color: #242428; }
+.lf-card__num { display: block; margin-top: 5px; font-size: 21px; line-height: 1; font-weight: 400; letter-spacing: -0.035em; color: #242428; }
 .lf-card__ic { position: absolute; top: 10px; right: 10px; width: 20px; height: 20px; color: var(--c, #9aa0a8); opacity: .9; }
 .lf-card__ic svg { width: 20px; height: 20px; }
 
@@ -272,13 +273,14 @@
 
 .lf-timeline { position: relative; padding: 2px 0 0 15px; }
 .lf-timeline::before { content: ""; position: absolute; left: 2px; top: 12px; bottom: 8px; width: 1px; background: var(--lf-line); }
-.lf-event { position: relative; padding: 6px 0 7px; font-size: 11.5px; color: #5b5b63; }
+.lf-event { --lf-event-pad: 6px; position: relative; padding: var(--lf-event-pad) 0 7px; font-size: 11.5px; color: #5b5b63; }
 .lf-event + .lf-event { border-top: 1px solid #f4f4f7; }
 .lf-event::before {
   content: "";
   position: absolute;
   left: -13px;
   top: 12px;
+  top: calc(var(--lf-event-pad) + 0.5lh - 3px);
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -314,17 +316,18 @@
   border-bottom: 1px solid #f2f2f5;
 }
 .lf-row:last-child { border-bottom: 0; }
-.lf-row__idx { align-self: start; margin-top: 1px; font-size: 11px; color: #b0b0b7; text-align: center; }
+.lf-row__idx { align-self: center; margin-top: 0; font-size: 11px; color: #b0b0b7; text-align: center; }
 .lf-row__main { min-width: 0; }
 .lf-row__right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
 /* the wide row, as the app draws it at 1536 and up: the left block takes 7 of 12 columns (index, title,
    and the season/episode control pushed to the block's right edge), the right block 5 of 12 (stars,
    heart and status in one line). Under 1024 the same markup stacks into two lines. */
-.lf-app--stage .lf-row { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; }
+.lf-app--stage .lf-row { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; column-gap: 40px; }
 .lf-app--stage .lf-row__left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .lf-app--stage .lf-row__main { flex: 1 1 auto; }
-.lf-app--stage .lf-row__right { flex-direction: row; align-items: center; justify-content: space-evenly; gap: 14px; }
-.lf-app--stage .lf-row__metrics { display: inline-flex; align-items: center; gap: 9px; }
+.lf-app--stage .lf-row__right { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; }
+.lf-app--stage .lf-row__metrics { display: inline-flex; align-items: center; gap: 16px; }
+.lf-app--stage .lf-row__status { justify-content: flex-end; text-align: right; }
 .lf-row__title { font-size: 13.5px; font-weight: 500; color: #333338; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lf-row__title--placeholder { color: #b7b7be; font-weight: 400; }
 .lf-row__under { display: flex; align-items: center; gap: 7px; margin-top: 5px; }
@@ -468,9 +471,9 @@
 /* these sections grow with their content instead of laying it over the section below */
 #how, #features { height: auto; min-height: 100svh; }
 #privacy { overflow: clip; }
-#privacy .mo-la__sub { color: var(--ink); }
+#faq .section-head > h2 { margin-bottom: 12px; }
 .lf-issue { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-body); justify-self: start; }
-.lf-issue .ic { width: 24px; height: 24px; }
+.lf-issue .ic { width: 18px; height: 18px; }
 /* the questions open and close, the first answer open by default */
 #faq .faq details > summary {
   display: flex;
@@ -480,8 +483,18 @@
   cursor: pointer;
   pointer-events: auto;
 }
-#faq .faq details::details-content { content-visibility: visible; }
-#faq .faq details:not([open])::details-content { content-visibility: hidden; }
+#faq .faq { interpolate-size: allow-keywords; }
+#faq .faq details::details-content {
+  block-size: 0;
+  overflow: clip;
+  content-visibility: hidden;
+  transition: block-size 320ms var(--ease), content-visibility 320ms;
+  transition-behavior: allow-discrete;
+}
+#faq .faq details[open]::details-content { block-size: auto; content-visibility: visible; }
+@media (prefers-reduced-motion: reduce) {
+  #faq .faq details::details-content { transition: none; }
+}
 .faq details > summary::after {
   content: "";
   flex: none;
@@ -685,15 +698,16 @@ body.bg-topglow::before {
    hero is two screens (--h: 2). Two tabs swap the window's screens over the app's one sidebar;
    the stage is the page's lit halftone ground and a fine grain sits over the window. */
 /* the hero is two whole screens: the words' block and the window inside one .hero-text, centred in
-   the screen pair, so every section under it still starts on a whole screen */
-main > .hero.hero--stage { height: auto; min-height: calc(2 * 100svh); display: grid; align-content: center; }
+   the screen pair; on a tall display it stops at 1760px, so the words never float a third of a
+   screen under the header */
+main > .hero.hero--stage { height: auto; min-height: min(calc(2 * 100svh), 1760px); display: grid; align-content: center; }
 main > .hero.hero--stage > .wrap { height: auto; }
 .hero-text--stage { display: flex; flex-direction: column; }
 .hero-copy--stage { display: flex; flex-direction: column; align-items: center; max-width: 960px; margin-inline: auto; text-align: center; }
 .hero-copy--stage .eyebrow { flex-direction: column; align-items: center; gap: 10px; color: var(--ink); }
 .hero-copy--stage h1 { max-width: 18ch; text-wrap: balance; }
 .hero-copy--stage > * + * { margin-top: var(--s-4); }
-.hero-copy--stage > .btn-row { margin-top: var(--s-6); justify-content: center; }
+.hero-copy--stage > .btn-row { margin-top: var(--s-6); justify-content: center; column-gap: var(--s-7); }
 .hero-stage { display: flex; flex-direction: column; align-items: stretch; margin-top: var(--s-7); }
 .hero-stage__tabs {
   align-self: center;
@@ -702,7 +716,7 @@ main > .hero.hero--stage > .wrap { height: auto; }
   padding: 4px;
   border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
   border-radius: 999px;
-  background: color-mix(in oklab, var(--p-surface) 78%, transparent);
+  background: color-mix(in oklab, var(--ink) 4%, var(--p-surface));
 }
 .hero-tab {
   min-height: 36px;
@@ -717,15 +731,19 @@ main > .hero.hero--stage > .wrap { height: auto; }
   cursor: pointer;
   transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
-.hero-tab:hover { color: var(--ink); }
-.hero-tab[aria-pressed="true"] { background: var(--action); color: var(--action-ink); }
+.hero-tab:hover { color: var(--ink); background: color-mix(in oklab, var(--p-surface) 55%, transparent); }
+/* the picked screen is a quiet raised pill, not the page's filled call to action (the two would
+   compete at the same weight): the card surface, a hairline and the softest shadow */
+.hero-tab[aria-pressed="true"] {
+  background: var(--p-surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(18 18 18 / .1), inset 0 0 0 1px color-mix(in oklab, var(--ink) 9%, transparent);
+}
 .hero-tab:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
 .hero-stage__frame {
   margin-top: var(--s-4);
   padding: 20px;
   border-radius: var(--stage-r);
-  transform: translate3d(var(--stage-x, 0px), var(--stage-y, 0px), 0);
-  transition: transform 500ms cubic-bezier(.2, .7, .3, 1);
 }
 .hero-stage__frame::after {
   content: "";
@@ -743,10 +761,10 @@ main > .hero.hero--stage > .wrap { height: auto; }
 }
 /* the app at landing scale: one sidebar for both screens, the two pages stacked in one cell */
 .lf-app--stage { height: 100%; border-radius: 16px; }
-.lf-app--stage .lf-top { height: 52px; padding: 0 18px; }
+.lf-app--stage .lf-top { height: 52px; padding: 0 18px; gap: 18px; }
 .lf-app--stage .lf-logo { font-size: 19px; }
 .lf-app--stage .lf-top__ic svg { width: 18px; height: 18px; }
-.lf-app--stage .lf-avatar { width: 27px; height: 27px; font-size: 11px; }
+.lf-app--stage .lf-avatar { width: 28px; height: 28px; font-size: 14px; }
 .lf-app--stage .lf-sider { padding: 14px 10px 16px; }
 .lf-app--stage .lf-nav { height: 42px; font-size: 14px; }
 .lf-app--stage .lf-nav__ic, .lf-app--stage .lf-nav__ic svg { width: 19px; height: 19px; }
@@ -768,7 +786,7 @@ main > .hero.hero--stage > .wrap { height: auto; }
 .lf-app--stage .lf-listrow b { font-size: 14px; }
 .lf-app--stage .lf-listrow small { margin-top: 3px; font-size: 12px; }
 .lf-app--stage .lf-listrow__add { width: 26px; height: 26px; }
-.lf-app--stage .lf-event { padding: 8px 0 9px; font-size: 13px; }
+.lf-app--stage .lf-event { --lf-event-pad: 8px; padding: 8px 0 9px; font-size: 13px; }
 .lf-app--stage .lf-event time { margin-top: 3px; font-size: 11.5px; }
 .lf-app--stage .lf-row { min-height: 58px; }
 .lf-app--stage .lf-row__title { font-size: 15px; }
@@ -784,10 +802,8 @@ main > .hero.hero--stage > .wrap { height: auto; }
 .hero-stage .lf-page[aria-hidden="true"] { opacity: 0; visibility: hidden; transition: opacity 260ms var(--ease), visibility 0s 260ms; }
 @media (prefers-reduced-motion: reduce) {
   .hero-stage .lf-page { transition: none; }
-  .hero-stage__frame { transform: none; transition: none; }
 }
 html[data-motion="off"] .hero-stage .lf-page { transition: none; }
-html[data-motion="off"] .hero-stage__frame { transform: none; }
 @media (max-width: 1279px) {
   .lf-app--stage .lf-page { padding: 20px 22px 24px; }
   .lf-app--stage .lf-h1 { font-size: 28px; }
@@ -908,7 +924,7 @@ html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
   height: 64px;
   max-width: calc(var(--container) + 20px);
   margin-inline: auto;
-  padding-inline: 9px;
+  padding-inline: 26px;
   border: 1px solid color-mix(in oklab, var(--p-ink) 9%, transparent);
   border-radius: 999px;
   background: color-mix(in oklab, var(--p-bg) 74%, transparent);
@@ -941,7 +957,7 @@ html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
 @media (max-width: 1023px) {
   /* no backdrop-filter here: it would make the bar the containing block for the
      fixed menu sheet, which then collapses under it */
-  .nav { inset: 8px 8px auto; height: 60px; padding-inline: 7px; background: var(--p-bg);
+  .nav { inset: 8px 8px auto; height: 60px; padding-inline: 16px; background: var(--p-bg);
          -webkit-backdrop-filter: none; backdrop-filter: none; }
   .nav > .wrap.nav__bar { padding-inline: 0; gap: var(--s-2); }
   .nav.is-open .nav__links {
@@ -959,6 +975,93 @@ html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
 @media (max-width: 639px) {
   /* no menu sheet on this page: the bar keeps the name and the main button */
   .nav .nav__actions .btn { height: 44px; }
+}
+
+/* ---------------------------------------------------------------- landing revisions */
+
+/* the seven category dots arrive one after another on load */
+@keyframes cat-pop {
+  from { opacity: 0; transform: scale(.2); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cat-strip i { animation: cat-pop 300ms var(--ease) both; }
+  .cat-strip i:nth-child(2) { animation-delay: 70ms; }
+  .cat-strip i:nth-child(3) { animation-delay: 140ms; }
+  .cat-strip i:nth-child(4) { animation-delay: 210ms; }
+  .cat-strip i:nth-child(5) { animation-delay: 280ms; }
+  .cat-strip i:nth-child(6) { animation-delay: 350ms; }
+  .cat-strip i:nth-child(7) { animation-delay: 420ms; }
+}
+html[data-motion="off"] .cat-strip i { animation: none; }
+
+/* the open cards carry a gradient border that follows the pointer (magicui's magic card); the
+   picture itself stays put, so the hover reads on the card and never on its content */
+.card--open { --mcard-x: -300px; --mcard-y: -300px; }
+.card--open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: radial-gradient(300px circle at var(--mcard-x) var(--mcard-y),
+    var(--accent),
+    color-mix(in oklab, var(--accent) 40%, transparent) 42%,
+    transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 200ms var(--ease);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card--open:hover::after { opacity: 1; }
+}
+html[data-motion="off"] .card--open::after { display: none; }
+html:not([data-motion="off"]) .card--open:not(.m-nolift):hover > .panel { transform: none; box-shadow: none; }
+
+/* the privacy statement: three short theses instead of a paragraph */
+.mo-la__points {
+  display: grid;
+  gap: 8px;
+  margin-top: var(--s-6);
+  padding: 0;
+  list-style: none;
+}
+.mo-la__points li {
+  position: relative;
+  padding-left: 20px;
+  font-size: var(--t-lead);
+  line-height: 1.45;
+  color: var(--ink);
+}
+.mo-la__points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .56em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.mo-la__accent { color: var(--accent); }
+
+/* the source terminal types its quick start once, when it comes into view */
+.lf-term__caret {
+  display: inline-block;
+  width: .62ch;
+  height: 1.12em;
+  margin-left: 1px;
+  vertical-align: -.2em;
+  background: currentColor;
+  animation: lf-blink 1.05s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lf-term__caret { animation: none; }
 }
 </style>
 </head>
@@ -1028,7 +1131,7 @@ html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
         <div class="hero-copy hero-copy--stage">
           <p class="eyebrow"><span class="cat-strip" aria-hidden="true"><i style="--c:#db574e"></i><i style="--c:#20b5f0"></i><i style="--c:#e6649e"></i><i style="--c:#f0a020"></i><i style="--c:#9574f7"></i><i style="--c:#13e344"></i><i style="--c:#a8b82c"></i></span><span>Seven categories, one list</span></p>
           <h1 id="hero-h">A private media tracker for collectors.</h1>
-          <p class="hero__lead">Keep games, films, TV shows, anime, manga, books and music in one list. Add a title from 4 catalogs, track your progress, and export everything as JSON or CSV.</p>
+          <p class="hero__lead">Games, films, TV shows, anime, manga, books and music in one private list. Export it all as JSON or CSV any time.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="/cabinet/#/register">Create an account</a>
             <a class="link" href="#how">See what it tracks</a>
@@ -1420,10 +1523,14 @@ html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
   </section>
 
   <!-- PRIVACY: the statement, the page's type moment (letters assemble on scroll) -->
-  <section class="section statement ground-surface" id="privacy" data-moment="letters-assemble" aria-labelledby="privacy-h">
+  <section class="section statement ground-surface" id="privacy" data-moment="letters-assemble" data-moment-opts='{"from": 0.45, "to": 0.12}' aria-labelledby="privacy-h">
     <div class="wrap">
-      <h2 class="mo-la__type" id="privacy-h">Your media list stays yours.</h2>
-      <p class="mo-la__sub">Listify shows no ads and runs no trackers, and nothing is sold or shared with a third party. Your collection lives on the server, and you can export it as JSON or CSV at any time.</p>
+      <h2 class="mo-la__type" id="privacy-h">Your media list stays <span class="mo-la__accent">yours.</span></h2>
+      <ul class="mo-la__points">
+        <li>No ads, no trackers, nothing sold or shared.</li>
+        <li>Your collection stays on the server, under your account.</li>
+        <li>Export it as JSON or CSV whenever you want.</li>
+      </ul>
     </div>
   </section>
 
@@ -1581,28 +1688,100 @@ function selectHeroTab(index) {
 }
 heroTabs.forEach((tab, i) => tab.addEventListener('click', () => selectHeroTab(i)));
 
-/* the window leans a few pixels against the pointer; nothing moves on touch or for reduced motion */
-const heroStage = document.querySelector('.hero-stage');
-const heroFrame = document.querySelector('.hero-stage__frame');
-if (heroStage && heroFrame &&
-    matchMedia('(hover: hover) and (pointer: fine)').matches &&
-    !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  let x = 0, y = 0, queued = 0;
-  const apply = () => {
-    queued = 0;
-    if (document.documentElement.dataset.motion === 'off') return;
-    heroFrame.style.setProperty('--stage-x', x.toFixed(2) + 'px');
-    heroFrame.style.setProperty('--stage-y', y.toFixed(2) + 'px');
-  };
-  const queue = () => { if (!queued) queued = requestAnimationFrame(apply); };
-  heroStage.addEventListener('pointermove', event => {
-    const rect = heroStage.getBoundingClientRect();
-    x = ((event.clientX - rect.left) / rect.width - 0.5) * -14;
-    y = ((event.clientY - rect.top) / rect.height - 0.5) * -10;
-    queue();
-  });
-  heroStage.addEventListener('pointerleave', () => { x = 0; y = 0; queue(); });
+/* the open cards' edge lights up under the pointer */
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.addEventListener('pointermove', event => {
+    const target = event.target instanceof Element ? event.target.closest('.card--open') : null;
+    if (!target) return;
+    const rect = target.getBoundingClientRect();
+    target.style.setProperty('--mcard-x', `${event.clientX - rect.left}px`);
+    target.style.setProperty('--mcard-y', `${event.clientY - rect.top}px`);
+  }, { passive: true });
 }
+
+/* one answer at a time: opening a question closes the one that was open */
+const faqItems = [...document.querySelectorAll('#faq details')];
+faqItems.forEach(item => item.addEventListener('toggle', () => {
+  if (!item.open) return;
+  faqItems.forEach(other => { if (other !== item) other.open = false; });
+}));
+
+/* the source terminal types its quick start once, when it comes into view */
+(() => {
+  const term = document.querySelector('#source .lf-term');
+  const body = term?.querySelector('.lf-term__body');
+  if (!body || document.documentElement.dataset.motion === 'off' ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const lines = [...body.querySelectorAll(':scope > p')];
+  const specs = lines.map(p => {
+    const node = [...p.childNodes].find(n => n.nodeType === 3 && n.data.trim()) ||
+      [...p.querySelectorAll('span')].map(s => s.firstChild).find(n => n && n.nodeType === 3);
+    return {
+      p,
+      node,
+      text: node ? node.data : '',
+      kind: p.matches('.ok, .dim') ? 'out' : p.querySelector('.cm') ? 'note' : 'cmd',
+      height: p.getBoundingClientRect().height,
+    };
+  }).filter(s => s.text && s.node);
+  if (!specs.length) return;
+
+  // every line keeps its height while it is hidden and typed, so the stage never changes shape
+  specs.forEach(s => {
+    s.p.style.minHeight = `${s.height}px`;
+    s.p.style.visibility = 'hidden';
+  });
+  const caret = document.createElement('span');
+  caret.className = 'lf-term__caret';
+  caret.setAttribute('aria-hidden', 'true');
+
+  let started = false;
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const type = (spec, cps) => new Promise(resolve => {
+    spec.p.style.visibility = '';
+    spec.node.data = '';
+    spec.p.append(caret);
+    const started = performance.now();
+    const text = spec.text;
+    const timer = setInterval(() => {
+      const shown = Math.min(text.length, Math.round((performance.now() - started) / 1000 * cps));
+      spec.node.data = text.slice(0, shown);
+      if (shown < text.length) return;
+      clearInterval(timer);
+      caret.remove();
+      resolve();
+    }, 16);
+  });
+  const run = async () => {
+    if (started) return;
+    started = true;
+    for (const spec of specs) {
+      if (spec.kind === 'out') {
+        await wait(90);
+        spec.p.style.visibility = '';
+      } else {
+        await wait(spec.kind === 'note' ? 140 : 220);
+        await type(spec, spec.kind === 'note' ? 130 : 85);
+      }
+    }
+  };
+
+  const io = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    io.disconnect();
+    run();
+  }, { threshold: 0.35 });
+  io.observe(term);
+  if (term.getBoundingClientRect().top < innerHeight) run();
+  // a printed page never waits for the typing: every line stands
+  addEventListener('beforeprint', () => { specs.forEach(s => { s.p.style.visibility = ''; }); });
+  // a page whose observer never reports, or a fast scroll past it: the typing starts on the first
+  // scroll that brings the terminal up the screen
+  addEventListener('scroll', () => {
+    if (started) return;
+    if (term.getBoundingClientRect().top < innerHeight) { io.disconnect(); run(); }
+  }, { passive: true });
+})();
 </script>
 </body>
 </html>
