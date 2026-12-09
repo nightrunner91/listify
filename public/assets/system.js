@@ -147,9 +147,11 @@ function tabs() {
   });
 }
 
-/* every FAQ answer open, for good: a <details> in .faq is opened and its summary no longer closes it */
+/* every FAQ answer open, for good: a <details> in .faq is opened and its summary no longer closes it
+   (.faq--accordion opts out: the page opens the first answer and lets the visitor toggle the rest) */
 function faq() {
   document.querySelectorAll('.faq details').forEach(d => {
+    if (d.closest('.faq--accordion')) return;
     d.open = true;
     d.addEventListener('toggle', () => { if (!d.open) d.open = true; });
     const s = d.querySelector(':scope > summary');

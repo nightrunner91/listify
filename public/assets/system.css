@@ -47,8 +47,8 @@
   --hpadb: 64px;
   --bar: 0px;
   /* grid: one .wrap (alias .container) for the header, every section and the footer, the same
-     --gut on both sides: 1280 wide at x 80-1360 at 1440, 342 at x 24-366 at 390 */
-  --container: 1280px;
+     --gut on both sides: 1600 wide once the viewport allows it, 342 at x 24-366 at 390 */
+  --container: 1600px;
   --gut: 80px;
   --pad: var(--gut);
   --gutter: 24px;
