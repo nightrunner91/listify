@@ -146,7 +146,8 @@
   background: transparent;
   color: var(--p-muted);
   cursor: pointer;
-  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+              transform var(--m-press) var(--m-ease);
 }
 
 .theme-toggle:hover {
@@ -158,6 +159,13 @@
   outline: 2px solid var(--p-ink);
   outline-offset: 2px;
 }
+
+/* the disc answers a press with the same short shrink as the kit's buttons */
+.theme-toggle:active { transform: scale(.96); }
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle:active { transform: none; }
+}
+html[data-motion="off"] .theme-toggle:active { transform: none; }
 
 .theme-toggle__ic {
   width: 18px;
@@ -171,6 +179,16 @@ html[data-theme="dark"] .theme-toggle__sun {
 
 html:not([data-theme="dark"]) .theme-toggle__moon {
   display: block;
+}
+
+/* the theme switch crossfades the page instead of cutting: one root snapshot, 200ms on the kit's
+   entering ease, so the palette, the ground and the sun/moon all dissolve in the same frame.
+   theme.js starts it only where motion is wanted and the API exists; every other browser keeps the
+   instant swap. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--m-panel);
+  animation-timing-function: var(--m-ease);
 }
 
 /* the kit hides plain actions from the bar on a tablet and a phone; the theme control stays, it is the

@@ -51,4 +51,19 @@ function apply(mode, save) {
 
 apply(read(), false)
 
-button?.addEventListener('click', () => apply(other(read()), true))
+/* The switch moves the whole palette, so it is crossfaded rather than cut: one root snapshot, the
+   same 200ms the kit's menus open on. A browser without the API, reduced motion or the page's motion
+   switch keeps the plain swap. */
+const flip = () => {
+  const next = other(read())
+  const cut = root.dataset.motion === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (cut || !document.startViewTransition) {
+    apply(next, true)
+    return
+  }
+  /* a second click while the first fade runs skips that fade (its ready rejects); the catch keeps
+     the console clean, the palette still lands where the last click asked */
+  document.startViewTransition(() => apply(next, true)).ready.catch(() => {})
+}
+
+button?.addEventListener('click', flip)
