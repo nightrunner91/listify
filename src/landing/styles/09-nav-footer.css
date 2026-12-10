@@ -119,6 +119,20 @@
   font-weight: 400;
 }
 
+/* a fourth section word needs the wide bar: under 1200 the three original words keep the bar clear
+   of the actions, and People stays reachable from the footer and the page itself */
+@media (max-width: 1199px) {
+  .nav__links>.nav__link--people { display: none; }
+}
+
+/* on a small laptop the three-track centre leaves the actions less room than they need, so the words
+   run from the name and the actions take the right end: nothing overlaps at 1024 */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .nav--centre .nav__bar { display: flex; gap: var(--s-5); }
+  .nav--centre .nav__links { flex: 0 1 auto; justify-content: flex-start; }
+  .nav--centre .nav__actions { margin-left: auto; }
+}
+
 /* the theme control: one button at the bar's own height, sun or moon, cycling light → dark. It is a
    bare icon like Sign in: no ring, no fill, only a soft disc under the pointer. */
 .theme-toggle {

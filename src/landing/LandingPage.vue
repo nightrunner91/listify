@@ -5,6 +5,7 @@
     <Showcase />
     <CategoriesSection />
     <FeatureBento />
+    <PeopleSection />
     <PrivacyStatement />
     <SourceSection />
     <FaqSection />
@@ -18,6 +19,7 @@ import HeroIntro from './components/HeroIntro.vue'
 import Showcase from './components/Showcase.vue'
 import CategoriesSection from './components/CategoriesSection.vue'
 import FeatureBento from './components/FeatureBento.vue'
+import PeopleSection from './components/PeopleSection.vue'
 import PrivacyStatement from './components/PrivacyStatement.vue'
 import SourceSection from './components/SourceSection.vue'
 import FaqSection from './components/FaqSection.vue'

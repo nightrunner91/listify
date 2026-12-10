@@ -5,6 +5,7 @@
       <a class="nav__logo" href="#top"><span class="nav__logo__pre">Li</span>stify</a>
       <nav class="nav__links" aria-label="Sections">
         <a class="nav__link" href="#categories">Categories</a>
+        <a class="nav__link nav__link--people" href="#people">People</a>
         <a class="nav__link" href="#features">Features</a>
         <a class="nav__link" href="#faq">FAQ</a>
       </nav>

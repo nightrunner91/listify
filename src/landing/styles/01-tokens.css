@@ -68,6 +68,12 @@
   --c-games: #db574e; --c-films: #f0a020; --c-tvshows: #20b5f0; --c-anime: #e6649e;
   --c-manga: #9574f7; --c-books: #13e344; --c-music: #a8b82c;
 
+  /* the public profiles' own colours, read from the directory's data; constant across themes */
+  --u-savepoint-ivy: #7bc4a4; --u-vhs-marat: #2e2a3b; --u-fern-and-folio: #a8bfa0;
+  --u-frame-by-frame: #f2a6c0; --u-rack-unit: #d9a441; --u-sooah-rain: #8fb8de;
+  --u-shelf-of-shame: #5b6c8f; --u-ink-and-iron: #7a3b3b; --u-nocturne-radio: #3a3f44;
+  --u-atlas-of-quiet: #c9c2b6;
+
   /* the category pill's hover fill: the hue taken down far enough for white words to sit on it */
   --pill-fill-shade: #14120e; --pill-on: #ffffff;
 

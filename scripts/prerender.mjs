@@ -38,6 +38,7 @@ const shell = await readFile(target, 'utf8')
 const required = [
   'A personal media tracker for collectors.',
   'Everything in one list.',
+  'Public profiles, open to browse.',
   'Can I delete my account and data?',
   'Start a collection you own.',
 ]

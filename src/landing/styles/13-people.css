@@ -1,0 +1,207 @@
+/* ---------------------------------------------------------------- public profiles
+   Two full-width ribbons of profile cards. The heading stays on the page's .wrap lines; the rails
+   break out to both edges and dissolve into the paper under a mask. js/peopleRows.js scrolls the
+   rails in opposite directions, pauses on hover and focus, and leaves them still under reduced
+   motion. The cards are links; the duplicate set of each rail is inert. */
+
+.people {
+  overflow: clip;
+  background-color: var(--p-bg);
+  background-image: var(--g-dots);
+  background-size: 6px 6px;
+}
+.people {
+  --ppl-w: clamp(300px, 30vw, 384px);
+  --ppl-h: clamp(180px, 13.6vw, 190px);
+  --ppl-gap: 14px;
+}
+
+.ppl-head { align-items: end; margin-bottom: 0; }
+.ppl-head p { max-width: 62ch; }
+.ppl-head > .ppl-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s-4);
+  max-width: none;
+  flex-wrap: wrap;
+}
+
+.ppl-pause {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.ppl-pause svg { width: 16px; height: 16px; }
+.ppl-pause__play { display: none; }
+.ppl-pause[aria-pressed="true"] .ppl-pause__pause { display: none; }
+.ppl-pause[aria-pressed="true"] .ppl-pause__play { display: block; }
+.ppl-pause:hover {
+  background: color-mix(in oklab, var(--card) 88%, var(--ink));
+  border-color: var(--ink);
+}
+.ppl-pause:active { transform: translateY(1px) scale(.985); }
+
+/* the rails: full bleed out of the .wrap, one mask per rail so the cards end in paper, never in a cut */
+.ppl-rails {
+  display: grid;
+  gap: var(--ppl-gap);
+  margin-top: var(--head-gap);
+  margin-inline: calc(50% - 50vw);
+}
+.ppl-rail {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 4px;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, black 9%, black 91%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, black 9%, black 91%, transparent 100%);
+}
+.ppl-rail::-webkit-scrollbar { display: none; }
+
+.ppl-track { display: flex; width: max-content; }
+.ppl-set {
+  display: flex;
+  gap: var(--ppl-gap);
+  margin: 0;
+  padding: 0 var(--ppl-gap) 0 0;
+  list-style: none;
+}
+
+/* the card: the profile's own colour held pale under the page's surface */
+.ppl-card {
+  --u: var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: var(--ppl-w);
+  height: var(--ppl-h);
+  padding: 20px;
+  border: 1px solid color-mix(in oklab, var(--ink) 9%, transparent);
+  border-radius: var(--r-lg);
+  background: color-mix(in oklab, var(--u) 8%, var(--card));
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 12px 26px -24px color-mix(in oklab, var(--ink) 55%, transparent);
+}
+html[data-theme="dark"] .ppl-card { background: color-mix(in oklab, var(--u) 16%, var(--card)); }
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-motion="off"]) .ppl-card {
+    transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  }
+  html:not([data-motion="off"]) .ppl-card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--ink) 20%, transparent);
+  }
+}
+
+.ppl-card__top { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ppl-card__av {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  overflow: clip;
+  border-radius: 50%;
+  background: var(--u);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 12%, transparent);
+}
+.ppl-card__av img { display: block; width: 100%; height: 100%; }
+.ppl-card__id { display: grid; gap: 2px; min-width: 0; }
+.ppl-card__name {
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ppl-card__handle {
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ppl-card__at { color: var(--muted); }
+.ppl-card__total { color: var(--muted); }
+@media (max-width: 1199px) {
+  .ppl-card__total { display: none; }
+}
+.ppl-card__arrow {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  flex: none;
+  color: var(--muted);
+  transition: transform 200ms var(--ease), color 200ms var(--ease);
+}
+.ppl-card:hover .ppl-card__arrow { color: var(--ink); transform: translateX(2px); }
+
+.ppl-card__cats { display: flex; flex-wrap: wrap; gap: 6px 12px; min-width: 0; }
+.ppl-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.ppl-cat svg { width: 14px; height: 14px; }
+.ppl-cat b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.ppl-card__titles {
+  overflow: hidden;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in oklab, var(--ink) 8%, transparent);
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 640px) {
+  /* the heading sits at the top, the ribbons at the foot of the screen */
+  .ppl-rails { margin-top: auto; padding-top: var(--head-gap); }
+}
+
+@media (max-width: 639px) {
+  .people { --ppl-w: 280px; --ppl-h: 178px; --ppl-gap: 12px; }
+  .ppl-card { padding: 18px; }
+  .ppl-card__av { width: 48px; height: 48px; }
+  .ppl-card__cats { gap: 6px 9px; }
+  .ppl-cat { gap: 4px; font-size: 11px; }
+  .ppl-cat svg { width: 13px; height: 13px; }
+  .ppl-card__titles { font-size: 12px; }
+  .ppl-actions { width: 100%; justify-content: space-between; }
+  .ppl-head > .ppl-actions { justify-content: space-between; }
+  .ppl-head .link { min-width: 0; min-height: 44px; white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ppl-set[aria-hidden="true"] { display: none; }
+  .ppl-pause { display: none; }
+  .ppl-card,
+  .ppl-card__arrow { transition: none; }
+  .ppl-card:hover { transform: none; }
+}
+@media (scripting: none) {
+  .ppl-pause { display: none; }
+}
+html[data-motion="off"] .ppl-set[aria-hidden="true"] { display: none; }
+html[data-motion="off"] .ppl-pause { display: none; }
+html[data-motion="off"] .ppl-card:hover { transform: none; }
