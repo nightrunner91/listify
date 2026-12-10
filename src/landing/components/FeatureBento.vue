@@ -84,19 +84,28 @@
         </FeatureCard>
 
         <FeatureCard
-          demo="categories"
-          title="Keep a media list for anything."
-          text="Seven categories, plus custom lists for everything else."
-          label="The My Collection page with seven category cards and the custom list My PC Setup 2025"
+          demo="lists"
+          title="Anything else gets its own list."
+          text="A shelf, a setup, a trip: add rows by hand or from search."
+          label="The My PC Setup 2025 custom list with five rows and an add-a-record row"
         >
           <AppTopBar />
           <div class="lf-frag__body lf-frag__body--tight">
-            <span class="lf-label lf-label--flush">Categories</span>
-            <CategoryGrid compact />
-            <div class="lf-labelrow">
-              <span class="lf-label">Custom lists</span><span class="lf-listrow__add"><svg viewBox="0 0 256 256"><use href="#i-plus" /></svg></span>
+            <div class="lf-customlist__head">
+              My PC Setup 2025<span class="lf-h1__count">19</span>
             </div>
-            <CustomListRows :lists="[customLists[0]]" />
+            <div class="lf-box lf-listbox lf-customlist__box">
+              <div
+                v-for="(row, i) in setupRows"
+                :key="row.title"
+                class="lf-crow"
+              >
+                <span class="lf-crow__idx">{{ i + 1 }}</span><span class="lf-crow__title">{{ row.title }}</span><span class="lf-crow__note">{{ row.note }}</span>
+              </div>
+              <div class="lf-crow lf-crow--add">
+                <span class="lf-crow__idx" /><span class="lf-crow__title">Add a record</span><span class="lf-listrow__add"><svg viewBox="0 0 256 256"><use href="#i-plus" /></svg></span>
+              </div>
+            </div>
           </div>
         </FeatureCard>
 
@@ -144,11 +153,11 @@ import StatusMenu from './app/StatusMenu.vue'
 import StatusCycle from './app/StatusCycle.vue'
 import ExportModal from './app/ExportModal.vue'
 import ShareModal from './app/ShareModal.vue'
-import CategoryGrid from './app/CategoryGrid.vue'
-import CustomListRows from './app/CustomListRows.vue'
 import {
-  cardShows, customLists, foundShows 
+  cardShows, foundShows, listRows
 } from '../data/demo.js'
+
+const setupRows = listRows.slice(0, 5)
 
 /* Six tiles in one bento, each a screen of the app. The tiles' grounds and edge colours are bound in
    styles/07-features.css by position, so the order here is the order of that palette. Each tile names

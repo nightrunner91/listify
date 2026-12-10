@@ -4,7 +4,7 @@
       <a class="skip-link" href="#top">Skip to content</a>
       <a class="nav__logo" href="#top"><span class="nav__logo__pre">Li</span>stify</a>
       <nav class="nav__links" aria-label="Sections">
-        <a class="nav__link" href="#showcase">Product</a>
+        <a class="nav__link" href="#categories">Categories</a>
         <a class="nav__link" href="#features">Features</a>
         <a class="nav__link" href="#faq">FAQ</a>
       </nav>

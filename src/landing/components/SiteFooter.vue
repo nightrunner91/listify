@@ -24,6 +24,7 @@
             <h3>Product</h3>
             <ul>
               <li><a href="#top">Collection</a></li>
+              <li><a href="#categories">Categories</a></li>
               <li><a href="/cabinet/#/community">Public collections</a></li>
               <li><a href="#features">Features</a></li>
               <li><a href="#faq">Questions</a></li>

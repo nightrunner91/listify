@@ -1,0 +1,181 @@
+/* ---------------------------------------------------------------- the category index
+   The seven shelves as a catalogue page: a numeral, the app's own icon in the category's hue, the
+   name set large, one real title as evidence, a hairline between the rows. The section is one
+   screen, so the rows share exactly what the heading leaves; the last strip is the hand-off to
+   custom lists. No card, no panel, no second ground: the colour lives in the icon tile. */
+
+#categories { --h: 1; }
+/* the opening hero is sticky under the page on a desktop, so the first section after the pinned
+   window carries its own sheet of paper: the same fill and dot screen as #features, painted over
+   the layer the hero sits on. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) #categories {
+    background-color: var(--p-bg);
+    background-image: var(--g-dots);
+    background-size: 6px 6px;
+  }
+}
+#categories .section-head { max-width: 880px; margin-bottom: var(--s-7); }
+#categories .section-head p { max-width: 68ch; }
+
+.cat-index {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* the rule closes each row on the list item, so the repeated items are parted by one hairline each
+   and the list opens on the heading's air, with no rule above the first */
+.cat-index > li { flex: 1 1 0; min-height: 0; display: flex; border-bottom: 1px solid var(--line); }
+
+.cat-row {
+  --c: var(--ink);
+  display: grid;
+  grid-template-columns: 3rem 2.5rem minmax(0, 1fr) auto;
+  grid-template-areas: "no ic name ex";
+  align-items: center;
+  column-gap: var(--s-5);
+  width: 100%;
+  min-width: 0;
+  padding-block: var(--s-2);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.cat-row__no {
+  grid-area: no;
+  font: 400 12px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.cat-row__ic {
+  grid-area: ic;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid color-mix(in oklab, var(--c) 28%, transparent);
+  border-radius: var(--r-sm);
+  background: color-mix(in oklab, var(--c) 10%, transparent);
+  color: var(--c);
+}
+.cat-row__ic svg { width: 20px; height: 20px; }
+.cat-row__name {
+  grid-area: name;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(26px, 3.4vw, 38px);
+  line-height: 1.05;
+  letter-spacing: var(--display-tracking);
+}
+.cat-row__ex {
+  grid-area: ex;
+  justify-self: end;
+  font-size: var(--t-body);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.cat-row__ex small { font-size: var(--t-small); }
+.cat-row__ex small::before { content: "\00b7"; margin: 0 var(--s-2); opacity: .7; }
+
+/* the hand-off: one slim strip under the seven rows, a dashed mark instead of a numeral, and the
+   only link in the section. The strip keeps a 44px target at every width. */
+.cat-index > .cat-index__more { flex: 0 0 auto; }
+.cat-row--custom { min-height: 64px; }
+.cat-row--custom .cat-row__ic {
+  border-style: dashed;
+  border-color: var(--line-strong);
+  background: none;
+  color: var(--muted);
+}
+.cat-row--custom .cat-row__ic svg { width: 16px; height: 16px; }
+.cat-row--custom .cat-row__name { font-size: clamp(20px, 1.6vw, 24px); letter-spacing: -0.02em; }
+.cat-row__go {
+  grid-area: ex;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-body);
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: transparent;
+  transition: color var(--m-in) var(--m-ease), text-decoration-color var(--m-in) var(--m-ease);
+}
+.cat-row__chev {
+  width: 14px;
+  height: 14px;
+  transition: translate var(--m-in) var(--m-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cat-row--custom:hover .cat-row__go { color: var(--ink); text-decoration-color: var(--line-strong); }
+  .cat-row--custom:hover .cat-row__chev { translate: 3px 0; }
+  .cat-row--custom:hover .cat-row__ic { color: var(--ink); }
+}
+html[data-motion="off"] :is(.cat-row__go, .cat-row__chev) { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.cat-row__go, .cat-row__chev) { transition: none; }
+  .cat-row--custom:hover .cat-row__chev { translate: none; }
+}
+
+@media (max-width: 1279px) {
+  .cat-row { grid-template-columns: 2.25rem 2.25rem minmax(0, 1fr) auto; column-gap: var(--s-4); }
+  .cat-row__ic { width: 2.25rem; height: 2.25rem; }
+  .cat-row__ic svg { width: 18px; height: 18px; }
+  .cat-row--custom { min-height: 56px; }
+}
+/* a tablet's rows run taller than a laptop's (the section keeps its screen), so the names take a
+   step up with them instead of floating small in the middle of each row */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .cat-row__name { font-size: clamp(30px, 4.2vw, 38px); }
+}
+
+/* a phone stacks the example under the name; the section keeps its screen where it fits and grows
+   with its rows where it does not */
+@media (max-width: 639px) {
+  #categories { height: auto; min-height: 100svh; }
+  #categories .section-head { margin-bottom: var(--s-5); }
+  #categories .section-head p { font-size: var(--t-body); }
+  .cat-index, .cat-index > li { flex: none; }
+  .cat-row {
+    grid-template-columns: minmax(0, 1fr) 2rem;
+    grid-template-areas:
+      "name ic"
+      "ex ic";
+    column-gap: var(--s-3);
+    row-gap: 2px;
+    min-height: 64px;
+    padding-block: 6px;
+  }
+  .cat-row__no { display: none; }
+  .cat-row__ic { justify-self: end; width: 2rem; height: 2rem; }
+  .cat-row__ic svg { width: 16px; height: 16px; }
+  .cat-row__name { font-size: 26px; }
+  .cat-row__ex { justify-self: start; font-size: var(--t-small); }
+  .cat-row--custom { min-height: 64px; }
+  .cat-row--custom .cat-row__name { font-size: 20px; }
+  .cat-row__go { font-size: var(--t-small); }
+}
+
+/* ---------------------------------------------------------------- the custom-list tile
+   The fourth bento tile after the categories moved to their own section: the list screen, drawn
+   small, with five rows and the add-a-record row. */
+.lf-customlist__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--lf-strong);
+}
+.lf-customlist__head .lf-h1__count { margin: 0 0 0 3px; }
+/* seven rows and the add row sit inside the tile's 340px panel: the block pads a step tighter than
+   the app's list screen, so the add row is whole and no row is chopped by the flush edge */
+.lf-customlist__box { margin-top: 10px; }
+.lf-customlist__box .lf-crow { padding-block: 8px; }

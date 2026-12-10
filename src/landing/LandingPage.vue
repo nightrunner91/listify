@@ -3,6 +3,7 @@
   <main id="top">
     <HeroIntro />
     <Showcase />
+    <CategoriesSection />
     <FeatureBento />
     <PrivacyStatement />
     <SourceSection />
@@ -15,6 +16,7 @@
 import SiteNav from './components/SiteNav.vue'
 import HeroIntro from './components/HeroIntro.vue'
 import Showcase from './components/Showcase.vue'
+import CategoriesSection from './components/CategoriesSection.vue'
 import FeatureBento from './components/FeatureBento.vue'
 import PrivacyStatement from './components/PrivacyStatement.vue'
 import SourceSection from './components/SourceSection.vue'

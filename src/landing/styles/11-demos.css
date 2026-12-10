@@ -17,6 +17,10 @@
 /* a category card under the pointer takes the category's own hue on its frame */
 .lf-card.is-hover { border-color: color-mix(in oklab, var(--c) 60%, var(--lf-line-3)); }
 
+/* a custom-list row under the pointer takes the app's tint, the fourth tile's loop sweeping down the
+   list one row at a time */
+.lf-crow.is-hover { background: var(--lf-teal-tint); }
+
 /* the export dialog's tick in both states, so its fill, its ring and its mark can cross-fade. The
    ring on the ticked state is the fill's own colour: it is drawn only to give the pair one shape. */
 .lf-check__box { box-shadow: inset 0 0 0 1px var(--lf-green); }

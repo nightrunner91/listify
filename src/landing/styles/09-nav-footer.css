@@ -105,6 +105,13 @@
   gap: var(--s-1);
 }
 
+/* a small laptop: the centred words and the actions need more of the bar than the 80px gutter leaves
+   between them, so the bar takes the screen's own edge (16px), as a floating bar on a phone does.
+   Every control stays: the words do not run into the theme control or Sign in. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .nav { max-width: calc(100% - 32px); }
+}
+
 /* the words are plain (400), not the bar's usual 500, and their own disc is a size up from the kit's */
 .nav__links>.nav__link {
   height: 40px;

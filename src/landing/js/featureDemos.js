@@ -333,18 +333,18 @@ const drawExport = ({
   })
 }
 
-/* ---------------------------------------------------------------- the fourth tile: categories */
-const drawCategories = ({
-  card, run, windows 
+/* ---------------------------------------------------------------- the fourth tile: custom lists */
+const drawLists = ({
+  card, run, windows
 }) => {
-  const tiles = [...card.querySelectorAll('.lf-cards .lf-card')]
-  if (!tiles.length) return
+  const rows = [...card.querySelectorAll('.lf-crow')]
+  if (!rows.length) return
 
-  const edge = getComputedStyle(tiles[0]).borderTopColor
-  const lit = probe(tiles[0], 'is-hover', 'borderTopColor')
-  tiles.forEach((tile, i) => {
-    const from = 250 + i * 620
-    run(tile, windows([[from, from + 560]], 'borderTopColor', lit, edge, 130))
+  const edge = getComputedStyle(rows[0]).backgroundColor
+  const lit = probe(rows[0], 'is-hover', 'backgroundColor')
+  rows.forEach((row, i) => {
+    const from = 320 + i * 380
+    run(row, windows([[from, from + 360]], 'backgroundColor', lit, edge, 110))
   })
 }
 
@@ -581,7 +581,7 @@ const demos = {
   search: [6000, drawSearch],
   status: [6300, drawStatus],
   export: [6200, drawExport],
-  categories: [5400, drawCategories],
+  lists: [4800, drawLists],
   episode: [6400, drawEpisode],
   share: [6200, drawShare],
 }

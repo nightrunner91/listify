@@ -3,7 +3,11 @@
    One list feeds the hero dots and pills, the sider, both category grids, the export dialog and the
    sidebar counts. Colours are token references rather than values, so the palette stays in
    src/landing/styles/01-tokens.css and the markup carries no hex. `key` is the lookup phase 4 (i18n)
-   will use; `label` is the English fallback; `heroLabel` is the shorter form the pills read. */
+   will use; `label` is the English fallback; `heroLabel` is the shorter form the pills read.
+
+   `example` and `note` are the one record the landing's category index shows beside each shelf: a
+   real title and, where the app tracks it, the season and episode. The demo collection stays the
+   source for the drawn screens; these are the landing's examples, not the user's rows. */
 export const categories = [
   {
     slug: 'games',
@@ -11,7 +15,8 @@ export const categories = [
     label: 'Games',
     colour: 'var(--c-games)',
     icon: 'i-games',
-    count: 214 
+    count: 214,
+    example: 'Hollow Knight'
   },
   {
     slug: 'tvshows',
@@ -20,7 +25,9 @@ export const categories = [
     heroLabel: 'TV shows',
     colour: 'var(--c-tvshows)',
     icon: 'i-tv',
-    count: 116 
+    count: 116,
+    example: 'Severance',
+    note: 'S2 E7'
   },
   {
     slug: 'anime',
@@ -28,7 +35,9 @@ export const categories = [
     label: 'Anime',
     colour: 'var(--c-anime)',
     icon: 'i-anime',
-    count: 105 
+    count: 105,
+    example: 'Frieren',
+    note: 'S1 E12'
   },
   {
     slug: 'films',
@@ -36,7 +45,8 @@ export const categories = [
     label: 'Films',
     colour: 'var(--c-films)',
     icon: 'i-films',
-    count: 666 
+    count: 666,
+    example: 'Dune: Part Two'
   },
   {
     slug: 'manga',
@@ -44,7 +54,8 @@ export const categories = [
     label: 'Manga',
     colour: 'var(--c-manga)',
     icon: 'i-manga',
-    count: 15 
+    count: 15,
+    example: 'Berserk'
   },
   {
     slug: 'books',
@@ -52,7 +63,8 @@ export const categories = [
     label: 'Books',
     colour: 'var(--c-books)',
     icon: 'i-books',
-    count: 53 
+    count: 53,
+    example: 'Piranesi'
   },
   {
     slug: 'music',
@@ -60,7 +72,9 @@ export const categories = [
     label: 'Music',
     colour: 'var(--c-music)',
     icon: 'i-music',
-    count: 0 
+    count: 0,
+    example: 'Blonde',
+    note: 'Frank Ocean'
   },
 ]
 

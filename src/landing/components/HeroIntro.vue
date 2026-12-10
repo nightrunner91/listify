@@ -21,7 +21,7 @@
           </p>
           <div class="btn-row">
             <a class="btn btn--primary" href="/cabinet/#/register">Create an account</a>
-            <a class="link" href="#features">See what it tracks</a>
+            <a class="link" href="#categories">See what it tracks</a>
           </div>
         </div>
       </div>
