@@ -4,7 +4,9 @@
    screen, so the rows share exactly what the heading leaves; the last strip is the hand-off to
    custom lists. No card, no panel, no second ground: the colour lives in the icon tile. */
 
-#categories { --h: 1; }
+/* seven padded rows need more than a short laptop screen has, so the section grows with them
+   instead of squeezing the padding away; on a taller screen the rows still share the screen */
+#categories { --h: 1; height: auto; min-height: 100svh; }
 /* the opening hero is sticky under the page on a desktop, so the first section after the pinned
    window carries its own sheet of paper: the same fill and dot screen as #features, painted over
    the layer the hero sits on. */
@@ -19,8 +21,7 @@
 #categories .section-head p { max-width: 68ch; }
 
 .cat-index {
-  flex: 1 1 0;
-  min-height: 0;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   margin: 0;
@@ -29,7 +30,7 @@
 }
 /* the rule closes each row on the list item, so the repeated items are parted by one hairline each
    and the list opens on the heading's air, with no rule above the first */
-.cat-index > li { flex: 1 1 0; min-height: 0; display: flex; border-bottom: 1px solid var(--line); }
+.cat-index > li { flex: 1 1 auto; display: flex; border-bottom: 1px solid var(--line); }
 
 .cat-row {
   --c: var(--ink);
@@ -40,7 +41,7 @@
   column-gap: var(--s-5);
   width: 100%;
   min-width: 0;
-  padding-block: var(--s-2);
+  padding-block: var(--s-4);
   color: var(--ink);
   text-decoration: none;
 }
