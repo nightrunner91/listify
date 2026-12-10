@@ -1,4 +1,12 @@
 /* ---------------------------------------------------------------- the bands */
+/* the tinted band and the white source sheet open on a rounded top edge, the way the closing
+   band does, so each reads as its own sheet laid over the paper */
+#privacy,
+#source {
+  border-radius: 32px 32px 0 0;
+  margin-top: -32px;
+}
+
 #privacy.ground-surface {
   background-color: var(--band-bg);
   background-image:
@@ -8,6 +16,7 @@
   background-size: auto, auto, 6px 6px;
   background-repeat: no-repeat, no-repeat, repeat;
 }
+
 .footer--dark {
   background-color: var(--p-inv-bg);
   background-image: radial-gradient(70% 46% at 50% 0%, var(--footer-glow), transparent 72%);
@@ -15,6 +24,7 @@
   background-repeat: no-repeat;
   border-radius: var(--foot-r, 32px) var(--foot-r, 32px) 0 0;
 }
+
 /* the closing band's own ground, pinned: it is dark in both themes, so its tokens come from the
    inverse palette whatever the page around it does. system.js marks a dark page with
    html[data-tone="dark"] once on load, and a switch to light leaves that mark behind; the mark then
@@ -23,10 +33,15 @@
    place on the landing that reads the mark, so it is settled here. */
 #start.footer--dark,
 html[data-tone="dark"] #start.footer--dark {
-  --bg: var(--p-inv-bg); --surface: var(--p-inv-surface); --card: var(--p-inv-surface);
-  --ink: var(--p-inv-ink); --muted: var(--p-inv-muted);
-  --accent: var(--p-inv-accent); --accent-ink: var(--p-inv-accent-ink);
-  --action: var(--p-inv-action); --action-ink: var(--p-inv-action-ink);
+  --bg: var(--p-inv-bg);
+  --surface: var(--p-inv-surface);
+  --card: var(--p-inv-surface);
+  --ink: var(--p-inv-ink);
+  --muted: var(--p-inv-muted);
+  --accent: var(--p-inv-accent);
+  --accent-ink: var(--p-inv-accent-ink);
+  --action: var(--p-inv-action);
+  --action-ink: var(--p-inv-action-ink);
   --line: color-mix(in oklab, var(--p-inv-ink) 11%, transparent);
   --line-strong: color-mix(in oklab, var(--p-inv-ink) 20%, transparent);
   border-top: 0;
@@ -34,29 +49,42 @@ html[data-tone="dark"] #start.footer--dark {
 
 /* buttons change colour on hover; they never rise off the page */
 html:not([data-motion="off"]) .btn:hover,
-html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
+html:not([data-motion="off"]) .btn--xl:hover {
+  transform: none;
+}
+
 /* the filled button lands on ink under the pointer: white on black, the strongest step the page has */
-.btn--primary:hover { background: var(--p-ink); color: var(--p-on-solid); }
+.btn--primary:hover {
+  background: var(--p-ink);
+  color: var(--p-on-solid);
+}
+
 /* the bar's register button shares the hero's neutral fill: pure black on paper, white on the dark
    page, opening a step toward the ground under the pointer (more specific than the motion sheet's
    html:not([data-motion="off"]) .btn--primary:hover, which would otherwise win here) */
-.nav .nav__actions > .btn--primary {
+.nav .nav__actions>.btn--primary {
   background: var(--p-solid);
   color: var(--p-on-solid);
 }
-.nav .nav__actions > .btn--primary:hover {
+
+.nav .nav__actions>.btn--primary:hover {
   background: color-mix(in oklab, var(--p-solid) 84%, var(--p-bg));
   color: var(--p-on-solid);
 }
+
 /* the brand is the buttons' fill now, so the focus ring takes the ground's ink: a hairline of ink reads
    on paper and on the dark footer, a teal ring would not */
-:focus-visible { outline-color: var(--ink); }
+:focus-visible {
+  outline-color: var(--ink);
+}
+
 /* the closing primary inverts under the pointer: the filled teal turns into a teal frame on the dark
    ground, the label and the drawn arrow taking the brand colour instead of a darker fill */
 .closing .btn--primary.btn--xl {
   transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
-              box-shadow var(--dur) var(--ease);
+    box-shadow var(--dur) var(--ease);
 }
+
 @media (hover: hover) and (pointer: fine) {
   .closing .btn--primary.btn--xl:hover {
     background: transparent;
@@ -77,19 +105,32 @@ html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
   max-width: 20ch;
   color: var(--ink);
 }
-@media (max-width: 639px) { .closing #close-h { font-size: clamp(44px, 14vw, 84px); } }
+
+@media (max-width: 639px) {
+  .closing #close-h {
+    font-size: clamp(44px, 14vw, 84px);
+  }
+}
+
 /* a short desktop window is allowed to grow the closing screen rather than lay its button over the
    link columns; at 1080 and 900 the fixed one-screen height already holds everything */
 @media (min-width: 1024px) and (max-height: 820px) {
-  footer.closing { height: auto; min-height: 100svh; }
+  footer.closing {
+    height: auto;
+    min-height: 100svh;
+  }
 }
 
 /* in the dark theme the closing band stays dark rather than inverting: it drops a step below the
    page with no hairline across its top edge */
-.footer--dark { box-shadow: none; }
+.footer--dark {
+  box-shadow: none;
+}
+
 /* the closing screen's words never follow the theme: the band keeps its own dark ground in both
    modes, so its head is fixed on the inverse ink (a switch can otherwise leave the inherited ink,
    which is near-black on paper, behind for a frame) */
 #start .section-head,
-#start .section-head :is(h2, p) { color: var(--p-inv-ink); }
-
+#start .section-head :is(h2, p) {
+  color: var(--p-inv-ink);
+}
