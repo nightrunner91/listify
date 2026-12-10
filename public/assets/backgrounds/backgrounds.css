@@ -262,14 +262,13 @@ main > section.section.bg-horizon:last-of-type { padding-bottom: calc(var(--sect
 .section.bg-dusk:not(.section--hero) { padding-block: calc(var(--section) + var(--g-edge) * .5); }
 
 /* ---------------------------------------------------------------- 6 topglow: light under the nav, the page lifts out of it */
-/* on <body> (with bg-paper) or a wrapper that holds the nav and the hero: a pool of light and a thin lit line just
-   under the nav bar, fading out by 700px down, a second tone leaning in from the right. It draws on ::before, so it
-   stacks with bg-paper on one element. */
+/* on <body> (with bg-paper) or a wrapper that holds the nav and the hero: a pool of light just under the nav bar,
+   fading out by 700px down, a second tone leaning in from the right. It draws on ::before, so it stacks with
+   bg-paper on one element. */
 .bg-topglow { overflow: visible; }
 .bg-topglow::before {
   content: ""; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: min(100%, 720px); pointer-events: none;
   background:
-    linear-gradient(90deg, transparent, color-mix(in oklab, var(--g-hue) calc(60% * var(--g-kp)), transparent) 50%, transparent) 50% var(--nav-h, 64px) / 62% 1px no-repeat,
     radial-gradient(62% 470px at 50% var(--nav-h, 64px), color-mix(in oklab, var(--g-hue) calc(27% * var(--g-kp)), transparent), transparent),
     radial-gradient(42% 380px at 86% calc(var(--nav-h, 64px) + 60px), color-mix(in oklab, var(--g-hue-b) calc(18% * var(--g-kp)), transparent), transparent),
     radial-gradient(120% 300px at 50% var(--nav-h, 64px), color-mix(in oklab, var(--g-hue) calc(12% * var(--g-kp)), transparent), transparent);

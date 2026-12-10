@@ -19,7 +19,6 @@ body.bg-paper {
 body.bg-topglow::before {
   height: min(100%, 820px);
   background:
-    linear-gradient(90deg, transparent, color-mix(in oklab, var(--g-hue) calc(55% * var(--g-kp)), transparent) 50%, transparent) 50% var(--nav-h) / 54% 1px no-repeat,
     radial-gradient(46% 430px at 14% 160px, color-mix(in oklab, var(--g-hue) 15%, transparent), transparent 74%),
     radial-gradient(38% 380px at 86% 90px, color-mix(in oklab, var(--air) 9%, transparent), transparent 74%),
     radial-gradient(110% 280px at 50% var(--nav-h), color-mix(in oklab, var(--g-hue) 7%, transparent), transparent);
