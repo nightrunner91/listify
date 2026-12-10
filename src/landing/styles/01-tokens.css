@@ -68,6 +68,9 @@
   --c-games: #db574e; --c-films: #f0a020; --c-tvshows: #20b5f0; --c-anime: #e6649e;
   --c-manga: #9574f7; --c-books: #13e344; --c-music: #a8b82c;
 
+  /* the category pill's hover fill: the hue taken down far enough for white words to sit on it */
+  --pill-fill-shade: #14120e; --pill-on: #ffffff;
+
   /* the window's tab labels, painted in difference mode over the travelling pill */
   --p-tab-ink: #8a8a86; --p-tab-hover: #e6e6e2; --p-tab-on: #ffffff; --p-tab-focus: #ffffff;
 
@@ -207,6 +210,8 @@ html[data-theme="dark"] {
   --bento-4-bg: #0e1a1b; --bento-4-surface: #122223; --bento-4-accent: #2dd4bf;
   --bento-5-bg: #1c141b; --bento-5-surface: #251a24; --bento-5-accent: #d87d7d;
   --bento-6-bg: #1a1c10; --bento-6-surface: #232514; --bento-6-accent: #cdd87d;
+
+  --pill-fill-shade: #06070a; --pill-on: #ffffff;
 
   --p-tab-ink: #aeb6c2; --p-tab-hover: #dbe1e8; --p-tab-on: #ffffff; --p-tab-focus: #ffffff;
 

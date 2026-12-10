@@ -19,12 +19,13 @@ main > .hero.hero--intro > .wrap {
 .hero-copy--stage { display: flex; flex-direction: column; align-items: center; max-width: 980px; margin-inline: auto; text-align: center; }
 .hero-copy--stage .eyebrow { flex-direction: column; align-items: center; gap: 10px; color: var(--ink); }
 .hero-copy--stage h1 { max-width: 18ch; text-wrap: balance; }
-@media (min-width: 1024px) { .hero-copy--stage h1 { font-size: clamp(50px, 9.2svh, 110px); } }
+@media (min-width: 1024px) { .hero-copy--stage h1 { font-size: clamp(52px, 10.2svh, 122px); } }
 .hero-copy--stage > * + * { margin-top: var(--s-3); }
 .hero-copy--stage .hero__lead { font-size: var(--t-lead); }
 .hero__lead--cats { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 6px; max-width: none; }
 #top .hero__lead--cats { max-width: none; }
 .cat-pill {
+  position: relative;
   display: inline-flex;
   align-items: center;
   height: 28px;
@@ -37,14 +38,52 @@ main > .hero.hero--intro > .wrap {
   line-height: 1;
   letter-spacing: 0;
   cursor: default;
-  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  overflow: hidden;
+  transition: color 120ms var(--ease);
 }
-.cat-pill:hover { border-color: var(--c, var(--accent)); }
+/* the pick fills from the bottom in its own hue while the words turn white (a fill-up, in the manner
+   of the ink-inset button): a solid plane rises behind the label. The cycle sets .is-active; a
+   pointed pill takes the same state, and the script drops the cycle's pick when the pointer makes its
+   own, so only one pill is ever filled. The hue is taken down toward --pill-fill-shade so the white
+   words stay legible on every category. */
+.cat-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: color-mix(in oklab, var(--c, var(--accent)) 58%, var(--pill-fill-shade));
+  transform: translateY(101%);
+  transition: transform 280ms var(--m-ease-io);
+  pointer-events: none;
+}
+.cat-pill__label { position: relative; z-index: 1; }
+.cat-pill.is-active {
+  color: var(--pill-on);
+  transition: color 90ms var(--ease) 170ms;
+}
+.cat-pill.is-active::before { transform: translateY(0); }
+@media (hover: hover) and (pointer: fine) {
+  .cat-pill:hover {
+    color: var(--pill-on);
+    transition: color 90ms var(--ease) 170ms;
+  }
+  .cat-pill:hover::before { transform: translateY(0); }
+}
 .hero__lead-tail { margin-left: 4px; }
-.hero-copy--stage > .btn-row { margin-top: var(--s-7); justify-content: center; column-gap: var(--s-7); }
+.hero-copy--stage > .btn-row { margin-top: var(--s-8); justify-content: center; column-gap: var(--s-7); }
+@media (min-width: 1024px) { .hero-copy--stage > .btn-row { margin-top: var(--s-9); } }
 .hero-copy--stage > .btn-row .btn { height: 52px; padding-inline: var(--s-6); font-size: 17px; }
 .hero-copy--stage > .btn-row .link { font-size: 17px; }
-#top .hero-copy--stage > .btn-row .btn--primary:hover { background: var(--p-solid); color: var(--p-on-solid); }
+/* the opening screen's register button is neutral, not brand-hued: black on paper, white on the dark
+   page; the pointer only opens the fill a step toward the ground */
+#top .hero-copy--stage > .btn-row .btn--primary {
+  background: var(--p-solid);
+  color: var(--p-on-solid);
+}
+#top .hero-copy--stage > .btn-row .btn--primary:hover {
+  background: color-mix(in oklab, var(--p-solid) 84%, var(--p-bg));
+  color: var(--p-on-solid);
+}
 /* the opening screen ends with one quiet cue: a bare down arrow that drifts toward the window */
 .hero__scroll {
   position: absolute;
@@ -79,7 +118,7 @@ html[data-motion="off"] .hero__scroll svg { animation: none; }
   inherits: true;
   initial-value: transparent;
 }
-main > .hero.hero--intro { transition: --cat-tint 420ms var(--ease); }
+main > .hero.hero--intro { transition: --cat-tint 1100ms var(--m-ease-io); }
 main > .hero.hero--intro::before {
   content: "";
   position: absolute;
@@ -314,8 +353,8 @@ html[data-motion="off"] .hero-stage .lf-page[aria-hidden="true"] { transition: n
 
 /* a short desktop window: the words step back so the opening screen still breathes */
 @media (min-width: 1024px) and (max-height: 900px) {
-  .hero-copy--stage h1 { font-size: clamp(50px, 9.8svh, 92px); }
-  .hero-copy--stage > .btn-row { margin-top: var(--s-6); }
+  .hero-copy--stage h1 { font-size: clamp(52px, 10.9svh, 104px); }
+  .hero-copy--stage > .btn-row { margin-top: var(--s-8); }
 }
 /* no pinning where the screen cannot spare the travel or motion is not wanted: the window is one
    screen and the tabs do the switching by hand */

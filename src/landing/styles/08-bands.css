@@ -37,9 +37,17 @@ html:not([data-motion="off"]) .btn:hover,
 html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
 /* the filled button lands on ink under the pointer: white on black, the strongest step the page has */
 .btn--primary:hover { background: var(--p-ink); color: var(--p-on-solid); }
-/* the bar's primary takes the same pure-black step as the hero's: more specific than the motion
-   sheet's html:not([data-motion="off"]) .btn--primary:hover, which would otherwise win here */
-.nav .nav__actions > .btn--primary:hover { background: var(--p-solid); color: var(--p-on-solid); }
+/* the bar's register button shares the hero's neutral fill: pure black on paper, white on the dark
+   page, opening a step toward the ground under the pointer (more specific than the motion sheet's
+   html:not([data-motion="off"]) .btn--primary:hover, which would otherwise win here) */
+.nav .nav__actions > .btn--primary {
+  background: var(--p-solid);
+  color: var(--p-on-solid);
+}
+.nav .nav__actions > .btn--primary:hover {
+  background: color-mix(in oklab, var(--p-solid) 84%, var(--p-bg));
+  color: var(--p-on-solid);
+}
 /* the brand is the buttons' fill now, so the focus ring takes the ground's ink: a hairline of ink reads
    on paper and on the dark footer, a teal ring would not */
 :focus-visible { outline-color: var(--ink); }
