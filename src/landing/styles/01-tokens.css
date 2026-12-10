@@ -162,78 +162,81 @@
   --lf-shadow-switch: 0 1px 2px rgb(0 0 0 / .2);
 }
 
-/* ---------------------------------------------------------------- the dark theme */
+/* ---------------------------------------------------------------- the dark theme
+   Cool and deep: the page is a blue-black paper, not a warm one, and every surface sits a step
+   lighter than it with the same cool cast. The closing band stays dark and drops below the page. */
 html[data-theme="dark"] {
   color-scheme: dark;
 
-  --p-bg: #131211; --p-surface: #1b1a18; --p-ink: #f2efe9; --p-muted: #a8a29a;
-  --p-faint: #7d7871; --p-line: #302d29; --p-line-strong: #46423c; --p-card: #1b1a18;
-  --p-focus: #f2efe9; --p-panel: #171614;
-  --p-accent: #2dd4bf; --p-accent-ink: #08211c; --p-action: #2dd4bf; --p-action-ink: #08211c;
-  --p-solid: #f2efe9; --p-on-solid: #131211; --p-on-ink: #131211; --p-on-accent: #08211c;
-  --air: #79e2ff;
+  --p-bg: #0e1013; --p-surface: #16191e; --p-ink: #e8ecf1; --p-muted: #98a1ac;
+  --p-faint: #737c88; --p-line: #23272e; --p-line-strong: #373d46; --p-card: #14171b;
+  --p-focus: #e8ecf1; --p-panel: #11141a;
+  --p-accent: #2dd4bf; --p-accent-ink: #05201d; --p-action: #2dd4bf; --p-action-ink: #05201d;
+  --p-solid: #e8ecf1; --p-on-solid: #0e1013; --p-on-ink: #0e1013; --p-on-accent: #05201d;
+  --air: #6fd8f5;
 
   /* the closing band stays dark; it drops a step below the page and takes a hairline */
-  --p-inv-bg: #0b0a09; --p-inv-surface: #161513; --p-inv-ink: #f4f2ec; --p-inv-muted: #a09b90;
-  --p-inv-accent: #2dd4bf; --p-inv-accent-ink: #06201b; --p-inv-action: #2dd4bf; --p-inv-action-ink: #06201b;
-  --p-inv-hairline: #2a2825;
+  --p-inv-bg: #08090c; --p-inv-surface: #10131a; --p-inv-ink: #eef1f6; --p-inv-muted: #8f98a4;
+  --p-inv-accent: #2dd4bf; --p-inv-accent-ink: #05201d; --p-inv-action: #2dd4bf; --p-inv-action-ink: #05201d;
+  --p-inv-hairline: #1e232b;
 
-  --ground-bg: #18201e; --ground-surface: #1c2320; --ground-accent: #2dd4bf; --ground-ink: #f2efe9;
+  --ground-bg: #101a1d; --ground-surface: #141f22; --ground-accent: #2dd4bf; --ground-ink: #e8ecf1;
 
-  --stage-a: color-mix(in oklab, #2dd4bf 18%, transparent);
-  --stage-b: color-mix(in oklab, #0f766e 34%, transparent);
-  --stage-base: #1b2321;
-  --stage-hero-a: color-mix(in oklab, #2dd4bf 24%, transparent);
-  --stage-hero-b: color-mix(in oklab, #79e2ff 12%, transparent);
-  --stage-hero-base: #1c2523;
-  --stage-blue-a: color-mix(in oklab, #2dd4bf 16%, transparent);
-  --stage-blue-b: color-mix(in oklab, #79e2ff 16%, transparent);
-  --stage-blue-base: #1a2226;
-  --stage-violet-a: color-mix(in oklab, #9a79ff 20%, transparent);
-  --stage-violet-b: color-mix(in oklab, #2dd4bf 14%, transparent);
-  --stage-violet-base: #221f2b;
-  --stage-lift: #26312e;
+  --stage-a: color-mix(in oklab, #2dd4bf 16%, transparent);
+  --stage-b: color-mix(in oklab, #0f766e 30%, transparent);
+  --stage-base: #101a1e;
+  --stage-hero-a: color-mix(in oklab, #2dd4bf 20%, transparent);
+  --stage-hero-b: color-mix(in oklab, #79e2ff 10%, transparent);
+  --stage-hero-base: #101b20;
+  --stage-blue-a: color-mix(in oklab, #2dd4bf 14%, transparent);
+  --stage-blue-b: color-mix(in oklab, #79e2ff 14%, transparent);
+  --stage-blue-base: #0e1922;
+  --stage-violet-a: color-mix(in oklab, #9a79ff 16%, transparent);
+  --stage-violet-b: color-mix(in oklab, #2dd4bf 12%, transparent);
+  --stage-violet-base: #151827;
+  --stage-lift: #1a2429;
 
-  --band-bg: #1a2220;
-  --band-glow-a: color-mix(in oklab, #2dd4bf 10%, transparent);
-  --band-glow-b: color-mix(in oklab, #79e2ff 7%, transparent);
-  --footer-glow: color-mix(in oklab, #2dd4bf 14%, transparent);
+  --band-bg: #0f181b;
+  --band-glow-a: color-mix(in oklab, #2dd4bf 8%, transparent);
+  --band-glow-b: color-mix(in oklab, #79e2ff 6%, transparent);
+  --footer-glow: color-mix(in oklab, #2dd4bf 12%, transparent);
 
-  --bento-1-bg: #182422; --bento-1-surface: #1e2c29; --bento-1-accent: #2dd4bf;
-  --bento-2-bg: #262218; --bento-2-surface: #2f2a1e; --bento-2-accent: #ffb672;
-  --bento-3-bg: #1a222b; --bento-3-surface: #202a34; --bento-3-accent: #79e2ff;
-  --bento-4-bg: #182422; --bento-4-surface: #1e2c29; --bento-4-accent: #2dd4bf;
-  --bento-5-bg: #261e22; --bento-5-surface: #2f252a; --bento-5-accent: #d87d7d;
-  --bento-6-bg: #232417; --bento-6-surface: #2c2d1e; --bento-6-accent: #cdd87d;
+  --bento-1-bg: #0e1a1b; --bento-1-surface: #122223; --bento-1-accent: #2dd4bf;
+  --bento-2-bg: #1d180f; --bento-2-surface: #262014; --bento-2-accent: #ffb672;
+  --bento-3-bg: #0f1926; --bento-3-surface: #132235; --bento-3-accent: #79e2ff;
+  --bento-4-bg: #0e1a1b; --bento-4-surface: #122223; --bento-4-accent: #2dd4bf;
+  --bento-5-bg: #1c141b; --bento-5-surface: #251a24; --bento-5-accent: #d87d7d;
+  --bento-6-bg: #1a1c10; --bento-6-surface: #232514; --bento-6-accent: #cdd87d;
 
-  --p-tab-ink: #b9b6ae; --p-tab-hover: #e6e6e2; --p-tab-on: #ffffff; --p-tab-focus: #ffffff;
+  --p-tab-ink: #aeb6c2; --p-tab-hover: #dbe1e8; --p-tab-on: #ffffff; --p-tab-focus: #ffffff;
 
-  --shadow-thumb: 0 1px 2px rgb(0 0 0 / .5);
-  --shadow-hero-panel: 0 -22px 46px -38px rgb(0 0 0 / .6);
-  --shadow-stage: inset 0 1px 0 rgb(255 255 255 / .06), inset 0 0 0 1px rgb(255 255 255 / .04), 0 34px 70px -48px rgb(0 0 0 / .8);
-  --shadow-stage-app: 0 1px 2px rgb(0 0 0 / .4), 0 26px 54px -30px rgb(0 0 0 / .7);
-  --shadow-bento: 0 22px 44px -30px rgb(0 0 0 / .7);
-  --shadow-nav: inset 0 1px 0 rgb(255 255 255 / .06), 0 14px 34px -22px rgb(0 0 0 / .7);
-  --shadow-nav-panel: 0 34px 70px -44px rgb(0 0 0 / .8);
-  --shadow-nav-menu: 0 30px 60px -40px rgb(0 0 0 / .7);
+  --shadow-thumb: 0 1px 2px rgb(0 0 0 / .55);
+  --shadow-hero-panel: 0 -22px 46px -38px rgb(0 0 0 / .65);
+  --shadow-stage: inset 0 1px 0 rgb(255 255 255 / .05), inset 0 0 0 1px rgb(255 255 255 / .04), 0 34px 70px -48px rgb(0 0 0 / .85);
+  --shadow-stage-app: 0 1px 2px rgb(0 0 0 / .45), 0 26px 54px -30px rgb(0 0 0 / .75);
+  --shadow-bento: 0 22px 44px -30px rgb(0 0 0 / .75);
+  --shadow-nav: inset 0 1px 0 rgb(255 255 255 / .05), 0 14px 34px -22px rgb(0 0 0 / .75);
+  --shadow-nav-panel: 0 34px 70px -44px rgb(0 0 0 / .85);
+  --shadow-nav-menu: 0 30px 60px -40px rgb(0 0 0 / .75);
 }
 
-/* the app's palette in the dark theme: the same window and fragments, the app's own dark values */
+/* the app's palette in the dark theme: the same window and fragments, one step cooler and darker
+   than the app's own dark body (naive-ui's #101014), so it sits on the page without glowing */
 html[data-theme="dark"] {
-  --lf-bg: #101014;
-  --lf-chrome: #18181c;
-  --lf-line: rgb(255 255 255 / .09);
-  --lf-line-2: rgb(255 255 255 / .16);
-  --lf-line-3: rgb(255 255 255 / .12);
-  --lf-line-4: rgb(255 255 255 / .06);
-  --lf-row-line: rgb(255 255 255 / .07);
-  --lf-border: rgb(255 255 255 / .16);
+  --lf-bg: #090a0d;
+  --lf-chrome: #101217;
+  --lf-line: rgb(255 255 255 / .08);
+  --lf-line-2: rgb(255 255 255 / .15);
+  --lf-line-3: rgb(255 255 255 / .11);
+  --lf-line-4: rgb(255 255 255 / .05);
+  --lf-row-line: rgb(255 255 255 / .06);
+  --lf-border: rgb(255 255 255 / .15);
   --lf-ink: rgb(255 255 255 / .9);
   --lf-soft: rgb(255 255 255 / .72);
   --lf-muted: rgb(255 255 255 / .52);
   --lf-faint: rgb(255 255 255 / .38);
-  --lf-h1: #ececef;
-  --lf-num: #e6e6ea;
+  --lf-h1: #e7ebf1;
+  --lf-num: #e2e7ee;
   --lf-label: rgb(255 255 255 / .45);
   --lf-strong: rgb(255 255 255 / .85);
   --lf-row-title: rgb(255 255 255 / .85);
@@ -245,12 +248,12 @@ html[data-theme="dark"] {
   --lf-icon-4: rgb(255 255 255 / .5);
   --lf-card-ic: rgb(255 255 255 / .45);
   --lf-star: #e8c56f;
-  --lf-star-off: rgb(255 255 255 / .16);
+  --lf-star-off: rgb(255 255 255 / .15);
   --lf-heart: rgb(255 255 255 / .24);
   --lf-se-plus: rgb(255 255 255 / .5);
   --lf-status: rgb(255 255 255 / .55);
   --lf-event: rgb(255 255 255 / .6);
-  --lf-caret: #d6d6db;
+  --lf-caret: #cfd5dd;
   --lf-focus: #63e2b7;
   --lf-focus-ring: rgb(99 226 183 / .16);
   --lf-teal: #63e2b7;
@@ -262,25 +265,25 @@ html[data-theme="dark"] {
   --lf-on-accent: #ffffff;
   --lf-quiet: rgb(255 255 255 / .45);
   --lf-check: rgb(255 255 255 / .7);
-  --lf-format-line: rgb(255 255 255 / .14);
+  --lf-format-line: rgb(255 255 255 / .13);
   --lf-suggest: rgb(255 255 255 / .75);
   --lf-suggest-ink: rgb(255 255 255 / .4);
   --lf-suggest-on: rgb(255 255 255 / .06);
-  --lf-menu-line: rgb(255 255 255 / .14);
-  --lf-menu-on: rgb(255 255 255 / .08);
+  --lf-menu-line: rgb(255 255 255 / .13);
+  --lf-menu-on: rgb(255 255 255 / .07);
   --lf-menu-ink: rgb(255 255 255 / .9);
-  --lf-switch: #e6e6ea;
-  --lf-chip: #26262c;
-  --lf-chip-ink: #b9b9c2;
+  --lf-switch: #e2e7ee;
+  --lf-chip: #171a20;
+  --lf-chip-ink: #aeb5bf;
   --lf-avatar-bg: #3a2c1e;
   --lf-avatar-ink: #efbe86;
   --lf-avatar-face-a: #6b4a2c;
   --lf-avatar-face-b: #4a3320;
-  --lf-avatar-ring: inset 0 0 0 1px rgb(0 0 0 / .3);
+  --lf-avatar-ring: inset 0 0 0 1px rgb(0 0 0 / .35);
   --lf-flag-ring: 0 0 0 0.5px rgb(255 255 255 / .2);
-  --lf-shadow: 0 1px 2px rgb(0 0 0 / .5), 0 24px 48px -26px rgb(0 0 0 / .7);
-  --lf-shadow-pop: 0 4px 14px -8px rgb(0 0 0 / .6);
-  --lf-shadow-menu: 0 10px 28px -14px rgb(0 0 0 / .7), 0 2px 4px rgb(0 0 0 / .3);
-  --lf-shadow-modal: 0 16px 38px -22px rgb(0 0 0 / .7), 0 2px 6px rgb(0 0 0 / .3);
+  --lf-shadow: 0 1px 2px rgb(0 0 0 / .55), 0 24px 48px -26px rgb(0 0 0 / .75);
+  --lf-shadow-pop: 0 4px 14px -8px rgb(0 0 0 / .65);
+  --lf-shadow-menu: 0 10px 28px -14px rgb(0 0 0 / .75), 0 2px 4px rgb(0 0 0 / .35);
+  --lf-shadow-modal: 0 16px 38px -22px rgb(0 0 0 / .75), 0 2px 6px rgb(0 0 0 / .35);
   --lf-shadow-switch: 0 1px 2px rgb(0 0 0 / .6);
 }

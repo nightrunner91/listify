@@ -1,35 +1,32 @@
 /* The theme control. The page's theme is one attribute on <html>, resolved before paint by the
-   bootstrap in index.html; this module owns the button, the storage and the system listener.
-   The key and the three modes are the cabinet's own (src/stores/theme.store.js), so a choice made
-   here opens the app in the same theme and the other way round. */
+   bootstrap in index.html; this module owns the button and the storage.
+
+   Two modes only: light and dark, starting light. The key is still `theme`, the one
+   src/stores/theme.store.js writes, so a choice made here opens the app in the same theme. A value
+   the landing does not understand (the cabinet's own "system", or nothing at all) reads as light;
+   the landing never overwrites it until the visitor picks a side. */
 const KEY = 'theme'
-const ORDER = ['light', 'dark', 'system']
 const root = document.documentElement
 const button = document.querySelector('[data-theme-toggle]')
 const meta = document.querySelector('meta[name="theme-color"]')
-const media = matchMedia('(prefers-color-scheme: dark)')
 
-const readMode = () => {
+const read = () => {
   try {
-    const saved = localStorage.getItem(KEY)
-    return ORDER.includes(saved) ? saved : 'system'
+    return localStorage.getItem(KEY) === 'dark' ? 'dark' : 'light'
   } catch {
-    return 'system'
+    return 'light'
   }
 }
 
-const resolve = mode => (mode === 'dark' || (mode === 'system' && media.matches) ? 'dark' : 'light')
+const other = mode => (mode === 'dark' ? 'light' : 'dark')
 
-const label = (mode, theme) => {
-  const current = mode === 'system' ? `system (${theme})` : mode
-  const next = ORDER[(ORDER.indexOf(mode) + 1) % ORDER.length]
-  return `Theme: ${current}. Switch to ${next}`
-}
+const label = (mode) => `Theme: ${mode}. Switch to ${other(mode)}`
 
 function apply(mode, save) {
-  const theme = resolve(mode)
-  root.dataset.theme = theme
-  root.dataset.themeMode = mode
+  root.dataset.theme = mode
+  /* system.js derives the page's tone from --p-bg once on load and the dark closing band reads it;
+     a switch moves the palette under that mark, so it is kept in step here */
+  root.dataset.tone = mode
 
   /* the browser chrome follows the page's own paper colour, read from the token, not repeated here */
   if (meta) {
@@ -38,13 +35,13 @@ function apply(mode, save) {
   }
 
   if (button) {
-    const text = label(mode, theme)
+    const text = label(mode)
     button.setAttribute('aria-label', text)
     button.setAttribute('title', text)
-    button.dataset.mode = mode
+    button.dataset.theme = mode
   }
 
-  /* backgrounds.js measured the light palette on load; hand it the dark one */
+  /* backgrounds.js measured the light palette on load; hand it the new one */
   window.tasteBackgrounds?.detect?.()
 
   if (save) {
@@ -52,13 +49,6 @@ function apply(mode, save) {
   }
 }
 
-apply(readMode(), false)
+apply(read(), false)
 
-button?.addEventListener('click', () => {
-  const next = ORDER[(ORDER.indexOf(readMode()) + 1) % ORDER.length]
-  apply(next, true)
-})
-
-media.addEventListener('change', () => {
-  if (readMode() === 'system') apply('system', false)
-})
+button?.addEventListener('click', () => apply(other(read()), true))

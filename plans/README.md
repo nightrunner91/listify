@@ -27,8 +27,8 @@ Audit of `index.html` (landing) at commit `f8bab32`, executed in two batches:
 
 Not part of the animation audit above. [013](013-landing-modernization.md) covers the work needed
 before the next three features: splitting `index.html`, the token layer and dark theme, the Vue +
-SSG port, eight prerendered locales, and the section recipe. Status: **IN PROGRESS** (phases 0-2
-done: visual baseline, stylesheet/module split, token layer and dark theme).
+SSG port, eight prerendered locales, and the section recipe. Status: **IN PROGRESS** (phases 0-3
+done: visual baseline, stylesheet/module split, token layer and dark theme, Vue + SSG).
 
 ## Recommended order
 

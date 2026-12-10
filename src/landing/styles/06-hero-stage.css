@@ -70,9 +70,10 @@ main > .hero.hero--intro > .wrap {
 @media (prefers-reduced-motion: reduce) { .hero__scroll svg { animation: none; } }
 html[data-motion="off"] .hero__scroll svg { animation: none; }
 /* a category pill lays its own hue under the opening screen while the pointer rests on it: one soft
-   radial wash over the paper's existing halftone, faint enough that the dots stay the pattern and
-   the words stay the subject. The hue itself is a registered custom property, so moving from one
-   pill to the next blends the wash instead of swapping it. */
+   radial wash over the paper's existing halftone, strong enough to name the colour at a glance and
+   still light enough that the dots stay the pattern and the words stay the subject. The hue itself
+   is a registered custom property, so moving from one pill to the next blends the wash instead of
+   swapping it. */
 @property --cat-tint {
   syntax: "<color>";
   inherits: true;
@@ -87,9 +88,9 @@ main > .hero.hero--intro::before {
   pointer-events: none;
   opacity: 0;
   transition: opacity 260ms var(--ease);
-  background: radial-gradient(72% 76% at 50% 44%,
-    color-mix(in oklab, var(--cat-tint, var(--p-bg)) 11%, transparent),
-    transparent 74%);
+  background: radial-gradient(78% 82% at 50% 44%,
+    color-mix(in oklab, var(--cat-tint, var(--p-bg)) 26%, transparent),
+    transparent 78%);
 }
 main > .hero.hero--intro.is-cat-tint::before { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {

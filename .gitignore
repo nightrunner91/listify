@@ -38,3 +38,6 @@ coverage
 /tests/visual/current/
 /tests/visual/diff/
 /scratch/
+
+# Lighthouse runs (the reference lives in tests/visual/baseline/lighthouse)
+/tests/visual/lighthouse/

@@ -63,6 +63,11 @@
 
 /* the source terminal keeps its dark surface */
 .footer__legal { justify-content: flex-start; column-gap: 24px; }
+/* a hairline where the source screen begins, so it reads as its own step after the privacy band */
+#source { border-top: 1px solid var(--line); }
+/* a one-tone mark (GitHub, Fastify) is drawn black: the dark paper inverts it, as a dark ground does
+   in the icon sheet, so the brand is visible in both themes */
+html[data-theme="dark"] :is(.lf-issue, .lf-tech) .ic-ink { filter: invert(1); }
 .lf-more { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
 /* these sections grow with their content instead of laying it over the section below */
 #features { height: auto; min-height: 100svh; }

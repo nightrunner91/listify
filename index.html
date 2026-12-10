@@ -1,81 +1,267 @@
 <!doctype html>
 <html lang="en" data-type="software" data-radius="soft" data-buttons="pill" data-motion>
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Listify: a private media tracker for collectors</title>
-<meta name="description" content="Keep games, films, TV shows, anime, manga, books and music in one private list, and export the collection as JSON or CSV whenever you want.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Listify: a private media tracker for collectors">
-<meta property="og:description" content="Seven categories, eight languages, no ads and no trackers. Keep your collection in one private list and export it whenever you want.">
-<meta property="og:image" content="share.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<meta name="theme-color" content="#f8f7f3">
-<!-- <link rel="canonical" href="https://listify-me.up.railway.app/"> -->
-<script>if (location.hash.startsWith('#/')) location.replace('/cabinet/' + location.hash)</script>
-<link rel="stylesheet" href="/assets/system.css">
-<link rel="stylesheet" href="/assets/ui/cards.css">
-<link rel="stylesheet" href="/assets/motion/motion.css">
-<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="/assets/layout/layout.css">
-<link rel="stylesheet" href="/assets/icons/icon.css">
-<link rel="stylesheet" href="/src/landing/styles/landing.css">
-<script>
-try {
-  var themeMode = localStorage.getItem('theme') || 'system';
-  var themeDark = themeMode === 'dark' || (themeMode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-  document.documentElement.dataset.theme = themeDark ? 'dark' : 'light';
-  document.documentElement.dataset.themeMode = themeMode;
-  var themeMeta = document.querySelector('meta[name="theme-color"]');
-  var themePaper = getComputedStyle(document.documentElement).getPropertyValue('--p-bg').trim();
-  if (themeMeta && themePaper) themeMeta.setAttribute('content', themePaper);
-} catch (e) { document.documentElement.dataset.theme = 'light'; }
-</script>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="/assets/backgrounds/backgrounds.js"></script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="/assets/moments/moments.js">
-<link rel="modulepreload" href="/assets/moments/lib.js">
-<link rel="modulepreload" href="/assets/moments/liquid-type/moment.js">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Listify: A personal media tracker for collectors</title>
+  <meta name="description"
+    content="Keep games, films, TV shows, anime, manga, books and music in one private list, and export the collection as JSON or CSV whenever you want.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Listify: A personal media tracker for collectors">
+  <meta property="og:description"
+    content="Seven categories, eight languages, no ads and no trackers. Keep your collection in one private list and export it whenever you want.">
+  <meta property="og:image" content="share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="site-kind" content="software">
+  <meta name="page-type" content="software">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta name="theme-color" content="#f8f7f3">
+  <!-- <link rel="canonical" href="https://listify-me.up.railway.app/"> -->
+  <script>if (location.hash.startsWith('#/')) location.replace('/cabinet/' + location.hash)</script>
+  <link rel="stylesheet" href="/assets/system.css">
+  <link rel="stylesheet" href="/assets/ui/cards.css">
+  <link rel="stylesheet" href="/assets/motion/motion.css">
+  <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
+  <link rel="stylesheet" href="/assets/layout/layout.css">
+  <link rel="stylesheet" href="/assets/icons/icon.css">
+  <link rel="stylesheet" href="/src/landing/styles/landing.css">
+  <script>
+    try {
+      var themeMode = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = themeMode;
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+      var themePaper = getComputedStyle(document.documentElement).getPropertyValue('--p-bg').trim();
+      if (themeMeta && themePaper) themeMeta.setAttribute('content', themePaper);
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  </script>
+  <script>document.documentElement.classList.add('m-enter'); setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700)</script>
+  <script src="/assets/backgrounds/backgrounds.js"></script>
+  <script>document.documentElement.classList.add('mo-js'); setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500)</script>
+  <link rel="modulepreload" href="/assets/moments/moments.js">
+  <link rel="modulepreload" href="/assets/moments/lib.js">
+  <link rel="modulepreload" href="/assets/moments/liquid-type/moment.js">
 </head>
+
 <body class="bg-paper bg-topglow">
-<svg class="lf-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
-  <symbol id="i-home" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><path d="M152,208V160a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8v48a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V115.5a8.3,8.3,0,0,1,2.6-5.9l80-72.7a8,8,0,0,1,10.8,0l80,72.7a8.3,8.3,0,0,1,2.6,5.9V208a8,8,0,0,1-8,8H160A8,8,0,0,1,152,208Z"/></g></symbol>
-  <symbol id="i-games" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><line x1="152" y1="108" x2="184" y2="108"/><line x1="72" y1="108" x2="104" y2="108"/><line x1="88" y1="92" x2="88" y2="124"/><path d="M172,55.7,84,56A52.1,52.1,0,0,0,32.8,99h0L16.4,183.1a28,28,0,0,0,47.4,24.7h0L107,160l65-.3a52,52,0,1,0,0-104Z"/><path d="M223.2,98.7l16.4,84.4a28,28,0,0,1-47.4,24.7h0l-43.2-48"/></g></symbol>
-  <symbol id="i-tv" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><rect x="32" y="72" width="192" height="136" rx="8"/><polyline points="80 24 128 72 176 24"/><circle cx="188" cy="116" r="12"/><circle cx="188" cy="164" r="12"/><line x1="152" y1="208" x2="152" y2="72"/></g></symbol>
-  <symbol id="i-anime" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><circle cx="128" cy="128" r="96"/><circle cx="92" cy="108" r="12"/><line x1="152" y1="108" x2="176" y2="108"/><path d="M169.6,152a48.1,48.1,0,0,1-83.2,0"/></g></symbol>
-  <symbol id="i-films" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><rect x="32" y="48" width="192" height="160" rx="8"/><line x1="128" y1="48" x2="128" y2="208"/><line x1="32" y1="80" x2="224" y2="80"/><line x1="32" y1="176" x2="224" y2="176"/><line x1="80" y1="48" x2="80" y2="80"/><line x1="176" y1="48" x2="176" y2="80"/><line x1="80" y1="176" x2="80" y2="208"/><line x1="176" y1="176" x2="176" y2="208"/></g></symbol>
-  <symbol id="i-manga" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><rect x="40" y="40" width="176" height="176" rx="8"/><path d="M216,160l-42.3-42.3a8,8,0,0,0-11.4,0l-44.6,44.6a8,8,0,0,1-11.4,0L85.7,141.7a8,8,0,0,0-11.4,0L40,176"/><circle cx="100" cy="92" r="12"/></g></symbol>
-  <symbol id="i-books" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><rect x="40" y="40" width="48" height="176" rx="8"/><line x1="40" y1="80" x2="88" y2="80"/><rect x="88" y="40" width="48" height="176" rx="8"/><line x1="88" y1="176" x2="136" y2="176"/><rect x="158" y="38.6" width="48" height="176" rx="8" transform="translate(-26.6 51.4) rotate(-15)"/><line x1="171.2" y1="179.2" x2="217.6" y2="166.7"/><line x1="146.4" y1="86.4" x2="192.8" y2="74"/></g></symbol>
-  <symbol id="i-music" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><circle cx="180" cy="172" r="28"/><circle cx="52" cy="204" r="28"/><line x1="208" y1="80" x2="80" y2="112"/><polyline points="80 204 80 64 208 32 208 172"/></g></symbol>
-  <symbol id="i-list" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><line x1="40" y1="128" x2="216" y2="128"/><line x1="40" y1="64" x2="216" y2="64"/><line x1="40" y1="192" x2="216" y2="192"/></g></symbol>
-  <symbol id="i-plus" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><line x1="40" y1="128" x2="216" y2="128"/><line x1="128" y1="40" x2="128" y2="216"/></g></symbol>
-  <symbol id="i-info" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><circle cx="128" cy="128" r="96"/><polyline points="120 120 128 120 128 176 136 176"/><circle cx="126" cy="84" r="12"/></g></symbol>
-  <symbol id="i-sun" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><circle cx="128" cy="128" r="60"/><line x1="128" y1="36" x2="128" y2="16"/><line x1="62.9" y1="62.9" x2="48.8" y2="48.8"/><line x1="36" y1="128" x2="16" y2="128"/><line x1="62.9" y1="193.1" x2="48.8" y2="207.2"/><line x1="128" y1="220" x2="128" y2="240"/><line x1="193.1" y1="193.1" x2="207.2" y2="207.2"/><line x1="220" y1="128" x2="240" y2="128"/><line x1="193.1" y1="62.9" x2="207.2" y2="48.8"/></g></symbol>
-  <symbol id="i-search" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><circle cx="116" cy="116" r="80"/><line x1="175.9" y1="175.9" x2="224" y2="224"/></g></symbol>
-  <symbol id="i-funnel" viewBox="0 0 256 256"><path d="M32,56H224l-80,88v64l-32,16V144Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></symbol>
-  <symbol id="i-bookmark" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><path d="M192,224l-64-40L64,224V48a8,8,0,0,1,8-8H184a8,8,0,0,1,8,8Z"/><polyline points="192 176 128 136 64 176"/></g></symbol>
-  <symbol id="i-checks" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><polyline points="148 84 60 172 16 128"/><polyline points="240 84 152 172 128.6 148.6"/></g></symbol>
-  <symbol id="i-eye" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><path d="M16,128s40-56,112-56,112,56,112,56-40,56-112,56S16,128,16,128Z"/><circle cx="128" cy="128" r="24"/></g></symbol>
-  <symbol id="i-hourglass" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><line x1="72" y1="40" x2="184" y2="40"/><line x1="72" y1="216" x2="184" y2="216"/><path d="M88,40v32c0,24,40,40,40,56s-40,32-40,56v32"/><path d="M168,40v32c0,24-40,40-40,56s40,32,40,56v32"/></g></symbol>
-  <symbol id="i-prohibit" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><circle cx="128" cy="128" r="96"/><line x1="60" y1="60" x2="196" y2="196"/></g></symbol>
-  <symbol id="i-close" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="20"><line x1="64" y1="64" x2="192" y2="192"/><line x1="192" y1="64" x2="64" y2="192"/></g></symbol>
-  <symbol id="i-check" viewBox="0 0 256 256"><polyline points="40 132 100 192 216 76" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"/></symbol>
-  <symbol id="i-json" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><path d="M200,224H56a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h96l56,56V216A8,8,0,0,1,200,224Z"/><polyline points="152 32 152 88 208 88"/><path d="M104,140l-20,20,20,20"/><path d="M152,140l20,20-20,20"/></g></symbol>
-  <symbol id="i-csv" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><rect x="40" y="40" width="176" height="176" rx="8"/><line x1="40" y1="96" x2="216" y2="96"/><line x1="40" y1="152" x2="216" y2="152"/><line x1="96" y1="40" x2="96" y2="216"/><line x1="152" y1="40" x2="152" y2="216"/></g></symbol>
-  <symbol id="i-share" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><circle cx="64" cy="128" r="24"/><circle cx="192" cy="64" r="24"/><circle cx="192" cy="192" r="24"/><line x1="85" y1="116" x2="171" y2="76"/><line x1="85" y1="140" x2="171" y2="180"/></g></symbol>
-  <symbol id="i-external" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><polyline points="168 48 208 48 208 88"/><line x1="208" y1="48" x2="128" y2="128"/><path d="M208,144v56a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8h56"/></g></symbol>
-  <symbol id="i-chev" viewBox="0 0 256 256"><polyline points="96 48 176 128 96 208" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="20"/></symbol>
-  <symbol id="i-chev-down" viewBox="0 0 256 256"><polyline points="48 96 128 176 208 96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="20"/></symbol>
-  <symbol id="i-heart" viewBox="0 0 256 256"><path d="M128,216S28,160,28,92A52,52,0,0,1,128,64h0A52,52,0,0,1,228,92C228,160,128,216,128,216Z"/></symbol>
-  <symbol id="i-star" viewBox="0 0 256 256"><path d="M128 24l31.4 63.7 70.3 10.2-50.9 49.6 12 70-62.8-33-62.8 33 12-70L26.3 97.9l70.3-10.2z"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 256 256"><path d="M216.3,150.8a96,96,0,1,1-111.1-111.1,8,8,0,0,1,9.2,10.9A80,80,0,0,0,205.4,141.6a8,8,0,0,1,10.9,9.2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></symbol>
- <symbol id="i-lock" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"><rect x="40" y="88" width="176" height="128" rx="8"/><path d="M88,88V56a40,40,0,0,1,80,0V88"/><circle cx="128" cy="152" r="12"/></g></symbol>
-</svg>
-<!-- type: software
+  <svg class="lf-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"
+    style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-home" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <path
+          d="M152,208V160a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8v48a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V115.5a8.3,8.3,0,0,1,2.6-5.9l80-72.7a8,8,0,0,1,10.8,0l80,72.7a8.3,8.3,0,0,1,2.6,5.9V208a8,8,0,0,1-8,8H160A8,8,0,0,1,152,208Z" />
+      </g>
+    </symbol>
+    <symbol id="i-games" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <line x1="152" y1="108" x2="184" y2="108" />
+        <line x1="72" y1="108" x2="104" y2="108" />
+        <line x1="88" y1="92" x2="88" y2="124" />
+        <path
+          d="M172,55.7,84,56A52.1,52.1,0,0,0,32.8,99h0L16.4,183.1a28,28,0,0,0,47.4,24.7h0L107,160l65-.3a52,52,0,1,0,0-104Z" />
+        <path d="M223.2,98.7l16.4,84.4a28,28,0,0,1-47.4,24.7h0l-43.2-48" />
+      </g>
+    </symbol>
+    <symbol id="i-tv" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <rect x="32" y="72" width="192" height="136" rx="8" />
+        <polyline points="80 24 128 72 176 24" />
+        <circle cx="188" cy="116" r="12" />
+        <circle cx="188" cy="164" r="12" />
+        <line x1="152" y1="208" x2="152" y2="72" />
+      </g>
+    </symbol>
+    <symbol id="i-anime" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <circle cx="128" cy="128" r="96" />
+        <circle cx="92" cy="108" r="12" />
+        <line x1="152" y1="108" x2="176" y2="108" />
+        <path d="M169.6,152a48.1,48.1,0,0,1-83.2,0" />
+      </g>
+    </symbol>
+    <symbol id="i-films" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <rect x="32" y="48" width="192" height="160" rx="8" />
+        <line x1="128" y1="48" x2="128" y2="208" />
+        <line x1="32" y1="80" x2="224" y2="80" />
+        <line x1="32" y1="176" x2="224" y2="176" />
+        <line x1="80" y1="48" x2="80" y2="80" />
+        <line x1="176" y1="48" x2="176" y2="80" />
+        <line x1="80" y1="176" x2="80" y2="208" />
+        <line x1="176" y1="176" x2="176" y2="208" />
+      </g>
+    </symbol>
+    <symbol id="i-manga" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <rect x="40" y="40" width="176" height="176" rx="8" />
+        <path d="M216,160l-42.3-42.3a8,8,0,0,0-11.4,0l-44.6,44.6a8,8,0,0,1-11.4,0L85.7,141.7a8,8,0,0,0-11.4,0L40,176" />
+        <circle cx="100" cy="92" r="12" />
+      </g>
+    </symbol>
+    <symbol id="i-books" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <rect x="40" y="40" width="48" height="176" rx="8" />
+        <line x1="40" y1="80" x2="88" y2="80" />
+        <rect x="88" y="40" width="48" height="176" rx="8" />
+        <line x1="88" y1="176" x2="136" y2="176" />
+        <rect x="158" y="38.6" width="48" height="176" rx="8" transform="translate(-26.6 51.4) rotate(-15)" />
+        <line x1="171.2" y1="179.2" x2="217.6" y2="166.7" />
+        <line x1="146.4" y1="86.4" x2="192.8" y2="74" />
+      </g>
+    </symbol>
+    <symbol id="i-music" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <circle cx="180" cy="172" r="28" />
+        <circle cx="52" cy="204" r="28" />
+        <line x1="208" y1="80" x2="80" y2="112" />
+        <polyline points="80 204 80 64 208 32 208 172" />
+      </g>
+    </symbol>
+    <symbol id="i-list" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <line x1="40" y1="128" x2="216" y2="128" />
+        <line x1="40" y1="64" x2="216" y2="64" />
+        <line x1="40" y1="192" x2="216" y2="192" />
+      </g>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <line x1="40" y1="128" x2="216" y2="128" />
+        <line x1="128" y1="40" x2="128" y2="216" />
+      </g>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <circle cx="128" cy="128" r="96" />
+        <polyline points="120 120 128 120 128 176 136 176" />
+        <circle cx="126" cy="84" r="12" />
+      </g>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <circle cx="128" cy="128" r="60" />
+        <line x1="128" y1="36" x2="128" y2="16" />
+        <line x1="62.9" y1="62.9" x2="48.8" y2="48.8" />
+        <line x1="36" y1="128" x2="16" y2="128" />
+        <line x1="62.9" y1="193.1" x2="48.8" y2="207.2" />
+        <line x1="128" y1="220" x2="128" y2="240" />
+        <line x1="193.1" y1="193.1" x2="207.2" y2="207.2" />
+        <line x1="220" y1="128" x2="240" y2="128" />
+        <line x1="193.1" y1="62.9" x2="207.2" y2="48.8" />
+      </g>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <circle cx="116" cy="116" r="80" />
+        <line x1="175.9" y1="175.9" x2="224" y2="224" />
+      </g>
+    </symbol>
+    <symbol id="i-funnel" viewBox="0 0 256 256">
+      <path d="M32,56H224l-80,88v64l-32,16V144Z" fill="none" stroke="currentColor" stroke-linecap="round"
+        stroke-linejoin="round" stroke-width="16" />
+    </symbol>
+    <symbol id="i-bookmark" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <path d="M192,224l-64-40L64,224V48a8,8,0,0,1,8-8H184a8,8,0,0,1,8,8Z" />
+        <polyline points="192 176 128 136 64 176" />
+      </g>
+    </symbol>
+    <symbol id="i-checks" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <polyline points="148 84 60 172 16 128" />
+        <polyline points="240 84 152 172 128.6 148.6" />
+      </g>
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <path d="M16,128s40-56,112-56,112,56,112,56-40,56-112,56S16,128,16,128Z" />
+        <circle cx="128" cy="128" r="24" />
+      </g>
+    </symbol>
+    <symbol id="i-hourglass" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <line x1="72" y1="40" x2="184" y2="40" />
+        <line x1="72" y1="216" x2="184" y2="216" />
+        <path d="M88,40v32c0,24,40,40,40,56s-40,32-40,56v32" />
+        <path d="M168,40v32c0,24-40,40-40,56s40,32,40,56v32" />
+      </g>
+    </symbol>
+    <symbol id="i-prohibit" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <circle cx="128" cy="128" r="96" />
+        <line x1="60" y1="60" x2="196" y2="196" />
+      </g>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="20">
+        <line x1="64" y1="64" x2="192" y2="192" />
+        <line x1="192" y1="64" x2="64" y2="192" />
+      </g>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 256 256">
+      <polyline points="40 132 100 192 216 76" fill="none" stroke="currentColor" stroke-linecap="round"
+        stroke-linejoin="round" stroke-width="32" />
+    </symbol>
+    <symbol id="i-json" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <path d="M200,224H56a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h96l56,56V216A8,8,0,0,1,200,224Z" />
+        <polyline points="152 32 152 88 208 88" />
+        <path d="M104,140l-20,20,20,20" />
+        <path d="M152,140l20,20-20,20" />
+      </g>
+    </symbol>
+    <symbol id="i-csv" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <rect x="40" y="40" width="176" height="176" rx="8" />
+        <line x1="40" y1="96" x2="216" y2="96" />
+        <line x1="40" y1="152" x2="216" y2="152" />
+        <line x1="96" y1="40" x2="96" y2="216" />
+        <line x1="152" y1="40" x2="152" y2="216" />
+      </g>
+    </symbol>
+    <symbol id="i-share" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <circle cx="64" cy="128" r="24" />
+        <circle cx="192" cy="64" r="24" />
+        <circle cx="192" cy="192" r="24" />
+        <line x1="85" y1="116" x2="171" y2="76" />
+        <line x1="85" y1="140" x2="171" y2="180" />
+      </g>
+    </symbol>
+    <symbol id="i-external" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <polyline points="168 48 208 48 208 88" />
+        <line x1="208" y1="48" x2="128" y2="128" />
+        <path d="M208,144v56a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8h56" />
+      </g>
+    </symbol>
+    <symbol id="i-chev" viewBox="0 0 256 256">
+      <polyline points="96 48 176 128 96 208" fill="none" stroke="currentColor" stroke-linecap="round"
+        stroke-linejoin="round" stroke-width="20" />
+    </symbol>
+    <symbol id="i-chev-down" viewBox="0 0 256 256">
+      <polyline points="48 96 128 176 208 96" fill="none" stroke="currentColor" stroke-linecap="round"
+        stroke-linejoin="round" stroke-width="20" />
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 256 256">
+      <path d="M128,216S28,160,28,92A52,52,0,0,1,128,64h0A52,52,0,0,1,228,92C228,160,128,216,128,216Z" />
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 256 256">
+      <path d="M128 24l31.4 63.7 70.3 10.2-50.9 49.6 12 70-62.8-33-62.8 33 12-70L26.3 97.9l70.3-10.2z" />
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 256 256">
+      <path d="M216.3,150.8a96,96,0,1,1-111.1-111.1,8,8,0,0,1,9.2,10.9A80,80,0,0,0,205.4,141.6a8,8,0,0,1,10.9,9.2Z"
+        fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" />
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 256 256">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+        <rect x="40" y="88" width="176" height="128" rx="8" />
+        <path d="M88,88V56a40,40,0,0,1,80,0V88" />
+        <circle cx="128" cy="152" r="12" />
+      </g>
+    </symbol>
+  </svg>
+  <!-- type: software
      deal: hero opening (the words alone on the first screen), then a window stage (three tabs over one
            full-width app screen ending at the fold; that section pins and steps the window on scroll),
            nav nav-mega, close close-type,
@@ -89,615 +275,13 @@ try {
      moments: letters-assemble (privacy statement, scroll), liquid-type (closing headline, pointer)
      pictures: the product's own UI as live HTML at true size; real tech icons in the source section -->
 
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><span class="nav__logo__pre">Li</span>stify</a>
-    <div class="nav__actions">
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Theme: system. Switch to light">
-        <svg class="theme-toggle__ic theme-toggle__sun" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-sun"/></svg>
-        <svg class="theme-toggle__ic theme-toggle__moon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-moon"/></svg>
-      </button>
-      <a class="nav__link" href="/cabinet/#/login">Sign in</a>
-      <a class="btn btn--primary" href="/cabinet/#/register">Create an account</a>
-    </div>
-  </div>
-</header>
+  <div id="landing"></div>
 
-<main id="top">
-  <!-- HERO: the opening screen is the words alone — eyebrow, headline, lead, calls to action —
-       held in the middle of the lit paper, so the page opens with air and nothing else. -->
-  <section class="hero hero--intro" data-enter aria-labelledby="hero-h">
-    <div class="wrap">
-      <div class="hero-text hero-text--stage">
-        <div class="hero-copy hero-copy--stage">
-          <p class="eyebrow"><span class="cat-strip" aria-hidden="true"><i style="--c:#db574e"></i><i style="--c:#f0a020"></i><i style="--c:#20b5f0"></i><i style="--c:#e6649e"></i><i style="--c:#9574f7"></i><i style="--c:#13e344"></i><i style="--c:#a8b82c"></i></span></p>
-          <h1 id="hero-h">A private media tracker for collectors.</h1>
-          <p class="hero__lead hero__lead--cats">
-            <span class="sr-only">Games, films, TV shows, anime, manga, books and music in one private list.</span>
-            <span class="cat-pill" style="--c:#db574e" aria-hidden="true">Games</span><span class="cat-pill" style="--c:#f0a020" aria-hidden="true">Films</span><span class="cat-pill" style="--c:#20b5f0" aria-hidden="true">TV shows</span><span class="cat-pill" style="--c:#e6649e" aria-hidden="true">Anime</span><span class="cat-pill" style="--c:#9574f7" aria-hidden="true">Manga</span><span class="cat-pill" style="--c:#13e344" aria-hidden="true">Books</span><span class="cat-pill" style="--c:#a8b82c" aria-hidden="true">Music</span><span class="hero__lead-tail" aria-hidden="true">in one private list.</span>
-          </p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="/cabinet/#/register">Create an account</a>
-            <a class="link" href="#features">See what it tracks</a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <a class="hero__scroll" href="#showcase" aria-label="Scroll down to the app preview">
-      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v16M5 12l7 7 7-7"/></svg>
-    </a>
-  </section>
-
-  <!-- THE WINDOW: three tabs over one full-width screen of the app. The section pins and the wheel
-       steps through Dashboard, Collection and List; after the last step the page goes on as usual. -->
-  <section class="hero--stage" id="showcase" aria-labelledby="showcase-h">
-    <h2 class="sr-only" id="showcase-h">A look inside Listify</h2>
-    <div class="wrap">
-        <div class="hero-stage">
-          <div class="hero-stage__tabs" role="group" aria-label="Screens of the app">
-            <span class="hero-tabs__thumb" aria-hidden="true"></span>
-            <button class="hero-tab" id="tab-collection" type="button" aria-pressed="true" aria-controls="panel-collection" data-screen="collection">Dashboard</button>
-            <button class="hero-tab" id="tab-shows" type="button" aria-pressed="false" aria-controls="panel-shows" data-screen="shows">Collection</button>
-            <button class="hero-tab" id="tab-lists" type="button" aria-pressed="false" aria-controls="panel-lists" data-screen="lists">List</button>
-          </div>
-
-          <div class="stage stage--hero hero-stage__frame">
-            <div class="ui lf-app lf-app--stage" role="img" aria-label="The Listify app, drawn in the page: its sidebar and the screen picked above">
-              <div class="lf-top">
-                <span class="lf-logo"><b>Li</b>stify</span>
-                <span class="lf-top__sp"></span>
-                <span class="lf-top__ic"><svg viewBox="0 0 256 256"><use href="#i-sun"/></svg></span>
-                <span class="lf-flag" aria-hidden="true"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0 60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 60 40M60 0 0 40" stroke="#c8102e" stroke-width="4"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7"/></svg></span>
-                <span class="lf-avatar">🙂</span>
-              </div>
-              <div class="lf-shell lf-shell--wide">
-                <div class="lf-sider">
-                  <div class="lf-sider__group">
-                    <div class="lf-nav is-on" data-screen="collection"><span class="lf-nav__ic"><svg viewBox="0 0 256 256"><use href="#i-home"/></svg></span><span class="lf-nav__txt">Home</span></div>
-                    <div class="lf-nav"><span class="lf-nav__ic"><svg viewBox="0 0 256 256"><use href="#i-games"/></svg></span><span class="lf-nav__txt">Games</span><span class="lf-nav__count">214</span></div>
-                    <div class="lf-nav" data-screen="shows"><span class="lf-nav__ic"><svg viewBox="0 0 256 256"><use href="#i-tv"/></svg></span><span class="lf-nav__txt">TV Shows</span><span class="lf-nav__count">116</span></div>
-                    <div class="lf-nav"><span class="lf-nav__ic"><svg viewBox="0 0 256 256"><use href="#i-anime"/></svg></span><span class="lf-nav__txt">Anime</span><span class="lf-nav__count">105</span></div>
-                    <div class="lf-nav"><span class="lf-nav__ic"><svg viewBox="0 0 256 256"><use href="#i-films"/></svg></span><span class="lf-nav__txt">Films</span><span class="lf-nav__count">666</span></div>
-                    <div class="lf-nav"><span class="lf-nav__ic"><svg viewBox="0 0 256 256"><use href="#i-manga"/></svg></span><span class="lf-nav__txt">Manga</span><span class="lf-nav__count">15</span></div>
-                    <div class="lf-nav"><span class="lf-nav__ic"><svg viewBox="0 0 256 256"><use href="#i-books"/></svg></span><span class="lf-nav__txt">Books</span><span class="lf-nav__count">53</span></div>
-                    <div class="lf-nav"><span class="lf-nav__ic"><svg viewBox="0 0 256 256"><use href="#i-music"/></svg></span><span class="lf-nav__txt">Music</span><span class="lf-nav__count">0</span></div>
-                  </div>
-                  <div class="lf-sider__group">
-                    <div class="lf-nav" data-screen="lists"><span class="lf-nav__ic"><svg viewBox="0 0 256 256"><use href="#i-list"/></svg></span><span class="lf-nav__txt">My PC Setup 2025</span></div>
-                    <div class="lf-nav"><span class="lf-nav__ic"><svg viewBox="0 0 256 256"><use href="#i-list"/></svg></span><span class="lf-nav__txt">My Subscriptions</span></div>
-                    <div class="lf-nav"><span class="lf-nav__ic"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span><span class="lf-nav__txt">Create a New List</span></div>
-                  </div>
-                  <div class="lf-sider__group">
-                    <div class="lf-nav"><span class="lf-nav__ic"><svg viewBox="0 0 256 256"><use href="#i-info"/></svg></span><span class="lf-nav__txt">About Listify</span></div>
-                  </div>
-                </div>
-                <div class="lf-main">
-                  <div class="lf-page" id="panel-collection" aria-hidden="false">
-                    <div class="lf-pagehead">
-                      <div class="lf-h1">My Collection</div>
-                      <span class="lf-ghost">Share Profile</span>
-                    </div>
-                    <span class="lf-label">Categories</span>
-                    <div class="lf-cards">
-                      <div class="lf-card"><span class="lf-card__label">Games</span><span class="lf-card__num">214</span><svg class="lf-card__ic" style="--c:#db574e" viewBox="0 0 256 256"><use href="#i-games"/></svg></div>
-                      <div class="lf-card"><span class="lf-card__label">TV Shows</span><span class="lf-card__num">116</span><svg class="lf-card__ic" style="--c:#20b5f0" viewBox="0 0 256 256"><use href="#i-tv"/></svg></div>
-                      <div class="lf-card"><span class="lf-card__label">Anime</span><span class="lf-card__num">105</span><svg class="lf-card__ic" style="--c:#e6649e" viewBox="0 0 256 256"><use href="#i-anime"/></svg></div>
-                      <div class="lf-card"><span class="lf-card__label">Films</span><span class="lf-card__num">666</span><svg class="lf-card__ic" style="--c:#f0a020" viewBox="0 0 256 256"><use href="#i-films"/></svg></div>
-                      <div class="lf-card"><span class="lf-card__label">Manga</span><span class="lf-card__num">15</span><svg class="lf-card__ic" style="--c:#9574f7" viewBox="0 0 256 256"><use href="#i-manga"/></svg></div>
-                      <div class="lf-card"><span class="lf-card__label">Books</span><span class="lf-card__num">53</span><svg class="lf-card__ic" style="--c:#13e344" viewBox="0 0 256 256"><use href="#i-books"/></svg></div>
-                      <div class="lf-card"><span class="lf-card__label">Music</span><span class="lf-card__num">0</span><svg class="lf-card__ic" style="--c:#a8b82c" viewBox="0 0 256 256"><use href="#i-music"/></svg></div>
-                    </div>
-                    <div class="lf-labelrow"><span class="lf-label">Custom lists</span><span class="lf-listrow__add"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></div>
-                    <div class="lf-box"><div class="lf-listrow"><div><b>My PC Setup 2025</b><small>19 items · Updated 7 months ago</small></div></div><div class="lf-listrow"><div><b>My Subscriptions</b><small>7 items · Updated 6 months ago</small></div></div></div>
-                    <span class="lf-label">Recent activity</span>
-                    <div class="lf-timeline">
-                      <div class="lf-event">Watched S02E07 of <b>Severance</b><time>2 hours ago</time></div>
-                      <div class="lf-event">Liked <b>Blue Eye Samurai</b><time>Yesterday</time></div>
-                      <div class="lf-event">Added <b>Piranesi</b> to Books<time>3 days ago</time></div>
-                      <div class="lf-event">Rated <b>Arcane</b> 5 stars<time>4 days ago</time></div>
-                      <div class="lf-event">Watched all of <b>Dark</b><time>Last week</time></div>
-                    </div>
-                  </div>
-
-                  <div class="lf-page" id="panel-shows" aria-hidden="true">
-                    <div class="lf-pagehead">
-                      <div class="lf-h1">TV Shows <span class="lf-h1__count">116</span></div>
-                      <span class="lf-ghost"><svg viewBox="0 0 256 256"><use href="#i-funnel"/></svg>Status</span>
-                    </div>
-                    <div class="lf-search"><svg viewBox="0 0 256 256"><use href="#i-search"/></svg>Search in TV Shows...</div>
-                    <div class="lf-rows">
-                      <div class="lf-row">
-                        <div class="lf-row__left">
-                          <span class="lf-row__idx">1</span>
-                          <div class="lf-row__main"><div class="lf-row__title">Severance</div></div>
-                          <span class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">2</span><span class="lf-se__l">E</span><span class="lf-se__v">7</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span>
-                        </div>
-                        <div class="lf-row__right">
-                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span><svg class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart"/></svg></span><span class="lf-status lf-row__status is-live"><svg viewBox="0 0 256 256"><use href="#i-tv"/></svg>Watching Ongoing</span>
-                        </div>
-                      </div>
-                      <div class="lf-row">
-                        <div class="lf-row__left">
-                          <span class="lf-row__idx">2</span>
-                          <div class="lf-row__main"><div class="lf-row__title">Blue Eye Samurai</div></div>
-                          <span class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">1</span><span class="lf-se__l">E</span><span class="lf-se__v">8</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span>
-                        </div>
-                        <div class="lf-row__right">
-                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span><svg class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart"/></svg></span><span class="lf-status lf-row__status is-live"><svg viewBox="0 0 256 256"><use href="#i-eye"/></svg>Watching Now</span>
-                        </div>
-                      </div>
-                      <div class="lf-row">
-                        <div class="lf-row__left">
-                          <span class="lf-row__idx">3</span>
-                          <div class="lf-row__main"><div class="lf-row__title">Fallout</div></div>
-                          <span class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">2</span><span class="lf-se__l">E</span><span class="lf-se__v">8</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span>
-                        </div>
-                        <div class="lf-row__right">
-                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg></span></span><span class="lf-status lf-row__status"><svg viewBox="0 0 256 256"><use href="#i-bookmark"/></svg>Plan to Watch</span>
-                        </div>
-                      </div>
-                      <div class="lf-row">
-                        <div class="lf-row__left">
-                          <span class="lf-row__idx">4</span>
-                          <div class="lf-row__main"><div class="lf-row__title">House of the Dragon</div></div>
-                          <span class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">3</span><span class="lf-se__l">E</span><span class="lf-se__v">8</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span>
-                        </div>
-                        <div class="lf-row__right">
-                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span></span><span class="lf-status lf-row__status"><svg viewBox="0 0 256 256"><use href="#i-bookmark"/></svg>Plan to Watch</span>
-                        </div>
-                      </div>
-                      <div class="lf-row">
-                        <div class="lf-row__left">
-                          <span class="lf-row__idx">5</span>
-                          <div class="lf-row__main"><div class="lf-row__title">The Leftovers</div></div>
-                          <span class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">2</span><span class="lf-se__l">E</span><span class="lf-se__v">4</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span>
-                        </div>
-                        <div class="lf-row__right">
-                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span><svg class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart"/></svg></span><span class="lf-status lf-row__status"><svg viewBox="0 0 256 256"><use href="#i-hourglass"/></svg>On Hold</span>
-                        </div>
-                      </div>
-                      <div class="lf-row">
-                        <div class="lf-row__left">
-                          <span class="lf-row__idx">6</span>
-                          <div class="lf-row__main"><div class="lf-row__title">1899</div></div>
-                          <span class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">1</span><span class="lf-se__l">E</span><span class="lf-se__v">6</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span>
-                        </div>
-                        <div class="lf-row__right">
-                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span></span><span class="lf-status lf-row__status"><svg viewBox="0 0 256 256"><use href="#i-checks"/></svg>Watched All</span>
-                        </div>
-                      </div>
-                      <div class="lf-row">
-                        <div class="lf-row__left">
-                          <span class="lf-row__idx">7</span>
-                          <div class="lf-row__main"><div class="lf-row__title">Dark</div></div>
-                          <span class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">3</span><span class="lf-se__l">E</span><span class="lf-se__v">8</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span>
-                        </div>
-                        <div class="lf-row__right">
-                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span><svg class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart"/></svg></span><span class="lf-status lf-row__status"><svg viewBox="0 0 256 256"><use href="#i-checks"/></svg>Watched All</span>
-                        </div>
-                      </div>
-                      <div class="lf-row">
-                        <div class="lf-row__left">
-                          <span class="lf-row__idx">8</span>
-                          <div class="lf-row__main"><div class="lf-row__title">Arcane</div></div>
-                          <span class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">2</span><span class="lf-se__l">E</span><span class="lf-se__v">9</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span>
-                        </div>
-                        <div class="lf-row__right">
-                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg></span><svg class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart"/></svg></span><span class="lf-status lf-row__status"><svg viewBox="0 0 256 256"><use href="#i-checks"/></svg>Watched All</span>
-                        </div>
-                      </div>
-                      <div class="lf-row">
-                        <div class="lf-row__left">
-                          <span class="lf-row__idx">9</span>
-                          <div class="lf-row__main"><div class="lf-row__title">Breaking Bad</div></div>
-                          <span class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">5</span><span class="lf-se__l">E</span><span class="lf-se__v">16</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span>
-                        </div>
-                        <div class="lf-row__right">
-                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span></span><span class="lf-status lf-row__status"><svg viewBox="0 0 256 256"><use href="#i-checks"/></svg>Watched All</span>
-                        </div>
-                      </div>
-                      <div class="lf-row">
-                        <div class="lf-row__left">
-                          <span class="lf-row__idx">10</span>
-                          <div class="lf-row__main"><div class="lf-row__title">Chernobyl</div></div>
-                          <span class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">1</span><span class="lf-se__l">E</span><span class="lf-se__v">5</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span>
-                        </div>
-                        <div class="lf-row__right">
-                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span><svg class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart"/></svg></span><span class="lf-status lf-row__status"><svg viewBox="0 0 256 256"><use href="#i-checks"/></svg>Watched All</span>
-                        </div>
-                      </div>
-                      <div class="lf-row">
-                        <div class="lf-row__left">
-                          <span class="lf-row__idx">11</span>
-                          <div class="lf-row__main"><div class="lf-row__title">Vought Rising</div></div>
-                          <span class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">0</span><span class="lf-se__l">E</span><span class="lf-se__v">0</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span>
-                        </div>
-                        <div class="lf-row__right">
-                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span></span><span class="lf-status lf-row__status"><svg viewBox="0 0 256 256"><use href="#i-prohibit"/></svg>Dropped</span>
-                        </div>
-                      </div>
-                      <div class="lf-row">
-                        <div class="lf-row__left">
-                          <span class="lf-row__idx">12</span>
-                          <div class="lf-row__main"><div class="lf-row__title">Slow Horses</div></div>
-                          <span class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">4</span><span class="lf-se__l">E</span><span class="lf-se__v">6</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span>
-                        </div>
-                        <div class="lf-row__right">
-                          <span class="lf-row__metrics"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span><svg class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart"/></svg></span><span class="lf-status lf-row__status is-live"><svg viewBox="0 0 256 256"><use href="#i-tv"/></svg>Watching Ongoing</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="lf-page" id="panel-lists" aria-hidden="true">
-                    <div class="lf-pagehead">
-                      <div class="lf-h1 lf-h1--sm">My PC Setup 2025 <span class="lf-h1__count">19</span></div>
-                      <span class="lf-ghost"><svg viewBox="0 0 256 256"><use href="#i-share"/></svg>Share list</span>
-                    </div>
-                    <div class="lf-search"><svg viewBox="0 0 256 256"><use href="#i-search"/></svg>Search in this list...</div>
-                    <div class="lf-box lf-listbox">
-                      <div class="lf-crow"><span class="lf-crow__idx">1</span><span class="lf-crow__title">Fractal North</span><span class="lf-crow__note">Case</span></div>
-                      <div class="lf-crow"><span class="lf-crow__idx">2</span><span class="lf-crow__title">Keychron Q1 HE</span><span class="lf-crow__note">Keyboard</span></div>
-                      <div class="lf-crow"><span class="lf-crow__idx">3</span><span class="lf-crow__title">LG 27GP850</span><span class="lf-crow__note">Monitor</span></div>
-                      <div class="lf-crow"><span class="lf-crow__idx">4</span><span class="lf-crow__title">Herman Miller Aeron</span><span class="lf-crow__note">Chair</span></div>
-                      <div class="lf-crow"><span class="lf-crow__idx">5</span><span class="lf-crow__title">Samsung 990 Pro</span><span class="lf-crow__note">SSD</span></div>
-                      <div class="lf-crow"><span class="lf-crow__idx">6</span><span class="lf-crow__title">Audioengine A2+</span><span class="lf-crow__note">Speakers</span></div>
-                      <div class="lf-crow"><span class="lf-crow__idx">7</span><span class="lf-crow__title">Philips Hue Play</span><span class="lf-crow__note">Lighting</span></div>
-                      <div class="lf-crow"><span class="lf-crow__idx">8</span><span class="lf-crow__title">Stream Deck XL</span><span class="lf-crow__note">Controller</span></div>
-                      <div class="lf-crow"><span class="lf-crow__idx">9</span><span class="lf-crow__title">MX Master 3S</span><span class="lf-crow__note">Mouse</span></div>
-                      <div class="lf-crow"><span class="lf-crow__idx">10</span><span class="lf-crow__title">Elgato Key Light</span><span class="lf-crow__note">Lighting</span></div>
-                      <div class="lf-crow"><span class="lf-crow__idx">11</span><span class="lf-crow__title">Secretlab Magnus Pro</span><span class="lf-crow__note">Desk</span></div>
-                      <div class="lf-crow"><span class="lf-crow__idx">12</span><span class="lf-crow__title">NZXT Kraken 360</span><span class="lf-crow__note">Cooler</span></div>
-                      <div class="lf-crow lf-crow--add"><span class="lf-crow__idx">13</span><span class="lf-crow__title">Add a record</span><span class="lf-listrow__add"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="hero-stage__fade" aria-hidden="true"></div>
-          </div>
-        </div>
-    </div>
-  </section>
-
-  <!-- FEATURES: six tiles in one bento, each a screen of the app -->
-  <section class="section" id="features" aria-labelledby="features-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="features-h">Everything in one list. <span class="muted">Add, track, share.</span></h2>
-        <p>Search a catalog, set where you are, then keep it in your collection.</p>
-      </div>
-      <div class="grid bento">
-                    <article class="card card--row card--open">
-            <h3>Find the title in 4 catalogs.</h3>
-            <p>Type a name. Results come from RAWG, TMDB, Jikan and iTunes as you type.</p>
-            <div class="panel panel--flush"><div class="ui lf-frag" role="img" aria-label="The TV Shows list adding a record: the title Severance typed into a new row and one autocomplete result from TMDB, Severance (2022)">
-              <div class="lf-frag__head"><span class="lf-logo"><b>Li</b>stify</span><span class="lf-top__sp"></span><span class="lf-top__ic"><svg viewBox="0 0 256 256"><use href="#i-sun"/></svg></span><span class="lf-avatar">🙂</span></div>
-              <div class="lf-frag__body">
-                <div class="lf-minirow">
-                  <span class="lf-minirow__idx">117</span>
-                  <div class="lf-minirow__main">
-                    <div class="lf-input is-focused">Severance<span class="lf-caret"></span></div>
-                    <div class="lf-suggest"><div class="lf-suggest__item is-on">Severance <small>(2022)</small></div></div>
-                    <div class="lf-row__under"><span class="lf-stars"><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span><svg class="lf-heart" viewBox="0 0 256 256"><use href="#i-heart"/></svg></div>
-                  </div>
-                  <div class="lf-minirow__right"><span class="lf-se"><span class="lf-se__l">S</span><span class="lf-se__v">0</span><span class="lf-se__l">E</span><span class="lf-se__v">0</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span><span class="lf-status is-live"><svg viewBox="0 0 256 256"><use href="#i-tv"/></svg>Watching Ongoing</span></div>
-                </div>
-                <div class="lf-row">
-                  <span class="lf-row__idx">1</span>
-                  <div class="lf-row__main"><div class="lf-row__title">Blue Eye Samurai</div><div class="lf-row__under"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg></span><svg class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart"/></svg></div></div>
-                  <div class="lf-row__right"><span class="lf-se"><span class="lf-se__l">S</span><span class="lf-se__v">1</span><span class="lf-se__l">E</span><span class="lf-se__v">8</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span><span class="lf-status"><svg viewBox="0 0 256 256"><use href="#i-eye"/></svg>Watching Now</span></div>
-                </div>
-                <div class="lf-row">
-                  <span class="lf-row__idx">2</span>
-                  <div class="lf-row__main"><div class="lf-row__title">Fallout</div><div class="lf-row__under"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span></div></div>
-                  <div class="lf-row__right"><span class="lf-se"><span class="lf-se__l">S</span><span class="lf-se__v">2</span><span class="lf-se__l">E</span><span class="lf-se__v">8</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span><span class="lf-status"><svg viewBox="0 0 256 256"><use href="#i-bookmark"/></svg>Plan to Watch</span></div>
-                </div>
-              </div>
-            </div></div>
-          </article>
-          <article class="card card--row card--open">
-            <h3>Set the status and season.</h3>
-            <p>Pick a status, rate the title, and type the season and episode on the row.</p>
-            <div class="panel panel--flush"><div class="ui lf-frag" role="img" aria-label="A record row for Severance with four stars, season 2 episode 7 and the status menu open on Watching Ongoing, Watching Now, Plan to Watch, On Hold, Watched All and Dropped">
-              <div class="lf-frag__head"><span class="lf-logo"><b>Li</b>stify</span><span class="lf-top__sp"></span><span class="lf-top__ic"><svg viewBox="0 0 256 256"><use href="#i-sun"/></svg></span><span class="lf-avatar">🙂</span></div>
-              <div class="lf-frag__body">
-                <div class="lf-minirow">
-                  <span class="lf-minirow__idx">1</span>
-                  <div class="lf-minirow__main">
-                    <div class="lf-row__title">Severance</div>
-                    <div class="lf-row__under"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span><svg class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart"/></svg></div>
-                  </div>
-                  <div class="lf-minirow__right"><span class="lf-se"><span class="lf-se__l">S</span><span class="lf-se__v">2</span><span class="lf-se__l">E</span><span class="lf-se__v">7</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span><span class="lf-status"><svg viewBox="0 0 256 256"><use href="#i-tv"/></svg>Watching Ongoing</span></div>
-                </div>
-                <div class="lf-pop lf-pop--right lf-pop--compact">
-                  <div class="lf-pop__item is-on"><svg viewBox="0 0 256 256"><use href="#i-tv"/></svg>Watching Ongoing</div>
-                  <div class="lf-pop__item"><svg viewBox="0 0 256 256"><use href="#i-eye"/></svg>Watching Now</div>
-                  <div class="lf-pop__item"><svg viewBox="0 0 256 256"><use href="#i-bookmark"/></svg>Plan to Watch</div>
-                  <div class="lf-pop__item"><svg viewBox="0 0 256 256"><use href="#i-hourglass"/></svg>On Hold</div>
-                  <div class="lf-pop__item"><svg viewBox="0 0 256 256"><use href="#i-checks"/></svg>Watched All</div>
-                  <div class="lf-pop__item"><svg viewBox="0 0 256 256"><use href="#i-prohibit"/></svg>Dropped</div>
-                </div>
-              </div>
-            </div></div>
-          </article>
-          <article class="card card--row card--open">
-            <h3>Take your media with you.</h3>
-            <p>Export the collection as JSON or CSV. An import merges into what you have.</p>
-            <div class="panel panel--flush"><div class="ui lf-frag" role="img" aria-label="The Export Collection dialog with all seven categories and two custom lists selected, and JSON or CSV as the format">
-              <div class="lf-frag__head"><span class="lf-logo"><b>Li</b>stify</span><span class="lf-top__sp"></span><span class="lf-top__ic"><svg viewBox="0 0 256 256"><use href="#i-sun"/></svg></span><span class="lf-avatar">🙂</span></div>
-              <div class="lf-frag__body lf-frag__body--tight lf-frag__body--center">
-                <div class="lf-modal">
-                  <div class="lf-modal__head"><span class="lf-modal__title">Export Collection</span><span class="lf-x"><svg viewBox="0 0 256 256"><use href="#i-close"/></svg></span></div>
-                  <div class="lf-modal__body">
-                    <div class="lf-sub">Categories</div>
-                    <div class="lf-checks">
-                      <span class="lf-check"><i class="lf-check__box"><svg viewBox="0 0 256 256"><use href="#i-check"/></svg></i>Games</span>
-                      <span class="lf-check"><i class="lf-check__box"><svg viewBox="0 0 256 256"><use href="#i-check"/></svg></i>TV Shows</span>
-                      <span class="lf-check"><i class="lf-check__box"><svg viewBox="0 0 256 256"><use href="#i-check"/></svg></i>Anime</span>
-                      <span class="lf-check"><i class="lf-check__box"><svg viewBox="0 0 256 256"><use href="#i-check"/></svg></i>Films</span>
-                      <span class="lf-check"><i class="lf-check__box"><svg viewBox="0 0 256 256"><use href="#i-check"/></svg></i>Manga</span>
-                      <span class="lf-check"><i class="lf-check__box"><svg viewBox="0 0 256 256"><use href="#i-check"/></svg></i>Books</span>
-                      <span class="lf-check"><i class="lf-check__box"><svg viewBox="0 0 256 256"><use href="#i-check"/></svg></i>Music</span>
-                    </div>
-                    <div class="lf-sub">Custom lists</div>
-                    <div class="lf-checks">
-                      <span class="lf-check"><i class="lf-check__box"><svg viewBox="0 0 256 256"><use href="#i-check"/></svg></i>My PC Setup 2025</span>
-                      <span class="lf-check"><i class="lf-check__box"><svg viewBox="0 0 256 256"><use href="#i-check"/></svg></i>My Subscriptions</span>
-                    </div>
-                    <div class="lf-sub">Format</div>
-                    <div class="lf-format"><span><svg viewBox="0 0 256 256"><use href="#i-json"/></svg>JSON</span><span><svg viewBox="0 0 256 256"><use href="#i-csv"/></svg>CSV</span></div>
-                    <div class="lf-modal__note">Export your collection for backup, migration, or portability. Your data is safely stored on the server, but a local copy never hurts.</div>
-                  </div>
-                </div>
-              </div>
-            </div></div>
-          </article>
-        <article class="card card--row card--open">
-          <h3>Keep a media list for anything.</h3>
-          <p>Seven categories, plus custom lists for everything else.</p>
-          <div class="panel panel--flush"><div class="ui lf-frag" role="img" aria-label="The My Collection page with seven category cards and the custom list My PC Setup 2025">
-            <div class="lf-frag__head"><span class="lf-logo"><b>Li</b>stify</span><span class="lf-top__sp"></span><span class="lf-top__ic"><svg viewBox="0 0 256 256"><use href="#i-sun"/></svg></span><span class="lf-avatar">🙂</span></div>
-            <div class="lf-frag__body lf-frag__body--tight">
-              <span class="lf-label lf-label--flush">Categories</span>
-              <div class="lf-cards lf-cards--compact">
-                <div class="lf-card"><span class="lf-card__label">Games</span><span class="lf-card__num">214</span><svg class="lf-card__ic" style="--c:#db574e" viewBox="0 0 256 256"><use href="#i-games"/></svg></div>
-                <div class="lf-card"><span class="lf-card__label">TV Shows</span><span class="lf-card__num">116</span><svg class="lf-card__ic" style="--c:#20b5f0" viewBox="0 0 256 256"><use href="#i-tv"/></svg></div>
-                <div class="lf-card"><span class="lf-card__label">Anime</span><span class="lf-card__num">105</span><svg class="lf-card__ic" style="--c:#e6649e" viewBox="0 0 256 256"><use href="#i-anime"/></svg></div>
-                <div class="lf-card"><span class="lf-card__label">Films</span><span class="lf-card__num">666</span><svg class="lf-card__ic" style="--c:#f0a020" viewBox="0 0 256 256"><use href="#i-films"/></svg></div>
-                <div class="lf-card"><span class="lf-card__label">Manga</span><span class="lf-card__num">15</span><svg class="lf-card__ic" style="--c:#9574f7" viewBox="0 0 256 256"><use href="#i-manga"/></svg></div>
-                <div class="lf-card"><span class="lf-card__label">Books</span><span class="lf-card__num">53</span><svg class="lf-card__ic" style="--c:#13e344" viewBox="0 0 256 256"><use href="#i-books"/></svg></div>
-                <div class="lf-card"><span class="lf-card__label">Music</span><span class="lf-card__num">0</span><svg class="lf-card__ic" style="--c:#a8b82c" viewBox="0 0 256 256"><use href="#i-music"/></svg></div>
-              </div>
-              <div class="lf-labelrow"><span class="lf-label">Custom lists</span><span class="lf-listrow__add"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></div>
-              <div class="lf-box"><div class="lf-listrow"><div><b>My PC Setup 2025</b><small>19 items · Updated 7 months ago</small></div></div></div>
-            </div>
-          </div></div>
-        </article>
-        <article class="card card--row card--open">
-          <h3>Track every season and episode.</h3>
-          <p>Season and episode fields for TV shows and anime, one click from the list.</p>
-          <div class="panel panel--flush"><div class="ui lf-frag" role="img" aria-label="Four TV show rows with season and episode controls and different statuses">
-            <div class="lf-frag__head"><span class="lf-logo"><b>Li</b>stify</span><span class="lf-top__sp"></span><span class="lf-top__ic"><svg viewBox="0 0 256 256"><use href="#i-sun"/></svg></span><span class="lf-avatar">🙂</span></div>
-            <div class="lf-frag__body lf-frag__body--tight">
-              <div class="lf-row">
-                <span class="lf-row__idx">1</span>
-                <div class="lf-row__main"><div class="lf-row__title">Severance</div><div class="lf-row__under"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span><svg class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart"/></svg></div></div>
-                <div class="lf-row__right"><span class="lf-se"><span class="lf-se__l">S</span><span class="lf-se__v">2</span><span class="lf-se__l">E</span><span class="lf-se__v">7</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span><span class="lf-status is-live"><svg viewBox="0 0 256 256"><use href="#i-tv"/></svg>Watching Ongoing</span></div>
-              </div>
-              <div class="lf-row">
-                <span class="lf-row__idx">2</span>
-                <div class="lf-row__main"><div class="lf-row__title">Fallout</div><div class="lf-row__under"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span></div></div>
-                <div class="lf-row__right"><span class="lf-se"><span class="lf-se__l">S</span><span class="lf-se__v">2</span><span class="lf-se__l">E</span><span class="lf-se__v">8</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span><span class="lf-status"><svg viewBox="0 0 256 256"><use href="#i-bookmark"/></svg>Plan to Watch</span></div>
-              </div>
-              <div class="lf-row">
-                <span class="lf-row__idx">3</span>
-                <div class="lf-row__main"><div class="lf-row__title">1899</div><div class="lf-row__under"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star is-off" viewBox="0 0 256 256"><use href="#i-star"/></svg></span></div></div>
-                <div class="lf-row__right"><span class="lf-se"><span class="lf-se__l">S</span><span class="lf-se__v">1</span><span class="lf-se__l">E</span><span class="lf-se__v">6</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span><span class="lf-status"><svg viewBox="0 0 256 256"><use href="#i-checks"/></svg>Watched All</span></div>
-              </div>
-              <div class="lf-row">
-                <span class="lf-row__idx">4</span>
-                <div class="lf-row__main"><div class="lf-row__title">Dark</div><div class="lf-row__under"><span class="lf-stars"><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg><svg class="lf-star" viewBox="0 0 256 256"><use href="#i-star"/></svg></span><svg class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart"/></svg></div></div>
-                <div class="lf-row__right"><span class="lf-se"><span class="lf-se__l">S</span><span class="lf-se__v">3</span><span class="lf-se__l">E</span><span class="lf-se__v">8</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus"/></svg></span></span><span class="lf-status"><svg viewBox="0 0 256 256"><use href="#i-checks"/></svg>Watched All</span></div>
-              </div>
-            </div>
-          </div></div>
-        </article>
-        <article class="card card--row card--open">
-          <h3>Share a profile, or keep it private.</h3>
-          <p>A read-only public profile when you want one. Turn it off again at any time.</p>
-          <div class="panel panel--flush"><div class="ui lf-frag" role="img" aria-label="The Share profile dialog with public visibility on, the handle reader and a link to view the public profile">
-            <div class="lf-frag__head"><span class="lf-logo"><b>Li</b>stify</span><span class="lf-top__sp"></span><span class="lf-top__ic"><svg viewBox="0 0 256 256"><use href="#i-sun"/></svg></span><span class="lf-avatar">🙂</span></div>
-            <div class="lf-frag__body lf-frag__body--tight lf-frag__body--center">
-              <div class="lf-modal">
-                <div class="lf-modal__head"><span class="lf-modal__title">Share profile</span><span class="lf-x"><svg viewBox="0 0 256 256"><use href="#i-close"/></svg></span></div>
-                <div class="lf-modal__body">
-                  <div class="lf-share">
-                    <div class="lf-share__row"><div><b>Public Visibility</b><small>Your profile is publicly visible</small></div><span class="lf-switch"><i></i></span></div>
-                    <div class="lf-inputgroup"><span class="lf-prefix">@</span><span class="lf-handle">reader</span><span class="lf-save">Save</span></div>
-                    <span class="lf-link"><svg viewBox="0 0 256 256"><use href="#i-external"/></svg>View public profile</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRIVACY: the statement, revealed word by word as it comes up the screen -->
-  <section class="section statement ground-surface" id="privacy" aria-labelledby="privacy-h">
-    <div class="wrap">
-      <h2 class="mo-la__type" id="privacy-h">Your media list stays <span class="mo-la__accent">yours.</span></h2>
-      <ul class="mo-la__points">
-        <li>
-          <div class="mo-la__copy"><b>No ads, no trackers</b><span>Nothing is sold or shared with anyone, ever.</span></div>
-        </li>
-        <li>
-          <div class="mo-la__copy"><b>Stays on the server</b><span>Your collection stays on the server, under your account.</span></div>
-        </li>
-        <li>
-          <div class="mo-la__copy"><b>Yours to take</b><span>Export it as JSON or CSV whenever you want.</span></div>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- SOURCE: run it yourself -->
-  <section class="section" id="source" aria-labelledby="source-h">
-    <div class="wrap grid grid--middle">
-      <div class="span-6">
-        <div class="section-head">
-          <h2 id="source-h">Run it on your own server. <span class="muted">AGPL-3.0, Docker Compose, your own database.</span></h2>
-          <p>Listify is open source. Clone the repository, add your API keys, and start the frontend, the API and PostgreSQL with one command.</p>
-        </div>
-        <div class="lf-tech">
-          <a href="https://vuejs.org/"><img class="ic ic-40" src="/assets/icons/vue.svg" loading="lazy" alt="Vue.js" width="40" height="35"><span>Vue</span></a>
-          <a href="https://fastify.dev/"><img class="ic ic-40 ic-ink" src="/assets/icons/fastify.svg" loading="lazy" alt="Fastify" width="40" height="26"><span>Fastify</span></a>
-          <a href="https://www.postgresql.org/"><img class="ic ic-40" src="/assets/icons/postgres.svg" loading="lazy" alt="PostgreSQL" width="39" height="40"><span>PostgreSQL</span></a>
-          <a href="https://orm.drizzle.team/"><img class="ic ic-40 ic-wide" src="/assets/icons/drizzle-orm.svg" loading="lazy" alt="Drizzle" width="40" height="21"><span>Drizzle</span></a>
-        </div>
-        <p style="margin-top: 28px"><a class="link" href="https://github.com/nightrunner91/listify">View the source</a></p>
-      </div>
-      <div class="span-6 start-7">
-        <div class="stage stage--violet">
-        <div class="ui lf-term" role="img" aria-label="A terminal running the Listify quick start: clone the repository, copy the environment file, start Docker Compose">
-          <div class="lf-term__bar">
-            <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>listify — zsh</span>
-          </div>
-          <div class="lf-term__body">
-            <p><span class="cm"># clone, then add RAWG and TMDB keys to api/.env</span></p>
-            <p><span class="pr">$</span> git clone https://github.com/nightrunner91/listify.git</p>
-            <p><span class="pr">$</span> cd listify</p>
-            <p><span class="pr">$</span> cp api/.env.example api/.env</p>
-            <p><span class="pr">$</span> docker compose up --build</p>
-            <p class="ok">api  | migrations applied</p>
-            <p class="ok">api  | listening on http://localhost:3001</p>
-            <p class="ok">web  | VITE ready in 412 ms</p>
-            <p class="ok">web  | Local: http://localhost:5173</p>
-            <p class="dim">db   | postgres 16 on localhost:5433</p>
-            <p><span class="pr">$</span> docker compose logs -f</p>
-          </div>
-        </div>
-        </div>
-      </div>
-      <ul class="rows span-12 lf-source-rows">
-        <li><span class="rows__name">Requirements<small>Docker with the Compose plugin</small></span><span class="rows__value">Nothing on the host</span></li>
-        <li><span class="rows__name">API keys<small>RAWG and TMDB for search</small></span><span class="rows__value">Jikan and iTunes need none</span></li>
-        <li><span class="rows__name">Licence<small>Fork it, change it, run it</small></span><span class="rows__value">AGPL-3.0</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- FAQ: the questions as an accordion, the first answer open -->
-  <section class="section" id="faq" aria-labelledby="faq-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5">
-        <div class="section-head">
-          <h2 id="faq-h">Questions before you start.</h2>
-          <p class="t-small muted">Something missing?</p>
-          <a class="link lf-issue" href="https://github.com/nightrunner91/listify/issues"><img class="ic" src="/assets/icons/github.svg" loading="lazy" alt="" width="16" height="16">Open an issue</a>
-        </div>
-      </div>
-      <div class="span-6 start-7 faq faq--accordion">
-        <details open>
-          <summary><span class="faq__no" aria-hidden="true">01</span>What can I track in 7 categories?<span class="faq__mark" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path class="faq__plus" d="M7 13h12M13 7v12"/><path class="faq__cross" d="M8 8l10 10M18 8l-10 10"/></svg></span></summary>
-          <p>Games, TV shows, films, anime, manga, books and music, with a season and episode for TV.</p>
-        </details>
-        <details>
-          <summary><span class="faq__no" aria-hidden="true">02</span>Is the media tracker free?<span class="faq__mark" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path class="faq__plus" d="M7 13h12M13 7v12"/><path class="faq__cross" d="M8 8l10 10M18 8l-10 10"/></svg></span></summary>
-          <p>The hosted instance is free to use. Create an account and add your first title.</p>
-        </details>
-        <details>
-          <summary><span class="faq__no" aria-hidden="true">03</span>Can I export my media?<span class="faq__mark" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path class="faq__plus" d="M7 13h12M13 7v12"/><path class="faq__cross" d="M8 8l10 10M18 8l-10 10"/></svg></span></summary>
-          <p>Export it as JSON or CSV at any time. An import merges into your collection.</p>
-        </details>
-        <details>
-          <summary><span class="faq__no" aria-hidden="true">04</span>Does Listify sell my media data?<span class="faq__mark" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path class="faq__plus" d="M7 13h12M13 7v12"/><path class="faq__cross" d="M8 8l10 10M18 8l-10 10"/></svg></span></summary>
-          <p>No ads, no trackers and no third-party sharing. The public profile is opt-in.</p>
-        </details>
-        <details>
-          <summary><span class="faq__no" aria-hidden="true">05</span>Can I host the media tracker?<span class="faq__mark" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path class="faq__plus" d="M7 13h12M13 7v12"/><path class="faq__cross" d="M8 8l10 10M18 8l-10 10"/></svg></span></summary>
-          <p>Yes. It is open source under AGPL-3.0 and starts with Docker Compose.</p>
-        </details>
-        <details>
-          <summary><span class="faq__no" aria-hidden="true">06</span>Do I need an account to use it?<span class="faq__mark" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path class="faq__plus" d="M7 13h12M13 7v12"/><path class="faq__cross" d="M8 8l10 10M18 8l-10 10"/></svg></span></summary>
-          <p>Yes. One account holds your collection, ratings and lists, and the same sign-in works on every device. A self-hosted instance keeps the account on your own server.</p>
-        </details>
-        <details>
-          <summary><span class="faq__no" aria-hidden="true">07</span>Where does the metadata come from?<span class="faq__mark" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path class="faq__plus" d="M7 13h12M13 7v12"/><path class="faq__cross" d="M8 8l10 10M18 8l-10 10"/></svg></span></summary>
-          <p>Games, films and TV come from RAWG and TMDB, anime from Jikan, music from iTunes. The API keys stay on the server, never in the browser.</p>
-        </details>
-        <details>
-          <summary><span class="faq__no" aria-hidden="true">08</span>Does it work on a phone?<span class="faq__mark" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path class="faq__plus" d="M7 13h12M13 7v12"/><path class="faq__cross" d="M8 8l10 10M18 8l-10 10"/></svg></span></summary>
-          <p>Yes. The collection, the season tracker and the custom lists reflow to a phone, and the account is the same one you use on a desktop.</p>
-        </details>
-        <details>
-          <summary><span class="faq__no" aria-hidden="true">09</span>Can I delete my account and data?<span class="faq__mark" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path class="faq__plus" d="M7 13h12M13 7v12"/><path class="faq__cross" d="M8 8l10 10M18 8l-10 10"/></svg></span></summary>
-          <p>Yes. Delete the account and the collection, ratings and lists go with it. The settings offer a JSON or CSV export first.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-</main>
-
-<!-- CLOSE + FOOTER: close-type on the dark ground, the closing headline ripples under the pointer -->
-<footer class="footer closing footer--dark ground-inverse" id="start" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Start a collection you own.</h2>
-        <p class="t-lead">Free to use. Create an account and add your first title.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="/cabinet/#/register">Create an account<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="nav__logo__pre">Li</span>stify</a>
-          <p class="footer__lede">A private media tracker.</p>
-        </div>
-        <div class="span-3 footer__col">
-          <h3>Product</h3>
-          <ul>
-            <li><a href="#top">Collection</a></li>
-            <li><a href="#features">Features</a></li>
-            <li><a href="#faq">Questions</a></li>
-          </ul>
-        </div>
-        <div class="span-3 footer__col">
-          <h3>Project</h3>
-          <ul>
-            <li><a href="#source">Self-hosting</a></li>
-            <li><a href="https://github.com/nightrunner91/listify">GitHub</a></li>
-            <li><a href="https://github.com/nightrunner91/listify/blob/main/LICENSE">AGPL-3.0</a></li>
-          </ul>
-        </div>
-        <div class="span-2 footer__col">
-          <h3>Account</h3>
-          <ul>
-            <li><a href="/cabinet/#/login">Sign in</a></li>
-            <li><a href="/cabinet/#/register">Create an account</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Listify</span>
-        <a href="#privacy">Privacy</a>
-        <a href="https://github.com/nightrunner91/listify/blob/main/LICENSE">AGPL-3.0</a>
-        <span>Interface shown from Listify 1.4.0</span>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<script type="module" src="/assets/system.js"></script>
-<script type="module" src="/assets/motion/motion.js"></script>
-<script type="module" src="/assets/layout/layout.js"></script>
-<script type="module" src="/src/landing/lenis.js"></script>
-<script type="module" src="/src/landing/main.js"></script>
+  <script type="module" src="/assets/system.js"></script>
+  <script type="module" src="/assets/motion/motion.js"></script>
+  <script type="module" src="/assets/layout/layout.js"></script>
+  <script type="module" src="/src/landing/lenis.js"></script>
+  <script type="module" src="/src/landing/main.js"></script>
 </body>
+
 </html>

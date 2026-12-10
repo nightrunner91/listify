@@ -15,6 +15,22 @@
   background-repeat: no-repeat;
   border-radius: var(--foot-r, 32px) var(--foot-r, 32px) 0 0;
 }
+/* the closing band's own ground, pinned: it is dark in both themes, so its tokens come from the
+   inverse palette whatever the page around it does. system.js marks a dark page with
+   html[data-tone="dark"] once on load, and a switch to light leaves that mark behind; the mark then
+   remaps --ink, --muted and --line onto the light page (near-black words on a near-black slab) and
+   draws its top hairline back. A page-level rule would be the real fix, but the band is the only
+   place on the landing that reads the mark, so it is settled here. */
+#start.footer--dark,
+html[data-tone="dark"] #start.footer--dark {
+  --bg: var(--p-inv-bg); --surface: var(--p-inv-surface); --card: var(--p-inv-surface);
+  --ink: var(--p-inv-ink); --muted: var(--p-inv-muted);
+  --accent: var(--p-inv-accent); --accent-ink: var(--p-inv-accent-ink);
+  --action: var(--p-inv-action); --action-ink: var(--p-inv-action-ink);
+  --line: color-mix(in oklab, var(--p-inv-ink) 11%, transparent);
+  --line-strong: color-mix(in oklab, var(--p-inv-ink) 20%, transparent);
+  border-top: 0;
+}
 
 /* buttons change colour on hover; they never rise off the page */
 html:not([data-motion="off"]) .btn:hover,
@@ -61,8 +77,11 @@ html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
 }
 
 /* in the dark theme the closing band stays dark rather than inverting: it drops a step below the
-   page and takes a hairline, so the page still ends with a visible contrast step */
-html[data-theme="dark"] .footer--dark {
-  box-shadow: inset 0 1px 0 var(--p-inv-hairline);
-}
+   page with no hairline across its top edge */
+.footer--dark { box-shadow: none; }
+/* the closing screen's words never follow the theme: the band keeps its own dark ground in both
+   modes, so its head is fixed on the inverse ink (a switch can otherwise leave the inherited ink,
+   which is near-black on paper, behind for a frame) */
+#start .section-head,
+#start .section-head :is(h2, p) { color: var(--p-inv-ink); }
 

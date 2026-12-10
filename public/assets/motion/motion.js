@@ -328,9 +328,10 @@ function enterSteps(hero, h1, media) {
   return out.filter(el => !el.closest('[aria-hidden="true"]') && !out.some(o => o !== el && o.contains(el)))
     .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
 }
-function enter() {
+let enterQueued = false;   /* a chain is scheduled but has not marked the hero yet (the fonts wait) */
+function enter(force = false) {
   const hero = document.querySelector('.hero[data-enter]:not([data-enter="off"])');
-  if (!hero || hero.classList.contains('is-entered') || hero.classList.contains('is-entering')) return;
+  if (!hero || enterQueued || hero.classList.contains('is-entered') || hero.classList.contains('is-entering')) return;
   // still: the picture takes its place at once (no settle); otherwise the CSS settle and fade run out first
   const done = (still = false) => { if (still) hero.classList.add('is-still'); hero.classList.add('is-entered'); };
   const late = () => setTimeout(done, 1150);
@@ -339,7 +340,7 @@ function enter() {
   // down): the hero stands as written. The safety mark has passed: motion.css is fading the words in and
   // settling the picture; the hero is marked done once they are through
   if (!html.classList.contains('m-enter') || reduced() || shot() || hero.getBoundingClientRect().bottom < 0) return done(true);
-  if (html.classList.contains('m-enter-done')) return late();
+  if (html.classList.contains('m-enter-done') && !force) return late();
   const h1 = hero.querySelector('h1');
   if (!h1) return done(true);
   const media = [...hero.querySelectorAll(ENTER_MEDIA)].filter((m, i, all) => !all.some(o => o !== m && o.contains(m)));
@@ -353,10 +354,12 @@ function enter() {
     anims.forEach(a => { try { a.cancel(); } catch { /* gone */ } });
     masks?.restore();
     hero.classList.remove('is-entering');
+    enterQueued = false;
     done();
   };
   // the fonts first (a line set in the fallback face breaks elsewhere), 250ms at most: the words are
   // hidden meanwhile, so nothing is seen twice
+  enterQueued = true;
   Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise(r => setTimeout(r, 250))]).then(() => {
     if (html.classList.contains('m-enter-done') && !hero.classList.contains('is-entering')) { over = true; return late(); }   // the safety mark won: CSS shows it
     masks = maskWords(h1);
@@ -401,6 +404,10 @@ export function init() {
 /** call again after the page adds markup (a tab list, a stat, a loop) */
 export const refresh = init;
 export default { init, refresh };
+
+/* a page that builds its hero after this module has run (the landing's Vue mount) asks for the
+   entrance itself, past the 700 ms safety mark when the mount was slow */
+window.tasteMotion = { init, refresh, enter: () => enter(true) };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
 else init();

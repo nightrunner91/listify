@@ -26,8 +26,10 @@ const context = await browser.newContext({
 })
 const page = await context.newPage()
 const errors = []
+const warnings = []
 page.on('console', message => {
   if (message.type() === 'error') errors.push(message.text())
+  if (message.type() === 'warning') warnings.push(message.text())
 })
 page.on('pageerror', error => errors.push(String(error)))
 
@@ -211,24 +213,23 @@ try {
   }
   await ratios('light')
 
-  /* the theme control: the page starts in system mode, the cycle is light → dark → system, and the
-     choice lands in the same localStorage key the cabinet writes */
-  check('starts in system mode', await page.evaluate(() =>
-    document.documentElement.dataset.themeMode === 'system'))
-  await page.click('.theme-toggle')
+  /* the theme control: two modes, starting light; one click flips, the choice lands in the same
+     localStorage key the cabinet writes */
+  check('starts light', await page.evaluate(() =>
+    document.documentElement.dataset.theme === 'light'))
   await page.click('.theme-toggle')
   await page.waitForTimeout(400)
   const dark = await page.evaluate(() => ({
     theme: document.documentElement.dataset.theme,
-    mode: document.documentElement.dataset.themeMode,
     stored: localStorage.getItem('theme'),
     meta: document.querySelector('meta[name="theme-color"]')?.getAttribute('content'),
     paper: getComputedStyle(document.documentElement).getPropertyValue('--p-bg').trim(),
     sun: getComputedStyle(document.querySelector('.theme-toggle__sun')).display,
+    moon: getComputedStyle(document.querySelector('.theme-toggle__moon')).display,
   }))
-  check('toggle reaches dark', dark.theme === 'dark' && dark.mode === 'dark' && dark.stored === 'dark', JSON.stringify(dark))
+  check('one click reaches dark', dark.theme === 'dark' && dark.stored === 'dark', JSON.stringify(dark))
   check('browser chrome follows the paper', dark.meta?.toLowerCase() === dark.paper.toLowerCase(), `${dark.meta} vs ${dark.paper}`)
-  check('dark shows the sun', dark.sun !== 'none', dark.sun)
+  check('dark shows the sun', dark.sun !== 'none' && dark.moon === 'none', `${dark.sun}/${dark.moon}`)
   await ratios('dark')
 
   await page.reload({ waitUntil: 'load' })
@@ -236,10 +237,13 @@ try {
   check('dark survives a reload', await page.evaluate(() =>
     document.documentElement.dataset.theme === 'dark'))
   await page.click('.theme-toggle')
-  await page.waitForTimeout(300)
-  check('cycle returns to system', await page.evaluate(() =>
-    document.documentElement.dataset.themeMode === 'system' && localStorage.getItem('theme') === 'system'))
+  await page.waitForTimeout(400)
+  check('one click returns light', await page.evaluate(() =>
+    document.documentElement.dataset.theme === 'light' && localStorage.getItem('theme') === 'light'))
 
+  /* Vue says so in the console when the server's markup and the browser's tree disagree */
+  const vueWarnings = warnings.filter(text => text.includes('[Vue warn]') || /hydrat/i.test(text))
+  check('no hydration warnings', vueWarnings.length === 0, vueWarnings.join(' | '))
   check('console clean', errors.length === 0, errors.join(' | '))
 } finally {
   await browser.close()

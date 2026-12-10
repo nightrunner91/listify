@@ -4,7 +4,7 @@
 .nav {
   inset: 12px 12px auto;
   height: 59px;
-  transition: transform var(--m-panel) var(--m-ease-enter), opacity var(--m-panel) var(--m-ease-enter);
+  transition: transform 460ms var(--m-ease-enter), opacity 380ms var(--m-ease-enter);
   max-width: min(calc(var(--container) - 160px), calc(100% - 2 * var(--gut) - 48px));
   margin-inline: auto;
   padding-inline: 26px 9px;
@@ -17,11 +17,12 @@
 }
 .nav > .wrap.nav__bar { width: 100%; height: 100%; padding-inline: 0; gap: var(--s-7); }
 /* scrolling down tucks the bar above the screen edge; scrolling up brings it back from the top.
-   It leaves on the close token and returns on the panel token; the blur is dropped while it is
-   off-screen, so nothing rasterises a backdrop nobody can see. */
+   Both moves are longer than a menu's, because the bar crosses the whole screen edge and a short
+   step reads as a snap: it leaves on a soft in-out and settles back on the entering ease. The blur
+   is dropped while it is off-screen, so nothing rasterises a backdrop nobody can see. */
 .nav.is-tucked {
-  transform: translateY(calc(-100% - 16px));
-  transition: transform var(--m-close) var(--m-ease), opacity var(--m-close) var(--m-ease);
+  transform: translateY(calc(-100% - 20px));
+  transition: transform 340ms var(--m-ease-io), opacity 260ms var(--m-ease-io);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
@@ -53,7 +54,6 @@
 .theme-toggle__ic { width: 18px; height: 18px; display: none; }
 html[data-theme="dark"] .theme-toggle__sun { display: block; }
 html:not([data-theme="dark"]) .theme-toggle__moon { display: block; }
-html[data-theme-mode="system"] .theme-toggle { border-style: dashed; }
 /* the kit hides plain actions from the bar on a tablet and a phone; the theme control stays, it is the
    one action that is not duplicated in the sheet's foot */
 @media (max-width: 1023px) {

@@ -1,6 +1,6 @@
 # 013 — Modernize the landing for growth: structure, theme, i18n
 
-- **Status**: IN PROGRESS — phases 0–2 done (baseline, CSS/JS split, tokens + dark theme); phase 3 next
+- **Status**: IN PROGRESS — phases 0–3 done (baseline, CSS/JS split, tokens + dark theme, Vue + SSG); phase 4 next
 - **Severity**: HIGH (blocks the next three features)
 - **Category**: Architecture & delivery
 - **Estimated scope**: `index.html` (2494 lines), new `src/landing/**`, `vite.config.js`, `src/i18n/locales/*.json`, `plans/`
@@ -185,13 +185,20 @@ than inverting to a light band).
    dark; the frame grain swaps `multiply` for `soft-light` at a higher opacity; each stage takes
    its own dark `--stage-*-a/b/base`; the six bento grounds get dark pairs; the privacy band keeps
    its teal/blue washes at 10% and 7%.
-6. The app mock follows the theme, in the app's own dark palette: naive-ui's `#101014` body,
-   `#18181c` chrome, white alphas for type and lines, `#63e2b7` primary, `#d74562` badge — the
-   values the cabinet actually renders, not a tint of the page. Category hues stay constant.
-7. Toggle in the nav: a 36px round button, `#i-sun` in dark and `#i-moon` in light, cycling
-   light → dark → system, with an `aria-label` that names the current mode and the next one, a
-   visible focus ring and a dashed ring in system mode. The kit hides plain nav actions below
-   1024px; the toggle is exempted so it stays in the bar on a phone.
+6. The app mock follows the theme, in the app's own dark palette: naive-ui's dark body and chrome
+   one step deeper, white alphas for type and lines, `#63e2b7` primary, `#d74562` badge — the values
+   the cabinet actually renders, not a tint of the page. Category hues stay constant.
+   **Reviewed and changed:** the first dark palette kept the warm near-black the page had
+   (`#131211`) with warm surfaces. It is now cool and deeper throughout — page `#0e1013`, panels
+   `#11141a`, band `#08090c`, mock body `#090a0d`, each stage and bento ground darkened with the
+   same blue cast — because the warm black read as brown next to the app's own dark screens.
+7. Toggle in the nav: a 36px round button, `#i-sun` in dark and `#i-moon` in light, with an
+   `aria-label` that names the current theme and the next one, and a visible focus ring. The kit
+   hides plain nav actions below 1024px; the toggle is exempted so it stays in the bar on a phone.
+   **Reviewed and changed:** the first cut cycled light → dark → system, which reads as "the button
+   sometimes does nothing" whenever system matches the current theme. It is now two modes, light and
+   dark, starting light: the bootstrap treats anything but a stored `dark` as light, one click
+   flips, and the landing never writes the cabinet's `system` value back.
 8. Guard: `scripts/check-tokens.mjs` runs on `prebuild` and fails when a hex appears outside
    `01-tokens.css`, or when either theme block is missing. Comments are ignored. The markup's inline
    `--c:` category values and the inline UK flag are the documented exceptions: they are data and
@@ -215,36 +222,78 @@ Verified:
   (`--lf-muted`, 3.2:1) and the difference-blended tab labels (3.2:1 as computed, 4.5:1+ as
   rendered over the pill). Both are pre-existing; fixing them is a design decision, not a token bug.
 
-### Phase 3 — Vue + SSG (3–5 days)
+### Phase 3 — Vue + SSG
 
-1. Add `vite-ssg` (or a 60-line prerender script over `@vue/server-renderer` if the package lags the
-   installed Vue). `index.html` becomes the shell; its `<div id="landing">` receives rendered markup
-   at build. `dist/index.html` must keep containing the hero, features and FAQ text.
-2. Components, one section per file, each keeping today's elements and classes:
+Done. The landing is a Vue tree, rendered to a string at build time and hydrated in the browser.
 
-   ```
-   src/landing/components/SiteNav.vue        HeroIntro.vue      Showcase.vue
-   src/landing/components/FeatureBento.vue   FeatureCard.vue    PrivacyStatement.vue
-   src/landing/components/SourceSection.vue  FaqSection.vue     SiteFooter.vue
-   src/landing/components/app/AppWindow.vue  AppTopBar.vue      AppSider.vue
-   src/landing/components/app/CategoryGrid.vue  RecordRow.vue   StatusMenu.vue
-   src/landing/components/app/ExportModal.vue   ShareModal.vue  CustomListRows.vue
-   src/landing/components/app/Terminal.vue
-   src/landing/data/categories.js   # slug, i18n key, colour, icon — the only source of the seven
-   src/landing/data/demo.js         # records, lists, activity, terminal lines
-   ```
-
-3. `src/landing/data/categories.js` replaces the 14 hand-written cards, the 7 hero dots and the 7
-   CSS category hues. It mirrors `Categories` in `src/theme.config.js`; a later step can make the
-   cabinet read the same file.
-4. Port one section at a time behind the screenshot diff, hero/showcase last because it owns the
-   pinned scroll. The JS modules from phase 1 keep working as long as ids and classes survive; update
-   a module and its template in the same commit.
-5. Keep Lenis (`src/landing/lenis.js`) and the frame loop unchanged; drop nothing from
-   `plans/001`–`012`.
+1. **No new dependency.** `vite-ssg` still targets an older Vite than the one installed, so the
+   prerender is a 40-line script over `@vue/server-renderer` (already present through `vue`), which
+   the phase allowed as the fallback. `scripts/prerender.mjs` builds `src/landing/entry-server.js` as
+   an SSR bundle (`publicDir: false`, output in `dist-ssr`), renders it once, writes the markup into
+   `<div id="landing">` in `dist/index.html`, checks that the four key copy strings survived, and
+   removes the bundle. `build-only` is now `vite build && npm run prerender`; the shipped page is
+   67 kB with 53.1 kB of markup inside it.
+2. `index.html` is a 100-line shell: head, the inline theme bootstrap, the SVG sprite, the page
+   description comment, `<div id="landing"></div>`, and the four scripts. Everything else lives in
+   `src/landing/LandingPage.vue` and the section components.
+3. Components, as listed, plus four that the list implied but did not name: `CollectionScreen`,
+   `ShowsScreen` and `ListScreen` (the window's three panels) and `StarsCell` (the five stars both
+   row shapes draw). `AppTopBar` serves the full window and the bento's smaller fragment heads; the
+   flag is the only difference.
+4. `src/landing/data/categories.js` is one list of seven categories and the only source for the
+   hero dots and pills, the sider, both category grids, the export dialog and the counts. It also
+   carries the hero's own order, which is not the app's order. **The colours are token references**
+   (`var(--c-games)`), not hex: the palette stays in `01-tokens.css` so the value is written once,
+   and `categoryTint.js` compares the same expression on the pill and the dot, so the wash, the
+   border and the lit dot still agree. This is the one place the phase deviates from the plan's
+   "replaces the 7 CSS category hues" — replacing them with copies in JS would have duplicated the
+   palette the phase-2 guard exists to protect.
+5. `src/landing/data/demo.js` holds the drawn collection: the twelve TV rows, the four rows in the
+   season tile, the two rows in the search tile, the activity feed, both custom lists, the setup
+   list, the terminal's eleven lines and the three screens. `RecordRow` renders the two shapes the
+   page draws (the stage's two halves and the tiles' single line) from the same record.
+6. Behaviour was not rewritten. The nine effects plus `theme.js` still run on import; they moved to
+   `src/landing/effects.js`, which `main.js` imports after the app mounts, so every query finds the
+   rendered markup. Import order is unchanged, so the shared scroll frame's registration order is
+   unchanged. Lenis and the frame loop are untouched.
+7. Entry split: `app.js` builds the SSR app for the build, `main.js` hydrates when `#landing` already
+   has markup (the prerendered page) and mounts fresh when it is empty (the dev server). That is what
+   keeps the console free of Vue's "container is empty" warning in development.
+8. `vite.config.js` turns off the template asset-URL transform: the landing's templates point at
+   public assets by served path (`/assets/icons/vue.svg`), which the transform would rewrite into
+   module imports that cannot resolve a public path. Nothing in the app uses a static asset URL in a
+   template, so the cabinet is unaffected.
+9. The token guard now also scans `src/landing/**/*.{vue,js}` and `index.html`, with two documented
+   exceptions: the UK flag's inline SVG in `AppTopBar.vue` (artwork) and the single `theme-color`
+   meta value in the shell (the first paint, before the bootstrap can read the token).
 
 **Done when** `dist/index.html` is statically rendered with all copy, no hydration warnings appear
 in the console, and the three-viewport screenshot diff against the phase-2 baseline is empty.
+
+Verified:
+
+- `npm run build`: green through `check:tokens`, `vite build` and the prerender; `dist/index.html`
+  carries hero, features, privacy, source and all nine questions, and the cabinet page still builds.
+- Screenshot diff against the phase-2 baseline: **12/12 identical** at 390, 768 and 1440, motion and
+  reduced motion, light and dark — after the section split and again after the data-driven rewrite
+  and the lint pass.
+- `npm run visual:smoke`: 21/21 on the built page, including the new check that no `[Vue warn]` or
+  hydration message reaches the console. The same page on the dev server logs only Vite's two
+  connection lines.
+- One drift the diff caught and fixed: the terminal's output lines were being classed `out` instead
+  of `ok`, which changed the four lines' colour.
+- Review after the phase: the hero's word-by-word entrance was missing under `npm run dev`. The
+  shared motion layer starts before the app mounts into an empty container, so it found no hero and
+  its 700 ms safety mark had already passed; the layer now exposes `window.tasteMotion.enter`, and
+  `src/landing/main.js` asks for the entrance once the hero exists (and while the layer is still
+  loading, for a slow first paint). The entrance chain takes a guard so a second request cannot mask
+  the words twice. Verified in a browser with `data-motion="live"`: six word masks at ~400 ms, the
+  hero marked entered at ~1.5 s, in development and in the built page.
+- Lighthouse on the phase-3 build: desktop 100 / LCP 0.6–0.7 s in every run; mobile 88–96 with
+  LCP 2.7–3.3 s and TBT 50–260 ms. The spread is the machine, not the page: a run with the client
+  mount removed (static markup and the effects only) measured the same range and the same TBT, so
+  the long task belongs to the page's own style and layout work, not to hydration. One run of this
+  build is in `tests/visual/baseline/lighthouse/`.
 
 ### Phase 4 — i18n (2–3 days + translation)
 
