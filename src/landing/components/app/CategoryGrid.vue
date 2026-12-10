@@ -1,7 +1,12 @@
 <template>
   <div class="lf-cards" :class="{ 'lf-cards--compact': compact }">
-    <div v-for="category in categories" :key="category.slug" class="lf-card">
-      <span class="lf-card__label">{{ category.label }}</span><span class="lf-card__num">{{ category.count }}</span><svg class="lf-card__ic" :style="{ '--c': category.colour }" viewBox="0 0 256 256"><use :href="'#' + category.icon" /></svg>
+    <div
+      v-for="category in categories"
+      :key="category.slug"
+      class="lf-card"
+      :style="{ '--c': category.colour }"
+    >
+      <span class="lf-card__label">{{ category.label }}</span><span class="lf-card__num">{{ category.count }}</span><svg class="lf-card__ic" viewBox="0 0 256 256"><use :href="'#' + category.icon" /></svg>
     </div>
   </div>
 </template>

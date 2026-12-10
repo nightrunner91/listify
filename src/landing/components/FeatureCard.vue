@@ -1,5 +1,5 @@
 <template>
-  <article class="card card--row card--open">
+  <article class="card card--row card--open" :data-demo="demo">
     <h3>{{ title }}</h3>
     <p>{{ text }}</p>
     <div class="panel panel--flush">
@@ -11,7 +11,8 @@
 </template>
 
 <script setup>
-/* One bento tile: the claim, the line under it, and the app screen drawn in the panel below. */
+/* One bento tile: the claim, the line under it, and the app screen drawn in the panel below.
+   `demo` names the loop featureDemos.js plays on the tile while the pointer is on it. */
 defineProps({
   title: {
     type: String,
@@ -24,6 +25,10 @@ defineProps({
   label: {
     type: String,
     required: true 
+  },
+  demo: {
+    type: String,
+    default: ''
   },
 })
 </script>
