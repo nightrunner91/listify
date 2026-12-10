@@ -114,9 +114,7 @@ html[data-theme="dark"] :is(.lf-issue, .lf-tech) .ic-ink { filter: invert(1); }
   transition: color var(--m-in) var(--m-ease);
 }
 #faq .faq details > summary:hover .faq__no { color: var(--ink); }
-/* the mark: a crisp, pixel-aligned plus that is swapped for a crisp cross once the row is open.
-   Drawn as SVG paths with shape-rendering: crispEdges, so neither stroke is smoothed or sits on a
-   half pixel (no rotation, no fractional stroke width). */
+/* the mark: a plus from the Phosphor set that is swapped for a cross once the row is open. */
 #faq .faq__mark {
   position: absolute;
   right: 22px;
@@ -129,7 +127,7 @@ html[data-theme="dark"] :is(.lf-issue, .lf-tech) .ic-ink { filter: invert(1); }
   transition: color 200ms var(--ease);
   pointer-events: none;
 }
-#faq .faq__mark svg { display: block; shape-rendering: crispEdges; }
+#faq .faq__mark svg { display: block; grid-area: 1 / 1; width: 24px; height: 24px; }
 #faq .faq__cross { opacity: 0; }
 #faq .faq details[open] > summary .faq__plus { opacity: 0; }
 #faq .faq details[open] > summary .faq__cross { opacity: 1; }

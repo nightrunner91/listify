@@ -19,7 +19,7 @@
   .lf-app--stage .lf-row { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 10px; row-gap: 4px; }
   .lf-app--stage .lf-row__left, .lf-app--stage .lf-row__right { display: contents; }
   .lf-app--stage .lf-row__idx { grid-area: 1 / 1 / 3 / 2; }
-  .lf-app--stage .lf-row__main { grid-area: 1 / 2; padding-right: 0; }
+  .lf-app--stage .lf-row__main { grid-area: 1 / 2; padding-left: 0; padding-right: 0; }
   .lf-app--stage .lf-row__se { grid-area: 1 / 3; justify-self: end; align-self: center; }
   .lf-app--stage .lf-row__metrics { grid-area: 2 / 2; display: inline-flex; grid-template-columns: none; justify-content: flex-start; gap: 7px; }
   .lf-app--stage .lf-row__status { grid-area: 2 / 3; justify-self: end; align-self: center; }

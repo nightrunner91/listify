@@ -15,7 +15,14 @@
   backdrop-filter: blur(18px) saturate(1.06);
   box-shadow: var(--shadow-nav);
 }
-.nav > .wrap.nav__bar { width: 100%; height: 100%; padding-inline: 0; gap: var(--s-7); }
+
+.nav>.wrap.nav__bar {
+  width: 100%;
+  height: 100%;
+  padding-inline: 0;
+  gap: var(--s-7);
+}
+
 /* scrolling down tucks the bar above the screen edge; scrolling up brings it back from the top.
    Both moves are longer than a menu's, because the bar crosses the whole screen edge and a short
    step reads as a snap: it leaves on a soft in-out and settles back on the entering ease. The blur
@@ -26,48 +33,171 @@
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-@media (prefers-reduced-motion: reduce) { .nav, .nav.is-tucked { transition: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nav,
+  .nav.is-tucked {
+    transition: none;
+  }
+}
+
 /* reduced motion keeps the bar: the class may be toggled, it has no effect on the surface */
-@media (prefers-reduced-motion: reduce) { .nav.is-tucked { transform: none; opacity: 1; pointer-events: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  .nav.is-tucked {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
 /* the logo is the name itself: the first two letters in the brand teal, as in the app */
-.nav__logo { gap: 0; }
-.nav__logo__pre { color: var(--accent); }
-.nav__actions { margin-left: auto; }
-/* the theme control: one 36px button, sun or moon, cycling light → dark → system. In system mode the
-   ring goes dashed, so the automatic choice is visible without a second label. */
+.nav__logo {
+  gap: 0;
+}
+
+.nav__logo__pre {
+  color: var(--accent);
+}
+
+.nav__actions {
+  gap: var(--s-2);
+  margin-left: auto;
+}
+
+/* the centred bar is a three-track grid (nav--centre): the actions sit on the last track, flush to
+   its end, so the auto margin that pushes them right in the flex bar must go or they slide out */
+@media (min-width: 1024px) {
+  .nav__actions {
+    margin-left: 0;
+  }
+}
+
+/* the right group runs on the small button: the theme control, Sign in and the main button all drop
+   to 36px, so the bar carries less furniture. The bar pads to the same 11.5px on the right as the
+   button leaves above and below (1px border plus half of 57px inner height less 36). */
+@media (min-width: 1024px) {
+  .nav {
+    padding-inline: 26px calc((59px - 2px - var(--btn-h-sm)) / 2);
+  }
+
+  .nav__actions {
+    --btn-h: var(--btn-h-sm);
+  }
+
+  .nav__actions>.nav__link {
+    padding-inline: var(--s-4);
+  }
+
+  .nav__actions .btn {
+    padding-inline: var(--s-4);
+    font-size: var(--t-small);
+  }
+}
+
+/* the section words sit on the bar's centre line: with nav--centre the bar is a three-track grid and
+   the two side tracks are equal, so the middle group centres on the bar whatever the widths of the
+   name and the actions. Below 1024 the grid is off and this only fills the space between them. */
+.nav__links {
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+/* the words are plain (400), not the bar's usual 500, and their own disc is a size up from the kit's */
+.nav__links>.nav__link {
+  height: 40px;
+  padding-inline: var(--s-4);
+  font-weight: 400;
+}
+
+/* the theme control: one button at the bar's own height, sun or moon, cycling light → dark. It is a
+   bare icon like Sign in: no ring, no fill, only a soft disc under the pointer. */
 .theme-toggle {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  margin-right: var(--s-2);
+  width: var(--btn-h);
+  height: var(--btn-h);
   flex: none;
-  border: 1px solid color-mix(in oklab, var(--p-ink) 14%, transparent);
+  border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--p-ink);
+  color: var(--p-muted);
   cursor: pointer;
-  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
-.theme-toggle:hover { background: color-mix(in oklab, var(--p-ink) 6%, transparent); }
-.theme-toggle:focus-visible { outline: 2px solid var(--p-ink); outline-offset: 2px; }
-.theme-toggle__ic { width: 18px; height: 18px; display: none; }
-html[data-theme="dark"] .theme-toggle__sun { display: block; }
-html:not([data-theme="dark"]) .theme-toggle__moon { display: block; }
+
+.theme-toggle:hover {
+  background: color-mix(in oklab, var(--p-ink) 6%, transparent);
+  color: var(--p-ink);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--p-ink);
+  outline-offset: 2px;
+}
+
+.theme-toggle__ic {
+  width: 18px;
+  height: 18px;
+  display: none;
+}
+
+html[data-theme="dark"] .theme-toggle__sun {
+  display: block;
+}
+
+html:not([data-theme="dark"]) .theme-toggle__moon {
+  display: block;
+}
+
 /* the kit hides plain actions from the bar on a tablet and a phone; the theme control stays, it is the
    one action that is not duplicated in the sheet's foot */
 @media (max-width: 1023px) {
-  .nav:not(.is-open) .nav__actions > .theme-toggle { display: grid; }
+  .nav:not(.is-open) .nav__actions>.theme-toggle {
+    display: grid;
+  }
 }
 
-.nav__link { border-radius: 999px; }
-.nav__link::before, .nav__link[aria-current="page"]::after { display: none; }
-.nav__item:hover > .nav__link, .nav__item:focus-within > .nav__link,
-.nav__link:hover, .nav__link:focus-visible { background: color-mix(in oklab, var(--ink) 6%, transparent); }
-.nav__actions > .nav__link { padding-inline: calc(var(--s-3) * 2); height: var(--btn-h); }
+.nav__link {
+  border-radius: 999px;
+}
+
+.nav__link::before,
+.nav__link[aria-current="page"]::after {
+  display: none;
+}
+
+.nav__item:hover>.nav__link,
+.nav__item:focus-within>.nav__link,
+.nav__link:hover,
+.nav__link:focus-visible {
+  background: color-mix(in oklab, var(--ink) 6%, transparent);
+}
+
+.nav__actions>.nav__link {
+  padding-inline: calc(var(--s-3) * 2);
+  height: var(--btn-h);
+  color: var(--p-muted);
+}
+
+/* the quiet word stays quiet: it only takes the page's ink back under the pointer */
+.nav__actions>.nav__link:hover,
+.nav__actions>.nav__link:focus-visible {
+  color: var(--p-ink);
+}
+
 /* the text link under a primary is the brand's colour when hovered, not just a darker underline */
-.link { transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease); }
-.link:hover { color: var(--accent); text-decoration-color: currentColor; }
+.link {
+  transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
+}
+
+.link:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
 .nav__menu {
   top: calc(100% + 10px);
   left: 8px;
@@ -78,28 +208,78 @@ html:not([data-theme="dark"]) .theme-toggle__moon { display: block; }
   box-shadow: var(--shadow-nav-panel);
   overflow: clip;
 }
-.nav__menu .menu-card .panel { --p-h: 138px; }
-.nav__menu::before { content: ""; position: absolute; left: 0; right: 0; top: -11px; height: 11px; }
-@media (max-width: 1023px) {
-  /* no backdrop-filter here: it would make the bar the containing block for the
-     fixed menu sheet, which then collapses under it */
-  .nav { inset: 8px 8px auto; height: 55px; padding-inline: 16px; background: var(--p-bg); max-width: none;
-         -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .nav > .wrap.nav__bar { padding-inline: 0; gap: var(--s-2); }
-  .nav.is-open .nav__links {
-    top: 71px; left: 8px; right: 8px; bottom: 8px;
-    border: 1px solid var(--line); border-radius: 24px;
-    background: var(--p-bg); box-shadow: var(--shadow-nav-menu);
-  }
-  .nav.is-open .nav__actions {
-    left: 8px; right: 8px; bottom: 8px;
-    border: 1px solid var(--line); border-radius: 20px;
-    background: var(--p-bg);
-  }
-  .nav__menu { left: 0; right: 0; border-radius: 0; }
-}
-@media (max-width: 639px) {
-  /* no menu sheet on this page: the bar keeps the name and the main button */
-  .nav .nav__actions .btn { height: 44px; }
+
+.nav__menu .menu-card .panel {
+  --p-h: 138px;
 }
 
+.nav__menu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -11px;
+  height: 11px;
+}
+
+@media (max-width: 1023px) {
+
+  /* no backdrop-filter here: it would make the bar the containing block for the
+     fixed menu sheet, which then collapses under it */
+  .nav {
+    inset: 8px 8px auto;
+    height: 55px;
+    padding-inline: 16px;
+    background: var(--p-bg);
+    max-width: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .nav>.wrap.nav__bar {
+    padding-inline: 0;
+    gap: var(--s-2);
+  }
+
+  .nav.is-open .nav__links {
+    top: 71px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--p-bg);
+    box-shadow: var(--shadow-nav-menu);
+  }
+
+  .nav.is-open .nav__actions {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--p-bg);
+  }
+
+  .nav__menu {
+    left: 0;
+    right: 0;
+    border-radius: 0;
+  }
+}
+
+/* a tablet has room for the section words between the name and the button; a phone does not, so the
+   landing bar keeps the name, the theme control and the main button there */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nav__links {
+    display: flex;
+  }
+}
+
+@media (max-width: 639px) {
+
+  /* no menu sheet on this page: the bar keeps the name and the main button */
+  .nav .nav__actions .btn {
+    height: 44px;
+  }
+}

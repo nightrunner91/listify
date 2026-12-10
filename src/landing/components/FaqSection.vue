@@ -22,15 +22,10 @@
       <div class="span-6 start-7 faq faq--accordion">
         <details v-for="(item, position) in items" :key="item.no" :open="position === 0">
           <summary>
-            <span class="faq__no" aria-hidden="true">{{ item.no }}</span>{{ item.question }}<span class="faq__mark" aria-hidden="true"><svg
-              viewBox="0 0 26 26"
-              width="26"
-              height="26"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              shape-rendering="crispEdges"
-            ><path class="faq__plus" d="M7 13h12M13 7v12" /><path class="faq__cross" d="M8 8l10 10M18 8l-10 10" /></svg></span>
+            <span class="faq__no" aria-hidden="true">{{ item.no }}</span>{{ item.question }}<span class="faq__mark" aria-hidden="true">
+              <svg class="faq__plus" viewBox="0 0 256 256"><use href="#i-plus" /></svg>
+              <svg class="faq__cross" viewBox="0 0 256 256"><use href="#i-close" /></svg>
+            </span>
           </summary>
           <p>{{ item.answer }}</p>
         </details>

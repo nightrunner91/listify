@@ -270,7 +270,7 @@
 .lf-app--stage .lf-row__left,
 .lf-app--stage .lf-row__right { display: contents; }
 .lf-app--stage .lf-row__idx { grid-column: 1; }
-.lf-app--stage .lf-row__main { grid-column: 2; min-width: 0; padding-right: 20px; }
+.lf-app--stage .lf-row__main { grid-column: 2; min-width: 0; padding-left: 14px; padding-right: 20px; }
 .lf-app--stage .lf-row__se { grid-column: 3; justify-self: center; align-self: center; }
 .lf-app--stage .lf-row__metrics {
   grid-column: 4 / 6;
@@ -289,6 +289,7 @@
 .lf-heart.is-on { fill: var(--lf-pink); stroke: var(--lf-pink); }
 .lf-se { display: inline-flex; align-items: stretch; height: 29px; border: 1px solid var(--lf-line-2); border-radius: 5px; background: var(--lf-bg); overflow: hidden; font-size: 11px; color: var(--lf-muted); }
 .lf-se__l { display: grid; place-items: center; padding: 0 5px; background: var(--lf-chrome); }
+.lf-se__v + .lf-se__l { border-left: 1px solid var(--lf-line-2); }
 .lf-se__v { display: grid; place-items: center; min-width: 22px; padding: 0 3px; border-left: 1px solid var(--lf-line-2); font-size: 12px; color: var(--lf-soft); }
 .lf-se__plus { display: grid; place-items: center; width: 23px; border-left: 1px solid var(--lf-line-2); color: var(--lf-se-plus); }
 .lf-se__plus svg { width: 10px; height: 10px; }

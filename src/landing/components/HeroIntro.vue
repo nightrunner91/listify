@@ -28,16 +28,11 @@
     </div>
     <a class="hero__scroll" href="#showcase" aria-label="Scroll down to the app preview">
       <svg
-        viewBox="0 0 24 24"
+        viewBox="0 0 256 256"
         width="28"
         height="28"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.6"
-        stroke-linecap="round"
-        stroke-linejoin="round"
         aria-hidden="true"
-      ><path d="M12 3v16M5 12l7 7 7-7" /></svg>
+      ><use href="#i-arrow-down" /></svg>
     </a>
   </section>
 </template>
