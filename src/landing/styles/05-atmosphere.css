@@ -1,0 +1,90 @@
+/* ---------------------------------------------------------------- atmosphere
+   The page sits on warm paper with a fine dot screen, panels stand on tinted,
+   halftoned stages, and the block rows share one rounded surface. Copy Haste's
+   ground decisions, drawn in CSS: no images, no shader. */
+:root {
+  --g-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cg fill='%23141412' fill-opacity='.11'%3E%3Crect x='3' y='0' width='1' height='1'/%3E%3Crect x='0' y='3' width='1' height='1'/%3E%3C/g%3E%3C/svg%3E");
+  --g-dots-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cg fill='%23f4f2ec' fill-opacity='.10'%3E%3Crect x='3' y='0' width='1' height='1'/%3E%3Crect x='0' y='3' width='1' height='1'/%3E%3C/g%3E%3C/svg%3E");
+  --stage-r: 32px;
+}
+body.bg-paper {
+  background-color: var(--p-bg);
+  background-image: var(--g-dots);
+  background-size: 6px 6px;
+  background-repeat: repeat;
+}
+/* from the source section down the page is plain white: no dot screen under it */
+#source, #faq { background: var(--p-panel); }
+/* the hero's air: a wide, soft wash of the brand hue and its cool neighbour */
+body.bg-topglow::before {
+  height: min(100%, 820px);
+  background:
+    linear-gradient(90deg, transparent, color-mix(in oklab, var(--g-hue) calc(55% * var(--g-kp)), transparent) 50%, transparent) 50% var(--nav-h) / 54% 1px no-repeat,
+    radial-gradient(46% 430px at 14% 160px, color-mix(in oklab, var(--g-hue) 15%, transparent), transparent 74%),
+    radial-gradient(38% 380px at 86% 90px, color-mix(in oklab, var(--air) 9%, transparent), transparent 74%),
+    radial-gradient(110% 280px at 50% var(--nav-h), color-mix(in oklab, var(--g-hue) 7%, transparent), transparent);
+}
+
+/* ---------------------------------------------------------------- stages */
+.stage {
+  position: relative;
+  isolation: isolate;
+  padding: 32px;
+  border: 1px solid color-mix(in oklab, var(--ink) 9%, transparent);
+  border-radius: var(--stage-r);
+  background: var(--stage-base);
+  box-shadow:
+    var(--shadow-stage);
+  overflow: clip;
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(95% 120% at 8% -10%, var(--stage-a), transparent 62%),
+    radial-gradient(80% 110% at 92% 6%, var(--stage-b), transparent 64%),
+    radial-gradient(70% 90% at 50% 120%, color-mix(in oklab, var(--stage-base) 70%, var(--stage-lift)), transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at 1px 1px, var(--mask) 1.15px, transparent 1.2px);
+  -webkit-mask-size: 5px 5px;
+  -webkit-mask-repeat: repeat;
+  mask-image: radial-gradient(circle at 1px 1px, var(--mask) 1.15px, transparent 1.2px);
+  mask-size: 5px 5px;
+  mask-repeat: repeat;
+}
+.stage > * { position: relative; z-index: 1; }
+.stage .lf-app, .stage .lf-term { box-shadow: var(--shadow-stage-app); }
+.stage--hero {
+  --stage-a: var(--stage-hero-a);
+  --stage-b: var(--stage-hero-b);
+  --stage-base: var(--stage-hero-base);
+  padding: 24px 24px 0;
+  border-radius: 36px;
+}
+.stage--blue {
+  --stage-a: var(--stage-blue-a);
+  --stage-b: var(--stage-blue-b);
+  --stage-base: var(--stage-blue-base);
+}
+.stage--violet {
+  --stage-a: var(--stage-violet-a);
+  --stage-b: var(--stage-violet-b);
+  --stage-base: var(--stage-violet-base);
+}
+.stage .lf-app { border-radius: 14px; }
+.stage .lf-term { border-radius: 16px; }
+@media (max-width: 1023px) {
+  :root { --stage-r: 26px; }
+  .stage { padding: 18px; }
+  .stage--hero { padding: 14px 14px 0; border-radius: 28px; }
+}
+@media (max-width: 639px) {
+  :root { --stage-r: 22px; }
+  .stage { padding: 12px; }
+  .stage--hero { padding: 10px 10px 0; border-radius: 22px; }
+  .bento > .card.card--open { --c-pad: 20px; padding: 20px; }
+  .bento > .lf-more { padding: 20px 0 0; }
+}
+

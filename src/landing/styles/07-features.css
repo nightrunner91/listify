@@ -1,0 +1,63 @@
+/* ---------------------------------------------------------------- three separate blocks */
+.bento {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--card-gap) + 8px);
+}
+.bento > .card {
+  grid-column: auto / span 1;
+  border: 0;
+  border-radius: var(--r-lg);
+  background: var(--card);
+  box-shadow: none;
+}
+.bento > .card.card--open { --c-pad: 28px; padding: 28px; }
+/* the picture sits inside its card, with air on all four sides */
+.bento .card > .panel--flush { margin: 24px 0 0; border-radius: var(--r-md); }
+/* the fragment floats on its tinted stage, as the windows do */
+.bento .card .panel .lf-frag {
+  inset: 16px 16px 0;
+  border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+  border-radius: 12px 12px 0 0;
+  box-shadow: var(--shadow-bento);
+}
+/* the one fragment taller than its stage ends in a fade, never a chopped row */
+.bento > :nth-child(1) .lf-frag::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 46px;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(transparent, var(--p-card) 82%);
+}
+.bento > .card > h3 { font-size: 22px; line-height: 1.24; }
+/* the line under each headline steps back: it explains the card, it never competes with the title */
+#features .bento > .card > p { color: var(--muted); }
+.bento > .lf-more { grid-column: 1 / -1; margin: 0; padding: 24px 0 0; border-top: 1px solid var(--line); }
+.bento > .lf-more a { margin-top: 0; }
+/* the panel's ground takes a hue per column, and a fine halftone over it; the hover edge takes the
+   saturated hue of the app's category key (games red, TV blue, films amber, anime pink, manga violet) */
+#features .bento > :nth-child(1) { --ground-bg: var(--bento-1-bg); --ground-surface: var(--bento-1-surface); --ground-accent: var(--bento-1-accent); --mcard-c: var(--c-tvshows); }
+#features .bento > :nth-child(2) { --ground-bg: var(--bento-2-bg); --ground-surface: var(--bento-2-surface); --ground-accent: var(--bento-2-accent); --mcard-c: var(--c-films); }
+#features .bento > :nth-child(3) { --ground-bg: var(--bento-3-bg); --ground-surface: var(--bento-3-surface); --ground-accent: var(--bento-3-accent); --mcard-c: var(--c-manga); }
+#features .bento > :nth-child(4) { --ground-bg: var(--bento-4-bg); --ground-surface: var(--bento-4-surface); --ground-accent: var(--bento-4-accent); --mcard-c: var(--c-games); }
+#features .bento > :nth-child(5) { --ground-bg: var(--bento-5-bg); --ground-surface: var(--bento-5-surface); --ground-accent: var(--bento-5-accent); --mcard-c: var(--c-tvshows); }
+#features .bento > :nth-child(6) { --ground-bg: var(--bento-6-bg); --ground-surface: var(--bento-6-surface); --ground-accent: var(--bento-6-accent); --mcard-c: var(--c-anime); }
+.card .panel::before {
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--ink) 9%, transparent) 1px, transparent 1.1px) 0 0 / 5px 5px repeat,
+    radial-gradient(ellipse 70% 62% at var(--vx, 50%) var(--vy, 62%),
+      color-mix(in oklab, var(--calm, var(--card)) var(--calm-k, 34%), transparent), transparent 72%);
+}
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento > .card { grid-column: auto / span 1; }
+}
+@media (max-width: 1023px) {
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .bento > .card { grid-column: 1 / -1; }
+  .bento > .card.card--open { --c-pad: 24px; padding: 24px; }
+  .bento .card > .panel--flush { margin-top: 20px; }
+  .bento .card .panel .lf-frag { inset: 12px 12px 0; border-radius: 10px 10px 0 0; }
+}
+

@@ -1,0 +1,355 @@
+/* ---------------------------------------------------------------- the app in the page
+   Every picture on this page is the product's own interface, drawn as live HTML at true size.
+   The app is dark; the page around it is paper. Sizes inside .ui are the app's own (13px base). */
+/* ---------------------------------------------------------------- the app in the page
+   Every picture on this page is the product's own interface, drawn as live HTML at true size.
+   The app is light (it ships that way), so the window on the paper is white with the app's own
+   #fafafc chrome, 1px #efeff5 lines and the teal #0f766e used for the current row. Sizes inside
+   .lf-app are the app's own: 13-14px body, 12px meta. */
+.lf-app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--lf-border);
+  border-radius: 14px;
+  background: var(--lf-bg);
+  color: var(--lf-ink);
+  font-family: var(--font-text);
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+  box-shadow: var(--lf-shadow);
+}
+.lf-app button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: default; }
+.lf-app svg { display: block; flex: none; }
+.lf-app :where(strong, b) { font-weight: 500; }
+
+/* the hero's window, stood on the page's lit ground: the stage (below) draws the ground, the app
+   inside fills it, and the tabs above it swap the app's two screens */
+
+/* window chrome */
+.lf-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 14px;
+  flex: none;
+  background: var(--lf-chrome);
+  border-bottom: 1px solid var(--lf-line);
+  color: var(--lf-muted);
+}
+.lf-logo { font-size: 17px; font-weight: 500; letter-spacing: -0.03em; color: var(--lf-ink); white-space: nowrap; }
+.lf-logo b { color: var(--lf-teal); font-weight: 500; }
+.lf-top__meta { font-size: 11.5px; color: var(--lf-muted); }
+.lf-top__sp { flex: 1; }
+.lf-top__ic { display: grid; place-items: center; width: 26px; height: 26px; color: var(--lf-soft); }
+.lf-top__ic svg { width: 16px; height: 16px; }
+.lf-flag { display: block; width: 16px; height: 11px; border-radius: 1px; overflow: hidden; box-shadow: var(--lf-flag-ring); flex: none; }
+.lf-flag svg { width: 100%; height: 100%; }
+.lf-avatar {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--lf-avatar-bg);
+  box-shadow: var(--lf-avatar-ring);
+  color: var(--lf-avatar-ink);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  flex: none;
+}
+.lf-avatar--face { background: radial-gradient(circle at 50% 38%, var(--lf-avatar-face-a) 0 44%, var(--lf-avatar-face-b) 46% 100%); }
+
+/* the app body: sider + page */
+.lf-shell { display: grid; grid-template-columns: 58px minmax(0, 1fr); flex: 1; min-height: 0; background: var(--lf-bg); }
+.lf-shell--wide { grid-template-columns: 212px minmax(0, 1fr); }
+.lf-sider {
+  min-height: 0;
+  padding: 10px 7px 12px;
+  background: var(--lf-chrome);
+  border-right: 1px solid var(--lf-line);
+  overflow: hidden;
+}
+.lf-sider__group + .lf-sider__group { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--lf-line); }
+.lf-nav {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 9px;
+  border-radius: 6px;
+  color: var(--lf-soft);
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+.lf-nav__ic { display: grid; place-items: center; width: 18px; height: 18px; color: var(--lf-icon); flex: none; }
+.lf-nav__ic svg { width: 18px; height: 18px; }
+.lf-nav__txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.lf-nav__count {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--lf-pink);
+  color: var(--lf-on-accent);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lf-nav.is-on { background: var(--lf-teal-tint); color: var(--lf-teal-ink); }
+.lf-nav.is-on .lf-nav__ic { color: var(--lf-teal); }
+.lf-nav.is-rail { justify-content: center; padding: 0; }
+
+.lf-main { min-width: 0; overflow: hidden; background: var(--lf-bg); }
+.lf-page { padding: 20px 22px 24px; }
+.lf-page--tight { padding: 16px 18px 18px; }
+.lf-pagehead { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.lf-h1 {
+  margin: 0;
+  font-size: 29px;
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  color: var(--lf-h1);
+}
+.lf-h1::after { content: ""; display: block; width: 34px; height: 3px; margin-top: 7px; background: var(--lf-teal); border-radius: 2px; }
+.lf-h1--sm { font-size: 23px; letter-spacing: -0.04em; }
+.lf-h1__count {
+  display: inline-grid;
+  place-items: center;
+  vertical-align: top;
+  margin-left: 7px;
+  margin-top: 1px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--lf-pink);
+  color: var(--lf-on-accent);
+  font-size: 11px;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lf-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--lf-line-2);
+  border-radius: 5px;
+  background: var(--lf-bg);
+  color: var(--lf-soft);
+  font-size: 12.5px;
+  white-space: nowrap;
+  flex: none;
+}
+.lf-ghost svg { width: 14px; height: 14px; }
+.lf-label { display: block; margin: 20px 0 10px; font-size: 11px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--lf-label); }
+.lf-label--flush { margin-top: 0; }
+.lf-labelrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 20px 0 10px; }
+.lf-labelrow .lf-label { margin: 0; }
+.lf-labelrow .lf-listrow__add { width: 20px; height: 20px; background: var(--lf-line-4); }
+
+/* category cards */
+.lf-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.lf-card {
+  position: relative;
+  min-width: 0;
+  padding: 11px 12px 10px;
+  border: 1px solid var(--lf-line-3);
+  border-radius: 7px;
+  background: var(--lf-bg);
+}
+.lf-card__label { display: block; font-size: 11.5px; color: var(--lf-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lf-card__num { display: block; margin-top: 5px; font-size: 21px; line-height: 1; font-weight: 400; letter-spacing: -0.035em; color: var(--lf-num); }
+.lf-card__ic { position: absolute; top: 10px; right: 10px; width: 20px; height: 20px; color: var(--c, var(--lf-card-ic)); opacity: .9; }
+.lf-card__ic svg { width: 20px; height: 20px; }
+
+/* compact category cards (hero's nav preview and the feature panel) */
+.lf-app--mini { display: block; height: auto; padding: 10px; border-radius: 10px; box-shadow: none; }
+.lf-app--mini .lf-cards { gap: 6px; }
+.lf-app--mini .lf-card { padding: 8px 9px; }
+.lf-app--mini .lf-card__num { margin-top: 2px; font-size: 16px; }
+.lf-app--mini .lf-card__ic { top: 7px; right: 8px; width: 16px; height: 16px; }
+.lf-cards--compact { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.lf-cards--compact .lf-card { padding: 5px 8px; }
+.lf-cards--compact .lf-card__label { padding-right: 16px; font-size: 10.5px; }
+.lf-cards--compact .lf-card__num { position: relative; z-index: 1; }
+.lf-cards--compact .lf-card__num { margin-top: 1px; font-size: 15px; }
+.lf-cards--compact .lf-card__ic { top: 7px; right: 8px; width: 16px; height: 16px; }
+
+/* custom lists and the activity card */
+.lf-box { border: 1px solid var(--lf-line-3); border-radius: 7px; background: var(--lf-bg); overflow: hidden; }
+.lf-listrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 13px; border-top: 1px solid var(--lf-line); }
+.lf-listrow:first-child { border-top: 0; }
+.lf-listrow b { display: block; font-size: 13px; font-weight: 500; color: var(--lf-strong); }
+.lf-listrow small { display: block; margin-top: 2px; font-size: 11px; color: var(--lf-muted); }
+.lf-listrow__add { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--lf-chip); color: var(--lf-chip-ink); flex: none; }
+.lf-listrow__add svg { width: 12px; height: 12px; }
+
+/* a free-form record in a custom list (the app keeps these as editable titles, not catalog entries) */
+.lf-crow { display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-top: 1px solid var(--lf-line); }
+.lf-crow:first-child { border-top: 0; }
+.lf-crow__idx { width: 16px; flex: none; font-size: 10.5px; color: var(--lf-index); text-align: center; }
+.lf-crow__title { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 500; color: var(--lf-strong); }
+.lf-crow__note { flex: none; font-size: 10.5px; color: var(--lf-faint); white-space: nowrap; }
+.lf-crow--add { color: var(--lf-faint); cursor: default; }
+.lf-crow--add .lf-crow__title { font-weight: 400; color: var(--lf-faint); }
+.lf-listbox { margin-top: 14px; }
+.lf-app--stage .lf-crow { padding: 14px 16px; gap: 14px; }
+.lf-app--stage .lf-crow__title { font-size: 15px; }
+.lf-app--stage .lf-crow__idx { font-size: 11.5px; }
+.lf-app--stage .lf-crow__note { font-size: 11.5px; }
+
+.lf-timeline { position: relative; padding: 2px 0 0 15px; }
+.lf-timeline::before { content: ""; position: absolute; left: 2px; top: 12px; bottom: 8px; width: 1px; background: var(--lf-line); }
+.lf-event { --lf-event-pad: 6px; position: relative; padding: var(--lf-event-pad) 0 7px; font-size: 11.5px; color: var(--lf-event); }
+.lf-event + .lf-event { border-top: 1px solid var(--lf-line-4); }
+.lf-event::before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: 12px;
+  top: calc(var(--lf-event-pad) + 0.5lh - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lf-teal);
+  box-shadow: 0 0 0 3px var(--lf-teal-tint);
+}
+.lf-event b { color: var(--lf-strong); font-weight: 500; }
+.lf-event time { display: block; margin-top: 2px; font-size: 10.5px; color: var(--lf-faint); }
+
+/* the list page */
+.lf-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  margin-top: 16px;
+  padding: 0 11px;
+  border: 1px solid var(--lf-line-2);
+  border-radius: 6px;
+  background: var(--lf-bg);
+  color: var(--lf-faint);
+  font-size: 13px;
+}
+.lf-search svg { width: 14px; height: 14px; color: var(--lf-icon-3); }
+.lf-rows { margin-top: 4px; }
+.lf-row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  gap: 9px;
+  align-items: center;
+  min-height: 49px;
+  padding: 7px 3px;
+  border-bottom: 1px solid var(--lf-row-line);
+}
+.lf-row:last-child { border-bottom: 0; }
+.lf-row__idx { align-self: center; margin-top: 0; font-size: 11px; color: var(--lf-index); text-align: center; }
+.lf-row__main { min-width: 0; }
+.lf-row__right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+/* the wide row, as the app draws it at 1536 and up: index and title hold the left edge, the status the
+   right one, and the season/episode control, the stars and the heart take the space between them in
+   three equal bands, so every row reads the same whatever the length of its title. Under 1024 the same
+   markup stacks into two lines. */
+.lf-app--stage .lf-row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 24%) 1fr 1fr 1fr minmax(0, 168px);
+  align-items: center;
+  column-gap: 0;
+}
+.lf-app--stage .lf-row__left,
+.lf-app--stage .lf-row__right { display: contents; }
+.lf-app--stage .lf-row__idx { grid-column: 1; }
+.lf-app--stage .lf-row__main { grid-column: 2; min-width: 0; padding-right: 20px; }
+.lf-app--stage .lf-row__se { grid-column: 3; justify-self: center; align-self: center; }
+.lf-app--stage .lf-row__metrics {
+  grid-column: 4 / 6;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  place-items: center;
+}
+.lf-app--stage .lf-row__status { grid-column: 6; justify-self: end; text-align: right; }
+.lf-row__title { font-size: 13.5px; font-weight: 500; color: var(--lf-row-title); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lf-row__title--placeholder { color: var(--lf-placeholder); font-weight: 400; }
+.lf-row__under { display: flex; align-items: center; gap: 7px; margin-top: 5px; }
+.lf-stars { display: inline-flex; gap: 1.5px; opacity: .72; }
+.lf-star { width: 11px; height: 11px; fill: var(--lf-star); }
+.lf-star.is-off { fill: var(--lf-star-off); }
+.lf-heart { width: 11px; height: 11px; margin-left: 2px; fill: none; stroke: var(--lf-heart); stroke-width: 1.7; }
+.lf-heart.is-on { fill: var(--lf-pink); stroke: var(--lf-pink); }
+.lf-se { display: inline-flex; align-items: stretch; height: 29px; border: 1px solid var(--lf-line-2); border-radius: 5px; background: var(--lf-bg); overflow: hidden; font-size: 11px; color: var(--lf-muted); }
+.lf-se__l { display: grid; place-items: center; padding: 0 5px; background: var(--lf-chrome); }
+.lf-se__v { display: grid; place-items: center; min-width: 22px; padding: 0 3px; border-left: 1px solid var(--lf-line-2); font-size: 12px; color: var(--lf-soft); }
+.lf-se__plus { display: grid; place-items: center; width: 23px; border-left: 1px solid var(--lf-line-2); color: var(--lf-se-plus); }
+.lf-se__plus svg { width: 10px; height: 10px; }
+.lf-status { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--lf-status); white-space: nowrap; }
+.lf-status svg { width: 12px; height: 12px; color: var(--lf-icon-2); }
+.lf-status.is-live { color: var(--lf-teal-ink); }
+.lf-status.is-live svg { color: var(--lf-teal); }
+
+/* an inline editor in the list (the add flow and the season control) */
+.lf-input {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 29px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--lf-row-title);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.lf-input.is-focused { border-color: var(--lf-focus); background: var(--lf-bg); box-shadow: 0 0 0 2px var(--lf-focus-ring); }
+.lf-caret { width: 1px; height: 14px; margin-left: 1px; background: var(--lf-caret); }
+@keyframes lf-blink { 50% { opacity: 0; } }
+
+/* autocomplete and the status menu, drawn as the app draws them */
+.lf-suggest {
+  position: relative;
+  z-index: 2;
+  margin-top: 2px;
+  border: 1px solid var(--lf-menu-line);
+  border-radius: 5px;
+  background: var(--lf-bg);
+  box-shadow: var(--lf-shadow-pop);
+  overflow: hidden;
+}
+.lf-suggest__item { display: flex; align-items: baseline; gap: 6px; padding: 6px 9px; font-size: 12px; color: var(--lf-suggest); }
+.lf-suggest__item + .lf-suggest__item { border-top: 1px solid var(--lf-row-line); }
+.lf-suggest__item small { font-size: 10.5px; color: var(--lf-suggest-ink); }
+.lf-suggest__item.is-on { background: var(--lf-suggest-on); box-shadow: inset 2px 0 0 var(--lf-teal); }
+
+.lf-pop {
+  position: relative;
+  z-index: 3;
+  width: 190px;
+  margin-top: 6px;
+  padding: 4px;
+  border: 1px solid var(--lf-menu-line);
+  border-radius: 6px;
+  background: var(--lf-bg);
+  box-shadow: var(--lf-shadow-menu);
+}
+.lf-pop--right { margin-left: auto; }
+.lf-pop--compact { width: 176px; margin-top: 5px; padding: 3px; }
+.lf-pop--compact .lf-pop__item { height: 24px; gap: 6px; font-size: 10.5px; }
+.lf-pop--compact .lf-pop__item svg { width: 11px; height: 11px; }
+.lf-pop__item { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 7px; border-radius: 4px; font-size: 11.5px; color: var(--lf-soft); }
+.lf-pop__item svg { width: 13px; height: 13px; color: var(--lf-icon-4); }
+.lf-pop__item small { margin-left: auto; font-size: 9.5px; color: var(--lf-index); }
+.lf-pop__item.is-on { background: var(--lf-menu-on); color: var(--lf-menu-ink); }
+

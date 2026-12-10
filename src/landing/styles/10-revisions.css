@@ -1,0 +1,132 @@
+/* ---------------------------------------------------------------- landing revisions */
+
+/* the seven category dots arrive one after another on load */
+@keyframes cat-pop {
+  from { opacity: 0; transform: scale(.2); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cat-strip i { animation: cat-pop 300ms var(--ease) both; }
+  .cat-strip i:nth-child(2) { animation-delay: 70ms; }
+  .cat-strip i:nth-child(3) { animation-delay: 140ms; }
+  .cat-strip i:nth-child(4) { animation-delay: 210ms; }
+  .cat-strip i:nth-child(5) { animation-delay: 280ms; }
+  .cat-strip i:nth-child(6) { animation-delay: 350ms; }
+  .cat-strip i:nth-child(7) { animation-delay: 420ms; }
+}
+html[data-motion="off"] .cat-strip i { animation: none; }
+/* while a category is being pointed at, the key answers: its dot keeps its hue and lifts a few
+   pixels off the line, the other six go grey, so exactly one colour stays in the strip */
+@media (prefers-reduced-motion: no-preference) { .cat-strip i { transition: background-color 300ms var(--ease), translate 300ms var(--ease); } }
+.cat-strip.is-picking i { background: color-mix(in oklab, var(--ink) 24%, transparent); }
+.cat-strip.is-picking i.is-lit { background: var(--c); translate: 0 -3px; }
+html[data-motion="off"] .cat-strip i { transition: none; }
+
+/* the open cards carry only one edge: a gradient border that follows the pointer and takes the
+   column's own ground hue (teal, amber and blue in the steps; teal, pink and green in the features).
+   The card's own border and shadow are gone, so the light never competes with a second outline. */
+.card--open { --mcard-x: -300px; --mcard-y: -300px; --mcard-c: var(--ground-accent, var(--accent)); }
+.card--open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  padding: 1px;
+  border-radius: inherit;
+  /* two layers: a compact bright spot that travels with the pointer, over a wide, dim halo that keeps
+     the rest of the edge legible, so the light reads as following the cursor rather than flooding the
+     card's whole outline */
+  background:
+    radial-gradient(240px circle at var(--mcard-x) var(--mcard-y),
+      var(--mcard-c) 0%,
+      color-mix(in oklab, var(--mcard-c) 58%, transparent) 55%,
+      transparent 100%),
+    radial-gradient(520px circle at var(--mcard-x) var(--mcard-y),
+      color-mix(in oklab, var(--mcard-c) 52%, transparent) 0%,
+      color-mix(in oklab, var(--mcard-c) 34%, transparent) 55%,
+      color-mix(in oklab, var(--mcard-c) 20%, transparent) 100%);
+  -webkit-mask: linear-gradient(var(--mask) 0 0) content-box, linear-gradient(var(--mask) 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(var(--mask) 0 0) content-box, linear-gradient(var(--mask) 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--m-out) var(--m-ease);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card--open:hover::after { opacity: 1; transition-duration: var(--m-in); }
+}
+html[data-motion="off"] .card--open::after { display: none; }
+@media (prefers-reduced-motion: reduce) { .card--open::after { display: none; } }
+html:not([data-motion="off"]) .card--open:not(.m-nolift):hover > .panel { transform: none; box-shadow: none; }
+
+/* the privacy statement: three short theses, each with its own mark */
+.mo-la__points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-7) var(--s-8);
+  margin-top: calc(var(--s-6) * 3);
+  padding: 0;
+  list-style: none;
+}
+.mo-la__points li {
+  display: grid;
+  gap: 0;
+  align-content: start;
+  padding-top: var(--s-4);
+  border-top: 1px solid color-mix(in oklab, var(--ink) 14%, transparent);
+}
+.mo-la__copy { display: grid; gap: 6px; }
+.mo-la__copy b { font-size: var(--t-lead); font-weight: 500; color: var(--ink); }
+.mo-la__copy span { font-size: var(--t-body); line-height: 1.5; color: var(--muted); max-width: 34ch; }
+@media (max-width: 1023px) {
+  .mo-la__points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .mo-la__points { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+}
+.mo-la__accent { color: var(--accent); }
+/* the statement's type, as moments/letters-assemble set it; the page now reveals it word by word */
+.mo-la__type {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(56px, 12.5vw, 208px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  margin: 0;
+  color: var(--ink);
+  text-wrap: balance;
+  max-width: 13ch;
+}
+.mo-la__type .mo-wd { display: inline-block; white-space: nowrap; }
+@media (max-width: 639px) { .mo-la__type { font-size: clamp(48px, 16vw, 96px); } }
+/* a section-long reveal, so the 760ms is deliberate: explanatory motion, not a UI state change */
+.mo-la__type.is-reveal .mo-wd {
+  transition: opacity 760ms var(--m-ease-enter),
+              transform 760ms var(--m-ease-enter),
+              filter 760ms var(--m-ease-enter);
+  transition-delay: calc(var(--i) * 58ms);
+}
+.mo-la__type.is-reveal:not(.is-in) .mo-wd {
+  opacity: 0;
+  transform: translateY(.34em);
+  filter: blur(14px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mo-la__type .mo-wd { transition: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+}
+html[data-motion="off"] .mo-la__type .mo-wd { transition: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+
+/* the source terminal types its quick start once, when it comes into view */
+.lf-term__caret {
+  display: inline-block;
+  width: .62ch;
+  height: 1.12em;
+  margin-left: 1px;
+  vertical-align: -.2em;
+  background: currentColor;
+  animation: lf-blink 1.05s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lf-term__caret { animation: none; }
+}

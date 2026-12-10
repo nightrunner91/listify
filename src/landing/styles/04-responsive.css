@@ -1,0 +1,66 @@
+/* ---------------------------------------------------------------- responsive */
+@media (min-width: 1024px) {
+  #features .grid > .card.span-4 { grid-column: auto / span 4; }
+  #features .panel { --p-h: 340px; }
+}
+.lf-frag__body--center { display: flex; align-items: center; justify-content: center; }
+@media (max-width: 1279px) {
+  .lf-app--stage .lf-shell--wide { grid-template-columns: 188px minmax(0, 1fr); }
+  .lf-page { padding: 18px; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .lf-frag__body { padding: 10px 12px; }
+  #features .panel { --p-h: 340px; }
+}
+@media (max-width: 1023px) {
+  #features .panel { --p-h: 340px; }
+  /* the row folds into two lines: index and title with the stars under them, the season/episode
+     control and the status in the right column, as a narrow app screen shows it */
+  .lf-app--stage .lf-row { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 10px; row-gap: 4px; }
+  .lf-app--stage .lf-row__left, .lf-app--stage .lf-row__right { display: contents; }
+  .lf-app--stage .lf-row__idx { grid-area: 1 / 1 / 3 / 2; }
+  .lf-app--stage .lf-row__main { grid-area: 1 / 2; padding-right: 0; }
+  .lf-app--stage .lf-row__se { grid-area: 1 / 3; justify-self: end; align-self: center; }
+  .lf-app--stage .lf-row__metrics { grid-area: 2 / 2; display: inline-flex; grid-template-columns: none; justify-content: flex-start; gap: 7px; }
+  .lf-app--stage .lf-row__status { grid-area: 2 / 3; justify-self: end; align-self: center; }
+}
+@media (max-width: 767px) {
+  .lf-app--stage .lf-sider { display: none; }
+  .lf-app--stage .lf-shell--wide { grid-template-columns: minmax(0, 1fr); }
+  .lf-card__num { font-size: 20px; }
+}
+@media (max-width: 639px) {
+  .lf-app { border-radius: 11px; }
+  .lf-page { padding: 13px 13px 16px; }
+  .lf-h1 { font-size: 24px; }
+  .lf-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .lf-card { padding: 9px 10px 8px; }
+  .lf-card__ic { width: 17px; height: 17px; top: 8px; right: 8px; }
+  .lf-card__ic svg { width: 17px; height: 17px; }
+  .lf-card__num { font-size: 18px; }
+  .lf-event:nth-of-type(n+3) { display: none; }
+  .lf-top { height: 38px; padding: 0 11px; }
+  .lf-logo { font-size: 15px; }
+  .lf-top__ic { display: none; }
+  .lf-frag__head { height: 30px; }
+  .lf-frag__body { padding: 9px 10px; }
+  .lf-modal { max-width: 100%; }
+  .lf-row { column-gap: 7px; }
+  .lf-row__title { font-size: 12.5px; }
+  .lf-se { height: 27px; }
+  .lf-se__plus { width: 20px; }
+  .lf-status { font-size: 10.5px; }
+  .lf-app--stage .lf-ghost { display: none; }
+  .lf-app--stage .lf-search { margin-top: 12px; }
+  .lf-frag__body--tight { padding: 8px 9px; }
+  .lf-check { font-size: 10.5px; }
+  .lf-modal__note { display: none; }
+  .lf-prefix { display: none; }
+  .lf-cards--compact { gap: 5px; }
+  .lf-cards--compact .lf-card { padding: 4px 7px; }
+  .lf-cards--compact .lf-card__label { font-size: 10px; line-height: 1.1; }
+  .lf-cards--compact .lf-card__num { font-size: 14px; line-height: 1; }
+  .lf-cards--compact .lf-card__ic { top: 5px; right: 6px; width: 14px; height: 14px; }
+  #features .lf-label { margin: 6px 0 4px; }
+  #features .lf-frag .lf-listrow { padding: 6px 10px; }
+}

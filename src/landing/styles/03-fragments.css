@@ -1,0 +1,182 @@
+/* a modal as the app draws it: white card, 18px title, quiet labels, green checks */
+.lf-modal {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  border: 1px solid var(--lf-menu-line);
+  border-radius: 10px;
+  background: var(--lf-bg);
+  box-shadow: var(--lf-shadow-modal);
+  overflow: hidden;
+}
+.lf-modal__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 6px; }
+.lf-modal__title { font-size: 16px; font-weight: 500; letter-spacing: -0.02em; color: var(--lf-menu-ink); }
+.lf-x { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 4px; background: var(--lf-chip); color: var(--lf-chip-ink); }
+.lf-x svg { width: 10px; height: 10px; }
+.lf-modal__body { padding: 2px 16px 15px; }
+.lf-sub { margin: 10px 0 7px; font-size: 9.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--lf-quiet); }
+.lf-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; }
+.lf-check { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--lf-check); }
+.lf-check__box { display: grid; place-items: center; width: 14px; height: 14px; border-radius: 3px; background: var(--lf-green); color: var(--lf-green-ink); flex: none; }
+.lf-check__box svg { width: 8px; height: 8px; }
+.lf-format { display: grid; grid-template-columns: 1fr 1fr; margin-top: 3px; border: 1px solid var(--lf-format-line); border-radius: 5px; overflow: hidden; }
+.lf-format span { display: flex; align-items: center; justify-content: center; gap: 5px; height: 29px; font-size: 11.5px; color: var(--lf-soft); background: var(--lf-bg); }
+.lf-format span + span { border-left: 1px solid var(--lf-format-line); }
+.lf-format svg { width: 12px; height: 12px; }
+.lf-modal__note { margin-top: 9px; font-size: 10.5px; line-height: 1.5; color: var(--lf-quiet); }
+#features .lf-modal__note { display: none; }
+#features .lf-modal__head { padding: 11px 16px 4px; }
+#features .lf-modal__body { padding: 0 16px 12px; }
+#features .lf-sub { margin: 7px 0 5px; }
+#features .lf-checks { gap: 5px 12px; }
+#features .lf-format span { height: 26px; }
+
+/* share profile */
+.lf-share { display: grid; gap: 12px; }
+.lf-share__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lf-share__row b { display: block; font-size: 12.5px; font-weight: 500; color: var(--lf-row-title); }
+.lf-share__row small { display: block; margin-top: 1px; font-size: 10.5px; color: var(--lf-quiet); }
+.lf-switch { position: relative; display: block; width: 34px; height: 18px; border-radius: 9px; background: var(--lf-green); flex: none; }
+.lf-switch i { position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--lf-switch); box-shadow: var(--lf-shadow-switch); }
+.lf-inputgroup { display: flex; align-items: stretch; height: 32px; border: 1px solid var(--lf-format-line); border-radius: 5px; overflow: hidden; background: var(--lf-bg); }
+.lf-prefix { display: flex; align-items: center; padding: 0 8px; background: var(--lf-chrome); border-right: 1px solid var(--lf-format-line); font-size: 10px; color: var(--lf-muted); white-space: nowrap; }
+.lf-handle { display: flex; align-items: center; flex: 1; min-width: 0; padding: 0 8px; font-size: 12px; color: var(--lf-suggest); }
+.lf-save { display: grid; place-items: center; width: 58px; background: var(--lf-green); color: var(--lf-green-ink); font-size: 11.5px; font-weight: 500; }
+.lf-link { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--lf-icon-4); }
+.lf-link svg { width: 11px; height: 11px; }
+
+/* a fragment on its own (the three step and feature cards) */
+.lf-frag { position: absolute; inset: 0; display: flex; flex-direction: column; min-height: 0; background: var(--lf-bg); overflow: hidden; }
+.lf-frag__head { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; flex: none; background: var(--lf-chrome); border-bottom: 1px solid var(--lf-line); color: var(--lf-muted); font-size: 10.5px; }
+.lf-frag__head .lf-logo { font-size: 13px; }
+.lf-frag__head .lf-top__ic { width: 18px; height: 18px; }
+.lf-frag__head .lf-top__ic svg { width: 12px; height: 12px; }
+.lf-frag__head .lf-avatar { width: 18px; height: 18px; font-size: 8px; }
+.lf-frag__body { min-height: 0; padding: 12px 14px; flex: 1; overflow: hidden; }
+.lf-frag__body--tight { padding: 10px 12px; }
+.lf-frag .lf-listrow { padding: 8px 12px; }
+
+.lf-minirow { display: flex; align-items: flex-start; gap: 8px; }
+.lf-minirow__idx { margin-top: 6px; font-size: 10px; color: var(--lf-index); }
+.lf-minirow__main { min-width: 0; flex: 1; }
+.lf-minirow__right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+
+/* the source terminal keeps its dark surface */
+.footer__legal { justify-content: flex-start; column-gap: 24px; }
+.lf-more { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+/* these sections grow with their content instead of laying it over the section below */
+#features { height: auto; min-height: 100svh; }
+#features .section-head { max-width: none; }
+#privacy { overflow: clip; }
+#faq .section-head > h2 { margin-bottom: 36px; }
+.lf-issue { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-body); justify-self: start; }
+.lf-issue .ic { width: 18px; height: 18px; }
+/* the questions, drawn after copyhaste.app's FAQ: one rounded card, a numbered row per question with
+   a hairline between them, the row tinting under the pointer, and a ringed plus that turns into a
+   cross as the answer opens. The whole row is the target, not just the words. */
+#faq .faq {
+  interpolate-size: allow-keywords;
+  background: var(--p-panel);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 0;
+  overflow: clip;
+}
+#faq .faq > details { padding: 0; gap: 0; border-top: 1px solid var(--line); border-bottom: 0; }
+#faq .faq > details:first-child { border-top: 0; }
+#faq .faq details > summary {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  min-height: 0;
+  padding: 22px 66px 22px 24px;
+  font: 500 18px/1.35 var(--font-display);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color var(--m-in) var(--m-ease);
+}
+#faq .faq details > summary:hover { color: var(--ink); }
+#faq .faq__no {
+  flex: none;
+  padding-top: 3px;
+  font: 500 11px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  letter-spacing: 0;
+  transition: color var(--m-in) var(--m-ease);
+}
+#faq .faq details > summary:hover .faq__no { color: var(--ink); }
+/* the mark: a crisp, pixel-aligned plus that is swapped for a crisp cross once the row is open.
+   Drawn as SVG paths with shape-rendering: crispEdges, so neither stroke is smoothed or sits on a
+   half pixel (no rotation, no fractional stroke width). */
+#faq .faq__mark {
+  position: absolute;
+  right: 22px;
+  top: 21px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  color: var(--muted);
+  transition: color 200ms var(--ease);
+  pointer-events: none;
+}
+#faq .faq__mark svg { display: block; shape-rendering: crispEdges; }
+#faq .faq__cross { opacity: 0; }
+#faq .faq details[open] > summary .faq__plus { opacity: 0; }
+#faq .faq details[open] > summary .faq__cross { opacity: 1; }
+#faq .faq details[open] > summary .faq__mark { color: var(--accent); }
+#faq .faq details > p {
+  max-width: 60ch;
+  padding: 0 66px 24px 53px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+#faq .faq details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* on a wide screen the heading holds still while the questions scroll past it */
+@media (min-width: 1024px) {
+  #faq .span-5 > .section-head { position: sticky; top: calc(var(--nav) + 32px); }
+}
+#faq .faq details::details-content {
+  block-size: 0;
+  overflow: clip;
+  content-visibility: hidden;
+  /* a disclosure, not a UI state change: the 320ms is deliberate and outside the 300ms budget */
+  transition: block-size 320ms var(--ease), content-visibility 320ms;
+  transition-behavior: allow-discrete;
+}
+#faq .faq details[open]::details-content { block-size: auto; content-visibility: visible; }
+@media (prefers-reduced-motion: reduce) {
+  #faq .faq details::details-content { transition: none; }
+  #faq .faq__mark { transition: none; }
+}
+@media (max-width: 639px) {
+  #faq .faq details > summary { padding: 18px 56px 18px 18px; font-size: 16px; gap: 12px; }
+  #faq .faq details > p { padding: 0 18px 20px 44px; }
+  #faq .faq__mark { right: 16px; top: 17px; }
+}
+.lf-term { border: 1px solid var(--term-line); border-radius: 16px; background: var(--term-bg); overflow: hidden; box-shadow: var(--term-shadow); }
+.lf-term__bar { display: flex; align-items: center; gap: 12px; height: 42px; padding: 0 14px; border-bottom: 1px solid var(--term-ring); background: var(--term-bar); }
+.lf-term__bar span { font-size: 11.5px; color: var(--lf-quiet); }
+.lf-term__body { padding: 20px 20px 22px; font: 400 13.5px/2 var(--font-mono); color: var(--term-ink); }
+.lf-term__body p { margin: 0; overflow-wrap: anywhere; }
+.lf-term__body .cm { color: var(--lf-quiet); }
+.lf-term__body .pr { color: var(--term-prompt); user-select: none; }
+.lf-term__body .ok { color: var(--term-ok); }
+.lf-term__body .dim { color: var(--term-dim); }
+.lf-tech { display: flex; flex-wrap: wrap; align-items: center; gap: 26px; margin-top: 28px; }
+.lf-tech a { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink);
+  transition: color var(--dur) var(--ease); }
+.lf-tech a span { font-size: 13px; color: var(--muted); transition: color var(--dur) var(--ease); }
+.lf-tech a:hover span { color: color-mix(in oklab, var(--muted) 55%, var(--ink)); }
+@media (max-width: 639px) { .lf-tech a { min-height: 44px; } }
+.lf-tech .ic { width: 22px; height: 22px; object-fit: contain; }
+.lf-tech .ic-wide { width: 40px; }
+.lf-source-rows { margin-top: 40px; }
+.lf-source-rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+.lf-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+

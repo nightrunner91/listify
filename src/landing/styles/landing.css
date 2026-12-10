@@ -1,0 +1,14 @@
+/* The landing page's own styles, in the order the cascade was tuned in.
+   Loaded as a real stylesheet after the public sheets in index.html; Vite serves it in dev and
+   extracts it in build. Files are numbered because the order is the contract: later files keep
+   overriding earlier ones exactly as the single <style> block did. */
+@import "./01-tokens.css";
+@import "./02-app-mock.css";
+@import "./03-fragments.css";
+@import "./04-responsive.css";
+@import "./05-atmosphere.css";
+@import "./06-hero-stage.css";
+@import "./07-features.css";
+@import "./08-bands.css";
+@import "./09-nav-footer.css";
+@import "./10-revisions.css";

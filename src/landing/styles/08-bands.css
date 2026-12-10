@@ -1,0 +1,68 @@
+/* ---------------------------------------------------------------- the bands */
+#privacy.ground-surface {
+  background-color: var(--band-bg);
+  background-image:
+    radial-gradient(60% 85% at 14% 0%, var(--band-glow-a), transparent 66%),
+    radial-gradient(52% 80% at 88% 100%, var(--band-glow-b), transparent 66%),
+    var(--g-dots);
+  background-size: auto, auto, 6px 6px;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+.footer--dark {
+  background-color: var(--p-inv-bg);
+  background-image: radial-gradient(70% 46% at 50% 0%, var(--footer-glow), transparent 72%);
+  background-size: auto;
+  background-repeat: no-repeat;
+  border-radius: var(--foot-r, 32px) var(--foot-r, 32px) 0 0;
+}
+
+/* buttons change colour on hover; they never rise off the page */
+html:not([data-motion="off"]) .btn:hover,
+html:not([data-motion="off"]) .btn--xl:hover { transform: none; }
+/* the filled button lands on ink under the pointer: white on black, the strongest step the page has */
+.btn--primary:hover { background: var(--p-ink); color: var(--p-on-solid); }
+/* the bar's primary takes the same pure-black step as the hero's: more specific than the motion
+   sheet's html:not([data-motion="off"]) .btn--primary:hover, which would otherwise win here */
+.nav .nav__actions > .btn--primary:hover { background: var(--p-solid); color: var(--p-on-solid); }
+/* the brand is the buttons' fill now, so the focus ring takes the ground's ink: a hairline of ink reads
+   on paper and on the dark footer, a teal ring would not */
+:focus-visible { outline-color: var(--ink); }
+/* the closing primary inverts under the pointer: the filled teal turns into a teal frame on the dark
+   ground, the label and the drawn arrow taking the brand colour instead of a darker fill */
+.closing .btn--primary.btn--xl {
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+              box-shadow var(--dur) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .closing .btn--primary.btn--xl:hover {
+    background: transparent;
+    color: var(--accent);
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+}
+
+/* the closing headline keeps the display scale it had with the ripple; only the pointer effect is gone.
+   The size answers to the viewport height as well, and the measure takes the words onto two lines, so
+   the headline, its lead, the button and the link columns all sit inside one screen at 1920x1080 and
+   on the shorter laptop windows. */
+.closing #close-h {
+  font-size: clamp(44px, min(9vw, 9.6svh), 150px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin: 0;
+  max-width: 20ch;
+  color: var(--ink);
+}
+@media (max-width: 639px) { .closing #close-h { font-size: clamp(44px, 14vw, 84px); } }
+/* a short desktop window is allowed to grow the closing screen rather than lay its button over the
+   link columns; at 1080 and 900 the fixed one-screen height already holds everything */
+@media (min-width: 1024px) and (max-height: 820px) {
+  footer.closing { height: auto; min-height: 100svh; }
+}
+
+/* in the dark theme the closing band stays dark rather than inverting: it drops a step below the
+   page and takes a hairline, so the page still ends with a visible contrast step */
+html[data-theme="dark"] .footer--dark {
+  box-shadow: inset 0 1px 0 var(--p-inv-hairline);
+}
+

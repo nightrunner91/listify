@@ -1,0 +1,105 @@
+/* ---------------------------------------------------------------- the floating bar
+   A glass pill set 12px in from the page edges, the page's dot ground showing
+   through it. The mega panel hangs under it, its own rounded slab. */
+.nav {
+  inset: 12px 12px auto;
+  height: 59px;
+  transition: transform var(--m-panel) var(--m-ease-enter), opacity var(--m-panel) var(--m-ease-enter);
+  max-width: min(calc(var(--container) - 160px), calc(100% - 2 * var(--gut) - 48px));
+  margin-inline: auto;
+  padding-inline: 26px 9px;
+  border: 1px solid color-mix(in oklab, var(--p-ink) 9%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--p-bg) 74%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.06);
+  backdrop-filter: blur(18px) saturate(1.06);
+  box-shadow: var(--shadow-nav);
+}
+.nav > .wrap.nav__bar { width: 100%; height: 100%; padding-inline: 0; gap: var(--s-7); }
+/* scrolling down tucks the bar above the screen edge; scrolling up brings it back from the top.
+   It leaves on the close token and returns on the panel token; the blur is dropped while it is
+   off-screen, so nothing rasterises a backdrop nobody can see. */
+.nav.is-tucked {
+  transform: translateY(calc(-100% - 16px));
+  transition: transform var(--m-close) var(--m-ease), opacity var(--m-close) var(--m-ease);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media (prefers-reduced-motion: reduce) { .nav, .nav.is-tucked { transition: none; } }
+/* reduced motion keeps the bar: the class may be toggled, it has no effect on the surface */
+@media (prefers-reduced-motion: reduce) { .nav.is-tucked { transform: none; opacity: 1; pointer-events: auto; } }
+/* the logo is the name itself: the first two letters in the brand teal, as in the app */
+.nav__logo { gap: 0; }
+.nav__logo__pre { color: var(--accent); }
+.nav__actions { margin-left: auto; }
+/* the theme control: one 36px button, sun or moon, cycling light → dark → system. In system mode the
+   ring goes dashed, so the automatic choice is visible without a second label. */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-right: var(--s-2);
+  flex: none;
+  border: 1px solid color-mix(in oklab, var(--p-ink) 14%, transparent);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--p-ink);
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.theme-toggle:hover { background: color-mix(in oklab, var(--p-ink) 6%, transparent); }
+.theme-toggle:focus-visible { outline: 2px solid var(--p-ink); outline-offset: 2px; }
+.theme-toggle__ic { width: 18px; height: 18px; display: none; }
+html[data-theme="dark"] .theme-toggle__sun { display: block; }
+html:not([data-theme="dark"]) .theme-toggle__moon { display: block; }
+html[data-theme-mode="system"] .theme-toggle { border-style: dashed; }
+/* the kit hides plain actions from the bar on a tablet and a phone; the theme control stays, it is the
+   one action that is not duplicated in the sheet's foot */
+@media (max-width: 1023px) {
+  .nav:not(.is-open) .nav__actions > .theme-toggle { display: grid; }
+}
+
+.nav__link { border-radius: 999px; }
+.nav__link::before, .nav__link[aria-current="page"]::after { display: none; }
+.nav__item:hover > .nav__link, .nav__item:focus-within > .nav__link,
+.nav__link:hover, .nav__link:focus-visible { background: color-mix(in oklab, var(--ink) 6%, transparent); }
+.nav__actions > .nav__link { padding-inline: calc(var(--s-3) * 2); height: var(--btn-h); }
+/* the text link under a primary is the brand's colour when hovered, not just a darker underline */
+.link { transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease); }
+.link:hover { color: var(--accent); text-decoration-color: currentColor; }
+.nav__menu {
+  top: calc(100% + 10px);
+  left: 8px;
+  right: 8px;
+  padding: 32px 0 30px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: var(--shadow-nav-panel);
+  overflow: clip;
+}
+.nav__menu .menu-card .panel { --p-h: 138px; }
+.nav__menu::before { content: ""; position: absolute; left: 0; right: 0; top: -11px; height: 11px; }
+@media (max-width: 1023px) {
+  /* no backdrop-filter here: it would make the bar the containing block for the
+     fixed menu sheet, which then collapses under it */
+  .nav { inset: 8px 8px auto; height: 55px; padding-inline: 16px; background: var(--p-bg); max-width: none;
+         -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .nav > .wrap.nav__bar { padding-inline: 0; gap: var(--s-2); }
+  .nav.is-open .nav__links {
+    top: 71px; left: 8px; right: 8px; bottom: 8px;
+    border: 1px solid var(--line); border-radius: 24px;
+    background: var(--p-bg); box-shadow: var(--shadow-nav-menu);
+  }
+  .nav.is-open .nav__actions {
+    left: 8px; right: 8px; bottom: 8px;
+    border: 1px solid var(--line); border-radius: 20px;
+    background: var(--p-bg);
+  }
+  .nav__menu { left: 0; right: 0; border-radius: 0; }
+}
+@media (max-width: 639px) {
+  /* no menu sheet on this page: the bar keeps the name and the main button */
+  .nav .nav__actions .btn { height: 44px; }
+}
+
