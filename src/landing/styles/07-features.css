@@ -49,6 +49,27 @@
     radial-gradient(ellipse 70% 62% at var(--vx, 50%) var(--vy, 62%),
       color-mix(in oklab, var(--calm, var(--card)) var(--calm-k, 34%), transparent), transparent 72%);
 }
+/* ---------------------------------------------------------------- focus cards */
+/* Pointing at one tile takes the light from the other five: they blur, dim and step back a hair,
+   so the tile under the pointer is the only sharp thing in the grid. The hovered tile keeps its
+   edge light (10-revisions.css), which already marks it; the rest of the state is the pointer's,
+   so it is written here rather than in the component: no listeners, no re-render per move.
+   Touch never hovers, and a keyboard focus gets the same treatment as a pointer. */
+@media (hover: hover) and (pointer: fine) {
+  .bento > .card {
+    transition: filter 260ms var(--m-ease), opacity 260ms var(--m-ease), scale 260ms var(--m-ease);
+  }
+  .bento:has(> .card:is(:hover, :focus-within)) > .card:not(:is(:hover, :focus-within)) {
+    filter: blur(3px);
+    opacity: .5;
+    scale: .98;
+  }
+}
+html[data-motion="off"] .bento > .card { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .bento:has(> .card:is(:hover, :focus-within)) > .card:not(:is(:hover, :focus-within)) { scale: none; }
+}
+
 @media (min-width: 1024px) and (max-width: 1439px) {
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bento > .card { grid-column: auto / span 1; }
