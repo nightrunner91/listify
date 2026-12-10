@@ -5,12 +5,19 @@
   "scripts": {
     "dev": "vite",
     "build": "run-p build-only",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "prebuild": "npm run check:tokens",
     "preview": "vite preview",
     "build-only": "vite build",
     "docker:up": "docker compose up -d --build",
     "docker:down": "docker compose down",
     "docker:logs": "docker compose logs -f",
-    "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore"
+    "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
+    "visual:baseline": "node scripts/visual/capture.mjs tests/visual/baseline",
+    "visual:capture": "node scripts/visual/capture.mjs",
+    "visual:diff": "node scripts/visual/diff.mjs",
+    "visual:lighthouse": "node scripts/visual/lighthouse.mjs",
+    "visual:smoke": "node scripts/visual/smoke.mjs"
   },
   "dependencies": {
     "@iconify/vue": "^5.0.0",

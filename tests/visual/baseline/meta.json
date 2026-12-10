@@ -1,0 +1,150 @@
+{
+  "url": "http://127.0.0.1:4317/",
+  "capturedAt": "2026-12-10T08:49:17.864Z",
+  "shots": [
+    {
+      "file": "390-motion.png",
+      "viewport": {
+        "name": "390",
+        "width": 390,
+        "height": 844
+      },
+      "motion": "motion",
+      "theme": "light",
+      "pageHeight": 9621,
+      "errors": []
+    },
+    {
+      "file": "390-motion-dark.png",
+      "viewport": {
+        "name": "390",
+        "width": 390,
+        "height": 844
+      },
+      "motion": "motion",
+      "theme": "dark",
+      "pageHeight": 9622,
+      "errors": []
+    },
+    {
+      "file": "390-reduced.png",
+      "viewport": {
+        "name": "390",
+        "width": 390,
+        "height": 844
+      },
+      "motion": "reduced",
+      "theme": "light",
+      "pageHeight": 9621,
+      "errors": []
+    },
+    {
+      "file": "390-reduced-dark.png",
+      "viewport": {
+        "name": "390",
+        "width": 390,
+        "height": 844
+      },
+      "motion": "reduced",
+      "theme": "dark",
+      "pageHeight": 9622,
+      "errors": []
+    },
+    {
+      "file": "768-motion.png",
+      "viewport": {
+        "name": "768",
+        "width": 768,
+        "height": 1024
+      },
+      "motion": "motion",
+      "theme": "light",
+      "pageHeight": 9534,
+      "errors": []
+    },
+    {
+      "file": "768-motion-dark.png",
+      "viewport": {
+        "name": "768",
+        "width": 768,
+        "height": 1024
+      },
+      "motion": "motion",
+      "theme": "dark",
+      "pageHeight": 9534,
+      "errors": []
+    },
+    {
+      "file": "768-reduced.png",
+      "viewport": {
+        "name": "768",
+        "width": 768,
+        "height": 1024
+      },
+      "motion": "reduced",
+      "theme": "light",
+      "pageHeight": 9534,
+      "errors": []
+    },
+    {
+      "file": "768-reduced-dark.png",
+      "viewport": {
+        "name": "768",
+        "width": 768,
+        "height": 1024
+      },
+      "motion": "reduced",
+      "theme": "dark",
+      "pageHeight": 9534,
+      "errors": []
+    },
+    {
+      "file": "1440-motion.png",
+      "viewport": {
+        "name": "1440",
+        "width": 1440,
+        "height": 900
+      },
+      "motion": "motion",
+      "theme": "light",
+      "pageHeight": 8757,
+      "errors": []
+    },
+    {
+      "file": "1440-motion-dark.png",
+      "viewport": {
+        "name": "1440",
+        "width": 1440,
+        "height": 900
+      },
+      "motion": "motion",
+      "theme": "dark",
+      "pageHeight": 8757,
+      "errors": []
+    },
+    {
+      "file": "1440-reduced.png",
+      "viewport": {
+        "name": "1440",
+        "width": 1440,
+        "height": 900
+      },
+      "motion": "reduced",
+      "theme": "light",
+      "pageHeight": 6675,
+      "errors": []
+    },
+    {
+      "file": "1440-reduced-dark.png",
+      "viewport": {
+        "name": "1440",
+        "width": 1440,
+        "height": 900
+      },
+      "motion": "reduced",
+      "theme": "dark",
+      "pageHeight": 6675,
+      "errors": []
+    }
+  ]
+}

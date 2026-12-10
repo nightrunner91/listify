@@ -33,3 +33,8 @@ coverage
 # Local tooling artifacts
 .taste-skill/
 .tours/
+
+# Visual gates output
+/tests/visual/current/
+/tests/visual/diff/
+/scratch/
