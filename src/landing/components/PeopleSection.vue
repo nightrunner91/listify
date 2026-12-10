@@ -12,7 +12,7 @@
             Public profiles, open to browse.
           </h2>
           <p>
-            Each card is one person's collection: ratings, progress and custom lists across every kind of media.
+            Keep your lists private, or publish them when you want.
           </p>
         </div>
         <div class="ppl-actions">
