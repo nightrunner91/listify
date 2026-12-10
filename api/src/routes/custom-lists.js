@@ -15,7 +15,13 @@ export default async function customListsRoutes(app) {
 
   // ─── GET /api/custom-lists ────────────────────────────────────────────────
 
-  app.get('/', async (request) => {
+  app.get('/', {
+    schema: {
+      tags: ['Custom lists'],
+      summary: 'List custom lists',
+      description: 'Returns all custom lists of the user with their items.',
+    },
+  }, async (request) => {
     const userId = request.user.id
 
     const lists = await db
@@ -53,7 +59,13 @@ export default async function customListsRoutes(app) {
 
   // ─── POST /api/custom-lists ───────────────────────────────────────────────
 
-  app.post('/', async (request, reply) => {
+  app.post('/', {
+    schema: {
+      tags: ['Custom lists'],
+      summary: 'Create a custom list',
+      description: 'Creates a list with an auto-generated name ("Custom List #N").',
+    },
+  }, async (request, reply) => {
     const userId = request.user.id
 
     // Auto-generate name
@@ -87,6 +99,8 @@ export default async function customListsRoutes(app) {
 
   app.patch('/:id', {
     schema: {
+      tags: ['Custom lists'],
+      summary: 'Rename a custom list',
       params: {
         type: 'object',
         required: ['id'],
@@ -138,6 +152,8 @@ export default async function customListsRoutes(app) {
 
   app.delete('/:id', {
     schema: {
+      tags: ['Custom lists'],
+      summary: 'Delete a custom list',
       params: {
         type: 'object',
         required: ['id'],
@@ -172,6 +188,8 @@ export default async function customListsRoutes(app) {
 
   app.post('/:listId/records', {
     schema: {
+      tags: ['Custom lists'],
+      summary: 'Add an item to a custom list',
       params: {
         type: 'object',
         required: ['listId'],
@@ -238,6 +256,8 @@ export default async function customListsRoutes(app) {
 
   app.patch('/:listId/records/:recordId', {
     schema: {
+      tags: ['Custom lists'],
+      summary: 'Rename an item in a custom list',
       params: {
         type: 'object',
         required: ['listId', 'recordId'],
@@ -320,6 +340,8 @@ export default async function customListsRoutes(app) {
 
   app.delete('/:listId/records/:recordId', {
     schema: {
+      tags: ['Custom lists'],
+      summary: 'Remove an item from a custom list',
       params: {
         type: 'object',
         required: ['listId', 'recordId'],

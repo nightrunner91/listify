@@ -85,9 +85,25 @@ docker compose up --build
 | :--------- | :---------------------- |
 | Фронтенд   | http://localhost:5173   |
 | API        | http://localhost:3001   |
+| Swagger    | http://localhost:3001/api/docs |
 | PostgreSQL | `localhost:5433`        |
 
 API дожидается готовности Postgres и автоматически применяет миграции при каждом запуске. Папки с исходниками смонтированы в контейнеры, поэтому горячая перезагрузка работает и для фронтенда, и для бэкенда.
+
+### Документация API (Swagger)
+
+Интерактивная OpenAPI-документация отдаётся самим API:
+
+| Адрес | Что это |
+| :---- | :------ |
+| `/api/docs` | Swagger UI |
+| `/api/docs/json` | OpenAPI 3 в JSON |
+
+Документация включена везде, где `NODE_ENV` не равен `production`. Переопределяется переменной `SWAGGER_ENABLED=true|false` в `api/.env`.
+
+Чтобы дергать защищённые эндпоинты: залогиньтесь через `POST /api/auth/login` (или `register`), скопируйте `accessToken` из ответа, нажмите **Authorize** и вставьте токен. Токен сохраняется между перезагрузками страницы.
+
+Эндпоинт `POST /api/auth/refresh` работает в Swagger только если в браузере есть refresh-cookie — она появляется после логина/регистрации, отправленных с того же origin (`http://localhost:3001`). В остальных случаях передайте `refreshToken` в теле запроса.
 
 ```bash
 docker compose up -d --build   # запустить в фоне

@@ -57,6 +57,10 @@ export default async function authRoutes(app) {
       },
     },
     schema: {
+      tags: ['Auth'],
+      summary: 'Register a new user',
+      description: 'Creates an account, returns an access token and sets the refresh cookie.',
+      security: [],
       body: {
         type: 'object',
         required: ['email', 'password'],
@@ -101,6 +105,10 @@ export default async function authRoutes(app) {
       },
     },
     schema: {
+      tags: ['Auth'],
+      summary: 'Log in',
+      description: 'Verifies credentials, returns an access token and sets the refresh cookie.',
+      security: [],
       body: {
         type: 'object',
         required: ['email', 'password'],
@@ -146,6 +154,10 @@ export default async function authRoutes(app) {
       },
     },
     schema: {
+      tags: ['Auth'],
+      summary: 'Refresh access token',
+      description: 'Reads the refresh token from the `listify_refresh` cookie (or the request body), rotates it and returns a new access token.',
+      security: [{ refreshCookie: [] }],
       body: {
         type: 'object',
         properties: {refreshToken: { type: 'string' },},
@@ -198,7 +210,14 @@ export default async function authRoutes(app) {
 
   // ─── POST /api/auth/logout ────────────────────────────────────────────────
 
-  app.post('/logout', {preHandler: authenticate,}, async (request, reply) => {
+  app.post('/logout', {
+    schema: {
+      tags: ['Auth'],
+      summary: 'Log out',
+      description: 'Deletes all refresh tokens for the user and clears the auth cookies.',
+    },
+    preHandler: authenticate,
+  }, async (request, reply) => {
     await deleteUserRefreshTokens(request.user.id)
     clearRefreshCookie(reply)
     reply.clearCookie(UID_COOKIE_NAME, getUidCookieOpts())
@@ -207,7 +226,14 @@ export default async function authRoutes(app) {
 
   // ─── GET /api/auth/me ─────────────────────────────────────────────────────
 
-  app.get('/me', {preHandler: authenticate,}, async (request, reply) => {
+  app.get('/me', {
+    schema: {
+      tags: ['Auth'],
+      summary: 'Current user',
+      description: 'Returns the profile of the user who owns the access token.',
+    },
+    preHandler: authenticate,
+  }, async (request, reply) => {
     const user = await getUserById(request.user.id)
     if (!user) {
       return reply.status(404).send({

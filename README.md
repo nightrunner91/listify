@@ -85,9 +85,25 @@ docker compose up --build
 | :------- | :---------------------- |
 | Frontend | http://localhost:5173   |
 | API      | http://localhost:3001   |
+| Swagger  | http://localhost:3001/api/docs |
 | Postgres | `localhost:5433`        |
 
 The API waits for Postgres and applies migrations automatically on every start. Source folders are bind-mounted, so hot reload works for both the frontend and the backend.
+
+### API documentation (Swagger)
+
+Interactive OpenAPI docs are served by the API itself:
+
+| URL | What it is |
+| :-- | :--------- |
+| `/api/docs` | Swagger UI |
+| `/api/docs/json` | Raw OpenAPI 3 document |
+
+They are enabled automatically when `NODE_ENV` is not `production`. Override with `SWAGGER_ENABLED=true|false` in `api/.env`.
+
+To call protected endpoints: log in with `POST /api/auth/login` (or register), copy `accessToken` from the response, click **Authorize** in the UI and paste the token. The token is kept across page reloads.
+
+Routes that use the refresh cookie (`POST /api/auth/refresh`) work in Swagger only if the browser holds the cookie — that happens after a login/register request sent from the same origin (`http://localhost:3001`). For anything else, paste `refreshToken` into the request body.
 
 The public landing page is served at `/`. The application and your collection live at `/cabinet/`; its routes stay in the hash (`/cabinet/#/start`, `/cabinet/#/register`), and old `/#/...` links redirect there.
 

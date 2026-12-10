@@ -17,6 +17,9 @@ export default async function userRoutes(app) {
   
   app.patch('/profile', {
     schema: {
+      tags: ['Users'],
+      summary: 'Update profile',
+      description: 'Partial update: username, handle, avatar, background color and public visibility. Handle must be unique and not reserved.',
       body: {
         type: 'object',
         properties: {

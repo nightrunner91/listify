@@ -16,6 +16,9 @@ export default async function externalRoutes(app) {
    */
   app.get('/search', {
     schema: {
+      tags: ['External'],
+      summary: 'Search external metadata providers',
+      description: 'Proxies the query to the provider that matches the category (games → RAWG, films/tvshows → TMDB, books → Google Books, anime → AniList, …).',
       querystring: {
         type: 'object',
         required: ['q', 'category'],

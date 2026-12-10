@@ -11,7 +11,13 @@ export default async function settingsRoutes(app) {
 
   // ─── GET /api/settings ────────────────────────────────────────────────────
 
-  app.get('/', async (request) => {
+  app.get('/', {
+    schema: {
+      tags: ['Settings'],
+      summary: 'Get user settings',
+      description: 'Returns the stored settings, or defaults (`theme: "system"`) when nothing is saved yet.',
+    },
+  }, async (request) => {
     const userId = request.user.id
 
     const [settings] = await db
@@ -30,6 +36,8 @@ export default async function settingsRoutes(app) {
 
   app.put('/', {
     schema: {
+      tags: ['Settings'],
+      summary: 'Update user settings',
       body: {
         type: 'object',
         required: ['theme'],

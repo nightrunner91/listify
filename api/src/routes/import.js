@@ -39,6 +39,9 @@ export default async function importRoutes(app) {
       },
     },
     schema: {
+      tags: ['Import'],
+      summary: 'Bulk import records',
+      description: 'Imports a full export (per-category arrays plus optional custom lists). Rate-limited to 5 requests per hour.',
       body: {
         type: 'object',
         properties: {

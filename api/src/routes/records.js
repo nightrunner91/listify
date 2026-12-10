@@ -55,7 +55,13 @@ export default async function recordsRoutes(app) {
 
   // ─── GET /api/records — all categories ───────────────────────────────────
 
-  app.get('/', async (request) => {
+  app.get('/', {
+    schema: {
+      tags: ['Records'],
+      summary: 'All records grouped by category',
+      description: 'Returns an object keyed by category, each value an array of the user\'s records.',
+    },
+  }, async (request) => {
     const userId = request.user.id
     const rows = await db
       .select()
@@ -74,6 +80,8 @@ export default async function recordsRoutes(app) {
 
   app.get('/:category', {
     schema: {
+      tags: ['Records'],
+      summary: 'Records in one category',
       params: {
         type: 'object',
         required: ['category'],
@@ -94,6 +102,8 @@ export default async function recordsRoutes(app) {
 
   app.post('/:category', {
     schema: {
+      tags: ['Records'],
+      summary: 'Create a record',
       params: {
         type: 'object',
         required: ['category'],
@@ -139,6 +149,8 @@ export default async function recordsRoutes(app) {
 
   app.put('/:id', {
     schema: {
+      tags: ['Records'],
+      summary: 'Update a record',
       params: {
         type: 'object',
         required: ['id'],
@@ -242,6 +254,8 @@ export default async function recordsRoutes(app) {
 
   app.delete('/:id', {
     schema: {
+      tags: ['Records'],
+      summary: 'Delete a record',
       params: {
         type: 'object',
         required: ['id'],
@@ -282,6 +296,8 @@ export default async function recordsRoutes(app) {
 
   app.delete('/', {
     schema: {
+      tags: ['Records'],
+      summary: 'Bulk delete records',
       body: {
         type: 'object',
         required: ['ids'],
