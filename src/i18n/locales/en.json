@@ -264,7 +264,27 @@
       "plan_to_listen": "Added to Plan to Listen"
     }
   },
+  "directory": {
+    "nav": "Explore",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "eyebrow": "PUBLIC COLLECTIONS",
+    "title": "Public collections",
+    "subtitle": "Collections shared publicly on Listify: games, films, TV, anime, manga, books and music.",
+    "meta": "{count} public collections",
+    "active": "Active {time}",
+    "noActivity": "No activity yet",
+    "empty": "No public collections yet",
+    "error": "Could not load public collections.",
+    "retry": "Try again",
+    "cta": "Start a collection you own",
+    "ctaHint": "Free to use. Your collection stays yours.",
+    "ctaButton": "Create an account"
+  },
   "publicProfile": {
+    "lists": "LISTS",
+    "listItems": "{count} items",
+    "memberSince": "Member since {date}",
     "shareButton": "Share Profile",
     "shareModalTitle": "Share profile",
     "modalTitle": "Public Profile",

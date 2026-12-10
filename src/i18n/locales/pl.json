@@ -264,7 +264,27 @@
       "plan_to_listen": "Dodano do Planuję posłuchać"
     }
   },
+  "directory": {
+    "nav": "Przeglądaj",
+    "signIn": "Zaloguj się",
+    "signUp": "Utwórz konto",
+    "eyebrow": "PUBLICZNE KOLEKCJE",
+    "title": "Publiczne kolekcje",
+    "subtitle": "Kolekcje udostępnione publicznie w Listify: gry, filmy, seriale, anime, manga, książki i muzyka.",
+    "meta": "{count} publicznych kolekcji",
+    "active": "Aktywność: {time}",
+    "noActivity": "Brak aktywności",
+    "empty": "Nie ma jeszcze publicznych kolekcji",
+    "error": "Nie udało się wczytać publicznych kolekcji.",
+    "retry": "Spróbuj ponownie",
+    "cta": "Zacznij własną kolekcję",
+    "ctaHint": "Za darmo. Kolekcja zostaje Twoja.",
+    "ctaButton": "Utwórz konto"
+  },
   "publicProfile": {
+    "lists": "LISTY",
+    "listItems": "{count} pozycji",
+    "memberSince": "W Listify od {date}",
     "shareButton": "Udostępnij profil",
     "shareModalTitle": "Udostępnij profil",
     "modalTitle": "Publiczny profil",

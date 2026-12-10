@@ -25,6 +25,7 @@ import {
   DynamicScroller,
   DynamicScrollerItem
 } from 'vue-virtual-scroller'
+import moment from 'moment'
 import LyRecord from '@/features/records/components/ly-record/LyRecord.vue'
 import LyGithub from '@/components/base/ly-github/LyGithub.vue'
 import LyVersion from '@/components/base/ly-version/LyVersion.vue'
@@ -77,6 +78,19 @@ const headerTextColor = computed(() => {
   const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255
   return luminance > 0.5 ? '#000000' : '#ffffff'
 })
+
+/** @description Month and year the profile was created, in the current locale */
+const memberSince = computed(() => {
+  const createdAt = profileData.value?.user?.createdAt
+  if (!createdAt) return ''
+  return moment(createdAt).format('MMMM YYYY')
+})
+
+/** @description First few titles of a custom list shown on the public page */
+const listPreview = (list) => (list.records || []).slice(0, 6).map(item => item.title).join(' · ')
+
+/** @description Whether a custom list has more items than the preview shows */
+const listHasMore = (list) => (list.records || []).length > 6
 
 /**
  * @function fetchPublicProfile
@@ -215,13 +229,23 @@ watch(
     <n-layout-header
       bordered
       class="public-profile__navbar w-100 d-flex justify-content-center align-items-center h-56"
-      @click="goHome"
     >
-      <div class="d-flex fz-20 font-weight-500 no-select">
-        <span :style="{ color: logoColor }">Li</span>
-        <n-text depth="2">
-          stify
-        </n-text>
+      <div class="d-flex align-items-center justify-content-between w-100 max-w-1024 px-4">
+        <div
+          class="d-flex fz-20 font-weight-500 no-select cursor-pointer"
+          @click="goHome"
+        >
+          <span :style="{ color: logoColor }">Li</span>
+          <n-text depth="2">
+            stify
+          </n-text>
+        </div>
+        <router-link
+          to="/community"
+          class="public-profile__navlink"
+        >
+          {{ t('directory.nav') }}
+        </router-link>
       </div>
     </n-layout-header>
     <!-- end::Branding Navbar -->
@@ -272,12 +296,33 @@ watch(
             :size="72"
             :src="avatarUrl"
           />
-          <n-text
-            class="fz-24 font-weight-600"
-            :style="{ color: headerTextColor }"
+          <n-space
+            vertical
+            align="center"
+            :size="2"
+            :wrap-item="false"
           >
-            {{ profileData.user.username || 'Listify User' }}
-          </n-text>
+            <n-text
+              class="fz-24 font-weight-600"
+              :style="{ color: headerTextColor }"
+            >
+              {{ profileData.user.username || 'Listify User' }}
+            </n-text>
+            <n-text
+              v-if="profileData.user.handle"
+              class="fz-14"
+              :style="{ color: headerTextColor, opacity: 0.72 }"
+            >
+              @{{ profileData.user.handle }}
+            </n-text>
+            <n-text
+              v-if="memberSince"
+              class="fz-12"
+              :style="{ color: headerTextColor, opacity: 0.6 }"
+            >
+              {{ t('publicProfile.memberSince', { date: memberSince }) }}
+            </n-text>
+          </n-space>
         </n-space>
       </n-space>
       <!-- end::Hero Section -->
@@ -353,6 +398,60 @@ watch(
           class="mt-16"
         />
         <!-- end::Empty State -->
+
+        <!-- begin::Custom Lists -->
+        <div
+          v-if="profileData.customLists?.length"
+          class="px-2 pt-2"
+        >
+          <n-space
+            vertical
+            :size="12"
+          >
+            <n-text
+              depth="3"
+              class="fz-12 font-weight-600 letter-spacing-1"
+            >
+              {{ t('publicProfile.lists') }}
+            </n-text>
+            <div class="public-profile__lists">
+              <n-card
+                v-for="list in profileData.customLists"
+                :key="list.id"
+                size="small"
+              >
+                <n-space
+                  vertical
+                  :size="6"
+                >
+                  <n-space
+                    justify="space-between"
+                    align="center"
+                    :wrap-item="false"
+                  >
+                    <n-text class="font-weight-500">
+                      {{ list.name }}
+                    </n-text>
+                    <n-text
+                      depth="3"
+                      class="fz-12"
+                    >
+                      {{ t('publicProfile.listItems', { count: list.records.length }) }}
+                    </n-text>
+                  </n-space>
+                  <n-text
+                    v-if="list.records.length"
+                    depth="3"
+                    class="fz-13"
+                  >
+                    {{ listPreview(list) }}<span v-if="listHasMore(list)"> · …</span>
+                  </n-text>
+                </n-space>
+              </n-card>
+            </div>
+          </n-space>
+        </div>
+        <!-- end::Custom Lists -->
       </div>
 
       
@@ -399,12 +498,25 @@ watch(
 
 .public-profile {
   &__navbar {
-    cursor: pointer;
     transition: opacity 0.2s ease, background-color 0.2s ease;
-    
+  }
+
+  &__navlink {
+    color: inherit;
+    font-size: 14px;
+    text-decoration: none;
+    opacity: 0.72;
+    transition: opacity 0.2s ease;
+
     &:hover {
-      background-color: rgba(128, 128, 128, 0.1);
+      opacity: 1;
     }
+  }
+
+  &__lists {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
   }
 
   &__tabs {

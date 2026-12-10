@@ -264,7 +264,27 @@
       "plan_to_listen": "Ajouté à Prévu"
     }
   },
+  "directory": {
+    "nav": "Explorer",
+    "signIn": "Se connecter",
+    "signUp": "Créer un compte",
+    "eyebrow": "COLLECTIONS PUBLIQUES",
+    "title": "Collections publiques",
+    "subtitle": "Des collections partagées publiquement sur Listify : jeux, films, séries, anime, mangas, livres et musique.",
+    "meta": "{count} collections publiques",
+    "active": "Dernière activité : {time}",
+    "noActivity": "Pas encore d’activité",
+    "empty": "Pas encore de collection publique",
+    "error": "Impossible de charger les collections publiques.",
+    "retry": "Réessayer",
+    "cta": "Commencez votre collection",
+    "ctaHint": "Gratuit. Votre collection reste la vôtre.",
+    "ctaButton": "Créer un compte"
+  },
   "publicProfile": {
+    "lists": "LISTES",
+    "listItems": "{count} éléments",
+    "memberSince": "Membre depuis {date}",
     "shareButton": "Partager le profil",
     "shareModalTitle": "Partager le profil",
     "modalTitle": "Profil public",

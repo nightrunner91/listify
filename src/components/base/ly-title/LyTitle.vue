@@ -57,6 +57,8 @@ watch(
     
     barWidth.value = barSize
     await new Promise((resolve) => setTimeout(resolve, barSpeed * 1.5))
+    // The route can resolve to a public page while the bar is animating.
+    if (route.meta.requiresAuth === false) return
     barWidth.value = '70px'
     barColor.value = themeStore.categoryColor(route.meta.tag)
     if (isCustomList.value && customList.value) {
@@ -97,6 +99,7 @@ watch(listName, (newVal) => {
 })
 
 watch(getTranslatedTitle, (newTitle) => {
+  if (route.meta.requiresAuth === false) return
   if (!isCustomList.value && newTitle) {
     document.title = `${newTitle} - Listify`
   }

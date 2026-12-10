@@ -264,7 +264,27 @@
       "plan_to_listen": "A adăugat în Plan de ascultat"
     }
   },
+  "directory": {
+    "nav": "Explorează",
+    "signIn": "Conectare",
+    "signUp": "Creează cont",
+    "eyebrow": "COLECȚII PUBLICE",
+    "title": "Colecții publice",
+    "subtitle": "Colecții partajate public pe Listify: jocuri, filme, seriale, anime, manga, cărți și muzică.",
+    "meta": "{count} colecții publice",
+    "active": "Ultima activitate: {time}",
+    "noActivity": "Încă nu există activitate",
+    "empty": "Încă nu există colecții publice",
+    "error": "Colecțiile publice nu au putut fi încărcate.",
+    "retry": "Încearcă din nou",
+    "cta": "Începe o colecție a ta",
+    "ctaHint": "Gratuit. Colecția rămâne a ta.",
+    "ctaButton": "Creează cont"
+  },
   "publicProfile": {
+    "lists": "LISTE",
+    "listItems": "{count} elemente",
+    "memberSince": "Membru din {date}",
     "shareButton": "Partajează profilul",
     "shareModalTitle": "Partajează profilul",
     "modalTitle": "Profil public",

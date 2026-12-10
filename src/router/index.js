@@ -34,6 +34,16 @@ const router = createRouter({
       }
     },
     {
+      path: '/community',
+      name: 'Community',
+      component: () => import('@/views/PublicDirectoryPage.vue'),
+      meta: {
+        requiresAuth: false,
+        isPublic: true,
+        title: 'directory.title'
+      }
+    },
+    {
       path: '/u/:identifier',
       name: 'PublicProfile',
       component: PublicProfilePage,

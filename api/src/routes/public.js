@@ -12,7 +12,10 @@ import {
   and,
   desc,
   not,
-  like
+  like,
+  inArray,
+  isNotNull,
+  sql
 } from 'drizzle-orm'
 import { RESERVED_HANDLES } from './users.js'
 
@@ -26,6 +29,9 @@ export default async function publicRoutes(app) {
 
   app.get('/check-handle/:handle', {
     schema: {
+      tags: ['Public'],
+      summary: 'Check handle availability',
+      security: [],
       params: {
         type: 'object',
         required: ['handle'],
@@ -60,10 +66,118 @@ export default async function publicRoutes(app) {
     return { available: true }
   })
 
+  // ─── GET /api/public/users ────────────────────────────────────────────────
+
+  app.get('/users', {
+    schema: {
+      tags: ['Public'],
+      summary: 'Public user directory',
+      description: 'Paginated list of users who enabled public visibility.',
+      security: [],
+      querystring: {
+        type: 'object',
+        properties: {
+          limit: {
+            type: 'integer',
+            minimum: 1,
+            maximum: 50,
+            default: 24
+          },
+          offset: {
+            type: 'integer',
+            minimum: 0,
+            default: 0
+          },
+        },
+        additionalProperties: false,
+      },
+    },
+  }, async (request, reply) => {
+    const { limit = 24, offset = 0 } = request.query
+
+    const lastActivity = db
+      .select({
+        userId: activities.userId,
+        lastActivityAt: sql`max(${activities.createdAt})`.as('last_activity_at'),
+      })
+      .from(activities)
+      .where(eq(activities.isDeleted, false))
+      .groupBy(activities.userId)
+      .as('last_activity')
+
+    const userRows = await db
+      .select({
+        id: users.id,
+        username: users.username,
+        handle: users.handle,
+        avatarStyle: users.avatarStyle,
+        avatarSeed: users.avatarSeed,
+        avatarOptions: users.avatarOptions,
+        backgroundColor: users.backgroundColor,
+        createdAt: users.createdAt,
+        lastActivityAt: lastActivity.lastActivityAt,
+      })
+      .from(users)
+      .leftJoin(lastActivity, eq(users.id, lastActivity.userId))
+      .where(and(eq(users.isPublic, true), isNotNull(users.handle)))
+      .orderBy(sql`${lastActivity.lastActivityAt} desc nulls last`, desc(users.createdAt))
+      .limit(limit)
+      .offset(offset)
+
+    const [totalRow] = await db
+      .select({ count: sql`count(*)::int` })
+      .from(users)
+      .where(and(eq(users.isPublic, true), isNotNull(users.handle)))
+
+    const ids = userRows.map(row => row.id)
+    const emptyCounts = Object.fromEntries(VALID_CATEGORIES.map(category => [category, 0]))
+    const countsByUser = new Map()
+
+    if (ids.length > 0) {
+      const countRows = await db
+        .select({
+          userId: records.userId,
+          category: records.category,
+          count: sql`count(*)::int`,
+        })
+        .from(records)
+        .where(inArray(records.userId, ids))
+        .groupBy(records.userId, records.category)
+
+      for (const row of countRows) {
+        if (!countsByUser.has(row.userId)) {
+          countsByUser.set(row.userId, { ...emptyCounts })
+        }
+        if (row.category in countsByUser.get(row.userId)) {
+          countsByUser.get(row.userId)[row.category] = row.count
+        }
+      }
+    }
+
+    return reply.send({
+      users: userRows.map(row => {
+        const counts = countsByUser.get(row.id) ?? { ...emptyCounts }
+        return {
+          ...row,
+          lastActivityAt: row.lastActivityAt ? new Date(row.lastActivityAt).toISOString() : null,
+          counts,
+          totalRecords: Object.values(counts).reduce((sum, value) => sum + value, 0),
+        }
+      }),
+      total: totalRow?.count ?? 0,
+      limit,
+      offset,
+    })
+  })
+
   // ─── GET /api/public/user/:identifier ─────────────────────────────────────
 
   app.get('/user/:identifier', {
     schema: {
+      tags: ['Public'],
+      summary: 'Public profile',
+      description: 'Accepts a handle, a full UUID or a UUID prefix. Returns the profile plus its public records and lists — only when the user opted in.',
+      security: [],
       params: {
         type: 'object',
         required: ['identifier'],
@@ -90,7 +204,6 @@ export default async function publicRoutes(app) {
         condition = eq(users.id, byHandle.id)
       } else if (isShortUuid) {
         // Resolve by UUID prefix: CAST(id AS TEXT) ILIKE 'abc12345%'
-        const { sql } = await import('drizzle-orm')
         condition = sql`CAST(${users.id} AS TEXT) ILIKE ${identifier.toLowerCase() + '%'}`
       } else {
         return reply.status(404).send({

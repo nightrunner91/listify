@@ -264,7 +264,27 @@
       "plan_to_listen": "Zu Geplant hinzugefügt"
     }
   },
+  "directory": {
+    "nav": "Entdecken",
+    "signIn": "Anmelden",
+    "signUp": "Konto erstellen",
+    "eyebrow": "ÖFFENTLICHE SAMMLUNGEN",
+    "title": "Öffentliche Sammlungen",
+    "subtitle": "Öffentlich geteilte Sammlungen auf Listify: Spiele, Filme, Serien, Anime, Manga, Bücher und Musik.",
+    "meta": "{count} öffentliche Sammlungen",
+    "active": "Zuletzt aktiv: {time}",
+    "noActivity": "Noch keine Aktivität",
+    "empty": "Noch keine öffentlichen Sammlungen",
+    "error": "Öffentliche Sammlungen konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "cta": "Starte deine eigene Sammlung",
+    "ctaHint": "Kostenlos. Deine Sammlung bleibt deine.",
+    "ctaButton": "Konto erstellen"
+  },
   "publicProfile": {
+    "lists": "LISTEN",
+    "listItems": "{count} Einträge",
+    "memberSince": "Dabei seit {date}",
     "shareButton": "Profil teilen",
     "shareModalTitle": "Profil teilen",
     "modalTitle": "Öffentliches Profil",

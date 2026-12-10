@@ -44,10 +44,8 @@ onBeforeMount(async () => {
 watch(
   [() => route.path, locale],
   () => {
-    if (route.name === 'PublicProfile') {
-      document.title = 'Listify'
-      return
-    }
+    // Public pages set their own title once their data is loaded.
+    if (route.meta.isPublic) return
 
     let title = 'Listify'
     if (route.meta.title) {
