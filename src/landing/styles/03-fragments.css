@@ -127,7 +127,15 @@ html[data-theme="dark"] :is(.lf-issue, .lf-tech) .ic-ink { filter: invert(1); }
   transition: color 200ms var(--ease);
   pointer-events: none;
 }
-#faq .faq__mark svg { display: block; grid-area: 1 / 1; width: 24px; height: 24px; }
+#faq .faq__mark svg {
+  display: block;
+  grid-area: 1 / 1;
+  width: 24px;
+  height: 24px;
+  /* the two glyphs sit in one cell and dissolve into each other while the answer eases open, so the
+     mark lands with the row instead of cutting in the first frame of a 320ms height */
+  transition: opacity var(--m-in) var(--m-ease);
+}
 #faq .faq__cross { opacity: 0; }
 #faq .faq details[open] > summary .faq__plus { opacity: 0; }
 #faq .faq details[open] > summary .faq__cross { opacity: 1; }
@@ -155,8 +163,10 @@ html[data-theme="dark"] :is(.lf-issue, .lf-tech) .ic-ink { filter: invert(1); }
 #faq .faq details[open]::details-content { block-size: auto; content-visibility: visible; }
 @media (prefers-reduced-motion: reduce) {
   #faq .faq details::details-content { transition: none; }
-  #faq .faq__mark { transition: none; }
+  #faq .faq__mark,
+  #faq .faq__mark svg { transition: none; }
 }
+html[data-motion="off"] #faq .faq__mark svg { transition: none; }
 @media (max-width: 639px) {
   #faq .faq details > summary { padding: 18px 56px 18px 18px; font-size: 16px; gap: 12px; }
   #faq .faq details > p { padding: 0 18px 20px 44px; }
