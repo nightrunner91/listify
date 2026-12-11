@@ -311,5 +311,261 @@
     "handleCheckError": "Eroare la verificarea disponibilității numelui.",
     "handleSaved": "Numele de utilizator a fost actualizat!",
     "handleSaveError": "Eroare la salvarea numelui de utilizator."
+  },
+  "landing": {
+    "meta": {
+      "title": "Listify: un tracker personal de media pentru colecționari",
+      "description": "Păstrează jocuri, filme, seriale, anime, manga, cărți și muzică într-o singură listă privată și exportă colecția în JSON sau CSV oricând vrei.",
+      "ogTitle": "Listify: un tracker personal de media pentru colecționari",
+      "ogDescription": "Șapte categorii, opt limbi, fără reclame și fără trackere. Ține colecția într-o singură listă privată și export-o oricând vrei.",
+      "ogLocale": "ro_RO",
+      "imageAlt": "O colecție Listify: jocuri, filme, seriale, anime, manga, cărți și muzică într-o singură listă",
+      "featureList": [
+        "Jocuri, filme, seriale, anime, manga, cărți și muzică într-o singură listă",
+        "Caută în RAWG, TMDB, Jikan și iTunes în timp ce tipezi",
+        "Statuturi specifice fiecărei categorii, o notă și câmpuri de sezon și episod",
+        "Liste personalizate pentru orice nu este media",
+        "Export și import în JSON sau CSV",
+        "Profil public opțional, doar pentru citire",
+        "Găzduire proprie cu Docker Compose sub AGPL-3.0"
+      ]
+    },
+    "nav": {
+      "skip": "Sari la conținut",
+      "sections": "Secțiuni",
+      "links": {
+        "categories": "Categorii",
+        "people": "Oameni",
+        "features": "Funcții",
+        "faq": "Întrebări"
+      },
+      "signIn": "Conectare",
+      "register": "Creează un cont",
+      "themeLight": "Tema: luminoasă. Comută pe întunecată",
+      "themeDark": "Tema: întunecată. Comută pe luminoasă",
+      "language": "Limbă",
+      "languageMenu": "Alege o limbă",
+      "languageCurrent": "Limba: {name}"
+    },
+    "hero": {
+      "title": "Un tracker personal de media pentru colecționari.",
+      "leadSr": "Jocuri, filme, seriale, anime, manga, cărți și muzică într-o singură listă privată.",
+      "leadTail": "într-o singură listă privată.",
+      "primary": "Începe colecția",
+      "secondary": "Vezi cum funcționează",
+      "scroll": "Derulează până la previzualizarea aplicației"
+    },
+    "showcase": {
+      "headingSr": "O privire în Listify",
+      "screensLabel": "Ecranele aplicației",
+      "tabs": {
+        "collection": "Panou",
+        "shows": "Colecție",
+        "lists": "Listă"
+      }
+    },
+    "categories": {
+      "title": "Orice fel de media într-un singur loc.",
+      "lead": "Șapte categorii, fiecare cu statuturile de care are nevoie.",
+      "customTitle": "O listă pentru orice altceva",
+      "customLink": "Vezi listele personalizate"
+    },
+    "features": {
+      "title": "Totul într-un singur loc.",
+      "lead": "Caută în patru cataloage, setează statutul, urmărește sezonul, ia lista cu tine.",
+      "items": {
+        "search": {
+          "title": "Găsește orice titlu în patru cataloage.",
+          "text": "Tastează un nume. Rezultatele din RAWG, TMDB, Jikan și iTunes apar pe măsură ce tipezi.",
+          "label": "Lista Seriale adaugă o înregistrare: un titlu introdus într-un rând nou, cu un singur rezultat de autocompletare din TMDB — mai întâi Separare (2022), apoi Shōgun (2024) și Ursul (2022)"
+        },
+        "status": {
+          "title": "Schimbă statutul direct pe rând.",
+          "text": "Fiecare categorie are propriile statuturi. Alege unul și rândul se actualizează.",
+          "label": "O listă de înregistrări cu meniul de statut deschis pe primul rând, Separare: Vizionez acum, În plan, În pauză, Vizionat tot și Abandonat"
+        },
+        "episode": {
+          "title": "Urmărește fiecare sezon și episod.",
+          "text": "Câmpuri de sezon și episod pe rândurile de seriale și anime, la un clic din listă.",
+          "label": "Patru rânduri de seriale cu controale de sezon și episod și statuturi diferite"
+        },
+        "export": {
+          "title": "Ia-ți media cu tine.",
+          "text": "Exportă în JSON sau CSV. Importul îmbină un fișier cu colecția pe care o ai deja.",
+          "label": "Dialogul Exportă colecția cu toate cele șapte categorii și două liste personalizate selectate, format JSON sau CSV"
+        },
+        "lists": {
+          "title": "Orice altceva primește propria listă.",
+          "text": "Un raft, o configurație de PC, o călătorie: adaugă rânduri manual sau din căutare.",
+          "label": "Lista personalizată Configurația PC-ului meu 2025 cu cinci rânduri și un rând de adăugare"
+        },
+        "share": {
+          "title": "Partajează un profil sau păstrează-l privat.",
+          "text": "O pagină publică doar pentru citire, când vrei una. O poți opri oricând.",
+          "label": "Dialogul Partajează profilul cu vizibilitate publică activă, numele de utilizator reader și un link către profilul public"
+        }
+      }
+    },
+    "people": {
+      "title": "Colecții pe care le-au publicat alții.",
+      "lead": "A ta rămâne privată până o activezi.",
+      "browse": "Răsfoiește comunitatea",
+      "pause": "Oprește rândurile de profiluri",
+      "play": "Pornește rândurile de profiluri",
+      "publicLabel": "Colecții publice",
+      "total": "{count} titluri"
+    },
+    "privacy": {
+      "title": "Lista ta de media rămâne",
+      "accent": "a ta.",
+      "points": {
+        "ads": {
+          "title": "Fără reclame, fără trackere",
+          "text": "Nimic nu este vândut sau partajat cu cineva."
+        },
+        "account": {
+          "title": "În contul tău",
+          "text": "Doar tu poți edita colecția. Un profil public este opțional și doar pentru citire."
+        },
+        "take": {
+          "title": "Poți lua totul",
+          "text": "Export-o în JSON sau CSV oricând vrei."
+        }
+      }
+    },
+    "source": {
+      "title": "Rulează-l pe propriul server.",
+      "titleMuted": "AGPL-3.0, Docker Compose, propria bază de date.",
+      "lead": "Listify este open source. Clonează-l, adaugă cheile API și pornește frontendul, API-ul și PostgreSQL cu o singură comandă.",
+      "viewSource": "Vezi codul sursă",
+      "terminalAria": "Un terminal care rulează pornirea rapidă Listify: clonează depozitul, copiază fișierul de mediu, pornește Docker Compose",
+      "terminalComment": "# clonează, apoi adaugă cheile RAWG și TMDB în api/.env",
+      "rows": {
+        "requirements": {
+          "name": "Cerințe",
+          "note": "Docker cu pluginul Compose",
+          "value": "Nimic pe gazdă"
+        },
+        "keys": {
+          "name": "Chei API",
+          "note": "RAWG și TMDB pentru căutare",
+          "value": "Jikan și iTunes nu au nevoie de niciuna"
+        },
+        "licence": {
+          "name": "Licență",
+          "note": "Fork-uiește, modifică, rulează",
+          "value": "AGPL-3.0"
+        }
+      }
+    },
+    "faq": {
+      "title": "Întrebări înainte să începi.",
+      "missing": "Lipsește ceva?",
+      "issue": "Deschide un issue",
+      "items": {
+        "keep": {
+          "question": "Ce pot păstra într-o singură listă?",
+          "answer": "Jocuri, seriale, filme, anime, manga, cărți și muzică, cu sezon și episod pentru seriale."
+        },
+        "free": {
+          "question": "Listify este gratuit?",
+          "answer": "Versiunea găzduită este gratuită. Creează un cont și adaugă primul titlu."
+        },
+        "export": {
+          "question": "Pot exporta media mea?",
+          "answer": "Exportă în JSON sau CSV oricând. Importul îmbină un fișier cu colecția ta."
+        },
+        "selfHost": {
+          "question": "Pot să-l găzduiesc singur?",
+          "answer": "Da. Este AGPL-3.0 și pornește cu Docker Compose."
+        },
+        "account": {
+          "question": "Am nevoie de un cont ca să-l folosesc?",
+          "answer": "Da. Un cont ține colecția, evaluările și listele, iar aceeași autentificare funcționează pe orice dispozitiv. O instanță găzduită de tine păstrează contul pe serverul tău."
+        },
+        "metadata": {
+          "question": "De unde vin metadatele?",
+          "answer": "Jocurile, filmele și serialele vin din RAWG și TMDB, anime din Jikan, muzica din iTunes. Cheile API rămân pe server, niciodată în browser."
+        },
+        "languages": {
+          "question": "Ce limbi vorbește?",
+          "answer": "Interfața este disponibilă în engleză, germană, spaniolă, franceză, poloneză, română, rusă și ucraineană."
+        }
+      }
+    },
+    "footer": {
+      "title": "Începe o colecție care îți aparține.",
+      "lead": "Gratuit. Creează un cont și adaugă primul titlu.",
+      "cta": "Începe colecția",
+      "lede": "Un tracker personal de media.",
+      "columns": {
+        "product": "Produs",
+        "project": "Proiect",
+        "account": "Cont"
+      },
+      "links": {
+        "collection": "Colecție",
+        "categories": "Categorii",
+        "public": "Colecții publice",
+        "features": "Funcții",
+        "questions": "Întrebări",
+        "selfHost": "Găzduire proprie",
+        "github": "GitHub",
+        "licence": "AGPL-3.0",
+        "signIn": "Conectare",
+        "register": "Creează un cont"
+      },
+      "privacy": "Confidențialitate",
+      "version": "Interfață din Listify 1.4.0"
+    },
+    "demo": {
+      "windowAria": "Aplicația Listify, desenată în pagină: bara laterală și ecranul ales mai sus",
+      "shareProfile": "Partajează profilul",
+      "lists": {
+        "pcTitle": "Configurația PC-ului meu 2025",
+        "subsTitle": "Abonamentele mele",
+        "meta": "{count} elemente · Actualizat {time}",
+        "time": {
+          "months7": "acum 7 luni",
+          "months6": "acum 6 luni"
+        }
+      },
+      "listSection": {
+        "share": "Partajează lista",
+        "search": "Caută în această listă...",
+        "add": "Adaugă o înregistrare"
+      },
+      "shows": {
+        "status": "Statut",
+        "search": "Caută în Seriale..."
+      },
+      "activity": {
+        "watchedEpisode": "Vizionat S02E07 din {title} {time}",
+        "liked": "Apreciat {title} {time}",
+        "added": "Adăugat {title} în Cărți {time}",
+        "rated": "Evaluat {title} cu 5 stele {time}",
+        "watchedAll": "Vizionat tot din {title} {time}",
+        "time": {
+          "twoHours": "acum 2 ore",
+          "yesterday": "Ieri",
+          "threeDays": "acum 3 zile",
+          "fourDays": "acum 4 zile",
+          "lastWeek": "Săptămâna trecută"
+        }
+      },
+      "notes": {
+        "case": "Carcasă",
+        "keyboard": "Tastatură",
+        "monitor": "Monitor",
+        "chair": "Scaun",
+        "ssd": "SSD",
+        "speakers": "Boxe",
+        "lighting": "Iluminare",
+        "controller": "Controller",
+        "mouse": "Mouse",
+        "desk": "Birou",
+        "cooler": "Cooler"
+      }
+    }
   }
 }

@@ -311,5 +311,261 @@
     "handleCheckError": "Verfügbarkeit konnte nicht geprüft werden.",
     "handleSaved": "Name erfolgreich aktualisiert!",
     "handleSaveError": "Name konnte nicht gespeichert werden."
+  },
+  "landing": {
+    "meta": {
+      "title": "Listify: Ein persönlicher Media-Tracker für Sammler",
+      "description": "Behalte Spiele, Filme, Serien, Anime, Manga, Bücher und Musik in einer privaten Liste und exportiere deine Sammlung jederzeit als JSON oder CSV.",
+      "ogTitle": "Listify: Ein persönlicher Media-Tracker für Sammler",
+      "ogDescription": "Sieben Kategorien, acht Sprachen, keine Werbung und keine Tracker. Behalte deine Sammlung in einer privaten Liste und exportiere sie, wann du willst.",
+      "ogLocale": "de_DE",
+      "imageAlt": "Eine Listify-Sammlung: Spiele, Filme, Serien, Anime, Manga, Bücher und Musik in einer Liste",
+      "featureList": [
+        "Spiele, Filme, Serien, Anime, Manga, Bücher und Musik in einer Liste",
+        "Suche RAWG, TMDB, Jikan und iTunes beim Tippen nach einem Titel",
+        "Kategorieeigene Status, eine Bewertung sowie Staffel- und Episodenfelder",
+        "Eigene Listen für alles, was keine Medien sind",
+        "Export und Import als JSON oder CSV",
+        "Öffentliches Profil nur auf Wunsch, schreibgeschützt",
+        "Selbst hosten mit Docker Compose unter AGPL-3.0"
+      ]
+    },
+    "nav": {
+      "skip": "Zum Inhalt springen",
+      "sections": "Bereiche",
+      "links": {
+        "categories": "Kategorien",
+        "people": "Leute",
+        "features": "Funktionen",
+        "faq": "FAQ"
+      },
+      "signIn": "Anmelden",
+      "register": "Konto erstellen",
+      "themeLight": "Design: hell. Zu dunkel wechseln",
+      "themeDark": "Design: dunkel. Zu hell wechseln",
+      "language": "Sprache",
+      "languageMenu": "Sprache wählen",
+      "languageCurrent": "Sprache: {name}"
+    },
+    "hero": {
+      "title": "Ein persönlicher Media-Tracker für Sammler.",
+      "leadSr": "Spiele, Filme, Serien, Anime, Manga, Bücher und Musik in einer privaten Liste.",
+      "leadTail": "in einer privaten Liste.",
+      "primary": "Sammlung starten",
+      "secondary": "So funktioniert's",
+      "scroll": "Nach unten zur App-Vorschau scrollen"
+    },
+    "showcase": {
+      "headingSr": "Ein Blick in Listify",
+      "screensLabel": "Bildschirme der App",
+      "tabs": {
+        "collection": "Übersicht",
+        "shows": "Sammlung",
+        "lists": "Liste"
+      }
+    },
+    "categories": {
+      "title": "Jede Art von Medien an einem Ort.",
+      "lead": "Sieben Kategorien, jede mit den passenden Status.",
+      "customTitle": "Eine Liste für alles andere",
+      "customLink": "Eigene Listen ansehen"
+    },
+    "features": {
+      "title": "Alles an einem Ort.",
+      "lead": "Vier Kataloge durchsuchen, Status setzen, Staffel verfolgen, die Liste mitnehmen.",
+      "items": {
+        "search": {
+          "title": "Finde jeden Titel in vier Katalogen.",
+          "text": "Tippe einen Namen ein. Ergebnisse von RAWG, TMDB, Jikan und iTunes erscheinen beim Tippen.",
+          "label": "Die Liste Serien fügt einen Eintrag hinzu: ein Titel in einer neuen Zeile mit einem Autovervollständigungs-Ergebnis von TMDB, zuerst Severance (2022), dann Shōgun (2024) und The Bear (2022)"
+        },
+        "status": {
+          "title": "Ändere den Status direkt in der Zeile.",
+          "text": "Jede Kategorie hat eigene Status. Wähle einen aus und die Zeile wird aktualisiert.",
+          "label": "Eine Liste von Einträgen mit geöffnetem Statusmenü in der ersten Zeile, Severance: Schaut laufend, Schaut jetzt, Geplant, Pausiert, Alles gesehen und Abgebrochen"
+        },
+        "episode": {
+          "title": "Verfolge jede Staffel und Episode.",
+          "text": "Staffel- und Episodenfelder in Serien- und Anime-Zeilen, mit einem Klick aus der Liste.",
+          "label": "Vier Serienzeilen mit Staffel- und Episodensteuerung und verschiedenen Status"
+        },
+        "export": {
+          "title": "Nimm deine Medien mit.",
+          "text": "Export als JSON oder CSV. Beim Import wird eine Datei mit deiner bestehenden Sammlung zusammengeführt.",
+          "label": "Der Dialog Sammlung exportieren mit allen sieben Kategorien und zwei eigenen Listen sowie JSON oder CSV als Format"
+        },
+        "lists": {
+          "title": "Alles andere bekommt seine eigene Liste.",
+          "text": "Ein Regal, ein PC-Build, eine Reise: Füge Zeilen von Hand oder über die Suche hinzu.",
+          "label": "Die eigene Liste Mein PC-Setup 2025 mit fünf Zeilen und einer Zeile zum Hinzufügen eines Eintrags"
+        },
+        "share": {
+          "title": "Teile ein Profil oder halte es privat.",
+          "text": "Eine schreibgeschützte öffentliche Seite, wenn du sie willst. Jederzeit abschaltbar.",
+          "label": "Der Dialog Profil teilen mit aktivierter öffentlicher Sichtbarkeit, dem Handle reader und einem Link zum öffentlichen Profil"
+        }
+      }
+    },
+    "people": {
+      "title": "Sammlungen, die andere veröffentlicht haben.",
+      "lead": "Deine bleibt privat, bis du sie einschaltest.",
+      "browse": "Community entdecken",
+      "pause": "Profilzeilen pausieren",
+      "play": "Profilzeilen abspielen",
+      "publicLabel": "Öffentliche Sammlungen",
+      "total": "{count} Titel"
+    },
+    "privacy": {
+      "title": "Deine Medienliste bleibt",
+      "accent": "deine.",
+      "points": {
+        "ads": {
+          "title": "Keine Werbung, keine Tracker",
+          "text": "Nichts wird verkauft oder mit jemandem geteilt."
+        },
+        "account": {
+          "title": "Unter deinem Konto",
+          "text": "Nur du kannst die Sammlung bearbeiten. Ein öffentliches Profil ist optional und schreibgeschützt."
+        },
+        "take": {
+          "title": "Deins zum Mitnehmen",
+          "text": "Exportiere sie jederzeit als JSON oder CSV."
+        }
+      }
+    },
+    "source": {
+      "title": "Betreibe es auf deinem eigenen Server.",
+      "titleMuted": "AGPL-3.0, Docker Compose, deine eigene Datenbank.",
+      "lead": "Listify ist Open Source. Klone das Repository, füge deine API-Schlüssel hinzu und starte Frontend, API und PostgreSQL mit einem Befehl.",
+      "viewSource": "Quellcode ansehen",
+      "terminalAria": "Ein Terminal mit dem Listify-Schnellstart: Repository klonen, Umgebungsdatei kopieren, Docker Compose starten",
+      "terminalComment": "# klonen, dann RAWG- und TMDB-Schlüssel in api/.env eintragen",
+      "rows": {
+        "requirements": {
+          "name": "Voraussetzungen",
+          "note": "Docker mit dem Compose-Plugin",
+          "value": "Nichts auf dem Host"
+        },
+        "keys": {
+          "name": "API-Schlüssel",
+          "note": "RAWG und TMDB für die Suche",
+          "value": "Jikan und iTunes brauchen keine"
+        },
+        "licence": {
+          "name": "Lizenz",
+          "note": "Forken, ändern, betreiben",
+          "value": "AGPL-3.0"
+        }
+      }
+    },
+    "faq": {
+      "title": "Fragen vor dem Start.",
+      "missing": "Fehlt etwas?",
+      "issue": "Ein Issue öffnen",
+      "items": {
+        "keep": {
+          "question": "Was kann ich in einer Liste behalten?",
+          "answer": "Spiele, Serien, Filme, Anime, Manga, Bücher und Musik, mit Staffel und Episode für Serien."
+        },
+        "free": {
+          "question": "Ist Listify kostenlos?",
+          "answer": "Die gehostete Version ist kostenlos. Erstelle ein Konto und füge deinen ersten Titel hinzu."
+        },
+        "export": {
+          "question": "Kann ich meine Medien exportieren?",
+          "answer": "Jederzeit als JSON oder CSV exportieren. Beim Import wird eine Datei mit deiner Sammlung zusammengeführt."
+        },
+        "selfHost": {
+          "question": "Kann ich es selbst hosten?",
+          "answer": "Ja. Es ist AGPL-3.0 und startet mit Docker Compose."
+        },
+        "account": {
+          "question": "Brauche ich ein Konto?",
+          "answer": "Ja. Ein Konto enthält deine Sammlung, Bewertungen und Listen, und dieselbe Anmeldung funktioniert auf jedem Gerät. Bei einer selbst gehosteten Instanz bleibt das Konto auf deinem eigenen Server."
+        },
+        "metadata": {
+          "question": "Woher kommen die Metadaten?",
+          "answer": "Spiele, Filme und Serien kommen von RAWG und TMDB, Anime von Jikan, Musik von iTunes. Die API-Schlüssel bleiben auf dem Server, nie im Browser."
+        },
+        "languages": {
+          "question": "Welche Sprachen spricht es?",
+          "answer": "Die Oberfläche gibt es auf Englisch, Deutsch, Spanisch, Französisch, Polnisch, Rumänisch, Russisch und Ukrainisch."
+        }
+      }
+    },
+    "footer": {
+      "title": "Starte eine Sammlung, die dir gehört.",
+      "lead": "Kostenlos. Erstelle ein Konto und füge deinen ersten Titel hinzu.",
+      "cta": "Sammlung starten",
+      "lede": "Ein persönlicher Media-Tracker.",
+      "columns": {
+        "product": "Produkt",
+        "project": "Projekt",
+        "account": "Konto"
+      },
+      "links": {
+        "collection": "Sammlung",
+        "categories": "Kategorien",
+        "public": "Öffentliche Sammlungen",
+        "features": "Funktionen",
+        "questions": "Fragen",
+        "selfHost": "Selbst hosten",
+        "github": "GitHub",
+        "licence": "AGPL-3.0",
+        "signIn": "Anmelden",
+        "register": "Konto erstellen"
+      },
+      "privacy": "Datenschutz",
+      "version": "Oberfläche aus Listify 1.4.0"
+    },
+    "demo": {
+      "windowAria": "Die Listify-App, auf der Seite gezeichnet: ihre Seitenleiste und der oben gewählte Bildschirm",
+      "shareProfile": "Profil teilen",
+      "lists": {
+        "pcTitle": "Mein PC-Setup 2025",
+        "subsTitle": "Meine Abonnements",
+        "meta": "{count} Elemente · Aktualisiert {time}",
+        "time": {
+          "months7": "vor 7 Monaten",
+          "months6": "vor 6 Monaten"
+        }
+      },
+      "listSection": {
+        "share": "Liste teilen",
+        "search": "In dieser Liste suchen...",
+        "add": "Eintrag hinzufügen"
+      },
+      "shows": {
+        "status": "Status",
+        "search": "In Serien suchen..."
+      },
+      "activity": {
+        "watchedEpisode": "S02E07 von {title} gesehen {time}",
+        "liked": "Gefällt mir für {title} {time}",
+        "added": "„{title}“ zu den Büchern hinzugefügt {time}",
+        "rated": "„{title}“ mit 5 Sternen bewertet {time}",
+        "watchedAll": "Alle Folgen von {title} gesehen {time}",
+        "time": {
+          "twoHours": "vor 2 Stunden",
+          "yesterday": "Gestern",
+          "threeDays": "vor 3 Tagen",
+          "fourDays": "vor 4 Tagen",
+          "lastWeek": "Letzte Woche"
+        }
+      },
+      "notes": {
+        "case": "Gehäuse",
+        "keyboard": "Tastatur",
+        "monitor": "Monitor",
+        "chair": "Stuhl",
+        "ssd": "SSD",
+        "speakers": "Lautsprecher",
+        "lighting": "Beleuchtung",
+        "controller": "Controller",
+        "mouse": "Maus",
+        "desk": "Schreibtisch",
+        "cooler": "Kühlung"
+      }
+    }
   }
 }

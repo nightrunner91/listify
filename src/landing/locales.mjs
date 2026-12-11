@@ -12,10 +12,46 @@ export const LANDING_LOCALES = [
     path: '/'
   },
   {
+    code: 'de',
+    label: 'Deutsch',
+    flag: 'de',
+    path: '/de/'
+  },
+  {
+    code: 'es',
+    label: 'Español',
+    flag: 'es',
+    path: '/es/'
+  },
+  {
+    code: 'fr',
+    label: 'Français',
+    flag: 'fr',
+    path: '/fr/'
+  },
+  {
+    code: 'pl',
+    label: 'Polski',
+    flag: 'pl',
+    path: '/pl/'
+  },
+  {
+    code: 'ro',
+    label: 'Română',
+    flag: 'ro',
+    path: '/ro/'
+  },
+  {
     code: 'ru',
     label: 'Русский',
     flag: 'ru',
     path: '/ru/'
+  },
+  {
+    code: 'uk',
+    label: 'Українська',
+    flag: 'ua',
+    path: '/uk/'
   },
 ]
 

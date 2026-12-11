@@ -1,6 +1,12 @@
 import { createI18n } from 'vue-i18n'
 import en from '@/i18n/locales/en.json'
+import de from '@/i18n/locales/de.json'
+import es from '@/i18n/locales/es.json'
+import fr from '@/i18n/locales/fr.json'
+import pl from '@/i18n/locales/pl.json'
+import ro from '@/i18n/locales/ro.json'
 import ru from '@/i18n/locales/ru.json'
+import uk from '@/i18n/locales/uk.json'
 import {
   LANDING_LOCALES, landingLocaleCodes
 } from './locales.mjs'
@@ -14,7 +20,13 @@ import {
 
 const messages = {
   en,
-  ru
+  de,
+  es,
+  fr,
+  pl,
+  ro,
+  ru,
+  uk
 }
 
 const codes = new Set(landingLocaleCodes)
