@@ -13,7 +13,7 @@
             class="ic ic-40"
             src="/assets/icons/vue.svg"
             loading="lazy"
-            alt="Vue.js"
+            alt=""
             width="40"
             height="35"
           ><span>Vue</span></a>
@@ -21,7 +21,7 @@
             class="ic ic-40 ic-ink"
             src="/assets/icons/fastify.svg"
             loading="lazy"
-            alt="Fastify"
+            alt=""
             width="40"
             height="26"
           ><span>Fastify</span></a>
@@ -29,7 +29,7 @@
             class="ic ic-40"
             src="/assets/icons/postgres.svg"
             loading="lazy"
-            alt="PostgreSQL"
+            alt=""
             width="39"
             height="40"
           ><span>PostgreSQL</span></a>
@@ -37,7 +37,7 @@
             class="ic ic-40 ic-wide"
             src="/assets/icons/drizzle-orm.svg"
             loading="lazy"
-            alt="Drizzle"
+            alt=""
             width="40"
             height="21"
           ><span>Drizzle</span></a>

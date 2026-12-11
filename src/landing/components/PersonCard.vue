@@ -2,7 +2,6 @@
   <a
     class="ppl-card"
     :href="`/cabinet/#/u/${person.handle}`"
-    :aria-label="`Open ${person.name}'s public collection, @${person.handle}`"
     :style="{ '--u': person.colour }"
   >
     <span class="ppl-card__top">
