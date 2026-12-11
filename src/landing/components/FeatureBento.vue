@@ -12,7 +12,7 @@
           demo="search"
           title="Find any title in four catalogs."
           text="Type a name. Results from RAWG, TMDB, Jikan and iTunes arrive as you type."
-          label="The TV Shows list adding a record: the title Severance typed into a new row and one autocomplete result from TMDB, Severance (2022)"
+          label="The TV Shows list adding a record: a title typed into a new row with one autocomplete result from TMDB, first Severance (2022), then Shōgun (2024) and The Bear (2022)"
         >
           <AppTopBar />
           <div class="lf-frag__body">
@@ -20,11 +20,15 @@
               <span class="lf-minirow__idx">117</span>
               <div class="lf-minirow__main">
                 <div class="lf-input is-focused">
-                  <span class="lf-typed">Severance</span><span class="lf-caret" />
+                  <span class="lf-typed"><span v-for="search in searches" :key="search.title">{{ search.title }}</span></span><span class="lf-caret" />
                 </div>
-                <div class="lf-suggest">
-                  <div class="lf-suggest__item is-on">
-                    Severance <small>(2022)</small>
+                <div class="lf-suggest lf-suggest--cycle">
+                  <div
+                    v-for="search in searches"
+                    :key="search.title"
+                    class="lf-suggest__item is-on"
+                  >
+                    {{ search.title }} <small>({{ search.year }})</small>
                   </div>
                 </div>
                 <div class="lf-row__under">
@@ -49,25 +53,45 @@
           demo="status"
           title="Set the status and season."
           text="Six statuses, a rating and a season/episode field on every row."
-          label="A record row for Severance with four stars, season 2 episode 7 and the status menu open on Watching Ongoing, Watching Now, Plan to Watch, On Hold, Watched All and Dropped"
+          label="A list of records with the status menu open on the first row, Severance: Watching Ongoing, Watching Now, Plan to Watch, On Hold, Watched All and Dropped"
         >
           <AppTopBar />
           <div class="lf-frag__body">
-            <div class="lf-minirow">
-              <span class="lf-minirow__idx">1</span>
-              <div class="lf-minirow__main">
-                <div class="lf-row__title">
-                  Severance
-                </div>
-                <div class="lf-row__under">
-                  <StarsCell :stars="4" /><svg class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart" /></svg>
-                </div>
-              </div>
-              <div class="lf-minirow__right">
-                <span class="lf-se"><span class="lf-se__l">S</span><span class="lf-se__v">2</span><span class="lf-se__l">E</span><span class="lf-se__v">7</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus" /></svg></span></span><StatusCycle />
-              </div>
+            <div class="lf-statusrow">
+              <RecordRow
+                :record="statusShows[0]"
+                :index="1"
+                variant="frag"
+                cycle
+              />
+              <StatusMenu />
             </div>
-            <StatusMenu />
+            <RecordRow
+              v-for="(show, i) in statusShows.slice(1)"
+              :key="show.title"
+              :record="show"
+              :index="i + 2"
+              variant="frag"
+            />
+          </div>
+        </FeatureCard>
+
+        <FeatureCard
+          demo="episode"
+          title="Track every season and episode."
+          text="Season and episode fields on TV and anime rows, one click from the list."
+          label="Four TV show rows with season and episode controls and different statuses"
+        >
+          <AppTopBar />
+          <div class="lf-frag__body lf-frag__body--tight">
+            <RecordRow
+              v-for="(show, i) in cardShows"
+              :key="show.title"
+              :record="show"
+              :index="i + 1"
+              step
+              variant="frag"
+            />
           </div>
         </FeatureCard>
 
@@ -110,25 +134,6 @@
         </FeatureCard>
 
         <FeatureCard
-          demo="episode"
-          title="Track every season and episode."
-          text="Season and episode fields on TV and anime rows, one click from the list."
-          label="Four TV show rows with season and episode controls and different statuses"
-        >
-          <AppTopBar />
-          <div class="lf-frag__body lf-frag__body--tight">
-            <RecordRow
-              v-for="(show, i) in cardShows"
-              :key="show.title"
-              :record="show"
-              :index="i + 1"
-              :roll="i === 0"
-              variant="frag"
-            />
-          </div>
-        </FeatureCard>
-
-        <FeatureCard
           demo="share"
           title="Share a profile, or keep it private."
           text="A read-only public page when you want one. Turn it off whenever."
@@ -150,11 +155,10 @@ import AppTopBar from './app/AppTopBar.vue'
 import StarsCell from './app/StarsCell.vue'
 import RecordRow from './app/RecordRow.vue'
 import StatusMenu from './app/StatusMenu.vue'
-import StatusCycle from './app/StatusCycle.vue'
 import ExportModal from './app/ExportModal.vue'
 import ShareModal from './app/ShareModal.vue'
 import {
-  cardShows, foundShows, listRows
+  cardShows, foundShows, listRows, searches, statusShows
 } from '../data/demo.js'
 
 const setupRows = listRows.slice(0, 5)

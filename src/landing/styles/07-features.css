@@ -11,6 +11,10 @@
   box-shadow: none;
 }
 .bento > .card.card--open { --c-pad: 28px; padding: 28px; }
+/* each tile is a picture of the app, not the app: its text, fields and controls keep the standard
+   arrow, so nothing inside invites a caret, a selection or a click */
+.bento .card,
+.bento .card * { cursor: default; }
 /* the picture sits inside its card, with air on all four sides */
 .bento .card > .panel--flush { margin: 24px 0 0; border-radius: var(--r-md); }
 /* the fragment floats on its tinted stage, as the windows do */
@@ -36,12 +40,14 @@
 .bento > .lf-more { grid-column: 1 / -1; margin: 0; padding: 24px 0 0; border-top: 1px solid var(--line); }
 .bento > .lf-more a { margin-top: 0; }
 /* the panel's ground takes a hue per column, and a fine halftone over it; the hover edge takes the
-   saturated hue of the app's category key (games red, TV blue, films amber, anime pink, manga violet) */
+   saturated hue of the app's category key (games red, TV blue, films amber, anime pink, manga violet).
+   The third, fourth and fifth tiles carry the hues they were drawn with, so those columns are not in
+   number order after the episode tile moved up the grid. */
 #features .bento > :nth-child(1) { --ground-bg: var(--bento-1-bg); --ground-surface: var(--bento-1-surface); --ground-accent: var(--bento-1-accent); --mcard-c: var(--c-tvshows); }
 #features .bento > :nth-child(2) { --ground-bg: var(--bento-2-bg); --ground-surface: var(--bento-2-surface); --ground-accent: var(--bento-2-accent); --mcard-c: var(--c-films); }
-#features .bento > :nth-child(3) { --ground-bg: var(--bento-3-bg); --ground-surface: var(--bento-3-surface); --ground-accent: var(--bento-3-accent); --mcard-c: var(--c-manga); }
-#features .bento > :nth-child(4) { --ground-bg: var(--bento-4-bg); --ground-surface: var(--bento-4-surface); --ground-accent: var(--bento-4-accent); --mcard-c: var(--c-games); }
-#features .bento > :nth-child(5) { --ground-bg: var(--bento-5-bg); --ground-surface: var(--bento-5-surface); --ground-accent: var(--bento-5-accent); --mcard-c: var(--c-tvshows); }
+#features .bento > :nth-child(3) { --ground-bg: var(--bento-5-bg); --ground-surface: var(--bento-5-surface); --ground-accent: var(--bento-5-accent); --mcard-c: var(--c-tvshows); }
+#features .bento > :nth-child(4) { --ground-bg: var(--bento-3-bg); --ground-surface: var(--bento-3-surface); --ground-accent: var(--bento-3-accent); --mcard-c: var(--c-manga); }
+#features .bento > :nth-child(5) { --ground-bg: var(--bento-4-bg); --ground-surface: var(--bento-4-surface); --ground-accent: var(--bento-4-accent); --mcard-c: var(--c-games); }
 #features .bento > :nth-child(6) { --ground-bg: var(--bento-6-bg); --ground-surface: var(--bento-6-surface); --ground-accent: var(--bento-6-accent); --mcard-c: var(--c-anime); }
 .card .panel::before {
   background:

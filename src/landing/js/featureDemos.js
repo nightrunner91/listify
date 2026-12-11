@@ -78,70 +78,106 @@ const close = (keys) => {
 
 /* ---------------------------------------------------------------- the first tile: type, find */
 const drawSearch = ({
-  card, at, run 
+  card, at, run, windows 
 }) => {
   const typed = card.querySelector('.lf-typed')
   const suggest = card.querySelector('.lf-suggest')
   if (!typed || !suggest) return
 
-  const chars = [...typed.textContent.trim()].length || 1
-  const typeEnd = 400 + chars * 100
-  const suggestOut = typeEnd + 3100
-  const cleared = suggestOut + chars * 100
+  const names = [...typed.children]
+  const results = [...suggest.children]
+  if (!names.length) return
 
-  /* the width is the word's own, so the last step lands on the last letter; the fonts can still be
+  /* one name per beat: the field types it, its result arrives, the field clears and the next name
+     follows. The beat is fixed, so the loop keeps its length whatever the names are; the result
+     shown is the one the typed name found. */
+  const lead = 300
+  const beat = 2700
+  const beats = names.map((name, i) => {
+    const chars = [...name.textContent.trim()].length || 1
+    const start = lead + i * beat
+    const typedAt = start + chars * 80
+    const clear = typedAt + 1200
+    return {
+      chars,
+      start,
+      typedAt,
+      clear,
+      cleared: clear + chars * 60 
+    }
+  })
+
+  /* the width is each word's own, so the last step lands on the last letter; the fonts can still be
      swapping when the page mounts, so the loop is measured once more when they settle */
-  const width = () => typed.scrollWidth
-  const keys = w => [
-    {
-      offset: at(0),
-      width: '0px',
-      easing: `steps(${chars}, end)` 
-    },
-    {
-      offset: at(typeEnd),
-      width: `${w}px` 
-    },
-    {
-      offset: at(suggestOut),
-      width: `${w}px`,
-      easing: `steps(${chars}, end)` 
-    },
-    {
-      offset: at(cleared),
-      width: '0px' 
-    },
-  ]
-  const measured = width()
+  const width = name => name.offsetWidth
+  const widths = () => names.map(width)
+  const keys = list => beats.flatMap(({
+    chars, start, typedAt, clear, cleared 
+  }, i) => {
+    const w = list[i] || 1
+    return [
+      {
+        offset: at(start),
+        width: '0px',
+        easing: `steps(${chars}, end)` 
+      },
+      {
+        offset: at(typedAt),
+        width: `${w}px` 
+      },
+      {
+        offset: at(clear),
+        width: `${w}px`,
+        easing: `steps(${chars}, end)` 
+      },
+      {
+        offset: at(cleared),
+        width: '0px' 
+      },
+    ]
+  })
+  const measured = widths()
   const typing = run(typed, keys(measured))
 
-  run(suggest, [
+  run(suggest, beats.flatMap(({
+    typedAt, clear 
+  }) => [
     {
-      offset: at(typeEnd + 60),
+      offset: at(typedAt + 50),
       opacity: 0,
       transform: 'translateY(-4px) scale(.985)' 
     },
     {
-      offset: at(typeEnd + 190),
+      offset: at(typedAt + 180),
       opacity: 1,
       transform: 'none' 
     },
     {
-      offset: at(suggestOut - 40),
+      offset: at(clear - 40),
       opacity: 1,
       transform: 'none' 
     },
     {
-      offset: at(suggestOut + 90),
+      offset: at(clear + 90),
       opacity: 0,
       transform: 'translateY(-4px) scale(.985)' 
     },
-  ])
+  ]))
+
+  beats.forEach((b, i) => {
+    const item = results[i]
+    if (item) run(item, windows([[b.typedAt + 50, b.clear + 90]], 'opacity', 1, 0, 120))
+    /* the name itself changes while the field is closed, so no two names are ever on the page at once */
+    const name = names[i]
+    if (name) run(name, windows([[b.start, b.cleared]], 'opacity', 1, 0, 1))
+  })
 
   document.fonts?.ready.then(() => {
-    const natural = width()
-    if (!typing || !natural || Math.abs(natural - measured) < 1) return
-    typing.effect.setKeyframes(keys(natural))
+    if (!typing) return
+    const natural = widths()
+    if (natural.some((w, i) => Math.abs(w - measured[i]) > 1)) {
+      typing.effect.setKeyframes(keys(natural))
+    }
   })
 }
 
@@ -159,11 +195,15 @@ const drawStatus = ({
   const rest = items.find(item => item !== current)
   if (!current || !rest) return
 
-  const open = 400
-  const beat = 1100
+  /* the menu is held open long enough to read, the highlight travels to the choice and the row takes
+     it; each beat is 2.3 times the old 1.1s, so the pointer's path can be followed rather than
+     guessed */
+  const open = 500
+  const beat = 2500
   const order = [1, 2, 3, 4, 0]
   const rise = order.map((_, i) => open + i * beat)
-  const picked = order.map((_, i) => rise[i] + 880)
+  const picked = order.map((_, i) => rise[i] + 1400)
+  const shut = order.map((_, i) => rise[i] + 1950)
 
   /* the label changes when a choice is picked and holds until the next one; the last beat returns to
      the first status, so the loop ends on the label it started with */
@@ -178,38 +218,39 @@ const drawStatus = ({
 
   /* the menu opens under the row's chip, takes the pointer's choice and closes again */
   const keys = []
-  for (const from of rise) {
-    const to = from + 1000
-    keys.push({
-      offset: at(from),
-      opacity: 0,
-      transform: 'translateY(-5px) scale(.985)' 
-    })
-    keys.push({
-      offset: at(from + 160),
-      opacity: 1,
-      transform: 'none' 
-    })
-    keys.push({
-      offset: at(to - 140),
-      opacity: 1,
-      transform: 'none' 
-    })
-    keys.push({
-      offset: at(to),
-      opacity: 0,
-      transform: 'translateY(-5px) scale(.985)' 
-    })
-  }
+  rise.forEach((from, i) => {
+    keys.push(
+      {
+        offset: at(from),
+        opacity: 0,
+        transform: 'translateY(-5px) scale(.985)' 
+      },
+      {
+        offset: at(from + 180),
+        opacity: 1,
+        transform: 'none' 
+      },
+      {
+        offset: at(shut[i]),
+        opacity: 1,
+        transform: 'none' 
+      },
+      {
+        offset: at(shut[i] + 200),
+        opacity: 0,
+        transform: 'translateY(-5px) scale(.985)' 
+      },
+    )
+  })
   run(pop, keys)
 
-  /* the highlight sits on the current status while the menu opens, moves to the next one, and the
-     row's chip answers the pick with a press */
+  /* the highlight sits on the current status while the menu is read, moves to the next one and waits
+     there before the row's chip answers the pick with a press */
   const lit = items.map(() => [])
   rise.forEach((from, i) => {
     const before = i === 0 ? 0 : order[i - 1]
-    if (before !== order[i]) lit[before].push([from, from + 300])
-    lit[order[i]].push([from + 300, from + 1000])
+    if (before !== order[i]) lit[before].push([from, from + 1000])
+    lit[order[i]].push([from + 1000, shut[i]])
   })
   const bgOn = getComputedStyle(current).backgroundColor
   const bgOff = getComputedStyle(rest).backgroundColor
@@ -352,75 +393,56 @@ const drawLists = ({
 const drawEpisode = ({
   card, at, run, windows, duration 
 }) => {
-  const row = card.querySelector('.lf-row')
-  if (!row) return
+  const rows = [...card.querySelectorAll('.lf-row')]
+  if (!rows.length) return
 
-  const numbers = [...row.querySelectorAll('.lf-se__num > span')]
-  const stars = [...row.querySelectorAll('.lf-star')]
-  const plus = row.querySelector('.lf-se__plus')
+  /* the pointer goes down the list: each row's plus is held, the counter takes one step while it is
+     held, and the plus fades back out. The digit itself does not move: the next one simply replaces
+     the current one in the same cell. */
+  const lead = 300
+  const beat = 700
+  rows.forEach((row, i) => {
+    const plus = row.querySelector('.lf-se__plus')
+    const numbers = [...row.querySelectorAll('.lf-se__num > span')]
+    if (!plus) return
 
-  /* the episode steps 7, 8, 9 and rolls back to 7 as the loop closes: each digit leaves upwards as
-     the next arrives from below, so the counter never jumps */
-  const ride = 16
-  const roll = (el, ranges) => {
-    const keys = []
-    for (const [from, to] of ranges) {
-      if (from > 0) {
-        keys.push({
-          offset: at(from),
-          opacity: 0,
-          translate: `0 ${ride}px` 
-        })
-        keys.push({
-          offset: at(from + 130),
-          opacity: 1,
-          translate: '0 0' 
-        })
-      } else {
-        keys.push({
+    const from = lead + i * beat
+    const hit = from + 380
+    const offFill = getComputedStyle(plus).backgroundColor
+    const offInk = getComputedStyle(plus).color
+    const onFill = probe(plus, 'is-hover', 'backgroundColor')
+    const onInk = probe(plus, 'is-hover', 'color')
+    run(plus, windows([[from, from + 620]], 'backgroundColor', onFill, offFill, 110))
+    run(plus, windows([[from, from + 620]], 'color', onInk, offInk, 110))
+
+    numbers.forEach((number, j) => {
+      const on = j === 0 ? 1 : 0
+      run(number, [
+        {
           offset: 0,
-          opacity: 1,
-          translate: '0 0' 
-        })
-      }
-      if (to < duration) {
-        keys.push({
-          offset: at(to - 130),
-          opacity: 1,
-          translate: '0 0' 
-        })
-        keys.push({
-          offset: at(to),
-          opacity: 0,
-          translate: `0 ${-ride}px` 
-        })
-      }
-    }
-    run(el, keys)
-  }
-  if (numbers[0]) roll(numbers[0], [[0, 620], [6060, duration]])
-  if (numbers[1]) roll(numbers[1], [[620, 1520]])
-  if (numbers[2]) roll(numbers[2], [[1520, 6060]])
-
-  if (plus) {
-    run(plus, [400, 1300].flatMap(t => [
-      {
-        offset: at(t - 90),
-        transform: 'scale(1)' 
-      },
-      {
-        offset: at(t - 20),
-        transform: 'scale(.82)' 
-      },
-      {
-        offset: at(t + 110),
-        transform: 'scale(1)' 
-      },
-    ]))
-  }
+          opacity: on 
+        },
+        {
+          offset: at(hit),
+          opacity: on 
+        },
+        {
+          offset: at(hit + 1),
+          opacity: 1 - on 
+        },
+        {
+          offset: 1,
+          opacity: 1 - on 
+        },
+      ])
+    })
+  })
 
   /* the rating moves down, back up and settles: the stars fill from the left, each at its own beat */
-  const rating = [[2100, 2], [2950, 4], [3800, 3], [4650, 5], [5500, 4]]
+  const row = rows[0]
+  const stars = [...row.querySelectorAll('.lf-star')]
+  if (!stars.length) return
+  const rating = [[3500, 2], [4100, 4], [4700, 3], [5300, 5], [5900, 4]]
   const bounds = [0, ...rating.map(([t]) => t), duration]
   const count = t => rating.reduce((stars, [from, value]) => (t >= from ? value : stars), 4)
   const onFill = getComputedStyle(stars[0]).fill
@@ -578,8 +600,8 @@ const drawShare = ({
 }
 
 const demos = {
-  search: [6000, drawSearch],
-  status: [6300, drawStatus],
+  search: [8400, drawSearch],
+  status: [13000, drawStatus],
   export: [6200, drawExport],
   lists: [4800, drawLists],
   episode: [6400, drawEpisode],

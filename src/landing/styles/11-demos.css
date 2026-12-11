@@ -5,14 +5,29 @@
    it is the other end of the same beat, read once when the loop is built and never left on. */
 
 /* a field being typed into: the glyphs keep their places and the box is clipped from the right, so
-   the caret at its edge travels with the last letter */
-.lf-typed { display: block; flex: none; overflow: hidden; white-space: nowrap; }
+   the caret at its edge travels with the last letter. The tile cycles several names: they share the
+   box, stacked in the same place, and only the box's width is animated between them. */
+.lf-typed { position: relative; display: block; flex: none; overflow: hidden; white-space: nowrap; }
+.lf-typed > span { display: inline-block; white-space: nowrap; }
+.lf-typed > span + span { position: absolute; left: 0; top: 0; opacity: 0; }
+
+/* the one result the field found, one per typed name in the same cell: the box keeps one line's
+   height and the loop swaps which result stands */
+.lf-suggest--cycle { display: grid; }
+.lf-suggest--cycle > .lf-suggest__item { grid-area: 1 / 1; }
+.lf-suggest--cycle > .lf-suggest__item + .lf-suggest__item { opacity: 0; border-top: 0; }
 
 /* the row's status: one label per choice in the same cell, the widest one sizing the chip so the row
-   never shifts as the demonstration changes it. Until the loop is built only the first stands. */
+   never shifts as the demonstration changes it. Each label sits against the chip's right edge, where
+   the app's shorter chip would end, so the icon travels and the text keeps its place. */
 .lf-status--cycle { display: inline-grid; }
-.lf-status--cycle > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 5px; }
+.lf-status--cycle > span { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: flex-end; gap: 5px; }
 .lf-status--cycle > span + span { opacity: 0; }
+
+/* the row the status tile changes, and its menu hung under the row's chip: the menu covers the rows
+   below it, as the app's does, instead of pushing them down */
+.lf-statusrow { position: relative; }
+.lf-statusrow > .lf-pop { position: absolute; top: calc(100% + 5px); right: 0; margin: 0; }
 
 /* a category card under the pointer takes the category's own hue on its frame */
 .lf-card.is-hover { border-color: color-mix(in oklab, var(--c) 60%, var(--lf-line-3)); }
@@ -29,10 +44,14 @@
 /* a format key while it is pressed */
 .lf-format span.is-on { background: var(--lf-teal-tint); color: var(--lf-teal-ink); }
 
-/* the episode counter, one digit per cell, the later ones waiting behind the first */
+/* the episode counter, one digit per cell, the later one waiting behind the first */
 .lf-se__num { display: inline-grid; }
 .lf-se__num > span { grid-area: 1 / 1; }
 .lf-se__num > span + span { opacity: 0; }
+
+/* the plus under the pointer, before the counter takes its step: the app tints the control, the
+   number itself changes with no motion of its own */
+.lf-se__plus.is-hover { background: var(--lf-teal-tint); color: var(--lf-teal-ink); }
 
 /* the share switch, off: the knob's place is moved by the loop, the track's colour changes here */
 .lf-switch.is-off { background: var(--lf-line-2); }

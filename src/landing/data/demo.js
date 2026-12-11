@@ -186,6 +186,58 @@ export const cardShows = [
   },
 ]
 
+/* the titles the search tile types, one after another, each with the one TMDB result it finds */
+export const searches = [
+  {
+    title: 'Severance',
+    year: 2022 
+  },
+  {
+    title: 'Shōgun',
+    year: 2024 
+  },
+  {
+    title: 'The Bear',
+    year: 2022 
+  },
+]
+
+/* the four rows under the status tile: the first one is the row whose status the tile changes */
+export const statusShows = [
+  {
+    title: 'Severance',
+    status: 'ongoing',
+    stars: 4,
+    heart: true,
+    live: true,
+    season: 2,
+    episode: 7 
+  },
+  {
+    title: 'Fallout',
+    status: 'plan',
+    stars: 3,
+    season: 2,
+    episode: 8 
+  },
+  {
+    title: 'The Leftovers',
+    status: 'hold',
+    stars: 4,
+    heart: true,
+    season: 2,
+    episode: 4 
+  },
+  {
+    title: 'Arcane',
+    status: 'watched',
+    stars: 5,
+    heart: true,
+    season: 2,
+    episode: 9 
+  },
+]
+
 /* the two rows under the search tile */
 export const foundShows = [
   {
