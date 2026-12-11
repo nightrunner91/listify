@@ -1,0 +1,216 @@
+import {
+  readFile, stat 
+} from 'node:fs/promises'
+import { createReadStream } from 'node:fs'
+import { createServer } from 'node:http'
+import {
+  extname, resolve, sep 
+} from 'node:path'
+import { gzip } from 'node:zlib'
+import { promisify } from 'node:util'
+
+/* The production server for the built site.
+
+   Railway's static serving answers every unknown path with index.html (a soft 404 for Google) and
+   sends no Cache-Control. This serves dist instead: real 404s, one canonical host path per page,
+   immutable caching for hashed assets, revalidation for HTML. The landing and the cabinet are
+   separate builds with hash routing, so the only rewrite needed is a directory index — there is no
+   SPA catch-all to keep. */
+
+const ROOT = resolve(process.env.DIST_DIR || 'dist')
+const PORT = Number(process.env.PORT || 3000)
+
+const TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.ttf': 'font/ttf',
+  '.mp4': 'video/mp4',
+  '.webmanifest': 'application/manifest+json',
+}
+
+const HASHED = /[.-][0-9a-f]{8,}\.[a-z0-9]+$/i
+
+const cacheFor = path => {
+  if (path.endsWith('.html')) return 'no-cache'
+  if (HASHED.test(path)) return 'public, max-age=31536000, immutable'
+  if (path.startsWith('/assets/fonts/') || path.startsWith('/assets/icons/') || path.startsWith('/assets/avatars/')) {
+    return 'public, max-age=31536000, immutable'
+  }
+  return 'public, max-age=604800'
+}
+
+const baseHeaders = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Strict-Transport-Security': 'max-age=31536000',
+}
+
+const fileAt = async path => {
+  const file = resolve(ROOT, `.${path}`)
+  if (file !== ROOT && !file.startsWith(ROOT + sep)) return null
+  try {
+    const info = await stat(file)
+    return info.isFile() ? {
+      file,
+      info 
+    } : null
+  } catch {
+    return null
+  }
+}
+
+const send = (res, status, headers, body = '') => {
+  res.writeHead(status, {
+    ...baseHeaders,
+    ...headers 
+  })
+  res.end(body)
+}
+
+const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.mjs', '.json', '.xml', '.txt', '.svg'])
+const gzipAsync = promisify(gzip)
+const gzCache = new Map()
+
+const serveFile = async (req, res, path, found) => {
+  const ext = extname(found.file).toLowerCase()
+  const etag = `W/"${found.info.size.toString(16)}-${Math.floor(found.info.mtimeMs).toString(16)}"`
+  const headers = {
+    'Content-Type': TYPES[ext] || 'application/octet-stream',
+    'Cache-Control': cacheFor(path),
+    ETag: etag,
+    'Last-Modified': found.info.mtime.toUTCString(),
+  }
+  if (path.startsWith('/cabinet/')) headers['X-Robots-Tag'] = 'noindex'
+
+  if (req.headers['if-none-match'] === etag) {
+    res.writeHead(304, {
+      ...baseHeaders,
+      'Cache-Control': headers['Cache-Control'],
+      ETag: etag 
+    })
+    res.end()
+    return
+  }
+
+  /* The edge compresses too, but compressing here keeps the origin honest (and self-hosting
+     useful) and makes local measurements match production. */
+  const wantsGzip = COMPRESSIBLE.has(ext) && found.info.size > 1024 &&
+    /\bgzip\b/.test(req.headers['accept-encoding'] || '')
+  if (wantsGzip) headers.Vary = 'Accept-Encoding'
+
+  if (wantsGzip) {
+    const key = `${found.file}:${etag}`
+    let body = gzCache.get(key)
+    if (!body) {
+      if (gzCache.size > 200) gzCache.clear()
+      body = await gzipAsync(await readFile(found.file))
+      gzCache.set(key, body)
+    }
+    res.writeHead(200, {
+      ...baseHeaders,
+      ...headers,
+      'Content-Encoding': 'gzip',
+      'Content-Length': body.length,
+    })
+    if (req.method === 'HEAD') {
+      res.end()
+      return
+    }
+    res.end(body)
+    return
+  }
+
+  res.writeHead(200, {
+    ...baseHeaders,
+    ...headers,
+    'Content-Length': found.info.size 
+  })
+  if (req.method === 'HEAD') {
+    res.end()
+    return
+  }
+  createReadStream(found.file).pipe(res)
+}
+
+const notFound = async (req, res) => {
+  const page = await fileAt('/404.html')
+  if (!page) {
+    send(res, 404, {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex',
+    }, 'Not found\n')
+    return
+  }
+  res.writeHead(404, {
+    ...baseHeaders,
+    'Content-Type': 'text/html; charset=utf-8',
+    'Content-Length': page.info.size,
+    'Cache-Control': 'no-store',
+    'X-Robots-Tag': 'noindex',
+  })
+  if (req.method === 'HEAD') {
+    res.end()
+    return
+  }
+  createReadStream(page.file).pipe(res)
+}
+
+const server = createServer(async (req, res) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    send(res, 405, {
+      Allow: 'GET, HEAD',
+      'Content-Type': 'text/plain; charset=utf-8' 
+    }, 'Method not allowed\n')
+    return
+  }
+
+  let path
+  try {
+    path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
+  } catch {
+    send(res, 400, { 'Content-Type': 'text/plain; charset=utf-8' }, 'Bad request\n')
+    return
+  }
+
+  /* One URL per page: the shell and directory indexes redirect to their canonical form. */
+  if (path === '/index.html') {
+    send(res, 301, { Location: '/' })
+    return
+  }
+  if (path === '/cabinet' || path === '/cabinet/index.html') {
+    send(res, 301, { Location: '/cabinet/' })
+    return
+  }
+  if (path.endsWith('/index.html')) {
+    send(res, 301, { Location: path.slice(0, -'index.html'.length) })
+    return
+  }
+
+  const file = path.endsWith('/') ? `${path}index.html` : path
+  const found = await fileAt(file)
+  if (found) {
+    await serveFile(req, res, file, found)
+    return
+  }
+
+  await notFound(req, res)
+})
+
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`listify: serving ${ROOT} on :${PORT}`)
+})

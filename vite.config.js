@@ -5,13 +5,21 @@ import {
 
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import { SITE_URL } from './site.config.mjs'
+
+/* Fills __SITE_URL__ in the HTML inputs at serve and build time, so index.html can carry absolute
+   canonical/Open Graph URLs without hard-coding the host in the template. */
+const siteUrl = () => ({
+  name: 'site-url',
+  transformIndexHtml: html => html.replaceAll('__SITE_URL__', SITE_URL),
+})
 
 // https://vitejs.dev/config/
 export default defineConfig({
   // The landing's templates point at public assets by their served path (/assets/icons/...).
   // The asset-URL transform would rewrite those into module imports, which cannot resolve a
   // public path. Nothing in the app uses a static asset URL in a template, so it stays off.
-  plugins: [vue({ template: { transformAssetUrls: false } })],
+  plugins: [vue({ template: { transformAssetUrls: false } }), siteUrl()],
   base: '/',
   build: {
     rollupOptions: {

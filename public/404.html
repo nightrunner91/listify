@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found — Listify</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta name="theme-color" content="#f8f7f3">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #f8f7f3;
+      --ink: #141412;
+      --muted: #6b6a63;
+      --line: rgb(20 20 18 / 14%);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #171614;
+        --ink: #f1efe9;
+        --muted: #a8a59c;
+        --line: rgb(241 239 233 / 16%);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Onest, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    main {
+      width: min(560px, 100%);
+    }
+
+    p.eyebrow {
+      margin: 0 0 16px;
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.1;
+      letter-spacing: -.02em;
+    }
+
+    p.lede {
+      margin: 0 0 28px;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: .2em;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <p class="eyebrow">404</p>
+    <h1>This page is not in the collection.</h1>
+    <p class="lede">The address may be mistyped, or the page has moved.</p>
+    <nav aria-label="Where to go next">
+      <a href="/">Home</a>
+      <a href="/#categories">Categories</a>
+      <a href="/#features">Features</a>
+      <a href="/#faq">Questions</a>
+    </nav>
+  </main>
+</body>
+
+</html>
