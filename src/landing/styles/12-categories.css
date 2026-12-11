@@ -41,6 +41,22 @@
    and the list opens on the heading's air, with no rule above the first */
 .cat-index > li { flex: 1 1 auto; display: flex; border-bottom: 1px solid var(--line); }
 
+/* the index lands as a ladder when it comes up the screen (js/categoryRows.js): every row rises
+   16px from below and fades in, 60ms behind the one above it, so the list builds itself row after
+   row instead of arriving as one block. The item carries the move, so its hairline travels with it;
+   translate leaves the layout (the rows' shared height) untouched. */
+.cat-index.is-reveal > li {
+  transition: opacity 480ms var(--m-ease-enter), translate 560ms var(--m-ease-enter);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+.cat-index.is-reveal:not(.is-in) > li {
+  opacity: 0;
+  translate: 0 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cat-index.is-reveal > li { transition: none; opacity: 1; translate: none; }
+}
+
 .cat-row {
   --c: var(--ink);
   display: grid;
