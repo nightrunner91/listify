@@ -12,7 +12,7 @@
             Collections other people have published.
           </h2>
           <p>
-            Every card is a read-only public page. Yours stays private until you switch it on.
+            Yours stays private until you switch it on.
           </p>
         </div>
         <div class="ppl-actions">

@@ -109,7 +109,7 @@ const schema = {
       featureList: [
         'Games, films, TV shows, anime, manga, books and music in one list',
         'Search RAWG, TMDB, Jikan and iTunes for a title as you type',
-        'Six statuses, a rating and season/episode fields on every row',
+        'Category-specific statuses, a rating and season/episode fields',
         'Custom lists for anything that is not media',
         'Export and import as JSON or CSV',
         'Opt-in read-only public profile',

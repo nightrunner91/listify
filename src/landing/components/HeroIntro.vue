@@ -21,7 +21,7 @@
           </p>
           <div class="btn-row">
             <a class="btn btn--primary" href="/cabinet/#/register">Start your collection</a>
-            <a class="link" href="#categories">See what it tracks</a>
+            <a class="link" href="#showcase">See how it works</a>
           </div>
         </div>
       </div>

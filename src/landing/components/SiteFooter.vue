@@ -17,7 +17,7 @@
           <div class="span-4 stack-4">
             <a class="nav__logo" href="#top"><span class="nav__logo__pre">Li</span>stify</a>
             <p class="footer__lede">
-              A private media tracker.
+              A personal media tracker.
             </p>
           </div>
           <div class="span-3 footer__col">

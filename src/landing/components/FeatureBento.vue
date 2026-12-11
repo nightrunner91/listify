@@ -3,7 +3,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="features-h">
-          Everything in one list.
+          Everything in one place.
         </h2>
         <p>Search four catalogs, set the status, track the season, take the list with you.</p>
       </div>
@@ -51,8 +51,8 @@
 
         <FeatureCard
           demo="status"
-          title="Set the status and season."
-          text="Six statuses, a rating and a season/episode field on every row."
+          title="Change the status right on the row."
+          text="Each category has its own statuses. Pick one and the row updates."
           label="A list of records with the status menu open on the first row, Severance: Watching Ongoing, Watching Now, Plan to Watch, On Hold, Watched All and Dropped"
         >
           <AppTopBar />
@@ -150,16 +150,16 @@
 </template>
 
 <script setup>
-import FeatureCard from './FeatureCard.vue'
-import AppTopBar from './app/AppTopBar.vue'
-import StarsCell from './app/StarsCell.vue'
-import RecordRow from './app/RecordRow.vue'
-import StatusMenu from './app/StatusMenu.vue'
-import ExportModal from './app/ExportModal.vue'
-import ShareModal from './app/ShareModal.vue'
 import {
   cardShows, foundShows, listRows, searches, statusShows
 } from '../data/demo.js'
+import FeatureCard from './FeatureCard.vue'
+import AppTopBar from './app/AppTopBar.vue'
+import ExportModal from './app/ExportModal.vue'
+import RecordRow from './app/RecordRow.vue'
+import ShareModal from './app/ShareModal.vue'
+import StarsCell from './app/StarsCell.vue'
+import StatusMenu from './app/StatusMenu.vue'
 
 const setupRows = listRows.slice(0, 5)
 

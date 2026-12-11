@@ -3,9 +3,9 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="categories-h">
-          Every kind of media in one list.
+          Every kind of media in one place.
         </h2>
-        <p>Games, films, TV shows, anime, manga, books and music, each rated and tracked.</p>
+        <p>Seven categories, each with the statuses it needs.</p>
       </div>
       <ol class="cat-index">
         <li v-for="(category, i) in categories" :key="category.slug">
@@ -30,7 +30,7 @@
 </template>
 
 <script setup>
-import { categories } from '../data/categories.js'
+import { categories } from '../data/categories.js';
 
 /* The seven shelves as a catalogue index: the app's own icon in the category's hue, the name set
    large, one real title as evidence, a hairline between. The rows share what the heading leaves of
