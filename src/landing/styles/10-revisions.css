@@ -90,7 +90,9 @@ html:not([data-motion="off"]) .card--open:not(.m-nolift):hover > .panel { transf
 .mo-la__type {
   font-family: var(--font-display);
   font-weight: var(--display-weight);
-  font-size: clamp(56px, 12.5vw, 208px);
+  /* the height term keeps the longer locales (Russian, Ukrainian, Polish) inside the band on a
+     Full HD window whose browser chrome leaves ~900px, where 12.5vw alone reached three 208px lines */
+  font-size: clamp(56px, min(12.5vw, 16svh), 176px);
   line-height: 0.98;
   letter-spacing: -0.04em;
   margin: 0;

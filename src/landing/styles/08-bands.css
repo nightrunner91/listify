@@ -97,14 +97,25 @@ html:not([data-motion="off"]) .btn--xl:hover {
 /* the closing headline keeps the display scale it had with the ripple; only the pointer effect is gone.
    The size answers to the viewport height as well, and the measure takes the words onto two lines, so
    the headline, its lead, the button and the link columns all sit inside one screen at 1920x1080 and
-   on the shorter laptop windows. */
+   on the shorter laptop windows. The wider head is what lets a longer locale take two lines instead
+   of four: the h2 keeps its own 20ch measure, the lead keeps the section's 60ch. */
+.closing .section-head {
+  max-width: none;
+}
+
 .closing #close-h {
-  font-size: clamp(44px, min(9vw, 9.6svh), 150px);
+  font-size: clamp(44px, min(8.6vw, 8.8svh), 144px);
   line-height: 1;
   letter-spacing: -0.04em;
   margin: 0;
   max-width: 20ch;
   color: var(--ink);
+}
+
+/* nothing in the close shrinks to fit: a squeezed button is worse than a section that takes the
+   height its words need (the max-height rule below already lets it grow on a short window) */
+.closing__cta.close--type > * {
+  flex: none;
 }
 
 @media (max-width: 639px) {

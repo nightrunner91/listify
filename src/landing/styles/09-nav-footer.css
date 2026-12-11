@@ -60,6 +60,138 @@
   color: var(--accent);
 }
 
+/* the name and the language control share the first track; the switcher sits right of the name */
+.nav__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .nav--centre .nav__brand {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+}
+
+/* the language control: a flag, the code and a chevron, opening a small glass menu. It reads as a
+   quiet neighbour of the name rather than a second button in the action group. */
+.lang {
+  position: relative;
+  flex: none;
+}
+
+.lang__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--p-ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .01em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.lang__btn:hover,
+.lang__btn[aria-expanded="true"] {
+  background: color-mix(in oklab, var(--p-ink) 9%, transparent);
+}
+
+.lang__btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.lang__flag {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 50%;
+  background-size: cover;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--p-ink) 12%, transparent);
+}
+
+.lang__code {
+  min-width: 18px;
+  text-align: left;
+}
+
+.lang__chev {
+  width: 11px;
+  height: 11px;
+  color: var(--p-muted);
+  transition: transform var(--dur) var(--ease);
+}
+
+.lang__btn[aria-expanded="true"] .lang__chev {
+  transform: rotate(180deg);
+}
+
+.lang__menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 30;
+  min-width: 184px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in oklab, var(--p-bg) 94%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.06);
+  backdrop-filter: blur(18px) saturate(1.06);
+  box-shadow: var(--shadow-nav-menu);
+}
+
+.lang__item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  color: var(--p-ink);
+  font-size: 13px;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.lang__item:hover,
+.lang__item:focus-visible {
+  background: color-mix(in oklab, var(--p-ink) 8%, transparent);
+  outline: none;
+}
+
+.lang__item.is-on {
+  color: var(--accent);
+}
+
+.lang__name {
+  white-space: nowrap;
+}
+
+.lang__check {
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
+  opacity: 0;
+}
+
+.lang__item.is-on .lang__check {
+  opacity: 1;
+}
+
 .nav__actions {
   gap: var(--s-2);
   margin-left: auto;
@@ -320,5 +452,31 @@ html:not([data-theme="dark"]) .theme-toggle__moon {
   /* no menu sheet on this page: the bar keeps the name and the main button */
   .nav .nav__actions .btn {
     height: 44px;
+  }
+
+  /* the phone bar has no room for the language code beside the name and the button; the flag still
+     says what the control is, and the menu carries the names */
+  .nav__brand {
+    gap: var(--s-2);
+  }
+
+  .lang__code,
+  .lang__chev {
+    display: none;
+  }
+
+  .lang__btn {
+    min-width: 32px;
+    padding-inline: 6px;
+    justify-content: center;
+  }
+}
+
+/* the smallest phones keep the name, the flag and the main button; the theme control steps aside
+   rather than push the bar's contents over each other */
+@media (max-width: 340px) {
+  .nav:not(.is-open) .nav__actions>.theme-toggle,
+  .nav .nav__actions>.theme-toggle {
+    display: none;
   }
 }

@@ -9,22 +9,22 @@
       <div class="section-head section-head--split ppl-head">
         <div>
           <h2 id="people-h">
-            Collections other people have published.
+            {{ t('landing.people.title') }}
           </h2>
           <p>
-            Yours stays private until you switch it on.
+            {{ t('landing.people.lead') }}
           </p>
         </div>
         <div class="ppl-actions">
           <a
             class="link"
             href="/cabinet/#/community"
-          >Browse the community</a>
+          >{{ t('landing.people.browse') }}</a>
           <button
             class="ppl-pause"
             type="button"
             :aria-pressed="paused"
-            :aria-label="paused ? 'Play the profile rows' : 'Pause the profile rows'"
+            :aria-label="paused ? t('landing.people.play') : t('landing.people.pause')"
             @click="paused = !paused"
           >
             <svg
@@ -44,7 +44,7 @@
       <div
         class="ppl-rails"
         role="group"
-        aria-label="Public collections"
+        :aria-label="t('landing.people.publicLabel')"
       >
         <div
           v-for="row in rows"
@@ -70,6 +70,7 @@
 
 <script setup>
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import PersonCard from './PersonCard.vue'
 import {
   rowLeft, rowRight 
@@ -91,4 +92,5 @@ const rows = [
 ]
 
 const paused = ref(false)
+const { t } = useI18n()
 </script>

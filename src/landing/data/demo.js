@@ -8,27 +8,27 @@
 
 export const statuses = {
   ongoing: {
-    label: 'Watching Ongoing',
+    labelKey: 'store.labels.watching_ongoing',
     icon: 'i-tv' 
   },
   now: {
-    label: 'Watching Now',
+    labelKey: 'store.labels.watching_now',
     icon: 'i-eye' 
   },
   plan: {
-    label: 'Plan to Watch',
+    labelKey: 'store.labels.plan_to_watch',
     icon: 'i-bookmark' 
   },
   hold: {
-    label: 'On Hold',
+    labelKey: 'store.labels.on_hold',
     icon: 'i-hourglass' 
   },
   watched: {
-    label: 'Watched All',
+    labelKey: 'store.labels.watched_all',
     icon: 'i-checks' 
   },
   dropped: {
-    label: 'Dropped',
+    labelKey: 'store.labels.dropped',
     icon: 'i-prohibit' 
   },
 }
@@ -38,19 +38,19 @@ export const screens = [
     id: 'collection',
     tabId: 'tab-collection',
     panelId: 'panel-collection',
-    label: 'Dashboard' 
+    labelKey: 'landing.showcase.tabs.collection' 
   },
   {
     id: 'shows',
     tabId: 'tab-shows',
     panelId: 'panel-shows',
-    label: 'Collection' 
+    labelKey: 'landing.showcase.tabs.shows' 
   },
   {
     id: 'lists',
     tabId: 'tab-lists',
     panelId: 'panel-lists',
-    label: 'List' 
+    labelKey: 'landing.showcase.tabs.lists' 
   },
 ]
 
@@ -259,42 +259,42 @@ export const foundShows = [
 
 export const activity = [
   {
-    text: 'Watched S02E07 of ',
+    key: 'watchedEpisode',
     title: 'Severance',
-    time: '2 hours ago' 
+    timeKey: 'landing.demo.activity.time.twoHours' 
   },
   {
-    text: 'Liked ',
+    key: 'liked',
     title: 'Blue Eye Samurai',
-    time: 'Yesterday' 
+    timeKey: 'landing.demo.activity.time.yesterday' 
   },
   {
-    text: 'Added ',
+    key: 'added',
     title: 'Piranesi',
-    suffix: ' to Books',
-    time: '3 days ago' 
+    timeKey: 'landing.demo.activity.time.threeDays' 
   },
   {
-    text: 'Rated ',
+    key: 'rated',
     title: 'Arcane',
-    suffix: ' 5 stars',
-    time: '4 days ago' 
+    timeKey: 'landing.demo.activity.time.fourDays' 
   },
   {
-    text: 'Watched all of ',
+    key: 'watchedAll',
     title: 'Dark',
-    time: 'Last week' 
+    timeKey: 'landing.demo.activity.time.lastWeek' 
   },
 ]
 
 export const customLists = [
   {
-    title: 'My PC Setup 2025',
-    meta: '19 items · Updated 7 months ago' 
+    titleKey: 'landing.demo.lists.pcTitle',
+    count: 19,
+    updatedKey: 'landing.demo.lists.time.months7' 
   },
   {
-    title: 'My Subscriptions',
-    meta: '7 items · Updated 6 months ago' 
+    titleKey: 'landing.demo.lists.subsTitle',
+    count: 7,
+    updatedKey: 'landing.demo.lists.time.months6' 
   },
 ]
 
@@ -302,54 +302,54 @@ export const customLists = [
 export const listRows = [
   {
     title: 'Fractal North',
-    note: 'Case' 
+    noteKey: 'landing.demo.notes.case' 
   },
   {
     title: 'Keychron Q1 HE',
-    note: 'Keyboard' 
+    noteKey: 'landing.demo.notes.keyboard' 
   },
   {
     title: 'LG 27GP850',
-    note: 'Monitor' 
+    noteKey: 'landing.demo.notes.monitor' 
   },
   {
     title: 'Herman Miller Aeron',
-    note: 'Chair' 
+    noteKey: 'landing.demo.notes.chair' 
   },
   {
     title: 'Samsung 990 Pro',
-    note: 'SSD' 
+    noteKey: 'landing.demo.notes.ssd' 
   },
   {
     title: 'Audioengine A2+',
-    note: 'Speakers' 
+    noteKey: 'landing.demo.notes.speakers' 
   },
   {
     title: 'Philips Hue Play',
-    note: 'Lighting' 
+    noteKey: 'landing.demo.notes.lighting' 
   },
   {
     title: 'Stream Deck XL',
-    note: 'Controller' 
+    noteKey: 'landing.demo.notes.controller' 
   },
   {
     title: 'MX Master 3S',
-    note: 'Mouse' 
+    noteKey: 'landing.demo.notes.mouse' 
   },
   {
     title: 'Elgato Key Light',
-    note: 'Lighting' 
+    noteKey: 'landing.demo.notes.lighting' 
   },
   {
     title: 'Secretlab Magnus Pro',
-    note: 'Desk' 
+    noteKey: 'landing.demo.notes.desk' 
   },
   {
     title: 'NZXT Kraken 360',
-    note: 'Cooler' 
+    noteKey: 'landing.demo.notes.cooler' 
   },
   {
-    title: 'Add a record',
+    titleKey: 'landing.demo.listSection.add',
     add: true 
   },
 ]
@@ -358,7 +358,7 @@ export const listRows = [
 export const terminalLines = [
   {
     kind: 'note',
-    text: '# clone, then add RAWG and TMDB keys to api/.env' 
+    textKey: 'landing.source.terminalComment' 
   },
   {
     kind: 'cmd',

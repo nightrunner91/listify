@@ -2,8 +2,9 @@
 
    One list feeds the hero dots and pills, the sider, both category grids, the export dialog and the
    sidebar counts. Colours are token references rather than values, so the palette stays in
-   src/landing/styles/01-tokens.css and the markup carries no hex. `key` is the lookup phase 4 (i18n)
-   will use; `label` is the English fallback; `heroLabel` is the shorter form the pills read.
+   src/landing/styles/01-tokens.css and the markup carries no hex. `key` is the app's own category
+   key, translated by src/i18n/locales/*.json; `label` stays as the English fallback a script or a
+   new component can read without an i18n instance.
 
    `example` and `note` are the one record the landing's category index shows beside each shelf: a
    real title and, where the app tracks it, the season and episode. The demo collection stays the
@@ -22,7 +23,6 @@ export const categories = [
     slug: 'tvshows',
     key: 'categories.tvshows',
     label: 'TV Shows',
-    heroLabel: 'TV shows',
     colour: 'var(--c-tvshows)',
     icon: 'i-tv',
     count: 116,

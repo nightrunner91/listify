@@ -311,5 +311,261 @@
     "handleCheckError": "Failed to check handle availability.",
     "handleSaved": "Handle updated successfully!",
     "handleSaveError": "Failed to save handle."
+  },
+  "landing": {
+    "meta": {
+      "title": "Listify: A personal media tracker for collectors",
+      "description": "Keep games, films, TV shows, anime, manga, books and music in one private list, and export the collection as JSON or CSV whenever you want.",
+      "ogTitle": "Listify: A personal media tracker for collectors",
+      "ogDescription": "Seven categories, eight languages, no ads and no trackers. Keep your collection in one private list and export it whenever you want.",
+      "ogLocale": "en_US",
+      "imageAlt": "A Listify collection: games, films, TV shows, anime, manga, books and music in one list",
+      "featureList": [
+        "Games, films, TV shows, anime, manga, books and music in one list",
+        "Search RAWG, TMDB, Jikan and iTunes for a title as you type",
+        "Category-specific statuses, a rating and season/episode fields",
+        "Custom lists for anything that is not media",
+        "Export and import as JSON or CSV",
+        "Opt-in read-only public profile",
+        "Self-hosting with Docker Compose under AGPL-3.0"
+      ]
+    },
+    "nav": {
+      "skip": "Skip to content",
+      "sections": "Sections",
+      "links": {
+        "categories": "Categories",
+        "people": "People",
+        "features": "Features",
+        "faq": "FAQ"
+      },
+      "signIn": "Sign in",
+      "register": "Create an account",
+      "themeLight": "Theme: light. Switch to dark",
+      "themeDark": "Theme: dark. Switch to light",
+      "language": "Language",
+      "languageMenu": "Choose a language",
+      "languageCurrent": "Language: {name}"
+    },
+    "hero": {
+      "title": "A personal media tracker for collectors.",
+      "leadSr": "Games, films, TV shows, anime, manga, books and music in one private list.",
+      "leadTail": "in one private list.",
+      "primary": "Start your collection",
+      "secondary": "See how it works",
+      "scroll": "Scroll down to the app preview"
+    },
+    "showcase": {
+      "headingSr": "A look inside Listify",
+      "screensLabel": "Screens of the app",
+      "tabs": {
+        "collection": "Dashboard",
+        "shows": "Collection",
+        "lists": "List"
+      }
+    },
+    "categories": {
+      "title": "Every kind of media in one place.",
+      "lead": "Seven categories, each with the statuses it needs.",
+      "customTitle": "A list for anything else",
+      "customLink": "See custom lists"
+    },
+    "features": {
+      "title": "Everything in one place.",
+      "lead": "Search four catalogs, set the status, track the season, take the list with you.",
+      "items": {
+        "search": {
+          "title": "Find any title in four catalogs.",
+          "text": "Type a name. Results from RAWG, TMDB, Jikan and iTunes arrive as you type.",
+          "label": "The TV Shows list adding a record: a title typed into a new row with one autocomplete result from TMDB, first Severance (2022), then Shōgun (2024) and The Bear (2022)"
+        },
+        "status": {
+          "title": "Change the status right on the row.",
+          "text": "Each category has its own statuses. Pick one and the row updates.",
+          "label": "A list of records with the status menu open on the first row, Severance: Watching Ongoing, Watching Now, Plan to Watch, On Hold, Watched All and Dropped"
+        },
+        "episode": {
+          "title": "Track every season and episode.",
+          "text": "Season and episode fields on TV and anime rows, one click from the list.",
+          "label": "Four TV show rows with season and episode controls and different statuses"
+        },
+        "export": {
+          "title": "Take your media with you.",
+          "text": "Export as JSON or CSV. Importing merges a file into the collection you already have.",
+          "label": "The Export Collection dialog with all seven categories and two custom lists selected, and JSON or CSV as the format"
+        },
+        "lists": {
+          "title": "Anything else gets its own list.",
+          "text": "A shelf, a PC build, a trip: add rows by hand or from search.",
+          "label": "The My PC Setup 2025 custom list with five rows and an add-a-record row"
+        },
+        "share": {
+          "title": "Share a profile, or keep it private.",
+          "text": "A read-only public page when you want one. Turn it off whenever.",
+          "label": "The Share profile dialog with public visibility on, the handle reader and a link to view the public profile"
+        }
+      }
+    },
+    "people": {
+      "title": "Collections other people have published.",
+      "lead": "Yours stays private until you switch it on.",
+      "browse": "Browse the community",
+      "pause": "Pause the profile rows",
+      "play": "Play the profile rows",
+      "publicLabel": "Public collections",
+      "total": "{count} titles"
+    },
+    "privacy": {
+      "title": "Your media list stays",
+      "accent": "yours.",
+      "points": {
+        "ads": {
+          "title": "No ads, no trackers",
+          "text": "Nothing is sold or shared with anyone."
+        },
+        "account": {
+          "title": "Under your account",
+          "text": "Only you can edit the collection. A public profile is opt-in and read-only."
+        },
+        "take": {
+          "title": "Yours to take",
+          "text": "Export it as JSON or CSV whenever you want."
+        }
+      }
+    },
+    "source": {
+      "title": "Run it on your own server.",
+      "titleMuted": "AGPL-3.0, Docker Compose, your own database.",
+      "lead": "Listify is open source. Clone it, add your API keys, and start the frontend, API and PostgreSQL with one command.",
+      "viewSource": "View the source",
+      "terminalAria": "A terminal running the Listify quick start: clone the repository, copy the environment file, start Docker Compose",
+      "terminalComment": "# clone, then add RAWG and TMDB keys to api/.env",
+      "rows": {
+        "requirements": {
+          "name": "Requirements",
+          "note": "Docker with the Compose plugin",
+          "value": "Nothing on the host"
+        },
+        "keys": {
+          "name": "API keys",
+          "note": "RAWG and TMDB for search",
+          "value": "Jikan and iTunes need none"
+        },
+        "licence": {
+          "name": "Licence",
+          "note": "Fork it, change it, run it",
+          "value": "AGPL-3.0"
+        }
+      }
+    },
+    "faq": {
+      "title": "Questions before you start.",
+      "missing": "Something missing?",
+      "issue": "Open an issue",
+      "items": {
+        "keep": {
+          "question": "What can I keep in one list?",
+          "answer": "Games, TV shows, films, anime, manga, books and music, with a season and episode for TV."
+        },
+        "free": {
+          "question": "Is Listify free?",
+          "answer": "The hosted version is free to use. Create an account and add your first title."
+        },
+        "export": {
+          "question": "Can I export my media?",
+          "answer": "Export as JSON or CSV at any time. Importing merges a file into your collection."
+        },
+        "selfHost": {
+          "question": "Can I self-host it?",
+          "answer": "Yes. It is AGPL-3.0 and starts with Docker Compose."
+        },
+        "account": {
+          "question": "Do I need an account to use it?",
+          "answer": "Yes. One account holds your collection, ratings and lists, and the same sign-in works on every device. A self-hosted instance keeps the account on your own server."
+        },
+        "metadata": {
+          "question": "Where does the metadata come from?",
+          "answer": "Games, films and TV come from RAWG and TMDB, anime from Jikan, music from iTunes. The API keys stay on the server, never in the browser."
+        },
+        "languages": {
+          "question": "Which languages does it speak?",
+          "answer": "The interface ships in English, German, Spanish, French, Polish, Romanian, Russian and Ukrainian."
+        }
+      }
+    },
+    "footer": {
+      "title": "Start a collection you own.",
+      "lead": "Free to use. Create an account and add your first title.",
+      "cta": "Start your collection",
+      "lede": "A personal media tracker.",
+      "columns": {
+        "product": "Product",
+        "project": "Project",
+        "account": "Account"
+      },
+      "links": {
+        "collection": "Collection",
+        "categories": "Categories",
+        "public": "Public collections",
+        "features": "Features",
+        "questions": "Questions",
+        "selfHost": "Self-hosting",
+        "github": "GitHub",
+        "licence": "AGPL-3.0",
+        "signIn": "Sign in",
+        "register": "Create an account"
+      },
+      "privacy": "Privacy",
+      "version": "Interface shown from Listify 1.4.0"
+    },
+    "demo": {
+      "windowAria": "The Listify app, drawn in the page: its sidebar and the screen picked above",
+      "shareProfile": "Share Profile",
+      "lists": {
+        "pcTitle": "My PC Setup 2025",
+        "subsTitle": "My Subscriptions",
+        "meta": "{count} items · Updated {time}",
+        "time": {
+          "months7": "7 months ago",
+          "months6": "6 months ago"
+        }
+      },
+      "listSection": {
+        "share": "Share list",
+        "search": "Search in this list...",
+        "add": "Add a record"
+      },
+      "shows": {
+        "status": "Status",
+        "search": "Search in TV Shows..."
+      },
+      "activity": {
+        "watchedEpisode": "Watched S02E07 of {title} {time}",
+        "liked": "Liked {title} {time}",
+        "added": "Added {title} to Books {time}",
+        "rated": "Rated {title} 5 stars {time}",
+        "watchedAll": "Watched all of {title} {time}",
+        "time": {
+          "twoHours": "2 hours ago",
+          "yesterday": "Yesterday",
+          "threeDays": "3 days ago",
+          "fourDays": "4 days ago",
+          "lastWeek": "Last week"
+        }
+      },
+      "notes": {
+        "case": "Case",
+        "keyboard": "Keyboard",
+        "monitor": "Monitor",
+        "chair": "Chair",
+        "ssd": "SSD",
+        "speakers": "Speakers",
+        "lighting": "Lighting",
+        "controller": "Controller",
+        "mouse": "Mouse",
+        "desk": "Desk",
+        "cooler": "Cooler"
+      }
+    }
   }
 }

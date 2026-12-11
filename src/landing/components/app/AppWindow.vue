@@ -1,5 +1,5 @@
 <template>
-  <div class="ui lf-app lf-app--stage" role="img" aria-label="The Listify app, drawn in the page: its sidebar and the screen picked above">
+  <div class="ui lf-app lf-app--stage" role="img" :aria-label="t('landing.demo.windowAria')">
     <AppTopBar flag />
     <div class="lf-shell lf-shell--wide">
       <AppSider />
@@ -18,6 +18,9 @@ import AppSider from './AppSider.vue'
 import CollectionScreen from './CollectionScreen.vue'
 import ShowsScreen from './ShowsScreen.vue'
 import ListScreen from './ListScreen.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 /* The full app window in the hero: one top bar, the sidebar, and the three screens the tab player
    steps through. All three stay in the DOM; the player moves aria-hidden and the current class. */

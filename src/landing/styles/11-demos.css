@@ -57,7 +57,15 @@
 .lf-switch.is-off { background: var(--lf-line-2); }
 
 /* the line under the switch, one sentence per state in the same cell: the wider one sizes it, and
-   only the first shows until the loop is built */
-.lf-share__hint { display: inline-grid; }
+   only the first shows until the loop is built. The extra `.lf-share__row` outranks the fragment
+   sheet's `.lf-share__row small { display: block }`; otherwise the hidden sentence takes a line of
+   its own and pushes the visible one down. */
+.lf-share__row .lf-share__hint {
+  display: inline-grid;
+  width: max-content;
+  max-width: 100%;
+  justify-items: start;
+}
+
 .lf-share__hint > span { grid-area: 1 / 1; }
 .lf-share__hint > span + span { opacity: 0; }

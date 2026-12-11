@@ -1,11 +1,11 @@
 <template>
   <section id="showcase" class="hero--stage" aria-labelledby="showcase-h">
     <h2 id="showcase-h" class="sr-only">
-      A look inside Listify
+      {{ t('landing.showcase.headingSr') }}
     </h2>
     <div class="wrap">
       <div class="hero-stage">
-        <div class="hero-stage__tabs" role="group" aria-label="Screens of the app">
+        <div class="hero-stage__tabs" role="group" :aria-label="t('landing.showcase.screensLabel')">
           <span class="hero-tabs__thumb" aria-hidden="true" />
           <button
             v-for="screen in screens"
@@ -17,7 +17,7 @@
             :aria-controls="screen.panelId"
             :data-screen="screen.id"
           >
-            {{ screen.label }}
+            {{ t(screen.labelKey) }}
           </button>
         </div>
 
@@ -36,4 +36,7 @@ import { screens } from '../data/demo.js'
 
 /* The window: three tabs over one full-width screen of the app. The section pins and the wheel
    steps through Dashboard, Collection and List (js/heroTabs.js); the ids here are what it binds to. */
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 </script>

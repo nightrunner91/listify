@@ -5,6 +5,8 @@
    src/stores/theme.store.js writes, so a choice made here opens the app in the same theme. A value
    the landing does not understand (the cabinet's own "system", or nothing at all) reads as light;
    the landing never overwrites it until the visitor picks a side. */
+import { tClient } from '../i18n.js'
+
 const KEY = 'theme'
 const root = document.documentElement
 const button = document.querySelector('[data-theme-toggle]')
@@ -20,7 +22,10 @@ const read = () => {
 
 const other = mode => (mode === 'dark' ? 'light' : 'dark')
 
-const label = (mode) => `Theme: ${mode}. Switch to ${other(mode)}`
+/* The button names the current theme and the next one. The full sentence lives in the landing
+   catalog, because Russian inflects both halves and stitching an adjective into "Switch to …"
+   cannot be right in every language. */
+const label = mode => tClient(mode === 'dark' ? 'landing.nav.themeDark' : 'landing.nav.themeLight')
 
 function apply(mode, save) {
   root.dataset.theme = mode

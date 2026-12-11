@@ -1,14 +1,25 @@
 import {
   createApp, createSSRApp 
 } from 'vue'
+import 'flag-icons/css/flag-icons.min.css'
 import LandingPage from './LandingPage.vue'
+import {
+  getClientLandingI18n, resolveDocumentLocale, syncDocumentLocale
+} from './i18n.js'
 
 /* The browser entry. The build prerenders the page into #landing (scripts/prerender.mjs), so the
    browser hydrates that markup. The dev server serves the shell with an empty container, where
    hydration has nothing to reuse: mount fresh instead, so the console stays quiet. */
 const container = document.querySelector('#landing')
+const locale = resolveDocumentLocale()
+const app = createAppOrHydrate()
 
-createAppOrHydrate().mount(container)
+/* The page's language comes from its URL, not from storage: the prerendered markup and the client
+   must agree on the first render, and the head script has already redirected a first visit to the
+   visitor's language. The switcher stores the choice and navigates. */
+app.use(getClientLandingI18n(locale))
+app.mount(container)
+syncDocumentLocale(locale)
 import('./effects.js')
 
 function createAppOrHydrate() {

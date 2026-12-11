@@ -201,6 +201,12 @@ const server = createServer(async (req, res) => {
     return
   }
 
+  /* a directory index reached without its slash (a locale root such as /ru) gets the canonical form */
+  if (!path.endsWith('/') && await fileAt(`${path}/index.html`)) {
+    send(res, 301, { Location: `${path}/` })
+    return
+  }
+
   const file = path.endsWith('/') ? `${path}index.html` : path
   const found = await fileAt(file)
   if (found) {

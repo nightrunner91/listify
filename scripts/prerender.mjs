@@ -1,23 +1,31 @@
 import {
-  readFile,
-  rm,
-  writeFile
+  mkdir, readFile, rm, writeFile
 } from 'node:fs/promises'
-import { resolve } from 'node:path'
+import {
+  dirname, resolve
+} from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { build } from 'vite'
 import {
-  SITE_URL, absoluteUrl 
+  SITE_URL, absoluteUrl
 } from '../site.config.mjs'
 import { faqItems } from '../src/landing/data/faq.mjs'
+import {
+  LANDING_LOCALES, landingLocaleCodes
+} from '../src/landing/locales.mjs'
 
-/* Renders the landing once, at build time, into dist/index.html, and writes the files that have to
-   agree with it: the JSON-LD schema, robots.txt and sitemap.xml.
+/* Renders the landing once per locale, at build time, into dist/index.html and dist/<lang>/index.html,
+   and writes the files that have to agree with them: the JSON-LD schema, robots.txt and sitemap.xml.
 
    The client build (vite build) writes the shell with an empty <div id="landing">. This script
-   builds the same tree again as an SSR bundle, renders it to a string, and puts the markup in
-   place, so the shipped page carries the hero, the copy and the FAQ without running JavaScript.
-   The browser then hydrates that markup with src/landing/main.js. */
+   builds the same tree again as an SSR bundle, renders it to a string for each locale in
+   src/landing/locales.mjs, and puts the markup in place, so the shipped page carries the hero, the
+   copy and the FAQ without running JavaScript. The browser then hydrates that markup with
+   src/landing/main.js, starting from the same locale the page was rendered in.
+
+   The head between <!-- locale-meta --> and <!-- /locale-meta --> and the redirect marker are
+   replaced per page: title, description, Open Graph, canonical, the hreflang cluster and the
+   first-visit redirect all have to name the same language the markup does. */
 
 const root = process.cwd()
 const ssrDir = resolve(root, 'dist-ssr')
@@ -25,6 +33,21 @@ const distDir = resolve(root, 'dist')
 const target = resolve(distDir, 'index.html')
 const marker = '<div id="landing"></div>'
 const schemaMarker = '<!-- schemas -->'
+const redirectMarker = '<!-- locale-redirect -->'
+const metaPattern = /<!-- locale-meta -->[\s\S]*?<!-- \/locale-meta -->/
+
+const escape = value => String(value)
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;')
+
+const readLandingMessages = async code => {
+  const file = resolve(root, `src/i18n/locales/${code}.json`)
+  const catalog = JSON.parse(await readFile(file, 'utf8'))
+  if (!catalog.landing) throw new Error(`prerender: ${file} has no landing namespace`)
+  return catalog.landing
+}
 
 await build({
   publicDir: false,
@@ -37,7 +60,6 @@ await build({
 })
 
 const { render } = await import(pathToFileURL(resolve(ssrDir, 'entry-server.mjs')).href)
-const markup = await render()
 const shell = await readFile(target, 'utf8')
 
 /* the point of prerendering is that the copy ships in the HTML; if a section stops rendering,
@@ -54,10 +76,6 @@ const required = [
   'id="faq-h"',
   'id="close-h"',
 ]
-const missing = required.filter(text => !markup.includes(text))
-if (missing.length) {
-  throw new Error(`prerender: the rendered markup is missing ${missing.map(text => JSON.stringify(text)).join(', ')}`)
-}
 
 if (!shell.includes(marker)) {
   throw new Error(`prerender: ${target} has no ${marker} placeholder`)
@@ -65,87 +83,166 @@ if (!shell.includes(marker)) {
 if (shell.split(schemaMarker).length !== 2) {
   throw new Error(`prerender: ${target} must carry exactly one ${schemaMarker} marker`)
 }
-
-const description = 'Keep games, films, TV shows, anime, manga, books and music in one private list, and export the collection as JSON or CSV whenever you want.'
-
-/* One graph, with stable @ids so the app, the site and the publisher point at each other. The FAQ
-   comes from the same list the accordion renders. No aggregateRating: the app has no public rating
-   data, and inventing one is a spam risk. */
-const schema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${SITE_URL}/#organization`,
-      name: 'Listify',
-      url: `${SITE_URL}/`,
-      sameAs: ['https://github.com/nightrunner91/listify'],
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${SITE_URL}/#website`,
-      url: `${SITE_URL}/`,
-      name: 'Listify',
-      inLanguage: 'en',
-      publisher: { '@id': `${SITE_URL}/#organization` },
-    },
-    {
-      '@type': 'SoftwareApplication',
-      '@id': `${SITE_URL}/#app`,
-      name: 'Listify',
-      url: `${SITE_URL}/`,
-      description,
-      applicationCategory: 'MultimediaApplication',
-      operatingSystem: 'Web',
-      isAccessibleForFree: true,
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-      },
-      license: 'https://github.com/nightrunner91/listify/blob/main/LICENSE',
-      screenshot: absoluteUrl('/listify-preview.png'),
-      sameAs: ['https://github.com/nightrunner91/listify'],
-      featureList: [
-        'Games, films, TV shows, anime, manga, books and music in one list',
-        'Search RAWG, TMDB, Jikan and iTunes for a title as you type',
-        'Category-specific statuses, a rating and season/episode fields',
-        'Custom lists for anything that is not media',
-        'Export and import as JSON or CSV',
-        'Opt-in read-only public profile',
-        'Self-hosting with Docker Compose under AGPL-3.0',
-      ],
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${SITE_URL}/#faq`,
-      mainEntity: faqItems.map(item => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.answer,
-        },
-      })),
-    },
-  ],
+if (!metaPattern.test(shell)) {
+  throw new Error(`prerender: ${target} must carry the locale-meta markers`)
+}
+if (!shell.includes(redirectMarker)) {
+  throw new Error(`prerender: ${target} must carry the ${redirectMarker} marker`)
 }
 
-/* `<` is escaped so a stray tag in copy cannot close the script element early. */
-const schemaTag = `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
-const html = shell
-  .replace(marker, `<div id="landing">${markup}</div>`)
-  .replace(schemaMarker, schemaTag)
+const alternates = [
+  ...LANDING_LOCALES.map(locale => `<link rel="alternate" hreflang="${locale.code}" href="${SITE_URL}${locale.path}">`),
+  `<link rel="alternate" hreflang="x-default" href="${SITE_URL}/">`,
+].join('\n  ')
 
-await writeFile(target, html)
+const headFor = (messages, locale) => {
+  const url = `${SITE_URL}${locale.path}`
+  const title = escape(messages.meta.title)
+  const description = escape(messages.meta.description)
+  const ogDescription = escape(messages.meta.ogDescription)
+  const imageAlt = escape(messages.meta.imageAlt)
+  return `<!-- locale-meta -->
+  <title>${title}</title>
+  <meta name="description" content="${description}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="${url}">
+  ${alternates}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Listify">
+  <meta property="og:locale" content="${escape(messages.meta.ogLocale)}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:title" content="${escape(messages.meta.ogTitle)}">
+  <meta property="og:description" content="${ogDescription}">
+  <meta property="og:image" content="${absoluteUrl('/share.jpg')}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${imageAlt}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escape(messages.meta.ogTitle)}">
+  <meta name="twitter:description" content="${ogDescription}">
+  <meta name="twitter:image" content="${absoluteUrl('/share.jpg')}">
+  <!-- /locale-meta -->`
+}
 
-/* The single page that is meant to be crawled. Public profiles live under /cabinet/ and stay
-   blocked until they get real, server-rendered URLs of their own. */
+const schemaFor = messages => {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: 'Listify',
+        url: `${SITE_URL}/`,
+        sameAs: ['https://github.com/nightrunner91/listify'],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        url: `${SITE_URL}/`,
+        name: 'Listify',
+        inLanguage: messages.meta.ogLocale.replace('_', '-'),
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      {
+        '@type': 'SoftwareApplication',
+        '@id': `${SITE_URL}/#app`,
+        name: 'Listify',
+        url: `${SITE_URL}/`,
+        description: messages.meta.description,
+        applicationCategory: 'MultimediaApplication',
+        operatingSystem: 'Web',
+        isAccessibleForFree: true,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+        license: 'https://github.com/nightrunner91/listify/blob/main/LICENSE',
+        screenshot: absoluteUrl('/listify-preview.png'),
+        sameAs: ['https://github.com/nightrunner91/listify'],
+        featureList: messages.meta.featureList,
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE_URL}/#faq`,
+        mainEntity: faqItems.map(item => ({
+          '@type': 'Question',
+          name: messages.faq.items[item.key].question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: messages.faq.items[item.key].answer,
+          },
+        })),
+      },
+    ],
+  }
+
+  /* `<` is escaped so a stray tag in copy cannot close the script element early. */
+  return `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
+}
+
+/* A first visit to the English root lands on the visitor's language, unless the choice is already
+   stored or the visitor is a crawler (which must keep reading the English x-default page). The
+   redirect does not store the detected language: an English system later still opens English. */
+const redirect = `<script>
+(function () {
+  try {
+    if (location.pathname !== '/') return;
+    if (/bot|crawl|spider|slurp|bingpreview|facebookexternalhit/i.test(navigator.userAgent)) return;
+    var supported = ${JSON.stringify(landingLocaleCodes)};
+    var stored = null;
+    try { stored = localStorage.getItem('ly_i18n_locale'); } catch (e) {}
+    var lang = supported.indexOf(stored) !== -1 ? stored : null;
+    if (!lang) {
+      var list = navigator.languages || [navigator.language];
+      for (var i = 0; i < list.length; i++) {
+        var code = (list[i] || '').split(/[-_]/)[0].toLowerCase();
+        if (supported.indexOf(code) !== -1) { lang = code; break; }
+      }
+    }
+    if (lang && lang !== 'en') location.replace('/' + lang + '/' + location.hash);
+  } catch (e) {}
+})();
+</script>`
+
+for (const locale of LANDING_LOCALES) {
+  const messages = await readLandingMessages(locale.code)
+  const markup = await render(locale.code)
+
+  const missing = required.filter(text => !markup.includes(text))
+  if (missing.length) {
+    throw new Error(`prerender (${locale.code}): the rendered markup is missing ${missing.map(text => JSON.stringify(text)).join(', ')}`)
+  }
+  if (!messages.meta.imageAlt) {
+    throw new Error(`prerender (${locale.code}): landing.meta.imageAlt is missing`)
+  }
+
+  const html = shell
+    .replace('<html lang="en"', `<html lang="${locale.code}"`)
+    .replace(metaPattern, headFor(messages, locale))
+    .replace(redirectMarker, redirect)
+    .replace(marker, `<div id="landing">${markup}</div>`)
+    .replace(schemaMarker, schemaFor(messages))
+
+  const file = resolve(distDir, locale.path.replace(/^\//, ''), 'index.html')
+  await mkdir(dirname(file), { recursive: true })
+  await writeFile(file, html)
+  console.log(`prerender: ${locale.code} -> ${file.slice(distDir.length + 1)} (${(markup.length / 1024).toFixed(1)} kB of markup)`)
+}
+
+/* The set of pages meant to be crawled. Public profiles live under /cabinet/ and stay blocked until
+   they get real, server-rendered URLs of their own. */
+const sitemapEntries = LANDING_LOCALES.map(locale => {
+  const links = [
+    ...LANDING_LOCALES.map(other => `    <xhtml:link rel="alternate" hreflang="${other.code}" href="${SITE_URL}${other.path}" />`),
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/" />`,
+  ].join('\n')
+  return `  <url>\n    <loc>${SITE_URL}${locale.path}</loc>\n${links}\n  </url>`
+}).join('\n')
+
 await writeFile(resolve(distDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${SITE_URL}/</loc>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${sitemapEntries}
 </urlset>
 `)
 
@@ -160,5 +257,3 @@ await rm(ssrDir, {
   recursive: true,
   force: true
 })
-
-console.log(`prerender: ${(markup.length / 1024).toFixed(1)} kB of markup written into dist/index.html`)

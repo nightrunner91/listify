@@ -10,7 +10,7 @@
       <span class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">{{ record.season }}</span><span class="lf-se__l">E</span><span class="lf-se__v"><template v-if="step"><span class="lf-se__num"><span>{{ record.episode }}</span><span>{{ record.episode + 1 }}</span></span></template><template v-else>{{ record.episode }}</template></span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus" /></svg></span></span>
     </div>
     <div class="lf-row__right">
-      <span class="lf-row__metrics"><StarsCell :stars="record.stars" /><svg v-if="record.heart" class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart" /></svg></span><StatusCycle v-if="cycle" /><span v-else class="lf-status lf-row__status" :class="{ 'is-live': record.live }"><svg viewBox="0 0 256 256"><use :href="'#' + statuses[record.status].icon" /></svg>{{ statuses[record.status].label }}</span>
+      <span class="lf-row__metrics"><StarsCell :stars="record.stars" /><svg v-if="record.heart" class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart" /></svg></span><StatusCycle v-if="cycle" /><span v-else class="lf-status lf-row__status" :class="{ 'is-live': record.live }"><svg viewBox="0 0 256 256"><use :href="'#' + statuses[record.status].icon" /></svg>{{ t(statuses[record.status].labelKey) }}</span>
     </div>
   </div>
   <div v-else class="lf-row">
@@ -23,7 +23,7 @@
       </div>
     </div>
     <div class="lf-row__right">
-      <span class="lf-se"><span class="lf-se__l">S</span><span class="lf-se__v">{{ record.season }}</span><span class="lf-se__l">E</span><span class="lf-se__v"><template v-if="step"><span class="lf-se__num"><span>{{ record.episode }}</span><span>{{ record.episode + 1 }}</span></span></template><template v-else>{{ record.episode }}</template></span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus" /></svg></span></span><StatusCycle v-if="cycle" /><span v-else class="lf-status" :class="{ 'is-live': record.live }"><svg viewBox="0 0 256 256"><use :href="'#' + statuses[record.status].icon" /></svg>{{ statuses[record.status].label }}</span>
+      <span class="lf-se"><span class="lf-se__l">S</span><span class="lf-se__v">{{ record.season }}</span><span class="lf-se__l">E</span><span class="lf-se__v"><template v-if="step"><span class="lf-se__num"><span>{{ record.episode }}</span><span>{{ record.episode + 1 }}</span></span></template><template v-else>{{ record.episode }}</template></span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus" /></svg></span></span><StatusCycle v-if="cycle" /><span v-else class="lf-status" :class="{ 'is-live': record.live }"><svg viewBox="0 0 256 256"><use :href="'#' + statuses[record.status].icon" /></svg>{{ t(statuses[record.status].labelKey) }}</span>
     </div>
   </div>
 </template>
@@ -32,6 +32,7 @@
 import StarsCell from './StarsCell.vue'
 import StatusCycle from './StatusCycle.vue'
 import { statuses } from '../../data/demo.js'
+import { useI18n } from 'vue-i18n'
 
 /* One record. The stage draws it as two halves (index, title and progress on the left; rating and
    status on the right); the bento's tiles draw it as one line with the rating under the title. The
@@ -60,4 +61,6 @@ defineProps({
     default: false
   },
 })
+
+const { t } = useI18n()
 </script>

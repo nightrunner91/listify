@@ -4,9 +4,9 @@
       <div class="span-6">
         <div class="section-head">
           <h2 id="source-h">
-            Run it on your own server. <span class="muted">AGPL-3.0, Docker Compose, your own database.</span>
+            {{ t('landing.source.title') }} <span class="muted">{{ t('landing.source.titleMuted') }}</span>
           </h2>
-          <p>Listify is open source. Clone it, add your API keys, and start the frontend, API and PostgreSQL with one command.</p>
+          <p>{{ t('landing.source.lead') }}</p>
         </div>
         <div class="lf-tech">
           <a href="https://vuejs.org/"><img
@@ -43,7 +43,7 @@
           ><span>Drizzle</span></a>
         </div>
         <p style="margin-top: 28px">
-          <a class="link" href="https://github.com/nightrunner91/listify">View the source</a>
+          <a class="link" href="https://github.com/nightrunner91/listify">{{ t('landing.source.viewSource') }}</a>
         </p>
       </div>
       <div class="span-6 start-7">
@@ -52,16 +52,19 @@
         </div>
       </div>
       <ul class="rows span-12 lf-source-rows">
-        <li><span class="rows__name">Requirements<small>Docker with the Compose plugin</small></span><span class="rows__value">Nothing on the host</span></li>
-        <li><span class="rows__name">API keys<small>RAWG and TMDB for search</small></span><span class="rows__value">Jikan and iTunes need none</span></li>
-        <li><span class="rows__name">Licence<small>Fork it, change it, run it</small></span><span class="rows__value">AGPL-3.0</span></li>
+        <li><span class="rows__name">{{ t('landing.source.rows.requirements.name') }}<small>{{ t('landing.source.rows.requirements.note') }}</small></span><span class="rows__value">{{ t('landing.source.rows.requirements.value') }}</span></li>
+        <li><span class="rows__name">{{ t('landing.source.rows.keys.name') }}<small>{{ t('landing.source.rows.keys.note') }}</small></span><span class="rows__value">{{ t('landing.source.rows.keys.value') }}</span></li>
+        <li><span class="rows__name">{{ t('landing.source.rows.licence.name') }}<small>{{ t('landing.source.rows.licence.note') }}</small></span><span class="rows__value">{{ t('landing.source.rows.licence.value') }}</span></li>
       </ul>
     </div>
   </section>
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import Terminal from './app/Terminal.vue'
+
+const { t } = useI18n()
 
 /* Run it yourself: the stack, the quick start, the three facts about hosting. */
 </script>

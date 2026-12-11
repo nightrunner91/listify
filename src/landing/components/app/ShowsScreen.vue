@@ -2,12 +2,12 @@
   <div id="panel-shows" class="lf-page" aria-hidden="true">
     <div class="lf-pagehead">
       <div class="lf-h1">
-        TV Shows <span class="lf-h1__count">116</span>
+        {{ t('categories.tvshows') }} <span class="lf-h1__count">116</span>
       </div>
-      <span class="lf-ghost"><svg viewBox="0 0 256 256"><use href="#i-funnel" /></svg>Status</span>
+      <span class="lf-ghost"><svg viewBox="0 0 256 256"><use href="#i-funnel" /></svg>{{ t('landing.demo.shows.status') }}</span>
     </div>
     <div class="lf-search">
-      <svg viewBox="0 0 256 256"><use href="#i-search" /></svg>Search in TV Shows...
+      <svg viewBox="0 0 256 256"><use href="#i-search" /></svg>{{ t('landing.demo.shows.search') }}
     </div>
     <div class="lf-rows">
       <RecordRow
@@ -21,8 +21,10 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import RecordRow from './RecordRow.vue'
 import { shows } from '../../data/demo.js'
 
 /* The collection screen: the TV Shows list, twelve rows and their statuses. */
+const { t } = useI18n()
 </script>

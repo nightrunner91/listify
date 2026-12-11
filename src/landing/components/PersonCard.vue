@@ -19,7 +19,7 @@
         <span class="ppl-card__name">{{ person.name }}</span>
         <span class="ppl-card__handle">
           <span class="ppl-card__at">@{{ person.handle }}</span>
-          <span class="ppl-card__total"> · {{ person.total }} titles</span>
+          <span class="ppl-card__total"> · {{ t('landing.people.total', { count: person.total }) }}</span>
         </span>
       </span>
       <svg
@@ -40,7 +40,7 @@
           aria-hidden="true"
           :style="{ color: cat.colour }"
         ><use :href="`#${cat.icon}`" /></svg>
-        {{ cat.label }} <b>{{ cat.count }}</b>
+        {{ t(cat.key) }} <b>{{ cat.count }}</b>
       </span>
     </span>
 
@@ -50,6 +50,7 @@
 
 <script setup>
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { categories } from '../data/categories.js'
 
 /* One profile card in the drifting rows: who, how much, which three categories, and three titles
@@ -67,4 +68,5 @@ const topCats = computed(() => props.person.top.map(entry => ({
   ...bySlug.get(entry.slug),
   count: entry.count,
 })))
+const { t } = useI18n()
 </script>

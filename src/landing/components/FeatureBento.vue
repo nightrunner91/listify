@@ -3,16 +3,16 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="features-h">
-          Everything in one place.
+          {{ t('landing.features.title') }}
         </h2>
-        <p>Search four catalogs, set the status, track the season, take the list with you.</p>
+        <p>{{ t('landing.features.lead') }}</p>
       </div>
       <div class="grid bento">
         <FeatureCard
           demo="search"
-          title="Find any title in four catalogs."
-          text="Type a name. Results from RAWG, TMDB, Jikan and iTunes arrive as you type."
-          label="The TV Shows list adding a record: a title typed into a new row with one autocomplete result from TMDB, first Severance (2022), then Shōgun (2024) and The Bear (2022)"
+          :title="t('landing.features.items.search.title')"
+          :text="t('landing.features.items.search.text')"
+          :label="t('landing.features.items.search.label')"
         >
           <AppTopBar />
           <div class="lf-frag__body">
@@ -36,7 +36,7 @@
                 </div>
               </div>
               <div class="lf-minirow__right">
-                <span class="lf-se"><span class="lf-se__l">S</span><span class="lf-se__v">0</span><span class="lf-se__l">E</span><span class="lf-se__v">0</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus" /></svg></span></span><span class="lf-status is-live"><svg viewBox="0 0 256 256"><use href="#i-tv" /></svg>Watching Ongoing</span>
+                <span class="lf-se"><span class="lf-se__l">S</span><span class="lf-se__v">0</span><span class="lf-se__l">E</span><span class="lf-se__v">0</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus" /></svg></span></span><span class="lf-status is-live"><svg viewBox="0 0 256 256"><use href="#i-tv" /></svg>{{ t('store.labels.watching_ongoing') }}</span>
               </div>
             </div>
             <RecordRow
@@ -51,9 +51,9 @@
 
         <FeatureCard
           demo="status"
-          title="Change the status right on the row."
-          text="Each category has its own statuses. Pick one and the row updates."
-          label="A list of records with the status menu open on the first row, Severance: Watching Ongoing, Watching Now, Plan to Watch, On Hold, Watched All and Dropped"
+          :title="t('landing.features.items.status.title')"
+          :text="t('landing.features.items.status.text')"
+          :label="t('landing.features.items.status.label')"
         >
           <AppTopBar />
           <div class="lf-frag__body">
@@ -78,9 +78,9 @@
 
         <FeatureCard
           demo="episode"
-          title="Track every season and episode."
-          text="Season and episode fields on TV and anime rows, one click from the list."
-          label="Four TV show rows with season and episode controls and different statuses"
+          :title="t('landing.features.items.episode.title')"
+          :text="t('landing.features.items.episode.text')"
+          :label="t('landing.features.items.episode.label')"
         >
           <AppTopBar />
           <div class="lf-frag__body lf-frag__body--tight">
@@ -97,9 +97,9 @@
 
         <FeatureCard
           demo="export"
-          title="Take your media with you."
-          text="Export as JSON or CSV. Importing merges a file into the collection you already have."
-          label="The Export Collection dialog with all seven categories and two custom lists selected, and JSON or CSV as the format"
+          :title="t('landing.features.items.export.title')"
+          :text="t('landing.features.items.export.text')"
+          :label="t('landing.features.items.export.label')"
         >
           <AppTopBar />
           <div class="lf-frag__body lf-frag__body--tight lf-frag__body--center">
@@ -109,25 +109,25 @@
 
         <FeatureCard
           demo="lists"
-          title="Anything else gets its own list."
-          text="A shelf, a PC build, a trip: add rows by hand or from search."
-          label="The My PC Setup 2025 custom list with five rows and an add-a-record row"
+          :title="t('landing.features.items.lists.title')"
+          :text="t('landing.features.items.lists.text')"
+          :label="t('landing.features.items.lists.label')"
         >
           <AppTopBar />
           <div class="lf-frag__body lf-frag__body--tight">
             <div class="lf-customlist__head">
-              My PC Setup 2025<span class="lf-h1__count">19</span>
+              {{ t('landing.demo.lists.pcTitle') }}<span class="lf-h1__count">19</span>
             </div>
             <div class="lf-box lf-listbox lf-customlist__box">
               <div
                 v-for="(row, i) in setupRows"
-                :key="row.title"
+                :key="row.title ?? row.titleKey"
                 class="lf-crow"
               >
-                <span class="lf-crow__idx">{{ i + 1 }}</span><span class="lf-crow__title">{{ row.title }}</span><span class="lf-crow__note">{{ row.note }}</span>
+                <span class="lf-crow__idx">{{ i + 1 }}</span><span class="lf-crow__title">{{ row.title ?? t(row.titleKey) }}</span><span class="lf-crow__note">{{ t(row.noteKey) }}</span>
               </div>
               <div class="lf-crow lf-crow--add">
-                <span class="lf-crow__idx" /><span class="lf-crow__title">Add a record</span><span class="lf-listrow__add"><svg viewBox="0 0 256 256"><use href="#i-plus" /></svg></span>
+                <span class="lf-crow__idx" /><span class="lf-crow__title">{{ t('landing.demo.listSection.add') }}</span><span class="lf-listrow__add"><svg viewBox="0 0 256 256"><use href="#i-plus" /></svg></span>
               </div>
             </div>
           </div>
@@ -135,9 +135,9 @@
 
         <FeatureCard
           demo="share"
-          title="Share a profile, or keep it private."
-          text="A read-only public page when you want one. Turn it off whenever."
-          label="The Share profile dialog with public visibility on, the handle reader and a link to view the public profile"
+          :title="t('landing.features.items.share.title')"
+          :text="t('landing.features.items.share.text')"
+          :label="t('landing.features.items.share.label')"
         >
           <AppTopBar />
           <div class="lf-frag__body lf-frag__body--tight lf-frag__body--center">
@@ -153,6 +153,7 @@
 import {
   cardShows, foundShows, listRows, searches, statusShows
 } from '../data/demo.js'
+import { useI18n } from 'vue-i18n'
 import FeatureCard from './FeatureCard.vue'
 import AppTopBar from './app/AppTopBar.vue'
 import ExportModal from './app/ExportModal.vue'
@@ -162,6 +163,7 @@ import StarsCell from './app/StarsCell.vue'
 import StatusMenu from './app/StatusMenu.vue'
 
 const setupRows = listRows.slice(0, 5)
+const { t } = useI18n()
 
 /* Six tiles in one bento, each a screen of the app. The tiles' grounds and edge colours are bound in
    styles/07-features.css by position, so the order here is the order of that palette. Each tile names

@@ -4,11 +4,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- locale-meta -->
   <title>Listify: A personal media tracker for collectors</title>
   <meta name="description"
     content="Keep games, films, TV shows, anime, manga, books and music in one private list, and export the collection as JSON or CSV whenever you want.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="__SITE_URL__/">
+  <link rel="alternate" hreflang="en" href="__SITE_URL__/">
+  <link rel="alternate" hreflang="x-default" href="__SITE_URL__/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Listify">
   <meta property="og:locale" content="en_US">
@@ -26,6 +29,7 @@
   <meta name="twitter:description"
     content="Seven categories, eight languages, no ads and no trackers. Keep your collection in one private list and export it whenever you want.">
   <meta name="twitter:image" content="__SITE_URL__/share.jpg">
+  <!-- /locale-meta -->
   <meta name="site-kind" content="software">
   <meta name="page-type" content="software">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -49,6 +53,7 @@
       if (themeMeta && themePaper) themeMeta.setAttribute('content', themePaper);
     } catch (e) { document.documentElement.dataset.theme = 'light'; }
   </script>
+  <!-- locale-redirect -->
   <script>document.documentElement.classList.add('m-enter'); setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700)</script>
   <script defer src="/assets/backgrounds/backgrounds.js"></script>
   <script>document.documentElement.classList.add('mo-js'); setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500)</script>
