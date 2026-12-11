@@ -20,7 +20,7 @@
             ><span class="cat-pill__label">{{ category.heroLabel ?? category.label }}</span></span><span class="hero__lead-tail" aria-hidden="true">in one private list.</span>
           </p>
           <div class="btn-row">
-            <a class="btn btn--primary" href="/cabinet/#/register">Create an account</a>
+            <a class="btn btn--primary" href="/cabinet/#/register">Start your collection</a>
             <a class="link" href="#categories">See what it tracks</a>
           </div>
         </div>

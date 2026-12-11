@@ -9,10 +9,10 @@
       <div class="section-head section-head--split ppl-head">
         <div>
           <h2 id="people-h">
-            Public profiles, open to browse.
+            Collections other people have published.
           </h2>
           <p>
-            Keep your lists private, or publish them when you want.
+            Every card is a read-only public page. Yours stays private until you switch it on.
           </p>
         </div>
         <div class="ppl-actions">

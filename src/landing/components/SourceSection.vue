@@ -6,7 +6,7 @@
           <h2 id="source-h">
             Run it on your own server. <span class="muted">AGPL-3.0, Docker Compose, your own database.</span>
           </h2>
-          <p>Listify is open source. Clone the repository, add your API keys, and start the frontend, the API and PostgreSQL with one command.</p>
+          <p>Listify is open source. Clone it, add your API keys, and start the frontend, API and PostgreSQL with one command.</p>
         </div>
         <div class="lf-tech">
           <a href="https://vuejs.org/"><img

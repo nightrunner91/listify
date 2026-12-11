@@ -3,15 +3,15 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="features-h">
-          Everything in one list. <span class="muted">Add, track, share.</span>
+          Everything in one list.
         </h2>
-        <p>Search a catalog, set where you are, then keep it in your collection.</p>
+        <p>Search four catalogs, set the status, track the season, take the list with you.</p>
       </div>
       <div class="grid bento">
         <FeatureCard
           demo="search"
-          title="Find the title in 4 catalogs."
-          text="Type a name. Results come from RAWG, TMDB, Jikan and iTunes as you type."
+          title="Find any title in four catalogs."
+          text="Type a name. Results from RAWG, TMDB, Jikan and iTunes arrive as you type."
           label="The TV Shows list adding a record: the title Severance typed into a new row and one autocomplete result from TMDB, Severance (2022)"
         >
           <AppTopBar />
@@ -48,7 +48,7 @@
         <FeatureCard
           demo="status"
           title="Set the status and season."
-          text="Pick a status, rate the title, and type the season and episode on the row."
+          text="Six statuses, a rating and a season/episode field on every row."
           label="A record row for Severance with four stars, season 2 episode 7 and the status menu open on Watching Ongoing, Watching Now, Plan to Watch, On Hold, Watched All and Dropped"
         >
           <AppTopBar />
@@ -74,7 +74,7 @@
         <FeatureCard
           demo="export"
           title="Take your media with you."
-          text="Export the collection as JSON or CSV. An import merges into what you have."
+          text="Export as JSON or CSV. Importing merges a file into the collection you already have."
           label="The Export Collection dialog with all seven categories and two custom lists selected, and JSON or CSV as the format"
         >
           <AppTopBar />
@@ -86,7 +86,7 @@
         <FeatureCard
           demo="lists"
           title="Anything else gets its own list."
-          text="A shelf, a setup, a trip: add rows by hand or from search."
+          text="A shelf, a PC build, a trip: add rows by hand or from search."
           label="The My PC Setup 2025 custom list with five rows and an add-a-record row"
         >
           <AppTopBar />
@@ -112,7 +112,7 @@
         <FeatureCard
           demo="episode"
           title="Track every season and episode."
-          text="Season and episode fields for TV shows and anime, one click from the list."
+          text="Season and episode fields on TV and anime rows, one click from the list."
           label="Four TV show rows with season and episode controls and different statuses"
         >
           <AppTopBar />
@@ -131,7 +131,7 @@
         <FeatureCard
           demo="share"
           title="Share a profile, or keep it private."
-          text="A read-only public profile when you want one. Turn it off again at any time."
+          text="A read-only public page when you want one. Turn it off whenever."
           label="The Share profile dialog with public visibility on, the handle reader and a link to view the public profile"
         >
           <AppTopBar />

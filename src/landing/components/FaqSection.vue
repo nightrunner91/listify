@@ -39,18 +39,18 @@
 const items = [
   {
     no: '01',
-    question: 'What can I track in 7 categories?',
+    question: 'What can I keep in one list?',
     answer: 'Games, TV shows, films, anime, manga, books and music, with a season and episode for TV.',
   },
   {
     no: '02',
-    question: 'Is the media tracker free?',
-    answer: 'The hosted instance is free to use. Create an account and add your first title.',
+    question: 'Is Listify free?',
+    answer: 'The hosted version is free to use. Create an account and add your first title.',
   },
   {
     no: '03',
     question: 'Can I export my media?',
-    answer: 'Export it as JSON or CSV at any time. An import merges into your collection.',
+    answer: 'Export as JSON or CSV at any time. Importing merges a file into your collection.',
   },
   {
     no: '04',
@@ -59,8 +59,8 @@ const items = [
   },
   {
     no: '05',
-    question: 'Can I host the media tracker?',
-    answer: 'Yes. It is open source under AGPL-3.0 and starts with Docker Compose.',
+    question: 'Can I self-host it?',
+    answer: 'Yes. It is AGPL-3.0 and starts with Docker Compose.',
   },
   {
     no: '06',
@@ -81,6 +81,11 @@ const items = [
     no: '09',
     question: 'Can I delete my account and data?',
     answer: 'Yes. Delete the account and the collection, ratings and lists go with it. The settings offer a JSON or CSV export first.',
+  },
+  {
+    no: '10',
+    question: 'Which languages does it speak?',
+    answer: 'The interface ships in English, German, Spanish, French, Polish, Romanian, Russian and Ukrainian.',
   },
 ]
 </script>

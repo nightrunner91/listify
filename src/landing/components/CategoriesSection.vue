@@ -3,7 +3,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="categories-h">
-          Every kind of media in one collection.
+          Every kind of media in one list.
         </h2>
         <p>Games, films, TV shows, anime, manga, books and music, each rated and tracked.</p>
       </div>

@@ -7,12 +7,12 @@
       <ul class="mo-la__points">
         <li>
           <div class="mo-la__copy">
-            <b>No ads, no trackers</b><span>Nothing is sold or shared with anyone, ever.</span>
+            <b>No ads, no trackers</b><span>Nothing is sold or shared with anyone.</span>
           </div>
         </li>
         <li>
           <div class="mo-la__copy">
-            <b>Stays on the server</b><span>Your collection stays on the server, under your account.</span>
+            <b>Under your account</b><span>Only you can edit the collection. A public profile is opt-in and read-only.</span>
           </div>
         </li>
         <li>
