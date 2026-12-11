@@ -7,14 +7,23 @@
 /* seven padded rows need more than a short laptop screen has, so the section grows with them
    instead of squeezing the padding away; on a taller screen the rows still share the screen */
 #categories { --h: 1; height: auto; min-height: 100svh; }
+/* the window's white sheet ends where the paper starts: a 50px fade of the panel's own fill over
+   the top of the section, so the two grounds meet in a soft edge instead of a ruled line */
+#categories {
+  background-image: linear-gradient(to bottom, var(--p-panel), transparent 50px);
+  background-repeat: no-repeat;
+  background-size: 100% 50px;
+}
+
 /* the opening hero is sticky under the page on a desktop, so the first section after the pinned
    window carries its own sheet of paper: the same fill and dot screen as #features, painted over
-   the layer the hero sits on. */
+   the layer the hero sits on. The fade sits above the dots, misting them out toward the window. */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   html:not([data-motion="off"]) #categories {
     background-color: var(--p-bg);
-    background-image: var(--g-dots);
-    background-size: 6px 6px;
+    background-image: linear-gradient(to bottom, var(--p-panel), transparent 50px), var(--g-dots);
+    background-repeat: no-repeat, repeat;
+    background-size: 100% 50px, 6px 6px;
   }
 }
 #categories .section-head { max-width: 880px; margin-bottom: var(--s-7); }
