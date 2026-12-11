@@ -28,6 +28,7 @@ const other = mode => (mode === 'dark' ? 'light' : 'dark')
 const label = mode => tClient(mode === 'dark' ? 'landing.nav.themeDark' : 'landing.nav.themeLight')
 
 function apply(mode, save) {
+  const flipped = root.dataset.theme !== mode
   root.dataset.theme = mode
   /* system.js derives the page's tone from --p-bg once on load and the dark closing band reads it;
      a switch moves the palette under that mark, so it is kept in step here */
@@ -52,6 +53,11 @@ function apply(mode, save) {
   if (save) {
     try { localStorage.setItem(KEY, mode) } catch { /* private mode: the choice lasts the visit */ }
   }
+
+  /* Anything that froze palette values instead of reading them per frame (the bento's demos, which
+     animate colours) redraws on this. Not fired for the first call, where the bootstrap in index.html
+     has already set the same attribute and the page has not drawn anything yet. */
+  if (flipped) root.dispatchEvent(new CustomEvent('themechange', { detail: { theme: mode } }))
 }
 
 apply(read(), false)

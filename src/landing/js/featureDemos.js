@@ -609,9 +609,11 @@ const demos = {
 }
 
 if (pointer.matches && !still.matches && root.dataset.motion !== 'off') {
-  for (const card of document.querySelectorAll('#features .bento > [data-demo]')) {
+  /* One tile's clock, built against the palette as it stands. The colours a beat fades between are
+     read from the page when it is built, so the build is a function of the theme (see themechange). */
+  const build = (card) => {
     const demo = demos[card.dataset.demo]
-    if (!demo) continue
+    if (!demo) return null
 
     const [duration, draw] = demo
     const at = ms => Math.min(1, Math.max(0, ms / duration))
@@ -641,7 +643,49 @@ if (pointer.matches && !still.matches && root.dataset.motion !== 'off') {
       animation.pause()
       animation.currentTime = 0
     })
-    card.addEventListener('pointerenter', () => timeline.forEach(animation => animation.play()))
-    card.addEventListener('pointerleave', () => timeline.forEach(animation => animation.pause()))
+    return {
+      timeline,
+      playing: false 
+    }
   }
+
+  const tiles = new Map()
+
+  for (const card of document.querySelectorAll('#features .bento > [data-demo]')) {
+    const tile = build(card)
+    if (!tile) continue
+    tiles.set(card, tile)
+    card.addEventListener('pointerenter', () => {
+      const current = tiles.get(card)
+      current.playing = true
+      current.timeline.forEach(animation => animation.play())
+    })
+    card.addEventListener('pointerleave', () => {
+      const current = tiles.get(card)
+      current.playing = false
+      current.timeline.forEach(animation => animation.pause())
+    })
+  }
+
+  /* The theme flips the palette under keyframes that already hold the old one: the status menu's
+     labels kept the dark theme's white ink on the light menu and vanished, leaving only the one
+     choice the loop never animates. The palette moved, the beat and the pointer did not, so every
+     tile is built again against the palette as it stands and handed the frame it was holding. */
+  root.addEventListener('themechange', () => {
+    for (const [card, tile] of tiles) {
+      const held = tile.timeline[0]?.currentTime || 0
+      tile.timeline.forEach(animation => animation.cancel())
+      const fresh = build(card)
+      if (!fresh) {
+        tiles.delete(card)
+        continue
+      }
+      tiles.set(card, fresh)
+      fresh.playing = tile.playing
+      fresh.timeline.forEach(animation => {
+        animation.currentTime = held
+        if (tile.playing) animation.play()
+      })
+    }
+  })
 }
