@@ -1,5 +1,5 @@
 import {
-  onFrame, requestFrame 
+  onFrame, requestFrame
 } from './scrollFrame.js'
 
 /* the footer's top corners flatten as the page reaches its end, so the dark band lands flush with the
@@ -9,12 +9,12 @@ const footer = document.getElementById('start')
 if (footer) {
   const FLAT = 240
   const still = matchMedia('(prefers-reduced-motion: reduce)')
-  let footR = 32
+  let footR = 48
   const writeFoot = () => footer.style.setProperty('--foot-r', `${footR.toFixed(2)}px`)
   onFrame(() => {
     if (still.matches) return
     const gap = Math.max(0, footer.getBoundingClientRect().bottom - innerHeight)
-    footR = Math.min(32, (gap / FLAT) * 32)
+    footR = Math.min(48, (gap / FLAT) * 48)
   }, () => {
     if (footer.dataset.footR === footR.toFixed(1)) return
     footer.dataset.footR = footR.toFixed(1)

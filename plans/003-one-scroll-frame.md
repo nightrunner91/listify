@@ -1,7 +1,7 @@
 # 003 — Batch every scroll effect into one frame
 
 - **Status**: DONE
-- **Commit**: f8bab32
+- **Commit**: f8bab48
 - **Severity**: HIGH
 - **Category**: Performance (5)
 - **Estimated scope**: 1 file, ~80 lines restructured (`index.html`, inline module)
@@ -19,7 +19,7 @@ reads:
 - `index.html:2111` — the nav reads `showcase.getBoundingClientRect()` and writes
   `nav.classList` in the same handler (`2119`, `2129`).
 - `index.html:2144-2146` — the footer reads root `scrollHeight` (a full-document layout) and
-  writes `--foot-r` on every tick, unguarded, so it writes `32.00px` for most of the page.
+  writes `--foot-r` on every tick, unguarded, so it writes `48.00px` for most of the page.
 - `index.html:2282-2285` — a fourth listener reads `term.getBoundingClientRect()` until the
   terminal types, and is never removed.
 
@@ -27,7 +27,7 @@ reads:
 /* index.html:2143-2150 — current */
 const round = () => {
   const gap = Math.max(0, document.documentElement.scrollHeight - (scrollY + innerHeight));
-  const r = Math.min(32, (gap / FLAT) * 32);
+  const r = Math.min(48, (gap / FLAT) * 48);
   footer.style.setProperty('--foot-r', `${r.toFixed(2)}px`);
 };
 addEventListener('scroll', round, { passive: true });
@@ -93,12 +93,12 @@ Nav (replace the IIFE body at `index.html:2103-2135`; keep `TOP`, `pinned`, the 
 Footer (replace `index.html:2139-2151`; keep `FLAT` and the comment):
 
 ```js
-  let footR = 32;
+  let footR = 48;
   const writeFoot = () => footer.style.setProperty('--foot-r', `${footR.toFixed(2)}px`);
   frameReads.push(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const gap = Math.max(0, footer.getBoundingClientRect().bottom - innerHeight);
-    footR = Math.min(32, (gap / FLAT) * 32);
+    footR = Math.min(48, (gap / FLAT) * 48);
   });
   frameWrites.push(() => {
     if (footer.dataset.footR === footR.toFixed(1)) return;
@@ -127,7 +127,7 @@ The hero's scroll handler is replaced by plan 001's `frameReads`/`frameWrites` e
 is not applied, push `heroRead`/`heroWrite` here instead of binding `heroFollowScroll` at
 `index.html:2094`.
 
-Drop the per-listener `resize` bindings (`index.html:2091`, `2132`, `2149`); the shared
+Drop the per-listener `resize` bindings (`index.html:2091`, `2148`, `2149`); the shared
 `resize` listener replaces them. Keep the hero's `settle()` for immediate thumb placement, but
 it should end with `requestFrame()` rather than `heroFollowScroll()`.
 

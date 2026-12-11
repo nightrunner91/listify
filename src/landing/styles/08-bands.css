@@ -3,8 +3,8 @@
    band does, so each reads as its own sheet laid over the paper */
 #privacy,
 #source {
-  border-radius: 32px 32px 0 0;
-  margin-top: -32px;
+  border-radius: 48px 48px 0 0;
+  margin-top: -48px;
 }
 
 #privacy.ground-surface {
@@ -22,7 +22,8 @@
   background-image: radial-gradient(70% 46% at 50% 0%, var(--footer-glow), transparent 72%);
   background-size: auto;
   background-repeat: no-repeat;
-  border-radius: var(--foot-r, 32px) var(--foot-r, 32px) 0 0;
+  border-radius: var(--foot-r, 48px) var(--foot-r, 48px) 0 0;
+  margin-top: -48px;
 }
 
 /* the closing band's own ground, pinned: it is dark in both themes, so its tokens come from the
