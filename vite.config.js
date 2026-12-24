@@ -19,7 +19,12 @@ export default defineConfig({
   // The landing's templates point at public assets by their served path (/assets/icons/...).
   // The asset-URL transform would rewrite those into module imports, which cannot resolve a
   // public path. Nothing in the app uses a static asset URL in a template, so it stays off.
-  plugins: [vue({ template: { transformAssetUrls: false } }), siteUrl()],
+  plugins: [vue({
+    template: {
+      transformAssetUrls: false,
+      compilerOptions: { isCustomElement: tag => tag === 'altcha-widget' },
+    },
+  }), siteUrl()],
   base: '/',
   build: {
     rollupOptions: {

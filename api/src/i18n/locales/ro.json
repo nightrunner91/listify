@@ -3,6 +3,9 @@
     "RATE_LIMITED": "Prea multe cereri, vă rugăm să încercați mai târziu.",
     "INTERNAL_ERROR": "Ceva nu a mers bine.",
     "NOT_FOUND": "Ruta nu a fost găsită",
-    "UNAUTHORIZED": "Acces neautorizat"
+    "UNAUTHORIZED": "Acces neautorizat",
+    "CAPTCHA_REQUIRED": "Finalizați verificarea.",
+    "CAPTCHA_INVALID": "Verificarea a eșuat sau a expirat. Încercați din nou.",
+    "REGISTRATION_REJECTED": "Înregistrarea a fost respinsă."
   }
 }

@@ -215,7 +215,8 @@
       "haveAccount": "Ai deja un cont?",
       "loginLink": "Conectează-te aici",
       "successMessage": "Cont creat cu succes!",
-      "errorMessage": "Eroare la înregistrare"
+      "errorMessage": "Eroare la înregistrare",
+      "captchaRequired": "Finalizați verificarea"
     }
   },
   "validation": {

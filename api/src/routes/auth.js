@@ -20,6 +20,7 @@ import {
   buildFrontendRedirect,
   OAUTH_STATE_COOKIE,
 } from '../services/google.service.js'
+import { createCaptcha } from '../services/captcha.service.js'
 import { timingSafeEqual } from 'node:crypto'
 
 const COOKIE_NAME = 'listify_refresh'
@@ -70,10 +71,37 @@ function clearRefreshCookie(reply) {
 }
 
 export default async function authRoutes(app) {
+  const captcha = await createCaptcha()
+
+  // ─── GET /api/auth/captcha/challenge ──────────────────────────────────────
+
+  app.get('/captcha/challenge', {
+    config: {
+      rateLimit: {
+        max: 60,
+        timeWindow: '1 minute',
+      },
+    },
+    schema: {
+      tags: ['Auth'],
+      summary: 'Get a registration captcha challenge',
+      description: 'Returns a self-hosted ALTCHA proof-of-work challenge. Available only when ALTCHA_HMAC_SECRET is configured.',
+      security: [],
+    },
+  }, async (request, reply) => {
+    if (!captcha) {
+      return reply.status(404).send({
+        error: 'CAPTCHA_NOT_CONFIGURED',
+        message: 'Captcha is not configured',
+      })
+    }
+    return captcha.challengeHandler(request, reply)
+  })
 
   // ─── POST /api/auth/register ──────────────────────────────────────────────
 
   app.post('/register', {
+    preHandler: captcha ? captcha.middleware : undefined,
     config: {
       rateLimit: {
         max: 10,
@@ -83,7 +111,7 @@ export default async function authRoutes(app) {
     schema: {
       tags: ['Auth'],
       summary: 'Register a new user',
-      description: 'Creates an account, returns an access token and sets the refresh cookie.',
+      description: 'Creates an account, returns an access token and sets the refresh cookie. When ALTCHA_HMAC_SECRET is configured, the `altcha` proof-of-work payload is required.',
       security: [],
       body: {
         type: 'object',
@@ -99,14 +127,47 @@ export default async function authRoutes(app) {
             minLength: 8,
             maxLength: 128 
           },
+          altcha: {
+            type: 'string',
+            maxLength: 8192,
+          },
+          website: {
+            type: 'string',
+            maxLength: 255,
+          },
         },
         additionalProperties: false,
       },
     },
   }, async (request, reply) => {
     const {
-      email, password 
+      email, password, altcha, website
     } = request.body
+
+    if (website) {
+      request.log.warn('Registration rejected: honeypot field filled')
+      return reply.status(400).send({
+        error: 'REGISTRATION_REJECTED',
+        message: request.t('errors.REGISTRATION_REJECTED'),
+      })
+    }
+
+    if (captcha) {
+      if (!altcha) {
+        return reply.status(400).send({
+          error: 'CAPTCHA_REQUIRED',
+          message: request.t('errors.CAPTCHA_REQUIRED'),
+        })
+      }
+      if (!request.altcha?.verification?.verified) {
+        request.log.warn({ reason: request.altcha?.error }, 'Registration captcha failed')
+        return reply.status(400).send({
+          error: 'CAPTCHA_INVALID',
+          message: request.t('errors.CAPTCHA_INVALID'),
+        })
+      }
+    }
+
     const user = await createUser(email.toLowerCase().trim(), password)
     const accessToken = await signAccessToken(user.id)
     const refreshToken = await signRefreshToken(user.id)
@@ -173,12 +234,15 @@ export default async function authRoutes(app) {
   app.get('/providers', {
     schema: {
       tags: ['Auth'],
-      summary: 'Available OAuth providers',
-      description: 'Tells the frontend which external sign-in providers are configured.',
+      summary: 'Available auth features',
+      description: 'Tells the frontend which external sign-in providers and registration protections are configured.',
       security: [],
     },
   }, async (request, reply) => {
-    return reply.send({google: isGoogleOAuthConfigured(),})
+    return reply.send({
+      google: isGoogleOAuthConfigured(),
+      captcha: Boolean(captcha),
+    })
   })
 
   // ─── GET /api/auth/google ────────────────────────────────────────────────

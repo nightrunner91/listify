@@ -215,7 +215,8 @@
       "haveAccount": "Bereits ein Konto?",
       "loginLink": "Hier anmelden",
       "successMessage": "Konto erfolgreich erstellt!",
-      "errorMessage": "Registrierung fehlgeschlagen"
+      "errorMessage": "Registrierung fehlgeschlagen",
+      "captchaRequired": "Bitte schließen Sie die Überprüfung ab"
     }
   },
   "validation": {

@@ -215,7 +215,8 @@
       "haveAccount": "Already have an account?",
       "loginLink": "Log in here",
       "successMessage": "Account created successfully!",
-      "errorMessage": "Failed to register"
+      "errorMessage": "Failed to register",
+      "captchaRequired": "Please complete the verification"
     }
   },
   "validation": {

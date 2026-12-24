@@ -3,6 +3,9 @@
     "RATE_LIMITED": "Too many requests, please try again later.",
     "INTERNAL_ERROR": "Something went wrong.",
     "NOT_FOUND": "Route not found",
-    "UNAUTHORIZED": "Unauthorized access"
+    "UNAUTHORIZED": "Unauthorized access",
+    "CAPTCHA_REQUIRED": "Please complete the verification.",
+    "CAPTCHA_INVALID": "Verification failed or has expired. Please try again.",
+    "REGISTRATION_REJECTED": "Registration was rejected."
   }
 }

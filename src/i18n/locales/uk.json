@@ -215,7 +215,8 @@
       "haveAccount": "Вже є обліковий запис?",
       "loginLink": "Увійти тут",
       "successMessage": "Обліковий запис створено успішно!",
-      "errorMessage": "Помилка реєстрації"
+      "errorMessage": "Помилка реєстрації",
+      "captchaRequired": "Пройдіть перевірку"
     }
   },
   "validation": {

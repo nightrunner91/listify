@@ -74,6 +74,10 @@ Settings (`/settings/import` → *From other services*) can migrate an existing 
 
 Existing records are kept and matching titles are skipped by normalized name within the category. External IDs, tokens and raw library responses are not stored. For production hosting, Steam Web API Terms require a privacy policy.
 
+## Registration Protection
+
+Registration can be protected by a self-hosted [ALTCHA](https://altcha.org/) proof-of-work captcha with an additional honeypot field. No third-party service, account or API key is involved: the widget and challenge verification are served by Listify itself. Set `ALTCHA_HMAC_SECRET` in `api/.env` (a random 32-byte hex string) to enable it; leave it empty to disable.
+
 ## Getting Started
 
 ### Prerequisites

@@ -87,10 +87,11 @@ export const useAuthStore = defineStore('auth', () => {
     return data
   }
 
-  async function register(email, password) {
+  async function register(email, password, extra = {}) {
     const data = await api.post('/auth/register', {
       email,
-      password 
+      password,
+      ...extra
     })
     setUser(data.user, data.accessToken, data.refreshToken)
     return data
@@ -100,7 +101,10 @@ export const useAuthStore = defineStore('auth', () => {
     try {
       return await api.get('/auth/providers')
     } catch {
-      return { google: false }
+      return {
+        google: false,
+        captcha: false
+      }
     }
   }
 

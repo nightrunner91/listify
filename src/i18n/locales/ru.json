@@ -215,7 +215,8 @@
       "haveAccount": "Уже есть аккаунт?",
       "loginLink": "Войдите здесь",
       "successMessage": "Аккаунт успешно создан!",
-      "errorMessage": "Не удалось зарегистрироваться"
+      "errorMessage": "Не удалось зарегистрироваться",
+      "captchaRequired": "Пройдите проверку"
     }
   },
   "validation": {

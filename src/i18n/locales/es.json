@@ -215,7 +215,8 @@
       "haveAccount": "¿Ya tienes una cuenta?",
       "loginLink": "Inicia sesión aquí",
       "successMessage": "¡Cuenta creada con éxito!",
-      "errorMessage": "Error al registrarse"
+      "errorMessage": "Error al registrarse",
+      "captchaRequired": "Completa la verificación"
     }
   },
   "validation": {

@@ -215,7 +215,8 @@
       "haveAccount": "Vous avez déjà un compte ?",
       "loginLink": "Connectez-vous ici",
       "successMessage": "Compte créé avec succès !",
-      "errorMessage": "Échec de l'inscription"
+      "errorMessage": "Échec de l'inscription",
+      "captchaRequired": "Veuillez terminer la vérification"
     }
   },
   "validation": {

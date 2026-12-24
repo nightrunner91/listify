@@ -1,5 +1,7 @@
 <script setup>
-import { ref } from 'vue'
+import {
+  nextTick, onMounted, ref
+} from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import {
@@ -16,6 +18,16 @@ import {
   NGrid,
   NGi
 } from 'naive-ui'
+import 'altcha'
+import 'altcha/i18n/en'
+import 'altcha/i18n/de'
+import 'altcha/i18n/es-es'
+import 'altcha/i18n/fr-fr'
+import 'altcha/i18n/pl'
+import 'altcha/i18n/ro'
+import 'altcha/i18n/ru'
+import 'altcha/i18n/uk'
+import { getApiBaseUrl } from '@/api/client'
 import { useAuthStore } from '@/stores/auth.store'
 import { useRecordsStore } from '@/stores/records.store'
 import { useThemeStore } from '@/stores/theme.store'
@@ -25,16 +37,53 @@ const message = useMessage()
 const authStore = useAuthStore()
 const recordsStore = useRecordsStore()
 const themeStore = useThemeStore()
-const { t } = useI18n()
+const {
+  t, locale
+} = useI18n()
 
 const loading = ref(false)
 const formRef = ref(null)
+const captchaEnabled = ref(false)
+const captchaPayload = ref('')
+const captchaRef = ref(null)
+const captchaChallengeUrl = `${getApiBaseUrl()}/auth/captcha/challenge`
 
 const formModel = ref({
   email: '',
   password: '',
-  confirmPassword: ''
+  confirmPassword: '',
+  website: ''
 })
+
+onMounted(async () => {
+  const providers = await authStore.fetchAuthProviders()
+  captchaEnabled.value = Boolean(providers?.captcha)
+})
+
+function handleCaptchaStateChange(event) {
+  const {
+    state, payload
+  } = event.detail ?? {}
+  if (state === 'verified' && payload) {
+    captchaPayload.value = typeof payload === 'string' ? payload : JSON.stringify(payload)
+  } else {
+    captchaPayload.value = ''
+  }
+}
+
+function resetCaptcha() {
+  captchaPayload.value = ''
+  const widget = captchaRef.value
+  if (!widget) return
+  widget.reset?.()
+  nextTick(() => {
+    try {
+      widget.verify?.()
+    } catch {
+      // The widget will fetch and solve a fresh challenge on its own.
+    }
+  })
+}
 
 const rules = {
   email: {
@@ -62,9 +111,15 @@ const rules = {
 async function handleRegister() {
   formRef.value?.validate(async (errors) => {
     if (!errors) {
+      if (captchaEnabled.value && !captchaPayload.value) {
+        message.error(t('auth.register.captchaRequired'))
+        return
+      }
       loading.value = true
       try {
-        await authStore.register(formModel.value.email, formModel.value.password)
+        const extra = { website: formModel.value.website }
+        if (captchaEnabled.value) extra.altcha = captchaPayload.value
+        await authStore.register(formModel.value.email, formModel.value.password, extra)
         await Promise.all([
           recordsStore.restoreRecords(),
           themeStore.restoreTheme(),
@@ -73,6 +128,7 @@ async function handleRegister() {
         router.push('/')
       } catch (error) {
         message.error(error.message || t('auth.register.errorMessage'))
+        if (captchaEnabled.value) resetCaptcha()
       } finally {
         loading.value = false
       }
@@ -127,6 +183,22 @@ async function handleRegister() {
                 size="large"
                 @keyup.enter="handleRegister"
               >
+                <div
+                  class="honeypot"
+                  aria-hidden="true"
+                >
+                  <label>
+                    Website
+                    <input
+                      v-model="formModel.website"
+                      type="text"
+                      name="website"
+                      tabindex="-1"
+                      autocomplete="off"
+                    >
+                  </label>
+                </div>
+
                 <n-form-item
                   path="email"
                   :label="$t('auth.login.emailLabel')"
@@ -158,6 +230,20 @@ async function handleRegister() {
                     type="password"
                     show-password-on="click"
                     :placeholder="$t('auth.register.confirmPasswordPlaceholder')"
+                  />
+                </n-form-item>
+
+                <n-form-item
+                  v-if="captchaEnabled"
+                  :show-label="false"
+                >
+                  <altcha-widget
+                    ref="captchaRef"
+                    :challenge="captchaChallengeUrl"
+                    :language="locale"
+                    auto="onload"
+                    display="standard"
+                    @statechange="handleCaptchaStateChange"
                   />
                 </n-form-item>
 
@@ -198,3 +284,13 @@ async function handleRegister() {
     </n-space>
   </n-layout>
 </template>
+
+<style scoped>
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+</style>
