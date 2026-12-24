@@ -3,12 +3,39 @@ import {
   records,
   customLists,
   customListRecords,
-  userSettings
 } from '../db/schema.js'
 import { VALID_CATEGORIES } from '../db/schema.js'
 import { eq } from 'drizzle-orm'
 import { authenticate } from '../middleware/authenticate.js'
 import { logActivity } from '../services/activity.service.js'
+import {
+  buildPreview,
+  createImportError,
+  dedupeRecords,
+  MAX_EXTERNAL_RECORDS,
+  sanitizeRecord,
+  validateExternalCommitPayload,
+  insertRecords,
+} from '../services/import.service.js'
+import { fetchSteamLibrary } from '../services/steam.service.js'
+import { parseLetterboxdZip } from '../services/letterboxd.service.js'
+
+async function getExistingRecords(userId) {
+  return db.select({
+    id: records.id,
+    category: records.category,
+    title: records.title,
+  }).from(records).where(eq(records.userId, userId))
+}
+
+function isFileTooLargeError(error) {
+  return (
+    error?.code === 'FST_REQ_FILE_TOO_LARGE' ||
+    error?.code === 'FST_REQ_FILE_TOO_LARGE_ERROR' ||
+    error?.statusCode === 413 ||
+    error?.constructor?.name === 'RequestFileTooLargeError'
+  )
+}
 
 /**
  * POST /api/import
@@ -35,7 +62,7 @@ export default async function importRoutes(app) {
     config: {
       rateLimit: {
         max: 5,
-        timeWindow: '1 hour' 
+        timeWindow: '1 hour'
       },
     },
     schema: {
@@ -62,51 +89,38 @@ export default async function importRoutes(app) {
     const body = request.body
 
     // ── Fetch existing data ─────────────────────────────────────────────────
-    const existingRecords = await db.select({
-      id: records.id,
-      category: records.category,
-      title: records.title 
-    }).from(records).where(eq(records.userId, userId))
+    const existingRecords = await getExistingRecords(userId)
     const existingCustomLists = await db.select({
       id: customLists.id,
-      name: customLists.name 
+      name: customLists.name
     }).from(customLists).where(eq(customLists.userId, userId))
     const existingCustomListRecords = await db.select({
       id: customListRecords.id,
       listId: customListRecords.listId,
-      title: customListRecords.title 
+      title: customListRecords.title
     }).from(customListRecords).where(eq(customListRecords.userId, userId))
 
     // ── Import standard records ─────────────────────────────────────────────
-    const recordsToInsert = []
+    // Keep native import semantics: case-insensitive dedupe against existing
+    // records only (payload duplicates are inserted as before).
+    const candidateRecords = []
     for (const category of VALID_CATEGORIES) {
       const items = body[category] ?? []
       for (const item of items) {
-        if (!item.title || !item.label) continue  // skip malformed
-        
-        // Check for duplicate in existingRecords
-        const isDuplicate = existingRecords.some(r => 
-          r.category === category && 
-          r.title.toLowerCase() === String(item.title).toLowerCase()
-        )
-        
-        if (isDuplicate) continue // Keep server version
-
-        recordsToInsert.push({
-          userId,
-          category,
-          title:  String(item.title).slice(0, 500),
-          score:  Number.isInteger(item.score) ? Math.min(10, Math.max(0, item.score)) : 0,
-          liked:  typeof item.liked === 'boolean' ? item.liked : false,
-          label:  String(item.label).slice(0, 100),
-          season: item.season != null ? Math.min(9999, Math.max(0, Number(item.season))) : null,
-          episode: item.episode != null ? Math.min(99999, Math.max(0, Number(item.episode))) : null,
-        })
+        const sanitized = sanitizeRecord(item, category)
+        if (sanitized) candidateRecords.push(sanitized)
       }
     }
+    const { toAdd: recordsToInsert } = dedupeRecords(candidateRecords, existingRecords, {
+      normalize: false,
+      dedupePayload: false,
+    })
 
     if (recordsToInsert.length > 0) {
-      await db.insert(records).values(recordsToInsert)
+      await insertRecords(recordsToInsert.map(record => ({
+        userId,
+        ...record,
+      })))
     }
 
     // ── Import custom lists ─────────────────────────────────────────────────
@@ -146,7 +160,7 @@ export default async function importRoutes(app) {
         if (!r.title) continue
 
         // Check for duplicate
-        const isDuplicate = existingRecordsForList.some(existing => 
+        const isDuplicate = existingRecordsForList.some(existing =>
           existing.title.toLowerCase() === String(r.title).toLowerCase()
         )
 
@@ -159,7 +173,7 @@ export default async function importRoutes(app) {
           createdAt: r.createdAt ? new Date(r.createdAt) : new Date(),
         })
       }
-      
+
       if (clrToInsert.length > 0) {
         await db.insert(customListRecords).values(clrToInsert)
         importedListRecordCount += clrToInsert.length
@@ -183,5 +197,159 @@ export default async function importRoutes(app) {
         customListRecords: importedListRecordCount,
       },
     })
+  })
+
+  // ─── External imports ───────────────────────────────────────────────────────
+
+  app.post('/import/steam/preview', {
+    preHandler: authenticate,
+    config: {
+      rateLimit: {
+        max: 10,
+        timeWindow: '15 minutes',
+      },
+    },
+    schema: {
+      tags: ['Import'],
+      summary: 'Preview a Steam library import',
+      description: 'Resolves a public Steam profile URL, SteamID64 or vanity name, reads the owned and recently played games and returns a normalized preview with duplicates against the current collection.',
+      body: {
+        type: 'object',
+        required: ['profile'],
+        properties: {
+          profile: {
+            type: 'string',
+            minLength: 1,
+            maxLength: 500,
+          },
+        },
+        additionalProperties: false,
+      },
+    },
+  }, async (request, reply) => {
+    const userId = request.user.id
+    const {
+      records: importedRecords, warnings
+    } = await fetchSteamLibrary(request.body.profile)
+    const existingRecords = await getExistingRecords(userId)
+    return reply.status(200).send(buildPreview('steam', importedRecords, existingRecords, warnings))
+  })
+
+  app.post('/import/letterboxd/preview', {
+    preHandler: authenticate,
+    config: {
+      rateLimit: {
+        max: 10,
+        timeWindow: '15 minutes',
+      },
+    },
+    schema: {
+      tags: ['Import'],
+      summary: 'Preview a Letterboxd export import',
+      description: 'Uploads a Letterboxd ZIP export as multipart/form-data in the `file` field. Reads watched.csv, ratings.csv, watchlist.csv and likes/films.csv in memory and returns a normalized preview.',
+    },
+  }, async (request, reply) => {
+    const userId = request.user.id
+
+    let upload
+    try {
+      upload = await request.file()
+    } catch (error) {
+      if (isFileTooLargeError(error)) {
+        throw createImportError(413, 'LETTERBOXD_FILE_TOO_LARGE', 'Letterboxd ZIP file is too large (max 10 MB)')
+      }
+      throw createImportError(400, 'LETTERBOXD_INVALID_ZIP', 'Could not read the uploaded ZIP file')
+    }
+
+    if (!upload) {
+      throw createImportError(400, 'LETTERBOXD_INVALID_ZIP', 'ZIP file is required in the "file" field')
+    }
+
+    let buffer
+    try {
+      buffer = await upload.toBuffer()
+    } catch (error) {
+      if (isFileTooLargeError(error)) {
+        throw createImportError(413, 'LETTERBOXD_FILE_TOO_LARGE', 'Letterboxd ZIP file is too large (max 10 MB)')
+      }
+      throw createImportError(400, 'LETTERBOXD_INVALID_ZIP', 'Could not read the uploaded ZIP file')
+    }
+    if (upload.file?.truncated) {
+      throw createImportError(413, 'LETTERBOXD_FILE_TOO_LARGE', 'Letterboxd ZIP file is too large (max 10 MB)')
+    }
+
+    const {
+      records: importedRecords, warnings
+    } = parseLetterboxdZip(buffer)
+    const existingRecords = await getExistingRecords(userId)
+    return reply.status(200).send(buildPreview('letterboxd', importedRecords, existingRecords, warnings))
+  })
+
+  app.post('/import/external/commit', {
+    preHandler: authenticate,
+    bodyLimit: 5 * 1024 * 1024,
+    config: {
+      rateLimit: {
+        max: 10,
+        timeWindow: '1 hour',
+      },
+    },
+    schema: {
+      tags: ['Import'],
+      summary: 'Commit a previewed external import',
+      description: 'Re-validates and deduplicates the normalized records from a Steam or Letterboxd preview, then inserts them in a single transaction and logs a collection_imported activity.',
+      body: {
+        type: 'object',
+        required: ['source', 'records'],
+        properties: {
+          source: {
+            type: 'string',
+            enum: ['steam', 'letterboxd'],
+          },
+          records: {
+            type: 'array',
+            maxItems: MAX_EXTERNAL_RECORDS,
+          },
+        },
+        additionalProperties: false,
+      },
+    },
+  }, async (request, reply) => {
+    const userId = request.user.id
+    const {
+      source, records: rawRecords
+    } = request.body
+    const validatedRecords = validateExternalCommitPayload(source, rawRecords)
+
+    if (validatedRecords.length === 0) {
+      return reply.status(200).send({ imported: { records: 0 } })
+    }
+
+    const existingRecords = await getExistingRecords(userId)
+    const { toAdd } = dedupeRecords(validatedRecords, existingRecords, {
+      normalize: true,
+      dedupePayload: true,
+    })
+
+    let insertedCount = 0
+    if (toAdd.length > 0) {
+      const rows = toAdd.map(record => ({
+        userId,
+        ...record,
+      }))
+      await db.transaction(async tx => {
+        insertedCount = await insertRecords(rows, tx)
+      })
+      await logActivity(userId, {
+        action: 'collection_imported',
+        category: 'system',
+        metadata: {
+          count: insertedCount,
+          source
+        },
+      })
+    }
+
+    return reply.status(200).send({ imported: { records: insertedCount } })
   })
 }

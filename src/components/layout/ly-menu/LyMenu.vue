@@ -26,7 +26,8 @@ import {
   PhPlus as NewIcon,
   PhHouse as StartIcon,
   PhList as CustomIcon,
-  PhInfo as AboutIcon
+  PhInfo as AboutIcon,
+  PhGearSix as SettingsIcon
 } from 'phosphor-vue'
 import { useGridStore } from '@/stores/grid.store'
 import { useMenuStore } from '@/stores/menu.store'
@@ -183,6 +184,17 @@ const menuOptions = computed(() => {
     icon: renderIcon(AboutIcon, { weight: iconsStyle }),
   }
 
+  const settingsOption = {
+    label: () =>
+      h(
+        RouterLink,
+        { to: { name: 'SettingsProfile' } },
+        { default: () => t('settings.title') }
+      ),
+    key: 'settings',
+    icon: renderIcon(SettingsIcon, { weight: iconsStyle }),
+  }
+
   return [
     ...baseOptions,
     {
@@ -196,6 +208,7 @@ const menuOptions = computed(() => {
       type: 'divider' 
     },
     aboutOption,
+    settingsOption,
   ]
 })
 

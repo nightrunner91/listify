@@ -46,8 +46,9 @@ export async function apiClient(endpoint, options = {}) {
   const authStore = useAuthStore()
 
   const url = `${API_BASE}${endpoint}`
+  const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData
   const headers = {
-    ...(options.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+    ...(options.body !== undefined && !isFormData ? { 'Content-Type': 'application/json' } : {}),
     ...options.headers,
   }
 
@@ -92,7 +93,7 @@ export const api = {
   post: (endpoint, data, options) => apiClient(endpoint, {
     ...options,
     method: 'POST',
-    body: JSON.stringify(data) 
+    body: (typeof FormData !== 'undefined' && data instanceof FormData) ? data : JSON.stringify(data)
   }),
   put: (endpoint, data, options) => apiClient(endpoint, {
     ...options,

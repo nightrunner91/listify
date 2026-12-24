@@ -568,5 +568,95 @@
         "cooler": "Cooler"
       }
     }
+  },
+  "settings": {
+    "title": "Settings",
+    "navigation": {
+      "profile": "Profile",
+      "privacy": "Privacy",
+      "import": "Import",
+      "export": "Export"
+    },
+    "profile": {
+      "title": "Profile",
+      "appearanceTitle": "Avatar & cover",
+      "coverColor": "Cover colour",
+      "username": "Username",
+      "usernamePlaceholder": "Username",
+      "email": "Email",
+      "saved": "Profile updated",
+      "saveError": "Failed to update profile"
+    },
+    "privacy": {
+      "title": "Privacy",
+      "description": "Control who can see your collection."
+    },
+    "importExport": {
+      "tabs": {
+        "native": "Listify collection",
+        "external": "From other services"
+      }
+    },
+    "external": {
+      "title": "From other services",
+      "description": "Move an existing collection into Listify once. Existing records are kept; matching titles are skipped.",
+      "backToSources": "Back to sources",
+      "open": "Open",
+      "sources": {
+        "steam": {
+          "title": "Steam",
+          "description": "Import games from your Steam library."
+        },
+        "letterboxd": {
+          "title": "Letterboxd",
+          "description": "Import films from your Letterboxd export."
+        }
+      },
+      "steam": {
+        "title": "Import from Steam",
+        "instruction": "Your Steam profile and Game details must be public. Listify reads only your owned games and the games played in the last two weeks; playtime is not imported.",
+        "privacyLink": "Open Steam privacy settings",
+        "profileLabel": "Steam profile link, SteamID64 or vanity name",
+        "profilePlaceholder": "https://steamcommunity.com/id/… or 7656119…",
+        "loadButton": "Load library",
+        "retry": "Check again",
+        "emptyDescription": "No games found in this Steam library. Check the profile and try again."
+      },
+      "letterboxd": {
+        "title": "Import from Letterboxd",
+        "instruction": "In Letterboxd open Settings → Data → Export your data and download the ZIP archive. Upload the archive below.",
+        "dataLink": "Open Letterboxd data settings",
+        "dropzoneText": "Drop the Letterboxd ZIP here or click to choose a file",
+        "dropzoneHint": "Only watched films, ratings, likes and the watchlist are imported. Diary and reviews are ignored.",
+        "emptyDescription": "The Letterboxd export contains no films to import."
+      },
+      "preview": {
+        "summary": "Will add {added}, skip {skipped}",
+        "addedTitle": "Will be added ({count})",
+        "skippedTitle": "Skipped as duplicates ({count})",
+        "importButton": "Import {count}",
+        "back": "Back",
+        "noAdded": "Everything from this import is already in your collection."
+      },
+      "warnings": {
+        "RECENT_PLAYED_UNAVAILABLE": "Recently played games could not be loaded; all imported games are marked as Completed.",
+        "RECORDS_TRUNCATED": "The library was larger than the import limit; only the first 10,000 records were kept."
+      },
+      "success": "Imported {count} records",
+      "errors": {
+        "STEAM_NOT_CONFIGURED": "Steam import is not configured on this server. Ask the administrator to set STEAM_API_KEY.",
+        "STEAM_PROFILE_INVALID": "This Steam profile link, SteamID64 or vanity name could not be found.",
+        "STEAM_LIBRARY_HIDDEN": "Your Steam profile or Game details are private. Make them public in Steam privacy settings and try again.",
+        "STEAM_RATE_LIMITED": "Steam is rate-limiting requests right now. Please try again in a few minutes.",
+        "STEAM_UPSTREAM_ERROR": "Steam could not be reached. Please try again later.",
+        "LETTERBOXD_FILE_TOO_LARGE": "The ZIP file is too large (maximum 10 MB).",
+        "LETTERBOXD_INVALID_ZIP": "This file is not a valid Letterboxd ZIP export.",
+        "LETTERBOXD_MISSING_WATCHED": "The archive does not contain watched.csv. Download a fresh export from Letterboxd and try again.",
+        "LETTERBOXD_EMPTY": "The Letterboxd export contains no films to import.",
+        "RATE_LIMITED": "Too many attempts. Please wait and try again.",
+        "VALIDATION_ERROR": "The import data is invalid. Start the preview again.",
+        "UNKNOWN": "Something went wrong. Please try again."
+      }
+    }
   }
 }

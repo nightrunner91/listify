@@ -1,0 +1,175 @@
+<script setup>
+import {onUnmounted} from 'vue'
+import {
+  NCard,
+  NSpace,
+  NText,
+  NButton,
+  NIcon
+} from 'naive-ui'
+import {
+  PhGameController as SteamIcon,
+  PhFilmSlate as LetterboxdIcon
+} from 'phosphor-vue'
+import { useI18n } from 'vue-i18n'
+import { useImportStore } from '@/stores/import.store'
+import SteamImportFlow from './SteamImportFlow.vue'
+import LetterboxdImportFlow from './LetterboxdImportFlow.vue'
+
+const { t } = useI18n()
+const importStore = useImportStore()
+
+onUnmounted(() => {
+  importStore.reset()
+})
+</script>
+
+<template>
+  <div>
+    <!-- begin::Sources Grid -->
+    <template v-if="!importStore.source">
+      <n-space
+        vertical
+        :size="20"
+      >
+        <n-text depth="3">
+          {{ t('settings.external.description') }}
+        </n-text>
+
+        <div class="sources-grid">
+          <n-card
+            class="source-card"
+            size="small"
+            tabindex="0"
+            role="button"
+            @click="importStore.openSource('steam')"
+            @keyup.enter="importStore.openSource('steam')"
+          >
+            <n-space
+              vertical
+              :size="12"
+            >
+              <n-space
+                align="center"
+                :size="12"
+                :wrap-item="false"
+              >
+                <n-icon
+                  :component="SteamIcon"
+                  :size="32"
+                />
+                <n-text class="font-weight-500 fz-18">
+                  {{ t('settings.external.sources.steam.title') }}
+                </n-text>
+              </n-space>
+              <n-text
+                depth="3"
+                class="source-card__description"
+              >
+                {{ t('settings.external.sources.steam.description') }}
+              </n-text>
+              <n-button
+                secondary
+                size="small"
+                @click.stop="importStore.openSource('steam')"
+              >
+                {{ t('settings.external.open') }}
+              </n-button>
+            </n-space>
+          </n-card>
+
+          <n-card
+            class="source-card"
+            size="small"
+            tabindex="0"
+            role="button"
+            @click="importStore.openSource('letterboxd')"
+            @keyup.enter="importStore.openSource('letterboxd')"
+          >
+            <n-space
+              vertical
+              :size="12"
+            >
+              <n-space
+                align="center"
+                :size="12"
+                :wrap-item="false"
+              >
+                <n-icon
+                  :component="LetterboxdIcon"
+                  :size="32"
+                />
+                <n-text class="font-weight-500 fz-18">
+                  {{ t('settings.external.sources.letterboxd.title') }}
+                </n-text>
+              </n-space>
+              <n-text
+                depth="3"
+                class="source-card__description"
+              >
+                {{ t('settings.external.sources.letterboxd.description') }}
+              </n-text>
+              <n-button
+                secondary
+                size="small"
+                @click.stop="importStore.openSource('letterboxd')"
+              >
+                {{ t('settings.external.open') }}
+              </n-button>
+            </n-space>
+          </n-card>
+        </div>
+      </n-space>
+    </template>
+    <!-- end::Sources Grid -->
+
+    <!-- begin::Import Flow -->
+    <template v-else>
+      <n-space
+        vertical
+        :size="16"
+      >
+        <div>
+          <n-button
+            quaternary
+            size="small"
+            @click="importStore.backToSources()"
+          >
+            ← {{ t('settings.external.backToSources') }}
+          </n-button>
+        </div>
+        <steam-import-flow v-if="importStore.source === 'steam'" />
+        <letterboxd-import-flow v-else />
+      </n-space>
+    </template>
+    <!-- end::Import Flow -->
+  </div>
+</template>
+
+<style scoped lang="scss">
+.sources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.source-card {
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+
+  &__description {
+    display: block;
+    min-height: calc(2 * 1.6em);
+    line-height: 1.6;
+  }
+
+  &:hover {
+    border-color: var(--n-color-target);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--n-primary-color);
+    outline-offset: 2px;
+  }
+}
+</style>

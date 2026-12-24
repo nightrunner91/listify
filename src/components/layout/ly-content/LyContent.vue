@@ -112,7 +112,7 @@ function confirmDeleteList() {
           class="w-100 mb-6"
         >
           <ly-title />
-          <ly-sort v-if="!route.meta.isCustom && route.meta.tag !== 'about' && route.meta.tag !== 'start'" />
+          <ly-sort v-if="!route.meta.isCustom && route.meta.tag !== 'about' && route.meta.tag !== 'start' && route.meta.tag !== 'settings'" />
           <n-button
             v-else-if="route.meta.tag === 'start'"
             secondary
@@ -142,8 +142,8 @@ function confirmDeleteList() {
     <!-- end::Content Layout -->
 
     <ly-scroller
-      @scrollTop="contentRef?.scrollTo({ top: 0, behavior: 'smooth' })"
-      @scrollBottom="contentRef?.scrollTo({ top: 999999999, behavior: 'smooth' })"
+      @scroll-top="contentRef?.scrollTo({ top: 0, behavior: 'smooth' })"
+      @scroll-bottom="contentRef?.scrollTo({ top: 999999999, behavior: 'smooth' })"
     />
 
     <!-- begin::Share Profile Modal -->

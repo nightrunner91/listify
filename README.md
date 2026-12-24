@@ -64,6 +64,15 @@ Listify integrates with several high-quality external APIs to provide instant au
 > [!IMPORTANT]
 > Some providers (RAWG, TMDB) require an API key. If you're hosting your own application ensure these are correctly configured in your `api/.env` file to enable autocompletion features.
 
+## Importing Your Collection
+
+Settings (`/settings/import` → *From other services*) can migrate an existing collection once, after a mandatory preview:
+
+- **Steam** — enter a public profile URL, SteamID64 or vanity name. The API uses the server-side `STEAM_API_KEY` to call `GetOwnedGames` and `GetRecentlyPlayedGames`: owned games become *Completed*, games played in the last two weeks become *Playing Now*. Playtime and `rtime_last_played` are not imported. The Steam profile and *Game details* must be public; otherwise the UI returns a clear privacy error and a retry button. Without `STEAM_API_KEY` the endpoint reports `STEAM_NOT_CONFIGURED`.
+- **Letterboxd** — upload the ZIP from *Settings → Data → Export your data*. The server reads `watched.csv`, `ratings.csv`, `watchlist.csv` and `likes/films.csv` in memory (10 MB ZIP / 50 MB unpacked limits). Ratings are doubled to Listify's 1–10 scale, likes become favourites and the watchlist becomes *Plan to Watch*; diary, reviews and dates are ignored.
+
+Existing records are kept and matching titles are skipped by normalized name within the category. External IDs, tokens and raw library responses are not stored. For production hosting, Steam Web API Terms require a privacy policy.
+
 ## Getting Started
 
 ### Prerequisites

@@ -123,7 +123,7 @@ watch(getTranslatedTitle, (newTitle) => {
     </template>
 
     <n-badge
-      v-if="route.meta.tag !== 'start' && route.meta.tag !== 'about' && !isCustomList"
+      v-if="route.meta.tag !== 'start' && route.meta.tag !== 'about' && route.meta.tag !== 'settings' && !isCustomList"
       :value="recordsStore.recordsLength(route.meta.tag).value"
       :show-zero="true"
       class="ml-4 z-0"

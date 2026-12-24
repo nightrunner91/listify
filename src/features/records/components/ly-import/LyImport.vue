@@ -3,30 +3,20 @@ import {
   ref,
   toRefs
 } from 'vue'
-import {
-  PhDownloadSimple as ImportIcon,
-  PhArchiveBox as UploadIcon,
-  PhInfo as InfoIcon
-} from 'phosphor-vue'
+import {PhDownloadSimple as ImportIcon} from 'phosphor-vue'
 import {
   NButton,
   NIcon,
   NTooltip,
-  NModal,
-  NUpload,
-  NUploadDragger,
-  NP,
-  NSpace,
-  NText
+  NModal
 } from 'naive-ui'
 import { renderIcon } from '@/utils/render-icon'
 import { useGridStore } from '@/stores/grid.store'
-import { useRecordsStore } from '@/stores/records.store'
 import { useI18n } from 'vue-i18n'
+import LyImportPanel from './LyImportPanel.vue'
 
 const { t } = useI18n()
 const gridStore = useGridStore()
-const recordsStore = useRecordsStore()
 
 const showModal = ref(false)
 
@@ -36,13 +26,13 @@ const props = defineProps({
     required: true,
     default: 'inline',
     validator: value =>
-      ['inline', 'minified', 'hidden'].includes(value),
+      ['inline', 'minified', 'hidden', 'embedded'].includes(value),
   },
 })
 
 const { variant } = toRefs(props)
 
-defineExpose({showModal})
+defineExpose({ showModal })
 </script>
 
 <template>
@@ -78,7 +68,10 @@ defineExpose({showModal})
     </n-tooltip>
   </template>
 
+  <ly-import-panel v-if="variant === 'embedded'" />
+
   <n-modal
+    v-if="variant !== 'embedded'"
     v-model:show="showModal"
     preset="card"
     :title="t('import.modalTitle')"
@@ -87,38 +80,6 @@ defineExpose({showModal})
     :style="{ width: gridStore.currentBreakpoint === 'xs' ? '300px' : '530px' }"
     :size="gridStore.currentBreakpoint === 'xs' ? 'medium' : 'huge'"
   >
-    <n-upload
-      id="import-collection"
-      directory-dnd
-      accept=".json,.csv"
-      :max="1"
-      :show-file-list="false"
-      :default-upload="true"
-      @before-upload="recordsStore.importCollection"
-      @change="showModal = false"
-    >
-      <n-upload-dragger>
-        <div class="mb-3">
-          <n-icon
-            :component="UploadIcon"
-            size="48"
-            :depth="4"
-          />
-        </div>
-        <n-p>
-          {{ t('import.draggerText') }}
-        </n-p>
-        <n-space
-          align="start"
-          :size="8"
-          :wrap-item="false"
-          class="fz-14"
-        >
-          <n-text depth="3">
-            {{ t('import.draggerInfo') }}
-          </n-text>
-        </n-space>
-      </n-upload-dragger>
-    </n-upload>
+    <ly-import-panel @uploaded="showModal = false" />
   </n-modal>
 </template>

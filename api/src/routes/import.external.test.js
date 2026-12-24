@@ -1,0 +1,135 @@
+import {
+  after, before, describe, test 
+} from 'node:test'
+import assert from 'node:assert'
+import { buildApp } from '../app.js'
+import { signAccessToken } from '../services/auth.service.js'
+
+let app
+let token
+let previousNodeEnv
+let previousSwaggerEnabled
+let previousSteamKey
+
+before(async () => {
+  previousNodeEnv = process.env.NODE_ENV
+  previousSwaggerEnabled = process.env.SWAGGER_ENABLED
+  previousSteamKey = process.env.STEAM_API_KEY
+  process.env.NODE_ENV = 'production'
+  process.env.SWAGGER_ENABLED = 'false'
+  delete process.env.STEAM_API_KEY
+  app = await buildApp()
+  token = await signAccessToken('00000000-0000-0000-0000-000000000000')
+})
+
+after(async () => {
+  await app?.close()
+  if (previousNodeEnv === undefined) delete process.env.NODE_ENV
+  else process.env.NODE_ENV = previousNodeEnv
+  if (previousSwaggerEnabled === undefined) delete process.env.SWAGGER_ENABLED
+  else process.env.SWAGGER_ENABLED = previousSwaggerEnabled
+  if (previousSteamKey === undefined) delete process.env.STEAM_API_KEY
+  else process.env.STEAM_API_KEY = previousSteamKey
+})
+
+describe('external import routes', () => {
+  test('require authentication', async () => {
+    const requests = [
+      {
+        method: 'POST',
+        url: '/api/import/steam/preview',
+        payload: { profile: 'gaben' } 
+      },
+      {
+        method: 'POST',
+        url: '/api/import/letterboxd/preview' 
+      },
+      {
+        method: 'POST',
+        url: '/api/import/external/commit',
+        payload: {
+          source: 'steam',
+          records: [] 
+        } 
+      },
+    ]
+    for (const request of requests) {
+      const response = await app.inject(request)
+      assert.strictEqual(response.statusCode, 401, `${request.method} ${request.url}`)
+      assert.strictEqual(response.json().error, 'UNAUTHORIZED')
+    }
+  })
+
+  test('commit validates payload before touching the database', async () => {
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/import/external/commit',
+      headers: { authorization: `Bearer ${token}` },
+      payload: {
+        source: 'steam',
+        records: [{
+          category: 'films',
+          title: 'Dune',
+          label: 'watched' 
+        }],
+      },
+    })
+    assert.strictEqual(response.statusCode, 400)
+    assert.strictEqual(response.json().error, 'VALIDATION_ERROR')
+  })
+
+  test('commit rejects unsupported sources via schema', async () => {
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/import/external/commit',
+      headers: { authorization: `Bearer ${token}` },
+      payload: {
+        source: 'goodreads',
+        records: [] 
+      },
+    })
+    assert.strictEqual(response.statusCode, 400)
+  })
+
+  test('letterboxd preview accepts multipart uploads and rejects broken ZIP files', async () => {
+    const boundary = '----listifytestboundary'
+    const payload = Buffer.from([
+      `--${boundary}`,
+      'Content-Disposition: form-data; name="file"; filename="export.zip"',
+      'Content-Type: application/zip',
+      '',
+      'not a zip file',
+      `--${boundary}--`,
+      '',
+    ].join('\r\n'))
+
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/import/letterboxd/preview',
+      headers: {
+        authorization: `Bearer ${token}`,
+        'content-type': `multipart/form-data; boundary=${boundary}`,
+      },
+      payload,
+    })
+    assert.strictEqual(response.statusCode, 400)
+    assert.strictEqual(response.json().error, 'LETTERBOXD_INVALID_ZIP')
+  })
+
+  test('steam preview reports STEAM_NOT_CONFIGURED and is rate-limited', async () => {
+    const send = () => app.inject({
+      method: 'POST',
+      url: '/api/import/steam/preview',
+      headers: { authorization: `Bearer ${token}` },
+      payload: { profile: 'gaben' },
+    })
+
+    const first = await send()
+    assert.strictEqual(first.statusCode, 503)
+    assert.strictEqual(first.json().error, 'STEAM_NOT_CONFIGURED')
+
+    let last
+    for (let i = 0; i < 10; i++) last = await send()
+    assert.strictEqual(last.statusCode, 429)
+  })
+})

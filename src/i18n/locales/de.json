@@ -568,5 +568,95 @@
         "cooler": "Kühlung"
       }
     }
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "navigation": {
+      "profile": "Profil",
+      "privacy": "Privatsphäre",
+      "import": "Import",
+      "export": "Export"
+    },
+    "profile": {
+      "title": "Profil",
+      "appearanceTitle": "Avatar & Cover",
+      "coverColor": "Coverfarbe",
+      "username": "Benutzername",
+      "usernamePlaceholder": "Benutzername",
+      "email": "E-Mail",
+      "saved": "Profil aktualisiert",
+      "saveError": "Profil konnte nicht aktualisiert werden"
+    },
+    "privacy": {
+      "title": "Privatsphäre",
+      "description": "Bestimme, wer deine Sammlung sehen kann."
+    },
+    "importExport": {
+      "tabs": {
+        "native": "Listify-Sammlung",
+        "external": "Von anderen Diensten"
+      }
+    },
+    "external": {
+      "title": "Von anderen Diensten",
+      "description": "Übertrage eine bestehende Sammlung einmalig nach Listify. Vorhandene Einträge bleiben erhalten; passende Titel werden übersprungen.",
+      "backToSources": "Zurück zu den Quellen",
+      "open": "Öffnen",
+      "sources": {
+        "steam": {
+          "title": "Steam",
+          "description": "Importiere deine Spiele aus Steam."
+        },
+        "letterboxd": {
+          "title": "Letterboxd",
+          "description": "Importiere deine Filme aus Letterboxd."
+        }
+      },
+      "steam": {
+        "title": "Import von Steam",
+        "instruction": "Dein Steam-Profil und die Spieldetails müssen öffentlich sein. Listify liest nur deine eigenen Spiele und die in den letzten zwei Wochen gespielten Spiele; Spielzeit wird nicht importiert.",
+        "privacyLink": "Steam-Datenschutzeinstellungen öffnen",
+        "profileLabel": "Steam-Profil-Link, SteamID64 oder benutzerdefinierter Name",
+        "profilePlaceholder": "https://steamcommunity.com/id/… oder 7656119…",
+        "loadButton": "Bibliothek laden",
+        "retry": "Erneut prüfen",
+        "emptyDescription": "In dieser Steam-Bibliothek wurden keine Spiele gefunden. Prüfe das Profil und versuche es erneut."
+      },
+      "letterboxd": {
+        "title": "Import von Letterboxd",
+        "instruction": "Öffne in Letterboxd Einstellungen → Daten → Daten exportieren und lade das ZIP-Archiv herunter. Lade das Archiv unten hoch.",
+        "dataLink": "Letterboxd-Dateneinstellungen öffnen",
+        "dropzoneText": "Letterboxd-ZIP hier ablegen oder klicken, um eine Datei auszuwählen",
+        "dropzoneHint": "Nur gesehene Filme, Bewertungen, Likes und die Merkliste werden importiert. Tagebuch und Rezensionen werden ignoriert.",
+        "emptyDescription": "Der Letterboxd-Export enthält keine Filme zum Importieren."
+      },
+      "preview": {
+        "summary": "Wird hinzugefügt: {added}, übersprungen: {skipped}",
+        "addedTitle": "Wird hinzugefügt ({count})",
+        "skippedTitle": "Als Duplikat übersprungen ({count})",
+        "importButton": "{count} importieren",
+        "back": "Zurück",
+        "noAdded": "Alles aus diesem Import befindet sich bereits in deiner Sammlung."
+      },
+      "warnings": {
+        "RECENT_PLAYED_UNAVAILABLE": "Kürzlich gespielte Spiele konnten nicht geladen werden; alle importierten Spiele sind als Abgeschlossen markiert.",
+        "RECORDS_TRUNCATED": "Die Bibliothek übersteigt das Importlimit; nur die ersten 10.000 Einträge wurden übernommen."
+      },
+      "success": "{count} Einträge importiert",
+      "errors": {
+        "STEAM_NOT_CONFIGURED": "Der Steam-Import ist auf diesem Server nicht konfiguriert. Bitte den Administrator, STEAM_API_KEY zu setzen.",
+        "STEAM_PROFILE_INVALID": "Dieser Steam-Profil-Link, SteamID64 oder benutzerdefinierte Name wurde nicht gefunden.",
+        "STEAM_LIBRARY_HIDDEN": "Dein Steam-Profil oder die Spieldetails sind privat. Stelle sie in den Steam-Datenschutzeinstellungen öffentlich und versuche es erneut.",
+        "STEAM_RATE_LIMITED": "Steam begrenzt gerade die Anfragen. Versuche es in einigen Minuten erneut.",
+        "STEAM_UPSTREAM_ERROR": "Steam konnte nicht erreicht werden. Versuche es später erneut.",
+        "LETTERBOXD_FILE_TOO_LARGE": "Die ZIP-Datei ist zu groß (maximal 10 MB).",
+        "LETTERBOXD_INVALID_ZIP": "Diese Datei ist kein gültiger Letterboxd-ZIP-Export.",
+        "LETTERBOXD_MISSING_WATCHED": "Das Archiv enthält keine watched.csv. Lade einen neuen Export von Letterboxd herunter und versuche es erneut.",
+        "LETTERBOXD_EMPTY": "Der Letterboxd-Export enthält keine Filme zum Importieren.",
+        "RATE_LIMITED": "Zu viele Versuche. Bitte warte und versuche es erneut.",
+        "VALIDATION_ERROR": "Die Importdaten sind ungültig. Starte die Vorschau erneut.",
+        "UNKNOWN": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+      }
+    }
   }
 }

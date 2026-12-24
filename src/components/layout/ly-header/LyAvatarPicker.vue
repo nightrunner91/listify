@@ -1,9 +1,9 @@
 <script setup>
 import {
   ref,
-  watch,
   computed,
-  reactive
+  reactive,
+  watch
 } from 'vue'
 import {
   NModal,
@@ -17,7 +17,6 @@ import {
   NSwitch,
   NGrid,
   NGridItem,
-  NDivider,
   NScrollbar
 } from 'naive-ui'
 import {
@@ -35,9 +34,18 @@ function generateRandomSeed() {
 
 const props = defineProps({
   show: Boolean,
-  currentStyle: String,
-  currentSeed: String,
-  currentOptions: Object,
+  currentStyle: {
+    type: String,
+    default: '',
+  },
+  currentSeed: {
+    type: String,
+    default: '',
+  },
+  currentOptions: {
+    type: Object,
+    default: () => ({}),
+  },
 })
 
 const emit = defineEmits(['update:show', 'update'])
@@ -51,79 +59,76 @@ const options = reactive({
   ...props.currentOptions
 })
 
+watch(() => props.show, (visible) => {
+  if (!visible) return
+  selectedStyle.value = props.currentStyle || 'adventurer-neutral'
+  selectedSeed.value = props.currentSeed || 'default'
+  Object.assign(options, {
+    flip: false,
+    rotate: 0,
+    scale: 100,
+    ...props.currentOptions
+  })
+})
+
 const styleOptions = computed(() => [
   {
     label: t('avatarPicker.styles.adventurerNeutral'),
-    value: 'adventurer-neutral' 
+    value: 'adventurer-neutral'
   },
   {
     label: t('avatarPicker.styles.avataaarsNeutral'),
-    value: 'avataaars-neutral' 
+    value: 'avataaars-neutral'
   },
   {
     label: t('avatarPicker.styles.bigEarsNeutral'),
-    value: 'big-ears-neutral' 
+    value: 'big-ears-neutral'
   },
   {
     label: t('avatarPicker.styles.botttsNeutral'),
-    value: 'bottts-neutral' 
+    value: 'bottts-neutral'
   },
   {
     label: t('avatarPicker.styles.croodlesNeutral'),
-    value: 'croodles-neutral' 
+    value: 'croodles-neutral'
   },
   {
     label: t('avatarPicker.styles.funEmoji'),
-    value: 'fun-emoji' 
+    value: 'fun-emoji'
   },
   {
     label: t('avatarPicker.styles.icons'),
-    value: 'icons' 
+    value: 'icons'
   },
   {
     label: t('avatarPicker.styles.identicon'),
-    value: 'identicon' 
+    value: 'identicon'
   },
   {
     label: t('avatarPicker.styles.initials'),
-    value: 'initials' 
+    value: 'initials'
   },
   {
     label: t('avatarPicker.styles.loreleiNeutral'),
-    value: 'lorelei-neutral' 
+    value: 'lorelei-neutral'
   },
   {
     label: t('avatarPicker.styles.pixelArtNeutral'),
-    value: 'pixel-art-neutral' 
+    value: 'pixel-art-neutral'
   },
   {
     label: t('avatarPicker.styles.rings'),
-    value: 'rings' 
+    value: 'rings'
   },
   {
     label: t('avatarPicker.styles.shapes'),
-    value: 'shapes' 
+    value: 'shapes'
   },
   {
     label: t('avatarPicker.styles.thumbs'),
-    value: 'thumbs' 
+    value: 'thumbs'
   },
 ])
-
-watch(() => props.show, (newVal) => {
-  if (newVal) {
-    selectedStyle.value = props.currentStyle || 'adventurer-neutral'
-    selectedSeed.value = props.currentSeed || 'default'
-    Object.assign(options, {
-      flip: false,
-      rotate: 0,
-      scale: 100,
-      radius: 0,
-      backgroundColor: ['b6e3f4'],
-      ...props.currentOptions
-    })
-  }
-})
 
 const previewUrl = computed(() => {
   const query = new URLSearchParams({
@@ -132,7 +137,7 @@ const previewUrl = computed(() => {
     rotate: options.rotate.toString(),
     scale: options.scale.toString(),
   })
-  
+
   return `https://api.dicebear.com/9.x/${selectedStyle.value}/svg?${query.toString()}`
 })
 
@@ -152,7 +157,11 @@ function handleSave() {
   emit('update', {
     avatarStyle: selectedStyle.value,
     avatarSeed: selectedSeed.value,
-    avatarOptions: { ...options },
+    avatarOptions: {
+      flip: options.flip,
+      rotate: options.rotate,
+      scale: options.scale
+    }
   })
   emit('update:show', false)
 }
@@ -211,13 +220,6 @@ function handleSave() {
           </n-button>
         </n-space>
       </n-space>
-
-      <n-divider
-        title-placement="left"
-        class="m-0"
-      >
-        {{ t('avatarPicker.configuration') }}
-      </n-divider>
 
       <n-scrollbar
         class="max-h-400"
@@ -305,8 +307,7 @@ function handleSave() {
             <n-grid-item :span="2">
               <n-space
                 align="center"
-                justify=""
-                class="w-100"
+                :wrap-item="false"
               >
                 <n-switch v-model:value="options.flip" />
                 <n-text depth="3">

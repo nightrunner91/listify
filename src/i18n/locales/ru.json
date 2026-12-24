@@ -568,5 +568,95 @@
         "cooler": "Охлаждение"
       }
     }
+  },
+  "settings": {
+    "title": "Настройки",
+    "navigation": {
+      "profile": "Профиль",
+      "privacy": "Приватность",
+      "import": "Импорт",
+      "export": "Экспорт"
+    },
+    "profile": {
+      "title": "Профиль",
+      "appearanceTitle": "Аватар и обложка",
+      "coverColor": "Цвет обложки",
+      "username": "Имя пользователя",
+      "usernamePlaceholder": "Имя пользователя",
+      "email": "Email",
+      "saved": "Профиль обновлён",
+      "saveError": "Не удалось обновить профиль"
+    },
+    "privacy": {
+      "title": "Приватность",
+      "description": "Управляйте тем, кто видит вашу коллекцию."
+    },
+    "importExport": {
+      "tabs": {
+        "native": "Коллекция Listify",
+        "external": "Из других сервисов"
+      }
+    },
+    "external": {
+      "title": "Из других сервисов",
+      "description": "Перенесите уже накопленную коллекцию в Listify один раз. Существующие записи сохраняются, совпадающие по названию пропускаются.",
+      "backToSources": "К источникам",
+      "open": "Открыть",
+      "sources": {
+        "steam": {
+          "title": "Steam",
+          "description": "Импортируйте игры из библиотеки Steam."
+        },
+        "letterboxd": {
+          "title": "Letterboxd",
+          "description": "Импортируйте фильмы из экспорта Letterboxd."
+        }
+      },
+      "steam": {
+        "title": "Импорт из Steam",
+        "instruction": "Профиль Steam и раздел «Сведения об играх» должны быть открыты. Listify читает только купленные игры и игры за последние две недели; время в игре не переносится.",
+        "privacyLink": "Открыть настройки приватности Steam",
+        "profileLabel": "Ссылка на профиль Steam, SteamID64 или короткое имя",
+        "profilePlaceholder": "https://steamcommunity.com/id/… или 7656119…",
+        "loadButton": "Загрузить библиотеку",
+        "retry": "Проверить снова",
+        "emptyDescription": "В этой библиотеке Steam нет игр. Проверьте профиль и попробуйте снова."
+      },
+      "letterboxd": {
+        "title": "Импорт из Letterboxd",
+        "instruction": "В Letterboxd откройте Настройки → Данные → Экспорт данных и скачайте ZIP-архив. Загрузите архив ниже.",
+        "dataLink": "Открыть настройки данных Letterboxd",
+        "dropzoneText": "Перетащите ZIP-архив Letterboxd сюда или нажмите для выбора файла",
+        "dropzoneHint": "Импортируются только просмотренные фильмы, оценки, лайки и список просмотра. Дневник и рецензии игнорируются.",
+        "emptyDescription": "В экспорте Letterboxd нет фильмов для импорта."
+      },
+      "preview": {
+        "summary": "Будет добавлено {added}, пропущено {skipped}",
+        "addedTitle": "Будет добавлено ({count})",
+        "skippedTitle": "Пропущено как дубликаты ({count})",
+        "importButton": "Импортировать {count}",
+        "back": "Назад",
+        "noAdded": "Всё из этого импорта уже есть в вашей коллекции."
+      },
+      "warnings": {
+        "RECENT_PLAYED_UNAVAILABLE": "Не удалось загрузить недавно сыгранные игры; все импортированные игры отмечены как «Пройдено».",
+        "RECORDS_TRUNCATED": "Библиотека больше лимита импорта; сохранены только первые 10 000 записей."
+      },
+      "success": "Импортировано записей: {count}",
+      "errors": {
+        "STEAM_NOT_CONFIGURED": "Импорт из Steam не настроен на этом сервере. Попросите администратора задать STEAM_API_KEY.",
+        "STEAM_PROFILE_INVALID": "Не удалось найти профиль Steam по ссылке, SteamID64 или короткому имени.",
+        "STEAM_LIBRARY_HIDDEN": "Профиль Steam или «Сведения об играх» закрыты. Откройте их в настройках приватности Steam и попробуйте снова.",
+        "STEAM_RATE_LIMITED": "Steam ограничивает частоту запросов. Попробуйте через несколько минут.",
+        "STEAM_UPSTREAM_ERROR": "Не удалось связаться со Steam. Попробуйте позже.",
+        "LETTERBOXD_FILE_TOO_LARGE": "ZIP-файл слишком большой (максимум 10 МБ).",
+        "LETTERBOXD_INVALID_ZIP": "Этот файл не является корректным ZIP-экспортом Letterboxd.",
+        "LETTERBOXD_MISSING_WATCHED": "В архиве нет watched.csv. Скачайте новый экспорт из Letterboxd и попробуйте снова.",
+        "LETTERBOXD_EMPTY": "В экспорте Letterboxd нет фильмов для импорта.",
+        "RATE_LIMITED": "Слишком много попыток. Подождите и попробуйте снова.",
+        "VALIDATION_ERROR": "Данные импорта некорректны. Запустите предпросмотр заново.",
+        "UNKNOWN": "Что-то пошло не так. Попробуйте снова."
+      }
+    }
   }
 }

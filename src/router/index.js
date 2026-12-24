@@ -168,6 +168,43 @@ const router = createRouter({
           }
         },
         {
+          path: '/settings',
+          name: 'Settings',
+          component: () => import('@/views/SettingsPage.vue'),
+          redirect: '/settings/profile',
+          meta: {
+            requiresAuth: true,
+            tag: 'settings',
+            title: 'settings.title',
+          },
+          children: [
+            {
+              path: 'profile',
+              name: 'SettingsProfile',
+              component: () => import('@/features/settings/components/SettingsProfileSection.vue'),
+            },
+            {
+              path: 'privacy',
+              name: 'SettingsPrivacy',
+              component: () => import('@/features/settings/components/SettingsPrivacySection.vue'),
+            },
+            {
+              path: 'import-export',
+              redirect: { name: 'SettingsImport' },
+            },
+            {
+              path: 'import',
+              name: 'SettingsImport',
+              component: () => import('@/features/settings/components/SettingsImportSection.vue'),
+            },
+            {
+              path: 'export',
+              name: 'SettingsExport',
+              component: () => import('@/features/settings/components/SettingsExportSection.vue'),
+            },
+          ],
+        },
+        {
           path: '/about',
           name: 'About',
           component: () => import('@/views/AboutPage.vue'),
@@ -183,7 +220,6 @@ const router = createRouter({
 })
 
 import { useAuthStore } from '@/stores/auth.store'
-import { useRecordsStore } from '@/stores/records.store'
 
 let scrollContentToTopFn = null
 
@@ -214,7 +250,7 @@ router.beforeEach(async (to, from, next) => {
   }
 })
 
-router.afterEach((to) => {
+router.afterEach(() => {
   window.scrollTo(0, 0)
   scrollContentToTopFn?.()
 })

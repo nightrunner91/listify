@@ -1,0 +1,25 @@
+export const IMPORT_ERROR_KEYS = {
+  STEAM_NOT_CONFIGURED: 'settings.external.errors.STEAM_NOT_CONFIGURED',
+  STEAM_PROFILE_INVALID: 'settings.external.errors.STEAM_PROFILE_INVALID',
+  STEAM_LIBRARY_HIDDEN: 'settings.external.errors.STEAM_LIBRARY_HIDDEN',
+  STEAM_RATE_LIMITED: 'settings.external.errors.STEAM_RATE_LIMITED',
+  STEAM_UPSTREAM_ERROR: 'settings.external.errors.STEAM_UPSTREAM_ERROR',
+  LETTERBOXD_FILE_TOO_LARGE: 'settings.external.errors.LETTERBOXD_FILE_TOO_LARGE',
+  LETTERBOXD_INVALID_ZIP: 'settings.external.errors.LETTERBOXD_INVALID_ZIP',
+  LETTERBOXD_MISSING_WATCHED: 'settings.external.errors.LETTERBOXD_MISSING_WATCHED',
+  LETTERBOXD_EMPTY: 'settings.external.errors.LETTERBOXD_EMPTY',
+  RATE_LIMITED: 'settings.external.errors.RATE_LIMITED',
+  VALIDATION_ERROR: 'settings.external.errors.VALIDATION_ERROR',
+  UNKNOWN: 'settings.external.errors.UNKNOWN',
+}
+
+export function importErrorMessage(t, te, error) {
+  const key = IMPORT_ERROR_KEYS[error?.code] || IMPORT_ERROR_KEYS.UNKNOWN
+  if (te(key)) return t(key)
+  return error?.message || t(IMPORT_ERROR_KEYS.UNKNOWN)
+}
+
+export function importWarningMessage(t, te, warning) {
+  const key = `settings.external.warnings.${warning}`
+  return te(key) ? t(key) : null
+}

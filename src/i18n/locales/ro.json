@@ -568,5 +568,95 @@
         "cooler": "Cooler"
       }
     }
+  },
+  "settings": {
+    "title": "Setări",
+    "navigation": {
+      "profile": "Profil",
+      "privacy": "Confidențialitate",
+      "import": "Import",
+      "export": "Export"
+    },
+    "profile": {
+      "title": "Profil",
+      "appearanceTitle": "Avatar și copertă",
+      "coverColor": "Culoarea copertei",
+      "username": "Nume de utilizator",
+      "usernamePlaceholder": "Nume de utilizator",
+      "email": "Email",
+      "saved": "Profil actualizat",
+      "saveError": "Nu am putut actualiza profilul"
+    },
+    "privacy": {
+      "title": "Confidențialitate",
+      "description": "Controlați cine poate vedea colecția dvs."
+    },
+    "importExport": {
+      "tabs": {
+        "native": "Colecția Listify",
+        "external": "Din alte servicii"
+      }
+    },
+    "external": {
+      "title": "Din alte servicii",
+      "description": "Mutați o colecție existentă în Listify o singură dată. Înregistrările existente se păstrează; titlurile identice sunt ignorate.",
+      "backToSources": "Înapoi la surse",
+      "open": "Deschide",
+      "sources": {
+        "steam": {
+          "title": "Steam",
+          "description": "Importați jocuri din biblioteca Steam."
+        },
+        "letterboxd": {
+          "title": "Letterboxd",
+          "description": "Importați filme din exportul Letterboxd."
+        }
+      },
+      "steam": {
+        "title": "Import din Steam",
+        "instruction": "Profilul Steam și detaliile jocurilor trebuie să fie publice. Listify citește doar jocurile deținute și jocurile jucate în ultimele două săptămâni; timpul de joc nu este importat.",
+        "privacyLink": "Deschide setările de confidențialitate Steam",
+        "profileLabel": "Linkul profilului Steam, SteamID64 sau nume personalizat",
+        "profilePlaceholder": "https://steamcommunity.com/id/… sau 7656119…",
+        "loadButton": "Încarcă biblioteca",
+        "retry": "Verifică din nou",
+        "emptyDescription": "Nu s-au găsit jocuri în această bibliotecă Steam. Verificați profilul și încercați din nou."
+      },
+      "letterboxd": {
+        "title": "Import din Letterboxd",
+        "instruction": "În Letterboxd deschideți Setări → Date → Exportați datele și descărcați arhiva ZIP. Încărcați arhiva mai jos.",
+        "dataLink": "Deschide setările de date Letterboxd",
+        "dropzoneText": "Trageți arhiva ZIP Letterboxd aici sau faceți clic pentru a alege un fișier",
+        "dropzoneHint": "Se importă doar filmele vizionate, evaluările, aprecierile și lista de vizionat. Jurnalul și recenziile sunt ignorate.",
+        "emptyDescription": "Exportul Letterboxd nu conține filme de importat."
+      },
+      "preview": {
+        "summary": "Se vor adăuga {added}, se vor ignora {skipped}",
+        "addedTitle": "Se vor adăuga ({count})",
+        "skippedTitle": "Ignorate ca duplicate ({count})",
+        "importButton": "Importă {count}",
+        "back": "Înapoi",
+        "noAdded": "Tot ce conține acest import există deja în colecția dvs."
+      },
+      "warnings": {
+        "RECENT_PLAYED_UNAVAILABLE": "Jocurile jucate recent nu au putut fi încărcate; toate jocurile importate sunt marcate ca Finalizate.",
+        "RECORDS_TRUNCATED": "Biblioteca a depășit limita de import; au fost păstrate doar primele 10.000 de înregistrări."
+      },
+      "success": "Importate {count} înregistrări",
+      "errors": {
+        "STEAM_NOT_CONFIGURED": "Importul din Steam nu este configurat pe acest server. Rugați administratorul să seteze STEAM_API_KEY.",
+        "STEAM_PROFILE_INVALID": "Nu s-a putut găsi profilul Steam după link, SteamID64 sau numele personalizat.",
+        "STEAM_LIBRARY_HIDDEN": "Profilul Steam sau detaliile jocurilor sunt private. Faceți-le publice în setările de confidențialitate Steam și încercați din nou.",
+        "STEAM_RATE_LIMITED": "Steam limitează temporar cererile. Încercați din nou peste câteva minute.",
+        "STEAM_UPSTREAM_ERROR": "Steam nu a putut fi contactat. Încercați mai târziu.",
+        "LETTERBOXD_FILE_TOO_LARGE": "Fișierul ZIP este prea mare (maximum 10 MB).",
+        "LETTERBOXD_INVALID_ZIP": "Acest fișier nu este un export ZIP valid Letterboxd.",
+        "LETTERBOXD_MISSING_WATCHED": "Arhiva nu conține watched.csv. Descărcați un export nou din Letterboxd și încercați din nou.",
+        "LETTERBOXD_EMPTY": "Exportul Letterboxd nu conține filme de importat.",
+        "RATE_LIMITED": "Prea multe încercări. Așteptați și încercați din nou.",
+        "VALIDATION_ERROR": "Datele de import sunt invalide. Reluați previzualizarea.",
+        "UNKNOWN": "Ceva a mers greșit. Încercați din nou."
+      }
+    }
   }
 }

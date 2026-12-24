@@ -1,6 +1,7 @@
 import cookie from '@fastify/cookie'
 import cors from '@fastify/cors'
 import helmet from '@fastify/helmet'
+import multipart from '@fastify/multipart'
 import rateLimit from '@fastify/rate-limit'
 import swagger from '@fastify/swagger'
 import swaggerUi from '@fastify/swagger-ui'
@@ -38,8 +39,8 @@ export async function buildApp() {
 
   await app.register(i18nPlugin)
 
-  await app.register(helmet, {contentSecurityPolicy: false, // frontend handles its own CSP
-  })
+  // Frontend handles its own CSP.
+  await app.register(helmet, { contentSecurityPolicy: false })
 
   await app.register(cookie, {
     secret: process.env.COOKIE_SECRET,
@@ -56,14 +57,27 @@ export async function buildApp() {
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   })
 
+  await app.register(multipart, {
+    limits: {
+      fileSize: 10 * 1024 * 1024, // 10 MB ZIP cap for external imports
+      files: 1,
+      fields: 5,
+    },
+  })
+
   await app.register(rateLimit, {
     global: true,
     max: 200,
     timeWindow: '1 minute',
-    errorResponseBuilder: (request, context) => ({
-      error: 'RATE_LIMITED',
-      message: request.t ? request.t('errors.RATE_LIMITED') : 'Too many requests, please try again later.',
-    }),
+    errorResponseBuilder: (request) => {
+      const error = new Error(
+        request.t ? request.t('errors.RATE_LIMITED') : 'Too many requests, please try again later.',
+      )
+      error.statusCode = 429
+      error.code = 'RATE_LIMITED'
+      error.expose = true
+      return error
+    },
   })
 
   // ─── OpenAPI / Swagger ─────────────────────────────────────────────────────
@@ -188,6 +202,46 @@ export async function buildApp() {
     app.log.info('📘 Swagger UI available at /api/docs')
   }
 
+  // ─── Error handling (must be registered before routes so child contexts inherit it) ──
+
+  app.setErrorHandler((error, request, reply) => {
+    const statusCode = error.statusCode ?? 500
+
+    // Fastify validation errors
+    if (error.validation) {
+      return reply.status(400).send({
+        error: 'VALIDATION_ERROR',
+        message: error.message,
+      })
+    }
+
+    // Known application errors (thrown with statusCode). Errors explicitly
+    // marked as `expose` may use 5xx status codes (e.g. upstream failures) and
+    // are still returned with their application code instead of INTERNAL_ERROR.
+    if (statusCode < 500 || error.expose === true) {
+      return reply.status(statusCode).send({
+        error: error.code ?? 'REQUEST_ERROR',
+        message: error.message,
+      })
+    }
+
+    // Unexpected server errors — log full trace, return generic message
+    request.log.error(error)
+    return reply.status(500).send({
+      error: 'INTERNAL_ERROR',
+      message: request.t ? request.t('errors.INTERNAL_ERROR') : 'Something went wrong.',
+    })
+  })
+
+  // ─── 404 handler ──────────────────────────────────────────────────────────
+
+  app.setNotFoundHandler((request, reply) => {
+    reply.status(404).send({
+      error: 'NOT_FOUND',
+      message: `Route ${request.method} ${request.url} not found`,
+    })
+  })
+
   // ─── Routes ────────────────────────────────────────────────────────────────
 
   await app.register(authRoutes, { prefix: '/api/auth' })
@@ -230,44 +284,6 @@ export async function buildApp() {
       status: 'ok',
       timestamp: new Date().toISOString()
     }
-  })
-
-  // ─── Global error handler ──────────────────────────────────────────────────
-
-  app.setErrorHandler((error, request, reply) => {
-    const statusCode = error.statusCode ?? 500
-
-    // Fastify validation errors
-    if (error.validation) {
-      return reply.status(400).send({
-        error: 'VALIDATION_ERROR',
-        message: error.message,
-      })
-    }
-
-    // Known application errors (thrown with statusCode)
-    if (statusCode < 500) {
-      return reply.status(statusCode).send({
-        error: error.code ?? 'REQUEST_ERROR',
-        message: error.message,
-      })
-    }
-
-    // Unexpected server errors — log full trace, return generic message
-    request.log.error(error)
-    return reply.status(500).send({
-      error: 'INTERNAL_ERROR',
-      message: request.t ? request.t('errors.INTERNAL_ERROR') : 'Something went wrong.',
-    })
-  })
-
-  // ─── 404 handler ──────────────────────────────────────────────────────────
-
-  app.setNotFoundHandler((request, reply) => {
-    reply.status(404).send({
-      error: 'NOT_FOUND',
-      message: `Route ${request.method} ${request.url} not found`,
-    })
   })
 
   return app
