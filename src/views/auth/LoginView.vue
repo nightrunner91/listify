@@ -129,62 +129,70 @@ async function handleLogin() {
                 </n-text>
               </n-space>
 
-              <n-form
-                ref="formRef"
-                :model="formModel"
-                :rules="rules"
-                size="large"
-                @keyup.enter="handleLogin"
+              <n-space
+                vertical
+                :size="16"
+                class="login-form-stack"
               >
-                <n-form-item
-                  path="email"
-                  :label="$t('auth.login.emailLabel')"
+                <n-form
+                  ref="formRef"
+                  :model="formModel"
+                  :rules="rules"
+                  size="large"
+                  @keyup.enter="handleLogin"
                 >
-                  <n-input
-                    v-model:value="formModel.email"
-                    :placeholder="$t('auth.login.emailPlaceholder')"
-                  />
-                </n-form-item>
-                
-                <n-form-item
-                  path="password"
-                  :label="$t('auth.login.passwordLabel')"
-                >
-                  <n-input
-                    v-model:value="formModel.password"
-                    type="password"
-                    show-password-on="click"
-                    :placeholder="$t('auth.login.passwordPlaceholder')"
-                  />
-                </n-form-item>
+                  <n-form-item
+                    path="email"
+                    :label="$t('auth.login.emailLabel')"
+                  >
+                    <n-input
+                      v-model:value="formModel.email"
+                      :placeholder="$t('auth.login.emailPlaceholder')"
+                    />
+                  </n-form-item>
+                  
+                  <n-form-item
+                    path="password"
+                    :label="$t('auth.login.passwordLabel')"
+                  >
+                    <n-input
+                      v-model:value="formModel.password"
+                      type="password"
+                      show-password-on="click"
+                      :placeholder="$t('auth.login.passwordPlaceholder')"
+                    />
+                  </n-form-item>
 
-                <n-form-item :show-label="false">
+                  <n-form-item :show-label="false">
+                    <n-button
+                      type="primary"
+                      size="large"
+                      block
+                      :loading="loading"
+                      @click="handleLogin"
+                    >
+                      {{ $t('auth.login.loginButton') }}
+                    </n-button>
+                  </n-form-item>
+                </n-form>
+
+                <template v-if="googleEnabled">
+                  <n-divider class="login-divider">
+                    {{ $t('auth.login.orDivider') }}
+                  </n-divider>
                   <n-button
-                    type="primary"
                     size="large"
                     block
-                    :loading="loading"
-                    @click="handleLogin"
+                    :disabled="loading"
+                    @click="handleGoogleLogin"
                   >
-                    {{ $t('auth.login.loginButton') }}
+                    <template #icon>
+                      <ph-google-logo />
+                    </template>
+                    {{ $t('auth.login.continueWithGoogle') }}
                   </n-button>
-                </n-form-item>
-              </n-form>
-
-              <template v-if="googleEnabled">
-                <n-divider>{{ $t('auth.login.orDivider') }}</n-divider>
-                <n-button
-                  size="large"
-                  block
-                  :disabled="loading"
-                  @click="handleGoogleLogin"
-                >
-                  <template #icon>
-                    <ph-google-logo />
-                  </template>
-                  {{ $t('auth.login.continueWithGoogle') }}
-                </n-button>
-              </template>
+                </template>
+              </n-space>
 
               <n-space
                 vertical
@@ -210,3 +218,13 @@ async function handleLogin() {
     </n-space>
   </n-layout>
 </template>
+
+<style scoped>
+.login-form-stack {
+  width: 100%;
+}
+
+.login-divider {
+  margin: 0;
+}
+</style>
