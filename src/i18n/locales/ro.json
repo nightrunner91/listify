@@ -613,6 +613,10 @@
         "letterboxd": {
           "title": "Letterboxd",
           "description": "Importați filme din exportul Letterboxd."
+        },
+        "mal": {
+          "title": "MyAnimeList",
+          "description": "Importă anime și manga din exportul tău MyAnimeList."
         }
       },
       "steam": {
@@ -632,6 +636,14 @@
         "dropzoneText": "Trageți arhiva ZIP Letterboxd aici sau faceți clic pentru a alege un fișier",
         "dropzoneHint": "Se importă doar filmele vizionate, evaluările, aprecierile și lista de vizionat. Jurnalul și recenziile sunt ignorate.",
         "emptyDescription": "Exportul Letterboxd nu conține filme de importat."
+      },
+      "mal": {
+        "title": "Import din MyAnimeList",
+        "instruction": "În MyAnimeList deschide Export List, alege Anime List sau Manga List și descarcă fișierul .xml.gz. Animele și manga sunt exportate separat — încarcă celălalt fișier după acest import.",
+        "exportLink": "Deschide pagina de export MyAnimeList",
+        "dropzoneText": "Trage fișierul MyAnimeList .xml.gz sau .xml aici sau fă clic pentru a alege un fișier",
+        "dropzoneHint": "Se importă statusurile și notele. Episoadele vizionate și capitolele citite nu sunt transferate.",
+        "emptyDescription": "Exportul MyAnimeList nu conține anime sau manga de importat."
       },
       "preview": {
         "summary": "Se vor adăuga {added}, se vor ignora {skipped}",
@@ -656,6 +668,9 @@
         "LETTERBOXD_INVALID_ZIP": "Acest fișier nu este un export ZIP valid Letterboxd.",
         "LETTERBOXD_MISSING_WATCHED": "Arhiva nu conține watched.csv. Descărcați un export nou din Letterboxd și încercați din nou.",
         "LETTERBOXD_EMPTY": "Exportul Letterboxd nu conține filme de importat.",
+        "MAL_FILE_TOO_LARGE": "Fișierul de export MyAnimeList este prea mare (maximum 10 MB).",
+        "MAL_INVALID_FILE": "Acest fișier nu este un export XML MyAnimeList valid.",
+        "MAL_EMPTY": "Exportul MyAnimeList nu conține anime sau manga de importat.",
         "RATE_LIMITED": "Prea multe încercări. Așteptați și încercați din nou.",
         "VALIDATION_ERROR": "Datele de import sunt invalide. Reluați previzualizarea.",
         "UNKNOWN": "Ceva a mers greșit. Încercați din nou."

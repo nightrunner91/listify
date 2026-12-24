@@ -33,7 +33,15 @@ const emit = defineEmits(['back'])
 const preview = computed(() => importStore.preview)
 const added = computed(() => preview.value?.toAdd || [])
 const skipped = computed(() => preview.value?.duplicates || [])
-const category = computed(() => importStore.source === 'steam' ? 'games' : 'films')
+const category = computed(() => {
+  if (importStore.source === 'steam') return 'games'
+  if (importStore.source === 'mal') return 'anime'
+  return 'films'
+})
+
+function itemCategory(item) {
+  return item?.category || category.value
+}
 
 const warnings = computed(() => {
   const codes = preview.value?.warnings || []
@@ -106,7 +114,7 @@ async function confirm() {
                   size="small"
                   :bordered="false"
                 >
-                  {{ recordsStore.getLabelName(item.category, item.label) }}
+                  {{ recordsStore.getLabelName(itemCategory(item), item.label) }}
                 </n-tag>
               </n-space>
             </n-space>
@@ -138,7 +146,7 @@ async function confirm() {
                   size="small"
                   :bordered="false"
                 >
-                  {{ recordsStore.getLabelName(category, item.label) }}
+                  {{ recordsStore.getLabelName(itemCategory(item), item.label) }}
                 </n-tag>
               </n-space>
             </n-space>

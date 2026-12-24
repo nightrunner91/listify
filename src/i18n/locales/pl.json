@@ -613,6 +613,10 @@
         "letterboxd": {
           "title": "Letterboxd",
           "description": "Zaimportuj filmy z eksportu Letterboxd."
+        },
+        "mal": {
+          "title": "MyAnimeList",
+          "description": "Importuj anime i mangę z eksportu MyAnimeList."
         }
       },
       "steam": {
@@ -632,6 +636,14 @@
         "dropzoneText": "Przeciągnij archiwum ZIP Letterboxd tutaj lub kliknij, aby wybrać plik",
         "dropzoneHint": "Importowane są tylko obejrzane filmy, oceny, polubienia i lista do obejrzenia. Dziennik i recenzje są ignorowane.",
         "emptyDescription": "Eksport Letterboxd nie zawiera filmów do importu."
+      },
+      "mal": {
+        "title": "Import z MyAnimeList",
+        "instruction": "W MyAnimeList otwórz Export List, wybierz Anime List lub Manga List i pobierz plik .xml.gz. Anime i manga są eksportowane osobno — prześlij drugi plik po tym imporcie.",
+        "exportLink": "Otwórz stronę eksportu MyAnimeList",
+        "dropzoneText": "Przeciągnij plik .xml.gz lub .xml z MyAnimeList albo kliknij, aby wybrać plik",
+        "dropzoneHint": "Importowane są statusy i oceny. Obejrzane odcinki i przeczytane rozdziały nie są przenoszone.",
+        "emptyDescription": "Eksport MyAnimeList nie zawiera anime ani mangi do importu."
       },
       "preview": {
         "summary": "Zostanie dodane {added}, pominięte {skipped}",
@@ -656,6 +668,9 @@
         "LETTERBOXD_INVALID_ZIP": "Ten plik nie jest prawidłowym eksportem ZIP z Letterboxd.",
         "LETTERBOXD_MISSING_WATCHED": "Archiwum nie zawiera watched.csv. Pobierz nowy eksport z Letterboxd i spróbuj ponownie.",
         "LETTERBOXD_EMPTY": "Eksport Letterboxd nie zawiera filmów do importu.",
+        "MAL_FILE_TOO_LARGE": "Plik eksportu MyAnimeList jest zbyt duży (maksymalnie 10 MB).",
+        "MAL_INVALID_FILE": "Ten plik nie jest prawidłowym eksportem XML z MyAnimeList.",
+        "MAL_EMPTY": "Eksport MyAnimeList nie zawiera anime ani mangi do importu.",
         "RATE_LIMITED": "Zbyt wiele prób. Odczekaj i spróbuj ponownie.",
         "VALIDATION_ERROR": "Dane importu są nieprawidłowe. Uruchom podgląd ponownie.",
         "UNKNOWN": "Coś poszło nie tak. Spróbuj ponownie."

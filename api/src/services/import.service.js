@@ -20,6 +20,17 @@ export const EXTERNAL_SOURCES = {
     category: 'films',
     labels: ['plan_to_watch', 'watched', 'dropped'],
   },
+  mal: {
+    categories: {
+      anime: ['watching_now', 'plan_to_watch', 'on_hold', 'watched_all', 'dropped'],
+      manga: ['read_now', 'plan_to_read', 'on_hold', 'read', 'dropped'],
+    },
+  },
+}
+
+function getSourceCategories(config) {
+  if (config.categories) return config.categories
+  return { [config.category]: config.labels }
 }
 
 /**
@@ -108,11 +119,13 @@ export function buildExistingKeySet(existingRecords, { normalize = false } = {})
  * @param {Object} [options]
  * @param {boolean} [options.normalize=true] - use normalizeTitle for keys
  * @param {boolean} [options.dedupePayload=true] - also drop duplicates inside candidates
+ * @param {boolean} [options.includeCategory=false] - include category in duplicate descriptors
  * @returns {{ toAdd: Object[], duplicates: Array<{title: string, label: string}> }}
  */
 export function dedupeRecords(candidates, existingRecords, {
   normalize = true,
   dedupePayload = true,
+  includeCategory = false,
 } = {}) {
   const existingKeys = buildExistingKeySet(existingRecords, { normalize })
   const seen = new Set()
@@ -125,8 +138,9 @@ export function dedupeRecords(candidates, existingRecords, {
     const isDuplicate = existingKeys.has(key) || (dedupePayload && seen.has(key))
     if (isDuplicate) {
       duplicates.push({
+        ...(includeCategory ? { category: record.category } : {}),
         title: record.title,
-        label: record.label 
+        label: record.label
       })
       continue
     }
@@ -143,7 +157,7 @@ export function dedupeRecords(candidates, existingRecords, {
 /**
  * Build the stateless preview response for an external source.
  *
- * @param {'steam'|'letterboxd'} source
+ * @param {'steam'|'letterboxd'|'mal'} source
  * @param {Object[]} rawRecords
  * @param {Object[]} existingRecords
  * @param {string[]} [warnings]
@@ -153,11 +167,16 @@ export function buildPreview(source, rawRecords, existingRecords, warnings = [])
   if (!config) {
     throw createImportError(400, 'VALIDATION_ERROR', `Unsupported import source: ${source}`)
   }
+  const categories = getSourceCategories(config)
+  const isMultiCategory = Object.keys(categories).length > 1
 
   const sanitized = []
   for (const raw of rawRecords || []) {
-    const sanitizedRecord = sanitizeRecord(raw, config.category, {
-      allowedLabels: config.labels,
+    const category = raw?.category
+    const allowedLabels = category ? categories[category] : null
+    if (!allowedLabels) continue
+    const sanitizedRecord = sanitizeRecord(raw, category, {
+      allowedLabels,
       trimTitle: true,
     })
     if (!sanitizedRecord) continue
@@ -172,10 +191,11 @@ export function buildPreview(source, rawRecords, existingRecords, warnings = [])
   }
 
   const {
-    toAdd, duplicates 
+    toAdd, duplicates
   } = dedupeRecords(sanitized, existingRecords, {
     normalize: true,
     dedupePayload: true,
+    includeCategory: isMultiCategory,
   })
 
   return {
@@ -200,6 +220,7 @@ export function validateExternalCommitPayload(source, rawRecords) {
   if (!config) {
     throw createImportError(400, 'VALIDATION_ERROR', 'Unsupported import source')
   }
+  const categories = getSourceCategories(config)
   if (!Array.isArray(rawRecords)) {
     throw createImportError(400, 'VALIDATION_ERROR', 'records must be an array')
   }
@@ -218,12 +239,13 @@ export function validateExternalCommitPayload(source, rawRecords) {
     if (!raw || typeof raw !== 'object') {
       throw createImportError(400, 'VALIDATION_ERROR', `${label} must be an object`)
     }
-    if (raw.category !== config.category) {
-      throw createImportError(
-        400,
-        'VALIDATION_ERROR',
-        `${label}.category must be "${config.category}" for source "${source}"`,
-      )
+    const allowedLabels = typeof raw.category === 'string' ? categories[raw.category] : null
+    if (!allowedLabels) {
+      const expected = Object.keys(categories)
+      const message = expected.length === 1
+        ? `${label}.category must be "${expected[0]}" for source "${source}"`
+        : `${label}.category must be one of: ${expected.join(', ')}`
+      throw createImportError(400, 'VALIDATION_ERROR', message)
     }
     if (typeof raw.title !== 'string') {
       throw createImportError(400, 'VALIDATION_ERROR', `${label}.title must be a string`)
@@ -236,11 +258,11 @@ export function validateExternalCommitPayload(source, rawRecords) {
         `${label}.title must be a non-empty string of at most 500 characters`,
       )
     }
-    if (typeof raw.label !== 'string' || !config.labels.includes(raw.label)) {
+    if (typeof raw.label !== 'string' || !allowedLabels.includes(raw.label)) {
       throw createImportError(
         400,
         'VALIDATION_ERROR',
-        `${label}.label must be one of: ${config.labels.join(', ')}`,
+        `${label}.label must be one of: ${allowedLabels.join(', ')}`,
       )
     }
     if (raw.score !== undefined && (!Number.isInteger(raw.score) || raw.score < 0 || raw.score > 10)) {
@@ -255,7 +277,7 @@ export function validateExternalCommitPayload(source, rawRecords) {
     }
 
     validated.push({
-      category: config.category,
+      category: raw.category,
       title,
       label: raw.label,
       score: raw.score ?? 0,

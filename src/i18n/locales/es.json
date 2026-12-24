@@ -613,6 +613,10 @@
         "letterboxd": {
           "title": "Letterboxd",
           "description": "Importa películas de Letterboxd."
+        },
+        "mal": {
+          "title": "MyAnimeList",
+          "description": "Importa anime y manga desde tu exportación de MyAnimeList."
         }
       },
       "steam": {
@@ -632,6 +636,14 @@
         "dropzoneText": "Arrastra aquí el ZIP de Letterboxd o haz clic para elegir un archivo",
         "dropzoneHint": "Solo se importan películas vistas, valoraciones, favoritos y la lista de pendientes. El diario y las reseñas se ignoran.",
         "emptyDescription": "La exportación de Letterboxd no contiene películas para importar."
+      },
+      "mal": {
+        "title": "Importar desde MyAnimeList",
+        "instruction": "En MyAnimeList abre Export List, elige Anime List o Manga List y descarga el archivo .xml.gz. Los anime y manga se exportan por separado: sube el otro archivo después de esta importación.",
+        "exportLink": "Abrir la página de exportación de MyAnimeList",
+        "dropzoneText": "Arrastra aquí el archivo .xml.gz o .xml de MyAnimeList o haz clic para elegir un archivo",
+        "dropzoneHint": "Se importan estados y puntuaciones. Los episodios vistos y capítulos leídos no se transfieren.",
+        "emptyDescription": "La exportación de MyAnimeList no contiene anime ni manga para importar."
       },
       "preview": {
         "summary": "Se añadirán {added}, se omitirán {skipped}",
@@ -656,6 +668,9 @@
         "LETTERBOXD_INVALID_ZIP": "Este archivo no es una exportación ZIP válida de Letterboxd.",
         "LETTERBOXD_MISSING_WATCHED": "El archivo no contiene watched.csv. Descarga una exportación nueva de Letterboxd e inténtalo de nuevo.",
         "LETTERBOXD_EMPTY": "La exportación de Letterboxd no contiene películas para importar.",
+        "MAL_FILE_TOO_LARGE": "El archivo de exportación de MyAnimeList es demasiado grande (máximo 10 MB).",
+        "MAL_INVALID_FILE": "Este archivo no es una exportación XML válida de MyAnimeList.",
+        "MAL_EMPTY": "La exportación de MyAnimeList no contiene anime ni manga para importar.",
         "RATE_LIMITED": "Demasiados intentos. Espera e inténtalo de nuevo.",
         "VALIDATION_ERROR": "Los datos de importación no son válidos. Vuelve a iniciar la vista previa.",
         "UNKNOWN": "Algo salió mal. Inténtalo de nuevo."

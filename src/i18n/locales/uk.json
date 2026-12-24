@@ -613,6 +613,10 @@
         "letterboxd": {
           "title": "Letterboxd",
           "description": "Імпортуйте фільми з експорту Letterboxd."
+        },
+        "mal": {
+          "title": "MyAnimeList",
+          "description": "Імпортуйте аніме та манґу з експорту MyAnimeList."
         }
       },
       "steam": {
@@ -632,6 +636,14 @@
         "dropzoneText": "Перетягніть ZIP-архів Letterboxd сюди або натисніть, щоб вибрати файл",
         "dropzoneHint": "Імпортуються лише переглянуті фільми, оцінки, вподобання та список до перегляду. Щоденник і рецензії ігноруються.",
         "emptyDescription": "В експорті Letterboxd немає фільмів для імпорту."
+      },
+      "mal": {
+        "title": "Імпорт із MyAnimeList",
+        "instruction": "У MyAnimeList відкрийте Export List, виберіть Anime List або Manga List і завантажте файл .xml.gz. Аніме та манґа експортуються окремо — завантажте другий файл після цього імпорту.",
+        "exportLink": "Відкрити сторінку експорту MyAnimeList",
+        "dropzoneText": "Перетягніть файл MyAnimeList .xml.gz або .xml сюди або натисніть, щоб вибрати файл",
+        "dropzoneHint": "Імпортуються статуси та оцінки. Переглянуті епізоди й прочитані розділи не переносяться.",
+        "emptyDescription": "В експорті MyAnimeList немає аніме чи манґи для імпорту."
       },
       "preview": {
         "summary": "Буде додано {added}, пропущено {skipped}",
@@ -656,6 +668,9 @@
         "LETTERBOXD_INVALID_ZIP": "Цей файл не є коректним ZIP-експортом Letterboxd.",
         "LETTERBOXD_MISSING_WATCHED": "В архіві немає watched.csv. Завантажте новий експорт із Letterboxd і спробуйте знову.",
         "LETTERBOXD_EMPTY": "В експорті Letterboxd немає фільмів для імпорту.",
+        "MAL_FILE_TOO_LARGE": "Файл експорту MyAnimeList занадто великий (максимум 10 МБ).",
+        "MAL_INVALID_FILE": "Цей файл не є коректним XML-експортом MyAnimeList.",
+        "MAL_EMPTY": "В експорті MyAnimeList немає аніме чи манґи для імпорту.",
         "RATE_LIMITED": "Забагато спроб. Зачекайте і спробуйте знову.",
         "VALIDATION_ERROR": "Дані імпорту некоректні. Запустіть попередній перегляд заново.",
         "UNKNOWN": "Щось пішло не так. Спробуйте знову."

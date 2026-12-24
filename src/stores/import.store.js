@@ -11,7 +11,7 @@ function normalizeError(error) {
 }
 
 export const useImportStore = defineStore('import', () => {
-  const source = ref(null)       // 'steam' | 'letterboxd' | null
+  const source = ref(null)       // 'steam' | 'letterboxd' | 'mal' | null
   const preview = ref(null)
   const loading = ref(false)
   const committing = ref(false)
@@ -68,6 +68,13 @@ export const useImportStore = defineStore('import', () => {
     return runPreview(() => api.post('/import/letterboxd/preview', formData))
   }
 
+  function previewMal(file) {
+    source.value = 'mal'
+    const formData = new FormData()
+    formData.append('file', file)
+    return runPreview(() => api.post('/import/mal/preview', formData))
+  }
+
   async function commit() {
     if (!source.value || !preview.value) return null
     const records = preview.value.toAdd || []
@@ -101,6 +108,7 @@ export const useImportStore = defineStore('import', () => {
     reset,
     previewSteam,
     previewLetterboxd,
+    previewMal,
     commit,
   }
 })

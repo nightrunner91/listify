@@ -257,6 +257,69 @@ describe('buildPreview', () => {
       error => error.statusCode === 400 && error.code === 'VALIDATION_ERROR',
     )
   })
+
+  test('supports multi-category MAL previews with category on duplicates', () => {
+    const records = [
+      {
+        category: 'anime',
+        title: 'Berserk',
+        label: 'watched_all',
+        score: 9,
+        liked: false,
+      },
+      {
+        category: 'manga',
+        title: 'Berserk',
+        label: 'read_now',
+        score: 0,
+        liked: false,
+      },
+      {
+        category: 'anime',
+        title: 'Monster',
+        label: 'plan_to_watch',
+        score: 0,
+        liked: false,
+      },
+      {
+        category: 'films',
+        title: 'Not a MAL category',
+        label: 'watched',
+      },
+    ]
+    const preview = buildPreview('mal', records, [
+      {
+        category: 'anime',
+        title: 'monster',
+      },
+    ])
+
+    assert.strictEqual(preview.source, 'mal')
+    assert.strictEqual(preview.total, 3)
+    assert.deepStrictEqual(preview.toAdd, [
+      {
+        category: 'anime',
+        title: 'Berserk',
+        label: 'watched_all',
+        score: 9,
+        liked: false,
+      },
+      {
+        category: 'manga',
+        title: 'Berserk',
+        label: 'read_now',
+        score: 0,
+        liked: false,
+      },
+    ])
+    assert.deepStrictEqual(preview.duplicates, [
+      {
+        category: 'anime',
+        title: 'Monster',
+        label: 'plan_to_watch',
+      },
+    ])
+  })
 })
 
 describe('validateExternalCommitPayload', () => {
@@ -340,6 +403,35 @@ describe('validateExternalCommitPayload', () => {
         `expected failure for ${source} / ${JSON.stringify(records)?.slice(0, 80)}`,
       )
     }
+  })
+
+  test('accepts and validates both categories for MAL', () => {
+    const result = validateExternalCommitPayload('mal', [
+      {
+        category: 'anime',
+        title: ' Berserk ',
+        label: 'watched_all',
+        score: 10,
+      },
+      {
+        category: 'manga',
+        title: 'Berserk',
+        label: 'read_now',
+      },
+    ])
+    assert.deepStrictEqual(result.map(record => [record.category, record.label]), [
+      ['anime', 'watched_all'],
+      ['manga', 'read_now'],
+    ])
+
+    assert.throws(
+      () => validateExternalCommitPayload('mal', [{
+        category: 'anime',
+        title: 'Berserk',
+        label: 'read_now',
+      }]),
+      error => error.statusCode === 400 && error.code === 'VALIDATION_ERROR',
+    )
   })
 
   test('enforces the record count limit', () => {

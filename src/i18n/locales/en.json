@@ -613,6 +613,10 @@
         "letterboxd": {
           "title": "Letterboxd",
           "description": "Import films from your Letterboxd export."
+        },
+        "mal": {
+          "title": "MyAnimeList",
+          "description": "Import anime and manga from your MyAnimeList export."
         }
       },
       "steam": {
@@ -632,6 +636,14 @@
         "dropzoneText": "Drop the Letterboxd ZIP here or click to choose a file",
         "dropzoneHint": "Only watched films, ratings, likes and the watchlist are imported. Diary and reviews are ignored.",
         "emptyDescription": "The Letterboxd export contains no films to import."
+      },
+      "mal": {
+        "title": "Import from MyAnimeList",
+        "instruction": "In MyAnimeList open Export List, choose Anime List or Manga List and download the .xml.gz file. Anime and manga are exported separately — upload the other file after this import.",
+        "exportLink": "Open the MyAnimeList export page",
+        "dropzoneText": "Drop the MyAnimeList .xml.gz or .xml file here or click to choose a file",
+        "dropzoneHint": "Statuses and scores are imported. Watched episodes and read chapters are not transferred.",
+        "emptyDescription": "The MyAnimeList export contains no anime or manga to import."
       },
       "preview": {
         "summary": "Will add {added}, skip {skipped}",
@@ -656,6 +668,9 @@
         "LETTERBOXD_INVALID_ZIP": "This file is not a valid Letterboxd ZIP export.",
         "LETTERBOXD_MISSING_WATCHED": "The archive does not contain watched.csv. Download a fresh export from Letterboxd and try again.",
         "LETTERBOXD_EMPTY": "The Letterboxd export contains no films to import.",
+        "MAL_FILE_TOO_LARGE": "The MyAnimeList export file is too large (maximum 10 MB).",
+        "MAL_INVALID_FILE": "This file is not a valid MyAnimeList XML export.",
+        "MAL_EMPTY": "The MyAnimeList export contains no anime or manga to import.",
         "RATE_LIMITED": "Too many attempts. Please wait and try again.",
         "VALIDATION_ERROR": "The import data is invalid. Start the preview again.",
         "UNKNOWN": "Something went wrong. Please try again."

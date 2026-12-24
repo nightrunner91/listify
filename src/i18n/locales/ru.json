@@ -613,6 +613,10 @@
         "letterboxd": {
           "title": "Letterboxd",
           "description": "Импортируйте фильмы из экспорта Letterboxd."
+        },
+        "mal": {
+          "title": "MyAnimeList",
+          "description": "Импортируйте аниме и мангу из экспорта MyAnimeList."
         }
       },
       "steam": {
@@ -632,6 +636,14 @@
         "dropzoneText": "Перетащите ZIP-архив Letterboxd сюда или нажмите для выбора файла",
         "dropzoneHint": "Импортируются только просмотренные фильмы, оценки, лайки и список просмотра. Дневник и рецензии игнорируются.",
         "emptyDescription": "В экспорте Letterboxd нет фильмов для импорта."
+      },
+      "mal": {
+        "title": "Импорт из MyAnimeList",
+        "instruction": "В MyAnimeList откройте Export List, выберите Anime List или Manga List и скачайте файл .xml.gz. Аниме и манга экспортируются отдельно — загрузите второй файл после этого импорта.",
+        "exportLink": "Открыть страницу экспорта MyAnimeList",
+        "dropzoneText": "Перетащите файл MyAnimeList .xml.gz или .xml сюда или нажмите для выбора файла",
+        "dropzoneHint": "Импортируются статусы и оценки. Просмотренные эпизоды и прочитанные главы не переносятся.",
+        "emptyDescription": "В экспорте MyAnimeList нет аниме или манги для импорта."
       },
       "preview": {
         "summary": "Будет добавлено {added}, пропущено {skipped}",
@@ -656,6 +668,9 @@
         "LETTERBOXD_INVALID_ZIP": "Этот файл не является корректным ZIP-экспортом Letterboxd.",
         "LETTERBOXD_MISSING_WATCHED": "В архиве нет watched.csv. Скачайте новый экспорт из Letterboxd и попробуйте снова.",
         "LETTERBOXD_EMPTY": "В экспорте Letterboxd нет фильмов для импорта.",
+        "MAL_FILE_TOO_LARGE": "Файл экспорта MyAnimeList слишком большой (максимум 10 МБ).",
+        "MAL_INVALID_FILE": "Этот файл не является корректным XML-экспортом MyAnimeList.",
+        "MAL_EMPTY": "В экспорте MyAnimeList нет аниме или манги для импорта.",
         "RATE_LIMITED": "Слишком много попыток. Подождите и попробуйте снова.",
         "VALIDATION_ERROR": "Данные импорта некорректны. Запустите предпросмотр заново.",
         "UNKNOWN": "Что-то пошло не так. Попробуйте снова."

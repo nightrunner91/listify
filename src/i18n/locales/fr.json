@@ -613,6 +613,10 @@
         "letterboxd": {
           "title": "Letterboxd",
           "description": "Importez vos films depuis Letterboxd."
+        },
+        "mal": {
+          "title": "MyAnimeList",
+          "description": "Importez des animes et mangas depuis votre export MyAnimeList."
         }
       },
       "steam": {
@@ -632,6 +636,14 @@
         "dropzoneText": "Déposez l’archive ZIP Letterboxd ici ou cliquez pour choisir un fichier",
         "dropzoneHint": "Seuls les films vus, les notes, les favoris et la liste à voir sont importés. Le journal et les critiques sont ignorés.",
         "emptyDescription": "L’export Letterboxd ne contient aucun film à importer."
+      },
+      "mal": {
+        "title": "Importer depuis MyAnimeList",
+        "instruction": "Dans MyAnimeList, ouvrez Export List, choisissez Anime List ou Manga List et téléchargez le fichier .xml.gz. Les animes et mangas sont exportés séparément : importez l'autre fichier après cet import.",
+        "exportLink": "Ouvrir la page d'export MyAnimeList",
+        "dropzoneText": "Déposez le fichier MyAnimeList .xml.gz ou .xml ici ou cliquez pour choisir un fichier",
+        "dropzoneHint": "Les statuts et notes sont importés. Les épisodes vus et chapitres lus ne sont pas transférés.",
+        "emptyDescription": "L'export MyAnimeList ne contient aucun anime ou manga à importer."
       },
       "preview": {
         "summary": "Sera ajouté : {added}, ignoré : {skipped}",
@@ -656,6 +668,9 @@
         "LETTERBOXD_INVALID_ZIP": "Ce fichier n’est pas un export ZIP Letterboxd valide.",
         "LETTERBOXD_MISSING_WATCHED": "L’archive ne contient pas watched.csv. Téléchargez un nouvel export depuis Letterboxd et réessayez.",
         "LETTERBOXD_EMPTY": "L’export Letterboxd ne contient aucun film à importer.",
+        "MAL_FILE_TOO_LARGE": "Le fichier d'export MyAnimeList est trop volumineux (10 Mo maximum).",
+        "MAL_INVALID_FILE": "Ce fichier n'est pas un export XML MyAnimeList valide.",
+        "MAL_EMPTY": "L'export MyAnimeList ne contient aucun anime ou manga à importer.",
         "RATE_LIMITED": "Trop de tentatives. Veuillez patienter et réessayer.",
         "VALIDATION_ERROR": "Les données d’import sont invalides. Relancez l’aperçu.",
         "UNKNOWN": "Une erreur est survenue. Veuillez réessayer."
