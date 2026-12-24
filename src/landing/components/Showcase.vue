@@ -34,8 +34,8 @@
 import AppWindow from './app/AppWindow.vue'
 import { screens } from '../data/demo.js'
 
-/* The window: three tabs over one full-width screen of the app. The section pins and the wheel
-   steps through Dashboard, Collection and List (js/heroTabs.js); the ids here are what it binds to. */
+/* The window: three tabs over one full-width screen of the app. The tabs switch between Dashboard,
+   Collection and List by hand (js/heroTabs.js); the ids here are what it binds to. */
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()

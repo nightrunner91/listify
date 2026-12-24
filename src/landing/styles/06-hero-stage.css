@@ -1,9 +1,9 @@
 /* ---------------------------------------------------------------- the opening, then the window
    The first screen is the words alone — eyebrow, headline, lead, calls to action — held in the middle
    of the lit paper, so the page opens with air and nothing else. The section after it is the window:
-   three tabs over one full-width app screen that ends at the fold and fades into the paper. That
-   section pins and the wheel steps it through Dashboard, Collection and List, then lets the page go
-   on as usual (see the script at the foot); the stage is the page's lit halftone ground and a fine
+   three tabs over one full-width app screen that ends at the fold and fades into the paper. The
+   window sits in normal flow — no pinning, no travel tied to the wheel — and the tabs switch the
+   app's screens by hand (see js/heroTabs.js); the stage is the page's lit halftone ground and a fine
    grain sits over the window. */
 main>.hero.hero--intro {
   height: 100svh;
@@ -267,9 +267,9 @@ html[data-motion="off"] main>.hero.hero--intro::before {
   transition: none;
 }
 
-/* the window: one sticky screen of tabs and app, plus two screens of wheel travel under the pin */
+/* the window: one screen of tabs and app, in normal flow; the tabs switch its screens by hand */
 main>section#showcase {
-  height: calc(100svh + 2 * var(--hero-step, 110svh));
+  height: 100svh;
   min-height: 0;
   padding: 0;
   position: relative;
@@ -280,34 +280,13 @@ main>section#showcase {
 }
 
 main>section#showcase>.wrap {
-  position: sticky;
-  top: 0;
+  position: relative;
   flex: 0 0 auto;
-  height: 100svh;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  padding-top: calc((var(--nav) + 12px) / 2);
+  padding-top: calc(var(--nav) + 24px);
   padding-bottom: 110px;
-}
-
-/* the opening screen holds still and the window rides up over it: on a desktop the hero stays
-   pinned under the panel, which carries the page's paper so it covers the words as it arrives */
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="off"]) main>.hero.hero--intro {
-    position: sticky;
-    top: 0;
-    z-index: 0;
-  }
-
-  html:not([data-motion="off"]) main>section#showcase {
-    z-index: 1;
-  }
-
-  html:not([data-motion="off"]) #features {
-    background-color: var(--p-bg);
-    background-image: var(--g-dots);
-    background-size: 6px 6px;
-  }
 }
 
 .hero-stage {
@@ -761,16 +740,15 @@ html[data-motion="off"] .hero-stage .lf-page[aria-hidden="true"] {
   }
 }
 
-/* no pinning where the screen cannot spare the travel or motion is not wanted: the window is one
-   screen and the tabs do the switching by hand */
-@media (max-width: 1023px),
-(prefers-reduced-motion: reduce) {
+/* on a tablet or a phone the window takes a fixed, shorter frame and keeps the page's own edges */
+@media (max-width: 1023px) {
   main>section#showcase {
     height: auto;
+    min-height: 0;
   }
 
   main>section#showcase>.wrap {
-    position: static;
+    position: relative;
     height: auto;
     padding-top: calc(var(--nav) + 40px);
     padding-bottom: 24px;

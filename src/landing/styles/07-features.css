@@ -61,7 +61,7 @@
    edge light (10-revisions.css), which already marks it; the rest of the state is the pointer's,
    so it is written here rather than in the component: no listeners, no re-render per move.
    Touch never hovers, and a keyboard focus gets the same treatment as a pointer. */
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   .bento > .card {
     transition: filter 260ms var(--m-ease), opacity 260ms var(--m-ease), scale 260ms var(--m-ease);
   }

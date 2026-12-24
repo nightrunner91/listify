@@ -26,6 +26,16 @@
   margin-top: -48px;
 }
 
+/* on a tablet or a phone the bands open after the previous section instead of sliding over it:
+   the rounded sheet keeps its own edge without cutting into the profiles or the questions above */
+@media (max-width: 1023px) {
+  #privacy,
+  #source,
+  #start.footer--dark {
+    margin-top: 0;
+  }
+}
+
 /* the closing band's own ground, pinned: it is dark in both themes, so its tokens come from the
    inverse palette whatever the page around it does. system.js marks a dark page with
    html[data-tone="dark"] once on load, and a switch to light leaves that mark behind; the mark then

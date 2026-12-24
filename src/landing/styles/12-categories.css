@@ -15,17 +15,6 @@
   background-size: 100% 50px;
 }
 
-/* the opening hero is sticky under the page on a desktop, so the first section after the pinned
-   window carries its own sheet of paper: the same fill and dot screen as #features, painted over
-   the layer the hero sits on. The fade sits above the dots, misting them out toward the window. */
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="off"]) #categories {
-    background-color: var(--p-bg);
-    background-image: linear-gradient(to bottom, var(--p-panel), transparent 50px), var(--g-dots);
-    background-repeat: no-repeat, repeat;
-    background-size: 100% 50px, 6px 6px;
-  }
-}
 #categories .section-head { max-width: 880px; margin-bottom: var(--s-7); }
 #categories .section-head p { max-width: 68ch; }
 

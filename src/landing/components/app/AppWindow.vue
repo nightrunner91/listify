@@ -22,6 +22,6 @@ import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 
-/* The full app window in the hero: one top bar, the sidebar, and the three screens the tab player
-   steps through. All three stay in the DOM; the player moves aria-hidden and the current class. */
+/* The full app window in the hero: one top bar, the sidebar, and the three screens the tabs
+   switch between. All three stay in the DOM; the tabs move aria-hidden and the current class. */
 </script>
