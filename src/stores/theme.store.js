@@ -12,6 +12,12 @@ import {
 } from '@/theme.config'
 import { api } from '@/api/client'
 import { useAuthStore } from '@/stores/auth.store'
+import {
+  THEME_KEY,
+  isThemeMode,
+  readThemeMode,
+  resolveTheme
+} from '@/utils/theme'
 
 export const useThemeStore = defineStore('theme', () => {
   /** @description Media query to watch for system color scheme changes */
@@ -47,18 +53,11 @@ export const useThemeStore = defineStore('theme', () => {
   function applyThemeMode(mode, save = true) {
     themeMode.value = mode
 
-    if (mode === 'dark') {
-      currentTheme.value = darkTheme
-    } else if (mode === 'light') {
-      currentTheme.value = null
-    } else if (mode === 'system') {
-      // Default to dark if prefers-color-scheme is not available or matches dark, or default to dark as fallback
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-        currentTheme.value = null
-      } else {
-        currentTheme.value = darkTheme
-      }
-    }
+    /* same rule as the landing: 'system' follows the OS, an unknown value falls back to light */
+    const prefersDark = window.matchMedia
+      ? window.matchMedia('(prefers-color-scheme: dark)').matches
+      : true
+    currentTheme.value = resolveTheme(mode, prefersDark) === 'dark' ? darkTheme : null
 
     applyBodyClassname()
   }
@@ -73,7 +72,7 @@ export const useThemeStore = defineStore('theme', () => {
     applyThemeMode(mode)
 
     // Save to local storage as fallback
-    localStorage.setItem('theme', mode)
+    localStorage.setItem(THEME_KEY, mode)
 
     // Save to API if authenticated
     const authStore = useAuthStore()
@@ -105,16 +104,16 @@ export const useThemeStore = defineStore('theme', () => {
    * @description Restores the saved theme mode from API or localStorage on app startup
    */
   async function restoreTheme() {
-    let savedTheme = localStorage.getItem('theme') || 'system'
+    let savedTheme = readThemeMode() || 'system'
 
     // If authenticated, try to fetch from API
     const authStore = useAuthStore()
     if (authStore.user) {
       try {
         const settings = await api.get('/settings')
-        if (settings.theme) {
+        if (isThemeMode(settings.theme)) {
           savedTheme = settings.theme
-          localStorage.setItem('theme', savedTheme)
+          localStorage.setItem(THEME_KEY, savedTheme)
         }
       } catch (e) {
         // use local fallback
@@ -130,6 +129,19 @@ export const useThemeStore = defineStore('theme', () => {
       applyThemeMode('system', false)
     }
   })
+
+  /* the landing writes the same key; follow a change made in that tab (and a bfcache restore that
+     missed the storage event while this page was frozen) */
+  const syncStoredTheme = () => {
+    const stored = readThemeMode()
+    if (stored && stored !== themeMode.value) applyThemeMode(stored, false)
+  }
+  window.addEventListener('storage', event => {
+    if (event.key === THEME_KEY && isThemeMode(event.newValue) && event.newValue !== themeMode.value) {
+      applyThemeMode(event.newValue, false)
+    }
+  })
+  window.addEventListener('pageshow', syncStoredTheme)
 
   return {
     currentTheme,

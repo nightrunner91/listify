@@ -8,7 +8,7 @@ which is already installed with the repository.
 | `npm run visual:baseline` | Full-page screenshots at 390 / 768 / 1440, motion and reduced motion, light and dark, into `tests/visual/baseline/` |
 | `npm run visual:capture -- <dir>` | The same capture into another directory (default `tests/visual/current`) |
 | `npm run visual:diff -- <a> <b>` | Pixel diff of two capture directories; writes red overlays to `<b>/diff/` and exits 1 on any difference |
-| `npm run visual:smoke` | 21 behaviour checks on the built page: tabs, thumb, nav tuck, footer corners, terminal typing, FAQ, privacy reveal, category tint, light/dark contrast, the theme cycle and its stored key, hydration warnings, console |
+| `npm run visual:smoke` | 25 behaviour checks on the built page: tabs, thumb, nav tuck, footer corners, terminal typing, FAQ, privacy reveal, category tint, light/dark contrast, the theme cycle, system/account theme sync and its stored key, hydration warnings, console |
 | `npm run visual:lighthouse` | Lighthouse 13 mobile and desktop JSON reports (downloads lighthouse through npx on first use) |
 
 `tests/visual/baseline/` is the reference for plans 013 phases 3+: 12 images, both themes, three

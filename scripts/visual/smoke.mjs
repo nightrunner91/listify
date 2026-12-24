@@ -241,6 +241,41 @@ try {
   check('one click returns light', await page.evaluate(() =>
     document.documentElement.dataset.theme === 'light' && localStorage.getItem('theme') === 'light'))
 
+  /* the cabinet's contract: 'system' follows the OS, a saved account setting wins on load and a
+     landing click writes the choice back to /api/settings */
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.evaluate(() => localStorage.setItem('theme', 'system'))
+  await page.reload({ waitUntil: 'load' })
+  await page.waitForTimeout(900)
+  check('system mode follows a dark OS', await page.evaluate(() =>
+    document.documentElement.dataset.theme === 'dark'))
+  await page.click('.theme-toggle')
+  await page.waitForTimeout(400)
+  check('a click turns system dark into explicit light', await page.evaluate(() =>
+    document.documentElement.dataset.theme === 'light' && localStorage.getItem('theme') === 'light'))
+
+  const savedThemes = []
+  await context.route('**/settings', async route => {
+    const request = route.request()
+    if (request.method() === 'PUT') {
+      const body = request.postDataJSON()
+      savedThemes.push(body.theme)
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
+    }
+    return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ theme: 'dark' }) })
+  })
+  await page.evaluate(() => {
+    localStorage.setItem('listify_access_token', 'smoke-token')
+    localStorage.setItem('theme', 'light')
+  })
+  await page.reload({ waitUntil: 'load' })
+  await page.waitForTimeout(900)
+  check('account setting dark applies on load', await page.evaluate(() =>
+    document.documentElement.dataset.theme === 'dark' && localStorage.getItem('theme') === 'dark'))
+  await page.click('.theme-toggle')
+  await page.waitForTimeout(500)
+  check('landing writes its choice to /settings', savedThemes.length === 1 && savedThemes[0] === 'light', JSON.stringify(savedThemes))
+
   /* Vue says so in the console when the server's markup and the browser's tree disagree */
   const vueWarnings = warnings.filter(text => text.includes('[Vue warn]') || /hydrat/i.test(text))
   check('no hydration warnings', vueWarnings.length === 0, vueWarnings.join(' | '))

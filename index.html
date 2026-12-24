@@ -46,7 +46,9 @@
   <link rel="stylesheet" href="/src/landing/styles/landing.css">
   <script>
     try {
-      var themeMode = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+      var storedTheme = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var themeMode = storedTheme === 'dark' || (storedTheme === 'system' && prefersDark) ? 'dark' : 'light';
       document.documentElement.dataset.theme = themeMode;
       var themeMeta = document.querySelector('meta[name="theme-color"]');
       var themePaper = getComputedStyle(document.documentElement).getPropertyValue('--p-bg').trim();
