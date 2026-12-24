@@ -618,6 +618,10 @@
         "mal": {
           "title": "MyAnimeList",
           "description": "Importuj anime i mangę z eksportu MyAnimeList."
+        },
+        "imdb": {
+          "title": "IMDb",
+          "description": "Zaimportuj filmy i seriale z eksportu ocen oraz listy do obejrzenia IMDb."
         }
       },
       "steam": {
@@ -646,6 +650,15 @@
         "dropzoneHint": "Importowane są statusy i oceny. Obejrzane odcinki i przeczytane rozdziały nie są przenoszone.",
         "emptyDescription": "Eksport MyAnimeList nie zawiera anime ani mangi do importu."
       },
+      "imdb": {
+        "title": "Import z IMDb",
+        "instruction": "W IMDb otwórz Your Ratings oraz Watchlist i dla każdego pliku wybierz Export → CSV. Prześlij poniżej plik CSV z ocenami lub listą do obejrzenia — drugi plik prześlij po tym imporcie.",
+        "ratingsLink": "Otwórz oceny IMDb",
+        "watchlistLink": "Otwórz listę do obejrzenia IMDb",
+        "dropzoneText": "Przeciągnij plik CSV z ocenami lub listą do obejrzenia IMDb albo kliknij, aby wybrać plik",
+        "dropzoneHint": "Importowane są tylko filmy i seriale. Oceny stają się obejrzanymi z oceną, lista do obejrzenia trafia do Plan to Watch; odcinki, gry wideo i inne typy są pomijane.",
+        "emptyDescription": "Eksport IMDb nie zawiera filmów ani seriali do importu."
+      },
       "preview": {
         "summary": "Zostanie dodane {added}, pominięte {skipped}",
         "addedTitle": "Zostanie dodane ({count})",
@@ -672,6 +685,9 @@
         "MAL_FILE_TOO_LARGE": "Plik eksportu MyAnimeList jest zbyt duży (maksymalnie 10 MB).",
         "MAL_INVALID_FILE": "Ten plik nie jest prawidłowym eksportem XML z MyAnimeList.",
         "MAL_EMPTY": "Eksport MyAnimeList nie zawiera anime ani mangi do importu.",
+        "IMDB_FILE_TOO_LARGE": "Plik eksportu IMDb jest za duży (maksymalnie 10 MB).",
+        "IMDB_INVALID_FILE": "Ten plik nie jest prawidłowym eksportem CSV ocen lub listy do obejrzenia IMDb.",
+        "IMDB_EMPTY": "Eksport IMDb nie zawiera filmów ani seriali do importu.",
         "RATE_LIMITED": "Zbyt wiele prób. Odczekaj i spróbuj ponownie.",
         "VALIDATION_ERROR": "Dane importu są nieprawidłowe. Uruchom podgląd ponownie.",
         "UNKNOWN": "Coś poszło nie tak. Spróbuj ponownie."

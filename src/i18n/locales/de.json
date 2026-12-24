@@ -618,6 +618,10 @@
         "mal": {
           "title": "MyAnimeList",
           "description": "Importiere Anime und Manga aus deinem MyAnimeList-Export."
+        },
+        "imdb": {
+          "title": "IMDb",
+          "description": "Importiere Filme und Serien aus deinen IMDb-Bewertungen und deiner Watchlist."
         }
       },
       "steam": {
@@ -646,6 +650,15 @@
         "dropzoneHint": "Status und Bewertungen werden importiert. Gesehene Folgen und gelesene Kapitel werden nicht übertragen.",
         "emptyDescription": "Der MyAnimeList-Export enthält keine Anime oder Manga zum Importieren."
       },
+      "imdb": {
+        "title": "Import aus IMDb",
+        "instruction": "Öffne in IMDb deine Bewertungen (Your Ratings) und deine Watchlist und wähle für jede Datei Export → CSV. Lade unten die CSV mit Bewertungen oder der Watchlist hoch – lade die andere Datei nach diesem Import hoch.",
+        "ratingsLink": "IMDb-Bewertungen öffnen",
+        "watchlistLink": "IMDb-Watchlist öffnen",
+        "dropzoneText": "Ziehe eine IMDb-CSV mit Bewertungen oder Watchlist hierher oder klicke, um eine Datei auszuwählen",
+        "dropzoneHint": "Nur Filme und Serien werden importiert. Bewertungen werden als gesehen mit ihrer Bewertung importiert, die Watchlist als Plan to Watch; Folgen, Videospiele und andere Typen werden übersprungen.",
+        "emptyDescription": "Der IMDb-Export enthält keine Filme oder Serien zum Importieren."
+      },
       "preview": {
         "summary": "Wird hinzugefügt: {added}, übersprungen: {skipped}",
         "addedTitle": "Wird hinzugefügt ({count})",
@@ -672,6 +685,9 @@
         "MAL_FILE_TOO_LARGE": "Die MyAnimeList-Exportdatei ist zu groß (maximal 10 MB).",
         "MAL_INVALID_FILE": "Diese Datei ist kein gültiger MyAnimeList-XML-Export.",
         "MAL_EMPTY": "Der MyAnimeList-Export enthält keine Anime oder Manga zum Importieren.",
+        "IMDB_FILE_TOO_LARGE": "Die IMDb-Exportdatei ist zu groß (maximal 10 MB).",
+        "IMDB_INVALID_FILE": "Diese Datei ist kein gültiger CSV-Export von IMDb-Bewertungen oder der Watchlist.",
+        "IMDB_EMPTY": "Der IMDb-Export enthält keine Filme oder Serien zum Importieren.",
         "RATE_LIMITED": "Zu viele Versuche. Bitte warte und versuche es erneut.",
         "VALIDATION_ERROR": "Die Importdaten sind ungültig. Starte die Vorschau erneut.",
         "UNKNOWN": "Etwas ist schiefgelaufen. Bitte versuche es erneut."

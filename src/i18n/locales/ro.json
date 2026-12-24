@@ -618,6 +618,10 @@
         "mal": {
           "title": "MyAnimeList",
           "description": "Importă anime și manga din exportul tău MyAnimeList."
+        },
+        "imdb": {
+          "title": "IMDb",
+          "description": "Importă filme și seriale din exporturile tale de ratinguri și listă de vizionare IMDb."
         }
       },
       "steam": {
@@ -646,6 +650,15 @@
         "dropzoneHint": "Se importă statusurile și notele. Episoadele vizionate și capitolele citite nu sunt transferate.",
         "emptyDescription": "Exportul MyAnimeList nu conține anime sau manga de importat."
       },
+      "imdb": {
+        "title": "Import din IMDb",
+        "instruction": "În IMDb deschide Your Ratings și lista ta Watchlist și folosește Export → CSV pentru fiecare fișier. Încarcă mai jos CSV-ul cu ratinguri sau lista de vizionare — încarcă celălalt fișier după acest import.",
+        "ratingsLink": "Deschide ratingurile IMDb",
+        "watchlistLink": "Deschide lista de vizionare IMDb",
+        "dropzoneText": "Trage un fișier CSV cu ratinguri sau listă de vizionare IMDb aici sau fă clic pentru a alege un fișier",
+        "dropzoneHint": "Se importă doar filme și seriale. Ratingurile devin vizionate cu nota lor, lista de vizionare devine Plan to Watch; episoadele, jocurile video și alte tipuri sunt ignorate.",
+        "emptyDescription": "Exportul IMDb nu conține filme sau seriale de importat."
+      },
       "preview": {
         "summary": "Se vor adăuga {added}, se vor ignora {skipped}",
         "addedTitle": "Se vor adăuga ({count})",
@@ -672,6 +685,9 @@
         "MAL_FILE_TOO_LARGE": "Fișierul de export MyAnimeList este prea mare (maximum 10 MB).",
         "MAL_INVALID_FILE": "Acest fișier nu este un export XML MyAnimeList valid.",
         "MAL_EMPTY": "Exportul MyAnimeList nu conține anime sau manga de importat.",
+        "IMDB_FILE_TOO_LARGE": "Fișierul de export IMDb este prea mare (maximum 10 MB).",
+        "IMDB_INVALID_FILE": "Acest fișier nu este un export CSV valid de ratinguri sau listă de vizionare IMDb.",
+        "IMDB_EMPTY": "Exportul IMDb nu conține filme sau seriale de importat.",
         "RATE_LIMITED": "Prea multe încercări. Așteptați și încercați din nou.",
         "VALIDATION_ERROR": "Datele de import sunt invalide. Reluați previzualizarea.",
         "UNKNOWN": "Ceva a mers greșit. Încercați din nou."

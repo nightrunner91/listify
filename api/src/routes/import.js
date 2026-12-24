@@ -20,6 +20,7 @@ import {
 import { fetchSteamLibrary } from '../services/steam.service.js'
 import { parseLetterboxdZip } from '../services/letterboxd.service.js'
 import { parseMalExport } from '../services/mal.service.js'
+import { parseImdbExport } from '../services/imdb.service.js'
 
 async function getExistingRecords(userId) {
   return db.select({
@@ -336,6 +337,56 @@ export default async function importRoutes(app) {
     return reply.status(200).send(buildPreview('mal', importedRecords, existingRecords, warnings))
   })
 
+  app.post('/import/imdb/preview', {
+    preHandler: authenticate,
+    config: {
+      rateLimit: {
+        max: 10,
+        timeWindow: '15 minutes',
+      },
+    },
+    schema: {
+      tags: ['Import'],
+      summary: 'Preview an IMDb CSV export import',
+      description: 'Uploads an IMDb ratings or watchlist CSV export as multipart/form-data in the `file` field. Parses films and TV series in memory and returns a normalized preview with duplicates against the current collection.',
+    },
+  }, async (request, reply) => {
+    const userId = request.user.id
+
+    let upload
+    try {
+      upload = await request.file()
+    } catch (error) {
+      if (isFileTooLargeError(error)) {
+        throw createImportError(413, 'IMDB_FILE_TOO_LARGE', 'IMDb export file is too large (max 10 MB)')
+      }
+      throw createImportError(400, 'IMDB_INVALID_FILE', 'Could not read the uploaded IMDb export file')
+    }
+
+    if (!upload) {
+      throw createImportError(400, 'IMDB_INVALID_FILE', 'IMDb export file is required in the "file" field')
+    }
+
+    let buffer
+    try {
+      buffer = await upload.toBuffer()
+    } catch (error) {
+      if (isFileTooLargeError(error)) {
+        throw createImportError(413, 'IMDB_FILE_TOO_LARGE', 'IMDb export file is too large (max 10 MB)')
+      }
+      throw createImportError(400, 'IMDB_INVALID_FILE', 'Could not read the uploaded IMDb export file')
+    }
+    if (upload.file?.truncated) {
+      throw createImportError(413, 'IMDB_FILE_TOO_LARGE', 'IMDb export file is too large (max 10 MB)')
+    }
+
+    const {
+      records: importedRecords, warnings
+    } = parseImdbExport(buffer)
+    const existingRecords = await getExistingRecords(userId)
+    return reply.status(200).send(buildPreview('imdb', importedRecords, existingRecords, warnings))
+  })
+
   app.post('/import/external/commit', {
     preHandler: authenticate,
     bodyLimit: 5 * 1024 * 1024,
@@ -348,14 +399,14 @@ export default async function importRoutes(app) {
     schema: {
       tags: ['Import'],
       summary: 'Commit a previewed external import',
-      description: 'Re-validates and deduplicates the normalized records from a Steam, Letterboxd or MyAnimeList preview, then inserts them in a single transaction and logs a collection_imported activity.',
+      description: 'Re-validates and deduplicates the normalized records from a Steam, Letterboxd, MyAnimeList or IMDb preview, then inserts them in a single transaction and logs a collection_imported activity.',
       body: {
         type: 'object',
         required: ['source', 'records'],
         properties: {
           source: {
             type: 'string',
-            enum: ['steam', 'letterboxd', 'mal'],
+            enum: ['steam', 'letterboxd', 'mal', 'imdb'],
           },
           records: {
             type: 'array',

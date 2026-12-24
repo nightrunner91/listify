@@ -618,6 +618,10 @@
         "mal": {
           "title": "MyAnimeList",
           "description": "Importez des animes et mangas depuis votre export MyAnimeList."
+        },
+        "imdb": {
+          "title": "IMDb",
+          "description": "Importez des films et séries depuis vos exports de notes et de liste de suivi IMDb."
         }
       },
       "steam": {
@@ -646,6 +650,15 @@
         "dropzoneHint": "Les statuts et notes sont importés. Les épisodes vus et chapitres lus ne sont pas transférés.",
         "emptyDescription": "L'export MyAnimeList ne contient aucun anime ou manga à importer."
       },
+      "imdb": {
+        "title": "Importer depuis IMDb",
+        "instruction": "Dans IMDb, ouvrez Your Ratings et votre Watchlist puis utilisez Export → CSV pour chaque fichier. Déposez ci-dessous le CSV des notes ou de la liste de suivi : importez l'autre fichier après cet import.",
+        "ratingsLink": "Ouvrir les notes IMDb",
+        "watchlistLink": "Ouvrir la liste de suivi IMDb",
+        "dropzoneText": "Déposez un CSV de notes ou de liste de suivi IMDb ici ou cliquez pour choisir un fichier",
+        "dropzoneHint": "Seuls les films et séries sont importés. Les notes deviennent des titres vus avec leur note, la liste de suivi devient Plan to Watch ; les épisodes, jeux vidéo et autres types sont ignorés.",
+        "emptyDescription": "L'export IMDb ne contient aucun film ou série à importer."
+      },
       "preview": {
         "summary": "Sera ajouté : {added}, ignoré : {skipped}",
         "addedTitle": "Sera ajouté ({count})",
@@ -672,6 +685,9 @@
         "MAL_FILE_TOO_LARGE": "Le fichier d'export MyAnimeList est trop volumineux (10 Mo maximum).",
         "MAL_INVALID_FILE": "Ce fichier n'est pas un export XML MyAnimeList valide.",
         "MAL_EMPTY": "L'export MyAnimeList ne contient aucun anime ou manga à importer.",
+        "IMDB_FILE_TOO_LARGE": "Le fichier d'export IMDb est trop volumineux (10 Mo maximum).",
+        "IMDB_INVALID_FILE": "Ce fichier n'est pas un export CSV valide de notes ou de liste de suivi IMDb.",
+        "IMDB_EMPTY": "L'export IMDb ne contient aucun film ou série à importer.",
         "RATE_LIMITED": "Trop de tentatives. Veuillez patienter et réessayer.",
         "VALIDATION_ERROR": "Les données d’import sont invalides. Relancez l’aperçu.",
         "UNKNOWN": "Une erreur est survenue. Veuillez réessayer."

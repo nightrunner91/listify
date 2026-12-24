@@ -10,13 +10,15 @@ import {
 import {
   PhGameController as SteamIcon,
   PhFilmSlate as LetterboxdIcon,
-  PhTelevision as MalIcon
+  PhTelevision as MalIcon,
+  PhFilmStrip as ImdbIcon
 } from 'phosphor-vue'
 import { useI18n } from 'vue-i18n'
 import { useImportStore } from '@/stores/import.store'
 import SteamImportFlow from './SteamImportFlow.vue'
 import LetterboxdImportFlow from './LetterboxdImportFlow.vue'
 import MalImportFlow from './MalImportFlow.vue'
+import ImdbImportFlow from './ImdbImportFlow.vue'
 
 const { t } = useI18n()
 const importStore = useImportStore()
@@ -161,6 +163,47 @@ onUnmounted(() => {
               </n-button>
             </n-space>
           </n-card>
+
+          <n-card
+            class="source-card"
+            size="small"
+            tabindex="0"
+            role="button"
+            @click="importStore.openSource('imdb')"
+            @keyup.enter="importStore.openSource('imdb')"
+          >
+            <n-space
+              vertical
+              :size="12"
+            >
+              <n-space
+                align="center"
+                :size="12"
+                :wrap-item="false"
+              >
+                <n-icon
+                  :component="ImdbIcon"
+                  :size="32"
+                />
+                <n-text class="font-weight-500 fz-18">
+                  {{ t('settings.external.sources.imdb.title') }}
+                </n-text>
+              </n-space>
+              <n-text
+                depth="3"
+                class="source-card__description"
+              >
+                {{ t('settings.external.sources.imdb.description') }}
+              </n-text>
+              <n-button
+                secondary
+                size="small"
+                @click.stop="importStore.openSource('imdb')"
+              >
+                {{ t('settings.external.open') }}
+              </n-button>
+            </n-space>
+          </n-card>
         </div>
       </n-space>
     </template>
@@ -183,7 +226,8 @@ onUnmounted(() => {
         </div>
         <steam-import-flow v-if="importStore.source === 'steam'" />
         <letterboxd-import-flow v-else-if="importStore.source === 'letterboxd'" />
-        <mal-import-flow v-else />
+        <mal-import-flow v-else-if="importStore.source === 'mal'" />
+        <imdb-import-flow v-else />
       </n-space>
     </template>
     <!-- end::Import Flow -->

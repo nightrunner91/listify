@@ -618,6 +618,10 @@
         "mal": {
           "title": "MyAnimeList",
           "description": "Import anime and manga from your MyAnimeList export."
+        },
+        "imdb": {
+          "title": "IMDb",
+          "description": "Import films and TV series from your IMDb ratings and watchlist exports."
         }
       },
       "steam": {
@@ -646,6 +650,15 @@
         "dropzoneHint": "Statuses and scores are imported. Watched episodes and read chapters are not transferred.",
         "emptyDescription": "The MyAnimeList export contains no anime or manga to import."
       },
+      "imdb": {
+        "title": "Import from IMDb",
+        "instruction": "In IMDb open Your Ratings and your Watchlist and use Export → CSV for each file. Upload the ratings or watchlist CSV below — upload the other file after this import.",
+        "ratingsLink": "Open IMDb ratings",
+        "watchlistLink": "Open IMDb watchlist",
+        "dropzoneText": "Drop an IMDb ratings or watchlist .csv file here or click to choose a file",
+        "dropzoneHint": "Only films and TV series are imported. Ratings become watched with their score, the watchlist becomes Plan to Watch; episodes, video games and other types are skipped.",
+        "emptyDescription": "The IMDb export contains no films or TV series to import."
+      },
       "preview": {
         "summary": "Will add {added}, skip {skipped}",
         "addedTitle": "Will be added ({count})",
@@ -672,6 +685,9 @@
         "MAL_FILE_TOO_LARGE": "The MyAnimeList export file is too large (maximum 10 MB).",
         "MAL_INVALID_FILE": "This file is not a valid MyAnimeList XML export.",
         "MAL_EMPTY": "The MyAnimeList export contains no anime or manga to import.",
+        "IMDB_FILE_TOO_LARGE": "The IMDb export file is too large (maximum 10 MB).",
+        "IMDB_INVALID_FILE": "This file is not a valid IMDb ratings or watchlist CSV export.",
+        "IMDB_EMPTY": "The IMDb export contains no films or TV series to import.",
         "RATE_LIMITED": "Too many attempts. Please wait and try again.",
         "VALIDATION_ERROR": "The import data is invalid. Start the preview again.",
         "UNKNOWN": "Something went wrong. Please try again."

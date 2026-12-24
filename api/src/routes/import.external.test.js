@@ -50,6 +50,10 @@ describe('external import routes', () => {
       },
       {
         method: 'POST',
+        url: '/api/import/imdb/preview'
+      },
+      {
+        method: 'POST',
         url: '/api/import/external/commit',
         payload: {
           source: 'steam',
@@ -143,6 +147,31 @@ describe('external import routes', () => {
     })
     assert.strictEqual(response.statusCode, 400)
     assert.strictEqual(response.json().error, 'MAL_INVALID_FILE')
+  })
+
+  test('imdb preview accepts multipart uploads and rejects invalid CSV files', async () => {
+    const boundary = '----listifytestboundary'
+    const payload = Buffer.from([
+      `--${boundary}`,
+      'Content-Disposition: form-data; name="file"; filename="ratings.csv"',
+      'Content-Type: text/csv',
+      '',
+      'not an imdb export',
+      `--${boundary}--`,
+      '',
+    ].join('\r\n'))
+
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/import/imdb/preview',
+      headers: {
+        authorization: `Bearer ${token}`,
+        'content-type': `multipart/form-data; boundary=${boundary}`,
+      },
+      payload,
+    })
+    assert.strictEqual(response.statusCode, 400)
+    assert.strictEqual(response.json().error, 'IMDB_INVALID_FILE')
   })
 
   test('steam preview reports STEAM_NOT_CONFIGURED and is rate-limited', async () => {
