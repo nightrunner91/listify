@@ -199,7 +199,10 @@
       "noAccount": "¿No tienes una cuenta?",
       "registerLink": "Regístrate aquí",
       "successMessage": "¡Sesión iniciada con éxito!",
-      "errorMessage": "Error al iniciar sesión"
+      "errorMessage": "Error al iniciar sesión",
+      "orDivider": "o",
+      "continueWithGoogle": "Continuar con Google",
+      "oauthProcessing": "Iniciando sesión…"
     },
     "register": {
       "title": "Crear una cuenta",

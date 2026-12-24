@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import {
-  api, ApiError 
+  api, ApiError, getApiBaseUrl
 } from '@/api/client'
 
 const STORAGE_KEY_ACCESS_TOKEN = 'listify_access_token'
@@ -96,6 +96,24 @@ export const useAuthStore = defineStore('auth', () => {
     return data
   }
 
+  async function fetchAuthProviders() {
+    try {
+      return await api.get('/auth/providers')
+    } catch {
+      return { google: false }
+    }
+  }
+
+  function loginWithGoogle() {
+    window.location.assign(`${getApiBaseUrl()}/auth/google`)
+  }
+
+  async function exchangeGoogleCode(code) {
+    const data = await api.post('/auth/google/exchange', { code })
+    setUser(data.user, data.accessToken, data.refreshToken)
+    return data
+  }
+
   async function logout() {
     try {
       await api.post('/auth/logout')
@@ -180,6 +198,9 @@ export const useAuthStore = defineStore('auth', () => {
     isInitialized,
     login,
     register,
+    fetchAuthProviders,
+    loginWithGoogle,
+    exchangeGoogleCode,
     logout,
     logoutLocally,
     fetchMe,

@@ -78,6 +78,13 @@
       "when": 1779609082892,
       "tag": "0010_brainy_swarm",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798133621922,
+      "tag": "0011_lucky_namora",
+      "breakpoints": true
     }
   ]
 }

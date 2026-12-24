@@ -34,6 +34,15 @@ const router = createRouter({
       }
     },
     {
+      path: '/auth/google/callback',
+      name: 'GoogleOAuthCallback',
+      component: () => import('@/views/auth/OAuthCallbackView.vue'),
+      meta: {
+        requiresAuth: false,
+        title: 'auth.login.tabTitle'
+      }
+    },
+    {
       path: '/community',
       name: 'Community',
       component: () => import('@/views/PublicDirectoryPage.vue'),

@@ -199,7 +199,10 @@
       "noAccount": "Noch kein Konto?",
       "registerLink": "Hier registrieren",
       "successMessage": "Erfolgreich angemeldet!",
-      "errorMessage": "Anmeldung fehlgeschlagen"
+      "errorMessage": "Anmeldung fehlgeschlagen",
+      "orDivider": "oder",
+      "continueWithGoogle": "Mit Google fortfahren",
+      "oauthProcessing": "Anmeldung läuft…"
     },
     "register": {
       "title": "Konto erstellen",

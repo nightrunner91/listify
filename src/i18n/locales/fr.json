@@ -199,7 +199,10 @@
       "noAccount": "Vous n'avez pas de compte ?",
       "registerLink": "Inscrivez-vous ici",
       "successMessage": "Connecté avec succès !",
-      "errorMessage": "Échec de la connexion"
+      "errorMessage": "Échec de la connexion",
+      "orDivider": "ou",
+      "continueWithGoogle": "Continuer avec Google",
+      "oauthProcessing": "Connexion en cours…"
     },
     "register": {
       "title": "Créer un compte",

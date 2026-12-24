@@ -1,10 +1,14 @@
 <script setup>
-import { ref } from 'vue'
+import {
+  onMounted, ref 
+} from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
+import { PhGoogleLogo } from 'phosphor-vue'
 import {
   useMessage,
   NCard,
+  NDivider,
   NForm,
   NFormItem,
   NInput,
@@ -29,11 +33,27 @@ const { t } = useI18n()
 
 const loading = ref(false)
 const formRef = ref(null)
+const googleEnabled = ref(false)
 
 const formModel = ref({
   email: '',
   password: ''
 })
+
+onMounted(async () => {
+  const query = router.currentRoute.value.query
+  if (query.oauthError) {
+    message.error(t('auth.login.errorMessage'))
+    router.replace({ path: '/login' })
+  }
+  const providers = await authStore.fetchAuthProviders()
+  googleEnabled.value = Boolean(providers?.google)
+})
+
+function handleGoogleLogin() {
+  loading.value = true
+  authStore.loginWithGoogle()
+}
 
 const rules = {
   email: {
@@ -150,6 +170,21 @@ async function handleLogin() {
                   </n-button>
                 </n-form-item>
               </n-form>
+
+              <template v-if="googleEnabled">
+                <n-divider>{{ $t('auth.login.orDivider') }}</n-divider>
+                <n-button
+                  size="large"
+                  block
+                  :disabled="loading"
+                  @click="handleGoogleLogin"
+                >
+                  <template #icon>
+                    <ph-google-logo />
+                  </template>
+                  {{ $t('auth.login.continueWithGoogle') }}
+                </n-button>
+              </template>
 
               <n-space
                 vertical

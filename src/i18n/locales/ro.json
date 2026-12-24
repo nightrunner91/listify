@@ -199,7 +199,10 @@
       "noAccount": "Nu ai un cont?",
       "registerLink": "Înregistrează-te aici",
       "successMessage": "Autentificare reușită!",
-      "errorMessage": "Eroare la autentificare"
+      "errorMessage": "Eroare la autentificare",
+      "orDivider": "sau",
+      "continueWithGoogle": "Continuă cu Google",
+      "oauthProcessing": "Se face autentificarea…"
     },
     "register": {
       "title": "Creează un cont",

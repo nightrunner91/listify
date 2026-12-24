@@ -199,7 +199,10 @@
       "noAccount": "Нет аккаунта?",
       "registerLink": "Зарегистрируйтесь здесь",
       "successMessage": "Вход выполнен успешно!",
-      "errorMessage": "Не удалось войти"
+      "errorMessage": "Не удалось войти",
+      "orDivider": "или",
+      "continueWithGoogle": "Продолжить через Google",
+      "oauthProcessing": "Выполняется вход…"
     },
     "register": {
       "title": "Создать аккаунт",

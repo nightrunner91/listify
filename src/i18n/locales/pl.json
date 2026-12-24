@@ -199,7 +199,10 @@
       "noAccount": "Nie masz konta?",
       "registerLink": "Zarejestruj się tutaj",
       "successMessage": "Zalogowano pomyślnie!",
-      "errorMessage": "Błąd logowania"
+      "errorMessage": "Błąd logowania",
+      "orDivider": "lub",
+      "continueWithGoogle": "Kontynuuj z Google",
+      "oauthProcessing": "Logowanie…"
     },
     "register": {
       "title": "Utwórz konto",

@@ -199,7 +199,10 @@
       "noAccount": "Немає облікового запису?",
       "registerLink": "Зареєструватися",
       "successMessage": "Вхід виконано успішно!",
-      "errorMessage": "Помилка входу"
+      "errorMessage": "Помилка входу",
+      "orDivider": "або",
+      "continueWithGoogle": "Продовжити через Google",
+      "oauthProcessing": "Виконується вхід…"
     },
     "register": {
       "title": "Створення облікового запису",

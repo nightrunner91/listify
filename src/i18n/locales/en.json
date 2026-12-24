@@ -199,7 +199,10 @@
       "noAccount": "Don't have an account?",
       "registerLink": "Register here",
       "successMessage": "Logged in successfully!",
-      "errorMessage": "Failed to login"
+      "errorMessage": "Failed to login",
+      "orDivider": "or",
+      "continueWithGoogle": "Continue with Google",
+      "oauthProcessing": "Signing you in…"
     },
     "register": {
       "title": "Create an Account",

@@ -23,6 +23,7 @@ export const users = pgTable('users', {
   id: uuid('id').primaryKey().defaultRandom(),
   email: varchar('email', { length: 255 }).unique().notNull(),
   password: varchar('password', { length: 255 }),   // null for OAuth-only accounts
+  googleId: varchar('google_id', { length: 255 }).unique(), // Google account `sub`
   username: varchar('username', { length: 255 }),
   handle: varchar('handle', { length: 30 }).unique(),
   avatarStyle: varchar('avatar_style', { length: 50 }).notNull().default('adventurer-neutral'),
@@ -42,6 +43,17 @@ export const refreshTokens = pgTable('refresh_tokens', {
   id: uuid('id').primaryKey().defaultRandom(),
   userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
   tokenHash: varchar('token_hash', { length: 255 }).notNull(),
+  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+})
+
+// ─── OAuth Codes ─────────────────────────────────────────────────────────────
+
+// Short-lived one-time codes handed to the SPA after a successful OAuth callback.
+export const oauthCodes = pgTable('oauth_codes', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  codeHash: varchar('code_hash', { length: 255 }).notNull().unique(),
   expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
 })
