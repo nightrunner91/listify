@@ -15,35 +15,37 @@ const activeTab = ref('external')
 </script>
 
 <template>
-  <n-space
-    vertical
-    :size="16"
+  <n-card
+    :title="t('import.modalTitle')"
+    size="small"
   >
-    <n-tabs
-      :value="activeTab"
-      type="segment"
-      size="small"
-      @update:value="activeTab = $event"
+    <n-space
+      vertical
+      :size="16"
     >
-      <n-tab name="external">
-        {{ t('settings.importExport.tabs.external') }}
-      </n-tab>
-      <n-tab name="native">
-        {{ t('settings.importExport.tabs.native') }}
-      </n-tab>
-    </n-tabs>
+      <n-tabs
+        :value="activeTab"
+        type="segment"
+        size="small"
+        @update:value="activeTab = $event"
+      >
+        <n-tab name="external">
+          {{ t('settings.importExport.tabs.external') }}
+        </n-tab>
+        <n-tab name="native">
+          {{ t('settings.importExport.tabs.native') }}
+        </n-tab>
+      </n-tabs>
 
-    <!-- begin::External Services -->
-    <external-import-panel v-if="activeTab === 'external'" />
+      <!-- begin::External Services -->
+      <external-import-panel v-if="activeTab === 'external'" />
 
-    <!-- begin::Native Listify Collection -->
-    <n-card
-      v-else
-      :title="t('import.modalTitle')"
-      size="small"
-    >
-      <ly-import variant="embedded" />
-    </n-card>
-    <!-- end::Native Listify Collection -->
-  </n-space>
+      <!-- begin::Native Listify Collection -->
+      <ly-import
+        v-else
+        variant="embedded"
+      />
+      <!-- end::Native Listify Collection -->
+    </n-space>
+  </n-card>
 </template>

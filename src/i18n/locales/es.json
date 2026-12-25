@@ -52,6 +52,21 @@
     "hiddenProfilePrivate": "Oculta en tu perfil porque tu perfil es privado",
     "settingsLink": "Ajustes de privacidad"
   },
+  "categoryVisibility": {
+    "visibilityPublic": "Pública",
+    "visibilityPrivate": "Privada",
+    "publishConfirmTitle": "¿Publicar esta categoría?",
+    "publishConfirm": "La categoría aparecerá en tu perfil público.",
+    "publish": "Publicar",
+    "publicSaved": "La categoría ahora es pública",
+    "privateSaved": "La categoría ahora es privada",
+    "visibilitySaveError": "No se pudo cambiar la visibilidad de la categoría",
+    "emptyHint": "Añade al menos un registro para publicar esta categoría",
+    "profilePrivateHint": "Haz tu perfil público para publicar categorías",
+    "hiddenEmpty": "Oculta de tu perfil hasta que añadas registros",
+    "hiddenProfilePrivate": "Oculta de tu perfil porque tu perfil es privado",
+    "settingsLink": "Ajustes de privacidad"
+  },
   "userProfile": {
     "importCollection": "Importar colección",
     "exportCollection": "Exportar colección",
@@ -639,6 +654,19 @@
         "empty": "Aún no tienes listas propias.",
         "goToLists": "Ir a mis listas",
         "toggleAria": "Mostrar la lista {name} en el perfil público"
+      },
+      "categories": {
+        "title": "Categorías en el perfil público",
+        "profilePrivateNotice": "Tu perfil es privado. Las categorías seguirán ocultas hasta que hagas público el perfil.",
+        "hiddenByProfile": "Oculta mientras el perfil sea privado",
+        "statusPublic": "Visible en el perfil público",
+        "statusPrivate": "Oculta",
+        "emptyHint": "Esta categoría aún no tiene registros",
+        "profilePrivateHint": "Primero haz público tu perfil",
+        "toggleAria": "Mostrar la categoría {name} en el perfil público",
+        "publicSaved": "Categoría publicada",
+        "privateSaved": "Categoría oculta",
+        "saveError": "No se pudo guardar la visibilidad de la categoría"
       }
     },
     "importExport": {

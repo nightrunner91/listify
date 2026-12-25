@@ -52,6 +52,21 @@
     "hiddenProfilePrivate": "Masquée sur votre profil car votre profil est privé",
     "settingsLink": "Paramètres de confidentialité"
   },
+  "categoryVisibility": {
+    "visibilityPublic": "Publique",
+    "visibilityPrivate": "Privée",
+    "publishConfirmTitle": "Publier cette catégorie ?",
+    "publishConfirm": "La catégorie apparaîtra dans votre profil public.",
+    "publish": "Publier",
+    "publicSaved": "La catégorie est maintenant publique",
+    "privateSaved": "La catégorie est maintenant privée",
+    "visibilitySaveError": "Impossible de modifier la visibilité de la catégorie",
+    "emptyHint": "Ajoutez au moins une entrée pour publier cette catégorie",
+    "profilePrivateHint": "Rendez votre profil public pour publier des catégories",
+    "hiddenEmpty": "Masquée de votre profil tant que vous n’ajoutez pas d’entrées",
+    "hiddenProfilePrivate": "Masquée de votre profil car votre profil est privé",
+    "settingsLink": "Paramètres de confidentialité"
+  },
   "userProfile": {
     "importCollection": "Importer la collection",
     "exportCollection": "Exporter la collection",
@@ -639,6 +654,19 @@
         "empty": "Vous n'avez encore aucune liste personnelle.",
         "goToLists": "Aller aux listes personnelles",
         "toggleAria": "Afficher la liste {name} dans le profil public"
+      },
+      "categories": {
+        "title": "Catégories dans le profil public",
+        "profilePrivateNotice": "Votre profil est privé. Les catégories resteront masquées jusqu’à ce que vous rendiez le profil public.",
+        "hiddenByProfile": "Masquée tant que le profil est privé",
+        "statusPublic": "Visible dans le profil public",
+        "statusPrivate": "Masquée",
+        "emptyHint": "Cette catégorie n’a encore aucune entrée",
+        "profilePrivateHint": "Rendez d’abord votre profil public",
+        "toggleAria": "Afficher la catégorie {name} dans le profil public",
+        "publicSaved": "Catégorie publiée",
+        "privateSaved": "Catégorie masquée",
+        "saveError": "Impossible d’enregistrer la visibilité de la catégorie"
       }
     },
     "importExport": {

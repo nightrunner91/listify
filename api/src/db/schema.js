@@ -31,6 +31,7 @@ export const users = pgTable('users', {
   avatarOptions: jsonb('avatar_options').notNull().default({}),
   backgroundColor: varchar('background_color', { length: 50 }).notNull().default('#0AC0C0'),
   isPublic: boolean('is_public').notNull().default(false),
+  publicCategories: jsonb('public_categories').notNull().default([]),
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
 }, (table) => [

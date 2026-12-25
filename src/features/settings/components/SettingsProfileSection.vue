@@ -131,10 +131,12 @@ const previewUser = computed(() => ({
 const previewChips = computed(() => {
   const chips = []
   const records = recordsStore.records || {}
-  const totalRecords = CATEGORIES.reduce((sum, category) => (
+  const publicCategorySet = new Set(user.value?.publicCategories ?? [])
+  const visibleCategories = CATEGORIES.filter(category => publicCategorySet.has(category))
+  const totalRecords = visibleCategories.reduce((sum, category) => (
     sum + (records[category]?.length || 0)
   ), 0)
-  const filledCategories = CATEGORIES.filter(category => (
+  const filledCategories = visibleCategories.filter(category => (
     (records[category]?.length || 0) > 0
   )).length
   const publicLists = recordsStore.customLists.filter(list => (

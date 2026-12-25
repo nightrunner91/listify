@@ -52,6 +52,21 @@
     "hiddenProfilePrivate": "Ascunsă din profil deoarece profilul tău este privat",
     "settingsLink": "Setări de confidențialitate"
   },
+  "categoryVisibility": {
+    "visibilityPublic": "Publică",
+    "visibilityPrivate": "Privată",
+    "publishConfirmTitle": "Publici această categorie?",
+    "publishConfirm": "Categoria va apărea în profilul tău public.",
+    "publish": "Publică",
+    "publicSaved": "Categoria este acum publică",
+    "privateSaved": "Categoria este acum privată",
+    "visibilitySaveError": "Nu s-a putut modifica vizibilitatea categoriei",
+    "emptyHint": "Adaugă cel puțin o înregistrare pentru a publica această categorie",
+    "profilePrivateHint": "Fă profilul public pentru a publica categorii",
+    "hiddenEmpty": "Ascunsă din profilul tău până adaugi înregistrări",
+    "hiddenProfilePrivate": "Ascunsă din profilul tău deoarece profilul este privat",
+    "settingsLink": "Setări de confidențialitate"
+  },
   "userProfile": {
     "importCollection": "Importă colecția",
     "exportCollection": "Exportă colecția",
@@ -639,6 +654,19 @@
         "empty": "Nu ai încă liste personale.",
         "goToLists": "Mergi la listele personale",
         "toggleAria": "Afișează lista {name} în profilul public"
+      },
+      "categories": {
+        "title": "Categorii în profilul public",
+        "profilePrivateNotice": "Profilul tău este privat. Categoriile rămân ascunse până când faci profilul public.",
+        "hiddenByProfile": "Ascunsă cât timp profilul este privat",
+        "statusPublic": "Vizibilă în profilul public",
+        "statusPrivate": "Ascunsă",
+        "emptyHint": "Această categorie nu are încă înregistrări",
+        "profilePrivateHint": "Fă mai întâi profilul public",
+        "toggleAria": "Afișează categoria {name} în profilul public",
+        "publicSaved": "Categorie publicată",
+        "privateSaved": "Categorie ascunsă",
+        "saveError": "Nu s-a putut salva vizibilitatea categoriei"
       }
     },
     "importExport": {

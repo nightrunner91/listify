@@ -1,7 +1,7 @@
 import { authenticate } from '../middleware/authenticate.js'
 import { updateUserProfile } from '../services/auth.service.js'
 import { db } from '../db/index.js'
-import { users } from '../db/schema.js'
+import { users, VALID_CATEGORIES } from '../db/schema.js'
 import { eq } from 'drizzle-orm'
 
 export const RESERVED_HANDLES = [
@@ -54,6 +54,15 @@ export default async function userRoutes(app) {
             maxLength: 50 
           },
           isPublic: { type: 'boolean' },
+          publicCategories: {
+            type: 'array',
+            maxItems: VALID_CATEGORIES.length,
+            uniqueItems: true,
+            items: {
+              type: 'string',
+              enum: VALID_CATEGORIES,
+            },
+          },
         },
         additionalProperties: false,
       },

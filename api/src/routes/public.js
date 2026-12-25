@@ -15,6 +15,8 @@ import {
   like,
   inArray,
   isNotNull,
+  isNull,
+  or,
   sql
 } from 'drizzle-orm'
 import { RESERVED_HANDLES } from './users.js'
@@ -114,6 +116,7 @@ export default async function publicRoutes(app) {
         avatarSeed: users.avatarSeed,
         avatarOptions: users.avatarOptions,
         backgroundColor: users.backgroundColor,
+        publicCategories: users.publicCategories,
         createdAt: users.createdAt,
         lastActivityAt: lastActivity.lastActivityAt,
       })
@@ -132,6 +135,10 @@ export default async function publicRoutes(app) {
     const ids = userRows.map(row => row.id)
     const emptyCounts = Object.fromEntries(VALID_CATEGORIES.map(category => [category, 0]))
     const countsByUser = new Map()
+    const allowedCategoriesByUser = new Map(userRows.map(row => [
+      row.id,
+      new Set(VALID_CATEGORIES.filter(category => (row.publicCategories ?? []).includes(category))),
+    ]))
 
     if (ids.length > 0) {
       const countRows = await db
@@ -145,6 +152,7 @@ export default async function publicRoutes(app) {
         .groupBy(records.userId, records.category)
 
       for (const row of countRows) {
+        if (!allowedCategoriesByUser.get(row.userId)?.has(row.category)) continue
         if (!countsByUser.has(row.userId)) {
           countsByUser.set(row.userId, { ...emptyCounts })
         }
@@ -155,7 +163,7 @@ export default async function publicRoutes(app) {
     }
 
     return reply.send({
-      users: userRows.map(row => {
+      users: userRows.map(({ publicCategories, ...row }) => {
         const counts = countsByUser.get(row.id) ?? { ...emptyCounts }
         return {
           ...row,
@@ -224,6 +232,7 @@ export default async function publicRoutes(app) {
         avatarOptions: users.avatarOptions,
         backgroundColor: users.backgroundColor,
         isPublic: users.isPublic,
+        publicCategories: users.publicCategories,
         createdAt: users.createdAt,
       })
       .from(users)
@@ -244,11 +253,20 @@ export default async function publicRoutes(app) {
       })
     }
 
-    // Fetch records grouped by category
-    const recordRows = await db
-      .select()
-      .from(records)
-      .where(eq(records.userId, user.id))
+    const publicCategories = VALID_CATEGORIES.filter(
+      category => (user.publicCategories ?? []).includes(category)
+    )
+
+    // Fetch records for public categories only
+    const recordRows = publicCategories.length > 0
+      ? await db
+        .select()
+        .from(records)
+        .where(and(
+          eq(records.userId, user.id),
+          inArray(records.category, publicCategories),
+        ))
+      : []
 
     const groupedRecords = Object.fromEntries(VALID_CATEGORIES.map(c => [c, []]))
     for (const row of recordRows) {
@@ -306,13 +324,23 @@ export default async function publicRoutes(app) {
       .filter(list => list.records.length > 0)
 
     // Fetch latest activities (most recent 10), excluding custom list activities
+    // and activities from categories hidden on the public profile
+    const activityConditions = [
+      eq(activities.userId, user.id),
+      not(like(activities.action, 'custom_list_%')),
+    ]
+
+    if (publicCategories.length < VALID_CATEGORIES.length) {
+      activityConditions.push(or(
+        isNull(activities.category),
+        inArray(activities.category, [...publicCategories, 'system']),
+      ))
+    }
+
     const recentActivities = await db
       .select()
       .from(activities)
-      .where(and(
-        eq(activities.userId, user.id),
-        not(like(activities.action, 'custom_list_%'))
-      ))
+      .where(and(...activityConditions))
       .orderBy(desc(activities.createdAt))
       .limit(10)
 

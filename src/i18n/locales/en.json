@@ -52,6 +52,21 @@
     "hiddenProfilePrivate": "Hidden from your profile because your profile is private",
     "settingsLink": "Privacy settings"
   },
+  "categoryVisibility": {
+    "visibilityPublic": "Public",
+    "visibilityPrivate": "Private",
+    "publishConfirmTitle": "Publish this category?",
+    "publishConfirm": "The category will appear on your public profile.",
+    "publish": "Publish",
+    "publicSaved": "Category is now public",
+    "privateSaved": "Category is now private",
+    "visibilitySaveError": "Could not update category visibility",
+    "emptyHint": "Add at least one record to publish this category",
+    "profilePrivateHint": "Make your profile public to publish categories",
+    "hiddenEmpty": "Hidden from your profile until you add records",
+    "hiddenProfilePrivate": "Hidden from your profile because your profile is private",
+    "settingsLink": "Privacy settings"
+  },
   "userProfile": {
     "importCollection": "Import collection",
     "exportCollection": "Export collection",
@@ -639,6 +654,19 @@
         "empty": "You don't have any custom lists yet.",
         "goToLists": "Go to custom lists",
         "toggleAria": "Show list {name} in public profile"
+      },
+      "categories": {
+        "title": "Categories in public profile",
+        "profilePrivateNotice": "Your profile is private. Categories will stay hidden until you make the profile public.",
+        "hiddenByProfile": "Hidden while profile is private",
+        "statusPublic": "Shown in public profile",
+        "statusPrivate": "Hidden",
+        "emptyHint": "This category has no records yet",
+        "profilePrivateHint": "Make your profile public first",
+        "toggleAria": "Show {name} category in public profile",
+        "publicSaved": "Category published",
+        "privateSaved": "Category hidden",
+        "saveError": "Could not save category visibility"
       }
     },
     "importExport": {

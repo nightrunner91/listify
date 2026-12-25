@@ -1,6 +1,7 @@
 <script setup>
 import {
   ref,
+  computed,
   onMounted
 } from 'vue'
 import {
@@ -23,9 +24,13 @@ import LySort from '@/features/records/components/ly-sort/LySort.vue'
 import LyScroller from '@/components/base/ly-scroller/LyScroller.vue'
 import LyFooter from '@/components/layout/ly-footer/LyFooter.vue'
 import LyCustomListVisibility from '@/features/start/components/ly-custom-lists/LyCustomListVisibility.vue'
+import LyCategoryVisibility from '@/features/records/components/ly-category-visibility/LyCategoryVisibility.vue'
 import { useMenuStore } from '@/stores/menu.store'
 import { useGridStore } from '@/stores/grid.store'
-import { useRecordsStore } from '@/stores/records.store'
+import {
+  CATEGORIES,
+  useRecordsStore
+} from '@/stores/records.store'
 import { useI18n } from 'vue-i18n'
 import { setScrollContentToTop } from '@/router'
 
@@ -38,6 +43,8 @@ const router = useRouter()
 const dialog = useDialog()
 
 const contentRef = ref(null)
+
+const isCategoryPage = computed(() => CATEGORIES.includes(route.meta.tag))
 
 function goToProfileSettings() {
   router.push({ name: 'SettingsProfile' })
@@ -115,7 +122,16 @@ function confirmDeleteList() {
           class="w-100 mb-6"
         >
           <ly-title />
-          <ly-sort v-if="!route.meta.isCustom && route.meta.tag !== 'about' && route.meta.tag !== 'start' && route.meta.tag !== 'settings'" />
+          <n-space
+            v-if="isCategoryPage"
+            align="center"
+            :size="8"
+            :wrap-item="false"
+          >
+            <ly-category-visibility :category="route.meta.tag" />
+            <ly-sort />
+          </n-space>
+          <ly-sort v-else-if="!route.meta.isCustom && route.meta.tag !== 'about' && route.meta.tag !== 'start' && route.meta.tag !== 'settings'" />
           <n-button
             v-else-if="route.meta.tag === 'start'"
             secondary

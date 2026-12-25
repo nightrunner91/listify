@@ -99,6 +99,13 @@
       "when": 1798210427986,
       "tag": "0013_custom_list_visibility",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798233613134,
+      "tag": "0014_public_category_visibility",
+      "breakpoints": true
     }
   ]
 }

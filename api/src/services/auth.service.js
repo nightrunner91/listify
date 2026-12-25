@@ -176,6 +176,7 @@ export async function createUser(email, password) {
       avatarOptions: users.avatarOptions,
       backgroundColor: users.backgroundColor,
       isPublic: users.isPublic,
+      publicCategories: users.publicCategories,
       createdAt: users.createdAt 
     })
 
@@ -207,6 +208,7 @@ export async function verifyCredentials(email, password) {
     avatarOptions: user.avatarOptions,
     backgroundColor: user.backgroundColor,
     isPublic: user.isPublic,
+    publicCategories: user.publicCategories,
     createdAt: user.createdAt 
   }
 }
@@ -223,6 +225,7 @@ export async function getUserById(id) {
       avatarOptions: users.avatarOptions,
       backgroundColor: users.backgroundColor,
       isPublic: users.isPublic,
+      publicCategories: users.publicCategories,
       createdAt: users.createdAt 
     })
     .from(users)
@@ -254,6 +257,7 @@ export async function updateUserProfile(userId, data) {
       avatarOptions: users.avatarOptions,
       backgroundColor: users.backgroundColor,
       isPublic: users.isPublic,
+      publicCategories: users.publicCategories,
       createdAt: users.createdAt,
     })
 

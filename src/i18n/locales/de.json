@@ -52,6 +52,21 @@
     "hiddenProfilePrivate": "Im Profil ausgeblendet, weil dein Profil privat ist",
     "settingsLink": "Datenschutzeinstellungen"
   },
+  "categoryVisibility": {
+    "visibilityPublic": "Öffentlich",
+    "visibilityPrivate": "Privat",
+    "publishConfirmTitle": "Kategorie veröffentlichen?",
+    "publishConfirm": "Die Kategorie erscheint in deinem öffentlichen Profil.",
+    "publish": "Veröffentlichen",
+    "publicSaved": "Kategorie ist jetzt öffentlich",
+    "privateSaved": "Kategorie ist jetzt privat",
+    "visibilitySaveError": "Sichtbarkeit der Kategorie konnte nicht geändert werden",
+    "emptyHint": "Füge mindestens einen Eintrag hinzu, um diese Kategorie zu veröffentlichen",
+    "profilePrivateHint": "Mache dein Profil öffentlich, um Kategorien zu veröffentlichen",
+    "hiddenEmpty": "Aus deinem Profil ausgeblendet, bis du Einträge hinzufügst",
+    "hiddenProfilePrivate": "Aus deinem Profil ausgeblendet, weil dein Profil privat ist",
+    "settingsLink": "Datenschutzeinstellungen"
+  },
   "userProfile": {
     "importCollection": "Sammlung importieren",
     "exportCollection": "Sammlung exportieren",
@@ -639,6 +654,19 @@
         "empty": "Du hast noch keine eigenen Listen.",
         "goToLists": "Zu den eigenen Listen",
         "toggleAria": "Liste {name} im öffentlichen Profil anzeigen"
+      },
+      "categories": {
+        "title": "Kategorien im öffentlichen Profil",
+        "profilePrivateNotice": "Dein Profil ist privat. Kategorien bleiben verborgen, bis du das Profil öffentlich machst.",
+        "hiddenByProfile": "Verborgen, solange das Profil privat ist",
+        "statusPublic": "Im öffentlichen Profil sichtbar",
+        "statusPrivate": "Verborgen",
+        "emptyHint": "Diese Kategorie enthält noch keine Einträge",
+        "profilePrivateHint": "Mache zuerst dein Profil öffentlich",
+        "toggleAria": "Kategorie {name} im öffentlichen Profil anzeigen",
+        "publicSaved": "Kategorie veröffentlicht",
+        "privateSaved": "Kategorie verborgen",
+        "saveError": "Sichtbarkeit der Kategorie konnte nicht gespeichert werden"
       }
     },
     "importExport": {

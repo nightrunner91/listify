@@ -1,0 +1,1 @@
+ALTER TABLE "users" ADD COLUMN "public_categories" jsonb DEFAULT '[]'::jsonb NOT NULL;
