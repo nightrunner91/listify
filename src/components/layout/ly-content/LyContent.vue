@@ -23,6 +23,7 @@ import LySort from '@/features/records/components/ly-sort/LySort.vue'
 import LyScroller from '@/components/base/ly-scroller/LyScroller.vue'
 import LyFooter from '@/components/layout/ly-footer/LyFooter.vue'
 import LyShareProfile from '@/features/public/components/LyShareProfile.vue'
+import LyCustomListVisibility from '@/features/start/components/ly-custom-lists/LyCustomListVisibility.vue'
 import { useMenuStore } from '@/stores/menu.store'
 import { useGridStore } from '@/stores/grid.store'
 import { useRecordsStore } from '@/stores/records.store'
@@ -120,15 +121,22 @@ function confirmDeleteList() {
           >
             {{ t('publicProfile.shareButton') }}
           </n-button>
-          <n-button
+          <n-space
             v-else-if="route.meta.isCustom"
-            secondary
-            type="error"
-            :render-icon="renderIcon(DeleteIcon)"
-            @click="confirmDeleteList"
+            align="center"
+            :size="8"
+            :wrap-item="false"
           >
-            {{ t('common.delete') }}
-          </n-button>
+            <ly-custom-list-visibility :list-id="route.params.id" />
+            <n-button
+              secondary
+              type="error"
+              :render-icon="renderIcon(DeleteIcon)"
+              @click="confirmDeleteList"
+            >
+              {{ t('common.delete') }}
+            </n-button>
+          </n-space>
         </n-space>
         <!-- end::Top Header -->
 

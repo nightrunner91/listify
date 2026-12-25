@@ -15,12 +15,14 @@ import {
   NEmpty,
   NSpin,
   NCard,
+  NIcon,
   NTabs,
   NTabPane,
   NList,
   NLayoutHeader,
   useThemeVars
 } from 'naive-ui'
+import { PhCaretDown } from 'phosphor-vue'
 import {
   DynamicScroller,
   DynamicScrollerItem
@@ -86,11 +88,26 @@ const memberSince = computed(() => {
   return moment(createdAt).format('MMMM YYYY')
 })
 
-/** @description First few titles of a custom list shown on the public page */
-const listPreview = (list) => (list.records || []).slice(0, 6).map(item => item.title).join(' · ')
+/** @description Public non-empty custom lists ordered by creation date */
+const publicLists = computed(() => {
+  const lists = profileData.value?.customLists || []
+  return [...lists]
+    .filter(list => (list.records || []).length > 0)
+    .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt))
+})
 
-/** @description Whether a custom list has more items than the preview shows */
-const listHasMore = (list) => (list.records || []).length > 6
+/** @description IDs of custom lists expanded inline */
+const expandedListIds = ref([])
+
+function isListExpanded(listId) {
+  return expandedListIds.value.includes(listId)
+}
+
+function toggleListExpanded(listId) {
+  expandedListIds.value = isListExpanded(listId)
+    ? expandedListIds.value.filter(id => id !== listId)
+    : [...expandedListIds.value, listId]
+}
 
 /**
  * @function fetchPublicProfile
@@ -401,8 +418,8 @@ watch(
 
         <!-- begin::Custom Lists -->
         <div
-          v-if="profileData.customLists?.length"
-          class="px-2 pt-2"
+          v-if="publicLists.length"
+          class="px-2 pt-6"
         >
           <n-space
             vertical
@@ -416,13 +433,18 @@ watch(
             </n-text>
             <div class="public-profile__lists">
               <n-card
-                v-for="list in profileData.customLists"
+                v-for="list in publicLists"
                 :key="list.id"
                 size="small"
               >
-                <n-space
-                  vertical
-                  :size="6"
+                <div
+                  class="public-profile__list-header"
+                  role="button"
+                  tabindex="0"
+                  :aria-expanded="isListExpanded(list.id)"
+                  @click="toggleListExpanded(list.id)"
+                  @keydown.enter.prevent="toggleListExpanded(list.id)"
+                  @keydown.space.prevent="toggleListExpanded(list.id)"
                 >
                   <n-space
                     justify="space-between"
@@ -432,21 +454,37 @@ watch(
                     <n-text class="font-weight-500">
                       {{ list.name }}
                     </n-text>
-                    <n-text
-                      depth="3"
-                      class="fz-12"
+                    <n-space
+                      align="center"
+                      :size="8"
+                      :wrap-item="false"
                     >
-                      {{ t('publicProfile.listItems', { count: list.records.length }) }}
-                    </n-text>
+                      <n-text
+                        depth="3"
+                        class="fz-12"
+                      >
+                        {{ t('publicProfile.listItems', { count: list.records.length }) }}
+                      </n-text>
+                      <n-icon
+                        class="public-profile__list-caret"
+                        :class="{ 'public-profile__list-caret--open': isListExpanded(list.id) }"
+                      >
+                        <ph-caret-down />
+                      </n-icon>
+                    </n-space>
                   </n-space>
-                  <n-text
-                    v-if="list.records.length"
-                    depth="3"
-                    class="fz-13"
+                </div>
+                <ul
+                  v-if="isListExpanded(list.id)"
+                  class="public-profile__list-items"
+                >
+                  <li
+                    v-for="item in list.records"
+                    :key="item.id"
                   >
-                    {{ listPreview(list) }}<span v-if="listHasMore(list)"> · …</span>
-                  </n-text>
-                </n-space>
+                    {{ item.title }}
+                  </li>
+                </ul>
               </n-card>
             </div>
           </n-space>
@@ -514,9 +552,32 @@ watch(
   }
 
   &__lists {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    display: flex;
+    flex-direction: column;
     gap: 12px;
+  }
+
+  &__list-header {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  &__list-caret {
+    transition: transform 0.2s ease;
+
+    &--open {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__list-items {
+    margin: 12px 0 0;
+    padding: 12px 0 0 20px;
+    border-top: 1px solid rgba(128, 128, 128, 0.24);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
   }
 
   &__tabs {

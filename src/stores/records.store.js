@@ -396,6 +396,21 @@ export const useRecordsStore = defineStore('records', () => {
   }
 
   /**
+   * @function setCustomListVisibility
+   * @async
+   * @description Changes whether a custom list is shown on the public profile
+   * @param {string} listId
+   * @param {boolean} isPublic
+   */
+  async function setCustomListVisibility(listId, isPublic) {
+    const list = customLists.value.find(l => l.id === listId)
+    if (!list) return
+    const updated = await api.patch(`/custom-lists/${listId}`, { isPublic })
+    list.isPublic = updated.isPublic
+    list.updatedAt = updated.updatedAt
+  }
+
+  /**
    * @function updateCustomListTimestamp
    * @description Updates the updatedAt timestamp of a custom list
    * @param {string} listId
@@ -1490,6 +1505,7 @@ export const useRecordsStore = defineStore('records', () => {
     createCustomList,
     addCustomRecord,
     renameCustomList,
+    setCustomListVisibility,
     renameCustomRecord,
     deleteCustomList,
     updateCustomListTimestamp,

@@ -267,11 +267,12 @@ export default async function publicRoutes(app) {
       }
     }
 
-    // Fetch custom lists with their records
+    // Fetch public custom lists with their records (private lists never leave the server)
     const lists = await db
       .select()
       .from(customLists)
-      .where(eq(customLists.userId, user.id))
+      .where(and(eq(customLists.userId, user.id), eq(customLists.isPublic, true)))
+      .orderBy(customLists.createdAt)
 
     const listIds = lists.map(l => l.id)
     let customListRecordRows = []
@@ -279,7 +280,8 @@ export default async function publicRoutes(app) {
       customListRecordRows = await db
         .select()
         .from(customListRecords)
-        .where(eq(customListRecords.userId, user.id))
+        .where(inArray(customListRecords.listId, listIds))
+        .orderBy(customListRecords.createdAt)
     }
 
     const recordsByList = {}
@@ -292,13 +294,16 @@ export default async function publicRoutes(app) {
       })
     }
 
-    const publicCustomLists = lists.map(list => ({
-      id: list.id,
-      name: list.name,
-      createdAt: list.createdAt,
-      updatedAt: list.updatedAt,
-      records: recordsByList[list.id] ?? [],
-    }))
+    // Empty public lists are hidden from the profile
+    const publicCustomLists = lists
+      .map(list => ({
+        id: list.id,
+        name: list.name,
+        createdAt: list.createdAt,
+        updatedAt: list.updatedAt,
+        records: recordsByList[list.id] ?? [],
+      }))
+      .filter(list => list.records.length > 0)
 
     // Fetch latest activities (most recent 10), excluding custom list activities
     const recentActivities = await db

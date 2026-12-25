@@ -32,12 +32,25 @@
   },
   "customLists": {
     "title": "CUSTOM LISTS",
-    "tooltip": "Custom lists are private and will not be displayed in your public profile.",
+    "tooltip": "Custom lists are private by default. Public lists appear on your profile.",
     "emptyDescription": "You haven't created any custom lists yet.",
     "createList": "Create new list",
     "items": "items",
     "updated": "Updated {time}",
-    "deleteConfirm": "Delete \"{name}\"? This cannot be undone."
+    "deleteConfirm": "Delete \"{name}\"? This cannot be undone.",
+    "visibilityPublic": "Public",
+    "visibilityPrivate": "Private",
+    "publishConfirmTitle": "Publish this list?",
+    "publishConfirm": "The list will appear on your public profile.",
+    "publish": "Publish",
+    "publicSaved": "List is now public",
+    "privateSaved": "List is now private",
+    "visibilitySaveError": "Could not update list visibility",
+    "emptyHint": "Add at least one item to publish this list",
+    "profilePrivateHint": "Make your profile public to publish lists",
+    "hiddenEmpty": "Hidden from your profile until you add items",
+    "hiddenProfilePrivate": "Hidden from your profile because your profile is private",
+    "settingsLink": "Privacy settings"
   },
   "userProfile": {
     "importCollection": "Import collection",

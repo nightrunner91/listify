@@ -32,12 +32,25 @@
   },
   "customLists": {
     "title": "LISTAS PERSONALIZADAS",
-    "tooltip": "Las listas personalizadas son privadas y no se mostrarán en tu perfil público.",
+    "tooltip": "Las listas personalizadas son privadas por defecto. Las listas públicas aparecen en tu perfil.",
     "emptyDescription": "Aún no has creado ninguna lista personalizada.",
     "createList": "Crear nueva lista",
     "items": "elementos",
     "updated": "Actualizado {time}",
-    "deleteConfirm": "¿Eliminar \"{name}\"? Esto no se puede deshacer."
+    "deleteConfirm": "¿Eliminar \"{name}\"? Esto no se puede deshacer.",
+    "visibilityPublic": "Pública",
+    "visibilityPrivate": "Privada",
+    "publishConfirmTitle": "¿Publicar esta lista?",
+    "publishConfirm": "La lista aparecerá en tu perfil público.",
+    "publish": "Publicar",
+    "publicSaved": "La lista ahora es pública",
+    "privateSaved": "La lista ahora es privada",
+    "visibilitySaveError": "No se pudo cambiar la visibilidad de la lista",
+    "emptyHint": "Añade al menos un elemento para publicar la lista",
+    "profilePrivateHint": "Haz tu perfil público para publicar listas",
+    "hiddenEmpty": "Oculta en tu perfil hasta que añadas elementos",
+    "hiddenProfilePrivate": "Oculta en tu perfil porque tu perfil es privado",
+    "settingsLink": "Ajustes de privacidad"
   },
   "userProfile": {
     "importCollection": "Importar colección",

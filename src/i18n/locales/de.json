@@ -32,12 +32,25 @@
   },
   "customLists": {
     "title": "EIGENE LISTEN",
-    "tooltip": "Eigene Listen sind privat und werden nicht in deinem öffentlichen Profil angezeigt.",
+    "tooltip": "Eigene Listen sind standardmäßig privat. Öffentliche Listen erscheinen in deinem Profil.",
     "emptyDescription": "Du hast noch keine eigenen Listen erstellt.",
     "createList": "Neue Liste erstellen",
     "items": "Einträge",
     "updated": "Aktualisiert {time}",
-    "deleteConfirm": "\"{name}\" löschen? Dies kann nicht rückgängig gemacht werden."
+    "deleteConfirm": "\"{name}\" löschen? Dies kann nicht rückgängig gemacht werden.",
+    "visibilityPublic": "Öffentlich",
+    "visibilityPrivate": "Privat",
+    "publishConfirmTitle": "Liste veröffentlichen?",
+    "publishConfirm": "Die Liste erscheint in deinem öffentlichen Profil.",
+    "publish": "Veröffentlichen",
+    "publicSaved": "Liste ist jetzt öffentlich",
+    "privateSaved": "Liste ist jetzt privat",
+    "visibilitySaveError": "Sichtbarkeit der Liste konnte nicht geändert werden",
+    "emptyHint": "Füge mindestens einen Eintrag hinzu, um die Liste zu veröffentlichen",
+    "profilePrivateHint": "Mache dein Profil öffentlich, um Listen zu veröffentlichen",
+    "hiddenEmpty": "Im Profil ausgeblendet, bis du Einträge hinzufügst",
+    "hiddenProfilePrivate": "Im Profil ausgeblendet, weil dein Profil privat ist",
+    "settingsLink": "Datenschutzeinstellungen"
   },
   "userProfile": {
     "importCollection": "Sammlung importieren",

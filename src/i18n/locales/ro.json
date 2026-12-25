@@ -32,12 +32,25 @@
   },
   "customLists": {
     "title": "LISTE PERSONALIZATE",
-    "tooltip": "Listele personalizate sunt private și nu vor fi afișate în profilul tău public.",
+    "tooltip": "Listele personalizate sunt private implicit. Listele publice apar în profilul tău.",
     "emptyDescription": "Nu ați creat nicio listă personalizată încă.",
     "createList": "Creează listă nouă",
     "items": "elemente",
     "updated": "Actualizat {time}",
-    "deleteConfirm": "Ștergeți \"{name}\"? Această acțiune nu poate fi anulată."
+    "deleteConfirm": "Ștergeți \"{name}\"? Această acțiune nu poate fi anulată.",
+    "visibilityPublic": "Public",
+    "visibilityPrivate": "Privat",
+    "publishConfirmTitle": "Publici această listă?",
+    "publishConfirm": "Lista va apărea în profilul tău public.",
+    "publish": "Publică",
+    "publicSaved": "Lista este acum publică",
+    "privateSaved": "Lista este acum privată",
+    "visibilitySaveError": "Nu s-a putut modifica vizibilitatea listei",
+    "emptyHint": "Adaugă cel puțin un element pentru a publica lista",
+    "profilePrivateHint": "Fă profilul public pentru a publica liste",
+    "hiddenEmpty": "Ascunsă din profil până adaugi elemente",
+    "hiddenProfilePrivate": "Ascunsă din profil deoarece profilul tău este privat",
+    "settingsLink": "Setări de confidențialitate"
   },
   "userProfile": {
     "importCollection": "Importă colecția",

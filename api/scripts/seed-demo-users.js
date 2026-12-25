@@ -219,6 +219,7 @@ async function insertPersona(persona, passwordHash) {
       return {
         userId: user.id,
         name: list.name,
+        isPublic: true,
         createdAt,
         updatedAt: new Date(createdAt.getTime() + 3 * DAY),
       }
