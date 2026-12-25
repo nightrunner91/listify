@@ -20,6 +20,10 @@ export const EXTERNAL_SOURCES = {
     category: 'games',
     labels: ['playing_now', 'plan_to_play', 'on_hold', 'completed', 'dropped'],
   },
+  mvgl: {
+    category: 'games',
+    labels: ['playing_now', 'plan_to_play', 'on_hold', 'completed', 'dropped'],
+  },
   letterboxd: {
     category: 'films',
     labels: ['plan_to_watch', 'watched', 'dropped'],
@@ -200,7 +204,7 @@ export function dedupeRecords(candidates, existingRecords, {
 /**
  * Build the stateless preview response for an external source.
  *
- * @param {'steam'|'letterboxd'|'goodreads'|'storygraph'|'mal'|'imdb'|'shikimori'|'hltb'|'myshows'} source
+ * @param {'steam'|'letterboxd'|'goodreads'|'storygraph'|'mal'|'imdb'|'shikimori'|'hltb'|'mvgl'|'myshows'} source
  * @param {Object[]} rawRecords
  * @param {Object[]} existingRecords
  * @param {string[]} [warnings]

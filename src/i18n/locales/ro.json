@@ -644,6 +644,10 @@
           "title": "HowLongToBeat",
           "description": "Durata estimată a jocurilor"
         },
+        "mvgl": {
+          "title": "MyVideoGameList",
+          "description": "Listă de jocuri de terminat, evaluări și statusuri"
+        },
         "myshows": {
           "title": "MyShows",
           "description": "Urmărirea serialelor și filmelor"
@@ -699,6 +703,14 @@
         "dropzoneText": "Trage aici un export CSV HowLongToBeat sau fă clic pentru a alege un fișier",
         "dropzoneHint": "Listele Playing, Backlog, Replay, Completed și Retired devin statusuri, iar nota ta 0–100 este convertită la 0–5. Timpul de joc, platformele, datele și notițele nu sunt transferate.",
         "emptyDescription": "Exportul HowLongToBeat nu conține jocuri de importat."
+      },
+      "mvgl": {
+        "title": "Importă din MyVideoGameList",
+        "instruction": "În MyVideoGameList deschide lista ta de jocuri, descarcă lista completă în format CSV sau JSON și încarcă fișierul mai jos.",
+        "siteLink": "Deschide MyVideoGameList",
+        "dropzoneText": "Trage aici un export CSV sau JSON din MyVideoGameList sau dă clic pentru a alege un fișier",
+        "dropzoneHint": "Playing, Continuously Playing, Replay, Completed, On Hold, Dropped și Plan to Play devin statusuri, iar evaluarea ta 1–10 este convertită în 0–5. Platformele, deținerea, prioritatea, datele și notițele nu sunt transferate.",
+        "emptyDescription": "Exportul MyVideoGameList nu conține jocuri de importat."
       },
       "goodreads": {
         "title": "Import din Goodreads",
@@ -758,6 +770,9 @@
         "HLTB_FILE_TOO_LARGE": "Fișierul de export HowLongToBeat este prea mare (maximum 10 MB).",
         "HLTB_INVALID_FILE": "Acest fișier nu este un export CSV HowLongToBeat valid.",
         "HLTB_EMPTY": "Exportul HowLongToBeat nu conține jocuri de importat.",
+        "MVGL_FILE_TOO_LARGE": "Fișierul de export MyVideoGameList este prea mare (maximum 10 MB).",
+        "MVGL_INVALID_FILE": "Acest fișier nu este un export CSV sau JSON valid din MyVideoGameList.",
+        "MVGL_EMPTY": "Exportul MyVideoGameList nu conține jocuri de importat.",
         "MYSHOWS_PROFILE_INVALID": "Linkul profilului sau numele de utilizator MyShows este invalid.",
         "MYSHOWS_PROFILE_NOT_FOUND": "Utilizatorul MyShows nu a fost găsit. Verifică numele sau linkul și încearcă din nou.",
         "MYSHOWS_PROFILE_HIDDEN": "Acest profil MyShows este privat. Fă-l public și încearcă din nou.",

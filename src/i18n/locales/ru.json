@@ -644,6 +644,10 @@
           "title": "HowLongToBeat",
           "description": "Сколько времени занимает прохождение игры"
         },
+        "mvgl": {
+          "title": "MyVideoGameList",
+          "description": "Список игр, оценки и статусы прохождения"
+        },
         "myshows": {
           "title": "MyShows",
           "description": "Учёт просмотренных сериалов и фильмов"
@@ -699,6 +703,14 @@
         "dropzoneText": "Перетащите CSV-экспорт HowLongToBeat сюда или нажмите для выбора файла",
         "dropzoneHint": "Списки Playing, Backlog, Replay, Completed и Retired переносятся в статусы, оценка 0–100 пересчитывается в шкалу 0–5. Время прохождения, платформы, даты и заметки не переносятся.",
         "emptyDescription": "В экспорте HowLongToBeat нет игр для импорта."
+      },
+      "mvgl": {
+        "title": "Импорт из MyVideoGameList",
+        "instruction": "В MyVideoGameList откройте список игр, скачайте полный список в формате CSV или JSON и загрузите файл ниже.",
+        "siteLink": "Открыть MyVideoGameList",
+        "dropzoneText": "Перетащите CSV- или JSON-экспорт MyVideoGameList сюда или нажмите для выбора файла",
+        "dropzoneHint": "Статусы Playing, Continuously Playing, Replay, Completed, On Hold, Dropped и Plan to Play переносятся в статусы, а оценка 1–10 пересчитывается в шкалу 0–5. Платформы, владение, приоритет, даты и заметки не переносятся.",
+        "emptyDescription": "В экспорте MyVideoGameList нет игр для импорта."
       },
       "goodreads": {
         "title": "Импорт из Goodreads",
@@ -758,6 +770,9 @@
         "HLTB_FILE_TOO_LARGE": "Файл экспорта HowLongToBeat слишком большой (максимум 10 МБ).",
         "HLTB_INVALID_FILE": "Этот файл не является корректным CSV-экспортом HowLongToBeat.",
         "HLTB_EMPTY": "В экспорте HowLongToBeat нет игр для импорта.",
+        "MVGL_FILE_TOO_LARGE": "Файл экспорта MyVideoGameList слишком большой (максимум 10 МБ).",
+        "MVGL_INVALID_FILE": "Этот файл не является корректным CSV- или JSON-экспортом MyVideoGameList.",
+        "MVGL_EMPTY": "В экспорте MyVideoGameList нет игр для импорта.",
         "MYSHOWS_PROFILE_INVALID": "Не удалось распознать логин или ссылку на профиль MyShows.",
         "MYSHOWS_PROFILE_NOT_FOUND": "Пользователь MyShows не найден. Проверьте логин или ссылку и попробуйте снова.",
         "MYSHOWS_PROFILE_HIDDEN": "Профиль MyShows закрыт. Откройте его для других пользователей и попробуйте снова.",

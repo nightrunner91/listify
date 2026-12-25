@@ -10,6 +10,7 @@ import malLogo from '@/assets/services/mal.png'
 import imdbLogo from '@/assets/services/imdb.png'
 import shikimoriLogo from '@/assets/services/shikimori.png'
 import hltbLogo from '@/assets/services/hltb.png'
+import mvglLogo from '@/assets/services/mvgl.png'
 import goodreadsLogo from '@/assets/services/goodreads.png'
 import storygraphLogo from '@/assets/services/storygraph.png'
 import myshowsLogo from '@/assets/services/myshows.png'
@@ -19,6 +20,7 @@ import MalImportFlow from '@/features/settings/components/MalImportFlow.vue'
 import ImdbImportFlow from '@/features/settings/components/ImdbImportFlow.vue'
 import ShikimoriImportFlow from '@/features/settings/components/ShikimoriImportFlow.vue'
 import HltbImportFlow from '@/features/settings/components/HltbImportFlow.vue'
+import MvglImportFlow from '@/features/settings/components/MvglImportFlow.vue'
 import GoodreadsImportFlow from '@/features/settings/components/GoodreadsImportFlow.vue'
 import StorygraphImportFlow from '@/features/settings/components/StorygraphImportFlow.vue'
 import MyshowsImportFlow from '@/features/settings/components/MyshowsImportFlow.vue'
@@ -64,6 +66,12 @@ export const IMPORT_SOURCES = [
     category: 'games',
     logo: hltbLogo,
     flow: HltbImportFlow
+  },
+  {
+    id: 'mvgl',
+    category: 'games',
+    logo: mvglLogo,
+    flow: MvglImportFlow
   },
   {
     id: 'mal',

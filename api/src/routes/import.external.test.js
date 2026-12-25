@@ -70,6 +70,10 @@ describe('external import routes', () => {
       },
       {
         method: 'POST',
+        url: '/api/import/mvgl/preview'
+      },
+      {
+        method: 'POST',
         url: '/api/import/myshows/preview',
         payload: { profile: 'demo239' }
       },
@@ -361,6 +365,31 @@ describe('external import routes', () => {
     })
     assert.strictEqual(response.statusCode, 400)
     assert.strictEqual(response.json().error, 'HLTB_INVALID_FILE')
+  })
+
+  test('mvgl preview accepts multipart uploads and rejects invalid files', async () => {
+    const boundary = '----listifytestboundary'
+    const payload = Buffer.from([
+      `--${boundary}`,
+      'Content-Disposition: form-data; name="file"; filename="MVGL_games.csv"',
+      'Content-Type: text/csv',
+      '',
+      'not an mvgl export',
+      `--${boundary}--`,
+      '',
+    ].join('\r\n'))
+
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/import/mvgl/preview',
+      headers: {
+        authorization: `Bearer ${token}`,
+        'content-type': `multipart/form-data; boundary=${boundary}`,
+      },
+      payload,
+    })
+    assert.strictEqual(response.statusCode, 400)
+    assert.strictEqual(response.json().error, 'MVGL_INVALID_FILE')
   })
 
   test('myshows preview validates the profile before calling the upstream API', async () => {

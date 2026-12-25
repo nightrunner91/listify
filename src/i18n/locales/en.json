@@ -644,6 +644,10 @@
           "title": "HowLongToBeat",
           "description": "Video game playtime estimates"
         },
+        "mvgl": {
+          "title": "MyVideoGameList",
+          "description": "Video game backlog, ratings and completion statuses"
+        },
         "myshows": {
           "title": "MyShows",
           "description": "TV series and movie tracker"
@@ -699,6 +703,14 @@
         "dropzoneText": "Drop a HowLongToBeat CSV export here or click to choose a file",
         "dropzoneHint": "Playing, Backlog, Replay, Completed and Retired lists become statuses, and your 0–100 review score is converted to 0–5. Playtime, platforms, dates and notes are not transferred.",
         "emptyDescription": "The HowLongToBeat export contains no games to import."
+      },
+      "mvgl": {
+        "title": "Import from MyVideoGameList",
+        "instruction": "In MyVideoGameList open your game list, download the complete list as CSV or JSON, then upload the file below.",
+        "siteLink": "Open MyVideoGameList",
+        "dropzoneText": "Drop a MyVideoGameList CSV or JSON export here or click to choose a file",
+        "dropzoneHint": "Playing, Continuously Playing, Replay, Completed, On Hold, Dropped and Plan to Play become statuses, and your 1–10 rating is converted to 0–5. Platforms, ownership, priority, dates and notes are not transferred.",
+        "emptyDescription": "The MyVideoGameList export contains no games to import."
       },
       "goodreads": {
         "title": "Import from Goodreads",
@@ -758,6 +770,9 @@
         "HLTB_FILE_TOO_LARGE": "HowLongToBeat export file is too large (max 10 MB).",
         "HLTB_INVALID_FILE": "This file is not a valid HowLongToBeat CSV export.",
         "HLTB_EMPTY": "The HowLongToBeat export contains no games to import.",
+        "MVGL_FILE_TOO_LARGE": "MyVideoGameList export file is too large (max 10 MB).",
+        "MVGL_INVALID_FILE": "This file is not a valid MyVideoGameList CSV or JSON export.",
+        "MVGL_EMPTY": "The MyVideoGameList export contains no games to import.",
         "MYSHOWS_PROFILE_INVALID": "This MyShows profile link or login is invalid.",
         "MYSHOWS_PROFILE_NOT_FOUND": "MyShows user was not found. Check the login or link and try again.",
         "MYSHOWS_PROFILE_HIDDEN": "This MyShows profile is private. Make it public and try again.",

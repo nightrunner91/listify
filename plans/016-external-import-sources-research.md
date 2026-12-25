@@ -204,6 +204,21 @@
 - **Плюсы**: популярный игровой трекер, официальный CSV, есть статусы, которых нет в Steam (backlog, dropped, on hold).
 - **Риски**: нестандартная «широкая» таблица с галочками, дубли по платформам/прохождениям; время прохождения Listify не хранит.
 
+### MyVideoGameList (MVGL) — игры — **реализован**
+
+- **Как получить**: войти в аккаунт на `myvideogamelist.com`, открыть свой список игр; в October 2026 changelog заявлено «Restored downloads of your complete game list as CSV or JSON». Экспорт только для владельца списка, бесплатно, без OAuth и API-ключей.
+- **Статусы в списке** (видны на публичных `/list/{username}`): `Playing`, `Replaying`, `Continuously Playing`, `Completed`, `On Hold`, `Dropped`, `Plan to Play`; всего 7, на одну запись — один статус, но одна игра может встречаться несколько раз (разные платформы/издания).
+- **Оценка**: целое 1–10 в колонке Rating (на публичных страницах встречаются 5–10, отсутствие оценки — прочерк); переводится в Listify `score` делением на 2 (`10 → 5`, `7 → 3.5`, прочерк → 0).
+- **Маппинг**:
+  - `Playing` / `Continuously Playing` → `playing_now`;
+  - `Replaying` → `completed` (или `playing_now` — продуктовое решение; в списке это повторное прохождение уже пройденной игры);
+  - `Completed` → `completed`, `On Hold` → `on_hold`, `Dropped` → `dropped`, `Plan to Play` → `plan_to_play`;
+  - дубли по названию (разные платформы) схлопывать с приоритетом `completed > playing_now > dropped > on_hold > plan_to_play`, оценку брать максимальную;
+  - `liked` не выводить: Favorites — отдельная страница `/favorites/{username}`, в экспорт списка игр скорее всего не входит; Wishlist (`/wishlist/{username}`) тоже отдельный список и, вероятно, не входит в «complete game list» — проверить на реальном экспорте.
+- **Название**: на публичных страницах только `Name` без года релиза; совпадение с форматом поиска Listify `Name (Year)` не гарантировано — дедуп с ручными записями будет промахиваться, как у Steam. Платформа, Ownership Type, Priority, даты, Difficulty, Hours в экспорте могут быть, но Listify их не хранит.
+- **Плюсы**: официальный экспорт (CSV/JSON), 7 статусов лучше Steam и сопоставимы с HLTB; есть оценки и backlog/dropped/on hold; нишевый, но профильный игровой трекер.
+- **Риски**: точные имена колонок/структура JSON не видны без входа — нужна фикстура реального экспорта; публичного API нет (запрос на features.myvideogamelist.com с 2020 года открыт), поэтому только ручная загрузка файла пользователем; неизвестна нумерация/шкала оценок в самом файле (проверить 1–10 vs 1–5); год релиза и избранное в списке отсутствуют.
+
 ### Что не подходит / только неофициально
 
 - **GOG** — официального экспорта нет; только скрипты/консоль/кэш Heroic/Galaxy DB. Не брать как официальный источник.
@@ -277,15 +292,16 @@
 
 6. **AniList** (`anime` + `manga`, публичный GraphQL по username, как Steam) — не требует файла, но нужен GraphQL-клиент и обработка приватности/лимитов.
 7. **HowLongToBeat** (`games`, CSV) — логичное расширение после Steam.
-8. **Hardcover** (`books`, JSON/CSV) — если нужен третий книжный сервис.
-9. **Kinorium** (`films` + `tvshows`, CSV) — для RU-аудитории, после проверки реального формата.
+8. **MyVideoGameList** (`games`, CSV/JSON) — второй игровой файловый источник после HLTB; нужна фикстура реального экспорта.
+9. **Hardcover** (`books`, JSON/CSV) — если нужен третий книжный сервис.
+10. **Kinorium** (`films` + `tvshows`, CSV) — для RU-аудитории, после проверки реального формата.
 
 ### Волна 3 — OAuth/API или неудобные форматы
 
-10. **Simkl** (`films` + `tvshows` + `anime`, OAuth 2.0 + JSON) — лучший маппинг статусов, но требует OAuth-инфраструктуры и клиентского секрета.
-11. **Spotify** (`music`, Account data JSON или OAuth API) — только после решения, как Listify хранит музыку (трек/альбом, статус по умолчанию).
-12. **Discogs** (`music`, CSV) — если принимаем альбомы как записи.
-13. **MyShows** (`tvshows` + `films`, публичный JSON-RPC v3 по логину) — для RU-аудитории; без OAuth в v1.
+11. **Simkl** (`films` + `tvshows` + `anime`, OAuth 2.0 + JSON) — лучший маппинг статусов, но требует OAuth-инфраструктуры и клиентского секрета.
+12. **Spotify** (`music`, Account data JSON или OAuth API) — только после решения, как Listify хранит музыку (трек/альбом, статус по умолчанию).
+13. **Discogs** (`music`, CSV) — если принимаем альбомы как записи.
+14. **MyShows** (`tvshows` + `films`, публичный JSON-RPC v3 по логину) — для RU-аудитории; без OAuth в v1.
 
 ### Точечные кандидаты на будущее
 
@@ -333,6 +349,7 @@ GOG, Epic Games, PlayStation, Xbox, Nintendo, Backloggd, Serializd, TV Time (з�
 - LibraryThing: `librarything.com/export`, `librarything.com/import_export.php`.
 - Open Library: `openlibrary.org/dev/docs/api/mybooks`, FAQ/новости My Books.
 - HowLongToBeat: `howlongtobeat.com` (Options → Manage Game Lists → All Playthrough Data), пример CSV.
+- MyVideoGameList: `myvideogamelist.com` (changelog за октябрь 2026 — downloads of complete game list as CSV or JSON; публичные `/list/{username}` — статусы 1–10; `/favorites/{username}` и `/wishlist/{username}` отдельно), features.myvideogamelist.com/posts/17 (API не реализован).
 - GOG/Epic/PlayStation/Xbox/Nintendo/Backloggd/Serializd: официальные ответы и форумы об отсутствии экспорта; TV Time — официальное объявление о закрытии 15.07.2026.
 - Spotify: `support.spotify.com` (Understanding your data), `developer.spotify.com` (saved albums endpoint), разбор `YourLibrary.json`.
 - Discogs: `support.discogs.com` (Collection/Wantlist export), пример CSV.

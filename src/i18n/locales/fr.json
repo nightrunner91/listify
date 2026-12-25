@@ -644,6 +644,10 @@
           "title": "HowLongToBeat",
           "description": "Durée estimée des jeux vidéo"
         },
+        "mvgl": {
+          "title": "MyVideoGameList",
+          "description": "Liste de jeux vidéo à jouer, notes et statuts"
+        },
         "myshows": {
           "title": "MyShows",
           "description": "Suivi des séries et des films"
@@ -699,6 +703,14 @@
         "dropzoneText": "Déposez un export CSV HowLongToBeat ici ou cliquez pour choisir un fichier",
         "dropzoneHint": "Les listes Playing, Backlog, Replay, Completed et Retired deviennent des statuts, et votre note sur 100 est convertie sur 5. Le temps de jeu, les plateformes, les dates et les notes ne sont pas transférés.",
         "emptyDescription": "L'export HowLongToBeat ne contient aucun jeu à importer."
+      },
+      "mvgl": {
+        "title": "Importer depuis MyVideoGameList",
+        "instruction": "Dans MyVideoGameList, ouvrez votre liste de jeux, téléchargez la liste complète en CSV ou JSON, puis importez le fichier ci-dessous.",
+        "siteLink": "Ouvrir MyVideoGameList",
+        "dropzoneText": "Déposez ici un export CSV ou JSON de MyVideoGameList ou cliquez pour choisir un fichier",
+        "dropzoneHint": "Playing, Continuously Playing, Replay, Completed, On Hold, Dropped et Plan to Play deviennent des statuts, et votre note 1–10 est convertie en 0–5. Les plateformes, la possession, la priorité, les dates et les notes ne sont pas transférées.",
+        "emptyDescription": "L'export MyVideoGameList ne contient aucun jeu à importer."
       },
       "goodreads": {
         "title": "Importer depuis Goodreads",
@@ -758,6 +770,9 @@
         "HLTB_FILE_TOO_LARGE": "Le fichier d'export HowLongToBeat est trop volumineux (maximum 10 Mo).",
         "HLTB_INVALID_FILE": "Ce fichier n'est pas un export CSV HowLongToBeat valide.",
         "HLTB_EMPTY": "L'export HowLongToBeat ne contient aucun jeu à importer.",
+        "MVGL_FILE_TOO_LARGE": "Le fichier d'export MyVideoGameList est trop volumineux (maximum 10 Mo).",
+        "MVGL_INVALID_FILE": "Ce fichier n'est pas un export CSV ou JSON MyVideoGameList valide.",
+        "MVGL_EMPTY": "L'export MyVideoGameList ne contient aucun jeu à importer.",
         "MYSHOWS_PROFILE_INVALID": "Ce lien de profil ou identifiant MyShows est invalide.",
         "MYSHOWS_PROFILE_NOT_FOUND": "Utilisateur MyShows introuvable. Vérifiez l'identifiant ou le lien et réessayez.",
         "MYSHOWS_PROFILE_HIDDEN": "Ce profil MyShows est privé. Rendez-le public et réessayez.",

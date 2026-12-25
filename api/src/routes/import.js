@@ -25,6 +25,7 @@ import { parseMalExport } from '../services/mal.service.js'
 import { parseImdbExport } from '../services/imdb.service.js'
 import { parseShikimoriExport } from '../services/shikimori.service.js'
 import { parseHltbExport } from '../services/hltb.service.js'
+import { parseMvglExport } from '../services/mvgl.service.js'
 import { fetchMyShowsLibrary } from '../services/myshows.service.js'
 
 async function getExistingRecords(userId) {
@@ -592,6 +593,56 @@ export default async function importRoutes(app) {
     return reply.status(200).send(buildPreview('hltb', importedRecords, existingRecords, warnings))
   })
 
+  app.post('/import/mvgl/preview', {
+    preHandler: authenticate,
+    config: {
+      rateLimit: {
+        max: 10,
+        timeWindow: '15 minutes',
+      },
+    },
+    schema: {
+      tags: ['Import'],
+      summary: 'Preview a MyVideoGameList export import',
+      description: 'Uploads a MyVideoGameList CSV or JSON export as multipart/form-data in the `file` field. Parses games in memory and returns a normalized preview with duplicates against the current collection.',
+    },
+  }, async (request, reply) => {
+    const userId = request.user.id
+
+    let upload
+    try {
+      upload = await request.file()
+    } catch (error) {
+      if (isFileTooLargeError(error)) {
+        throw createImportError(413, 'MVGL_FILE_TOO_LARGE', 'MyVideoGameList export file is too large (max 10 MB)')
+      }
+      throw createImportError(400, 'MVGL_INVALID_FILE', 'Could not read the uploaded MyVideoGameList export file')
+    }
+
+    if (!upload) {
+      throw createImportError(400, 'MVGL_INVALID_FILE', 'MyVideoGameList export file is required in the "file" field')
+    }
+
+    let buffer
+    try {
+      buffer = await upload.toBuffer()
+    } catch (error) {
+      if (isFileTooLargeError(error)) {
+        throw createImportError(413, 'MVGL_FILE_TOO_LARGE', 'MyVideoGameList export file is too large (max 10 MB)')
+      }
+      throw createImportError(400, 'MVGL_INVALID_FILE', 'Could not read the uploaded MyVideoGameList export file')
+    }
+    if (upload.file?.truncated) {
+      throw createImportError(413, 'MVGL_FILE_TOO_LARGE', 'MyVideoGameList export file is too large (max 10 MB)')
+    }
+
+    const {
+      records: importedRecords, warnings
+    } = parseMvglExport(buffer)
+    const existingRecords = await getExistingRecords(userId)
+    return reply.status(200).send(buildPreview('mvgl', importedRecords, existingRecords, warnings))
+  })
+
   app.post('/import/myshows/preview', {
     preHandler: authenticate,
     config: {
@@ -640,14 +691,14 @@ export default async function importRoutes(app) {
     schema: {
       tags: ['Import'],
       summary: 'Commit a previewed external import',
-      description: 'Re-validates and deduplicates the normalized records from a Steam, Letterboxd, Goodreads, StoryGraph, MyAnimeList, IMDb, Shikimori, HowLongToBeat or MyShows preview, then inserts them in a single transaction and logs a collection_imported activity.',
+      description: 'Re-validates and deduplicates the normalized records from a Steam, Letterboxd, Goodreads, StoryGraph, MyAnimeList, IMDb, Shikimori, HowLongToBeat, MyVideoGameList or MyShows preview, then inserts them in a single transaction and logs a collection_imported activity.',
       body: {
         type: 'object',
         required: ['source', 'records'],
         properties: {
           source: {
             type: 'string',
-            enum: ['steam', 'letterboxd', 'goodreads', 'storygraph', 'mal', 'imdb', 'shikimori', 'hltb', 'myshows'],
+            enum: ['steam', 'letterboxd', 'goodreads', 'storygraph', 'mal', 'imdb', 'shikimori', 'hltb', 'mvgl', 'myshows'],
           },
           records: {
             type: 'array',
