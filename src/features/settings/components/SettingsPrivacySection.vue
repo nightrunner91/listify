@@ -5,7 +5,7 @@ import {
   NText
 } from 'naive-ui'
 import { useI18n } from 'vue-i18n'
-import LyShareProfile from '@/features/public/components/LyShareProfile.vue'
+import SettingsCustomListsSection from './SettingsCustomListsSection.vue'
 
 const { t } = useI18n()
 </script>
@@ -22,7 +22,7 @@ const { t } = useI18n()
       <n-text depth="3">
         {{ t('settings.privacy.description') }}
       </n-text>
-      <ly-share-profile variant="inline" />
+      <settings-custom-lists-section />
     </n-space>
   </n-card>
 </template>

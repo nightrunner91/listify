@@ -168,7 +168,7 @@
     "rotate": "Rotație ({degrees}°)",
     "scale": "Scară ({percent}%)",
     "flip": "Întoarce orizontal",
-    "confirm": "Confirmă configurația",
+    "confirm": "Aplică",
     "styles": {
       "adventurerNeutral": "Aventurier",
       "avataaarsNeutral": "Avataaars",
@@ -308,9 +308,6 @@
     "visibilityLabel": "Vizibilitate publică",
     "visibilityOn": "Profilul tău este vizibil public",
     "visibilityOff": "Profilul tău este privat",
-    "publicUrlLabel": "URL public",
-    "copyLink": "Copiază link",
-    "copied": "Link copiat!",
     "profilePrivate": "Acest profil este privat",
     "profileNotFound": "Profil negăsit",
     "viewPublicProfile": "Vezi profilul public",
@@ -334,7 +331,16 @@
     "activityTitle": "Activitate",
     "showMore": "Afișează mai mult",
     "shownOf": "{shown} din {total}",
-    "viewCommunity": "Vezi comunitatea"
+    "viewCommunity": "Vezi comunitatea",
+    "visibilityEnableTitle": "Fac profilul public?",
+    "visibilityEnableConfirm": "Profilul tău va fi vizibil prin link și în comunitate. Listele publicate vor deveni și ele vizibile.",
+    "visibilityDisableTitle": "Ascunzi profilul?",
+    "visibilityDisableConfirm": "Profilul tău și listele publicate vor fi ascunse de ceilalți utilizatori. Linkul public nu va mai funcționa.",
+    "visibilityEnableAction": "Fă public",
+    "visibilityDisableAction": "Ascunde profilul",
+    "visibilityEnabled": "Profilul este acum public",
+    "visibilityDisabled": "Profilul este acum privat",
+    "visibilityError": "Nu am putut schimba vizibilitatea profilului"
   },
   "landing": {
     "meta": {
@@ -604,16 +610,36 @@
     "profile": {
       "title": "Profil",
       "appearanceTitle": "Avatar și copertă",
-      "coverColor": "Culoarea copertei",
-      "username": "Nume de utilizator",
-      "usernamePlaceholder": "Nume de utilizator",
-      "email": "Email",
       "saved": "Profil actualizat",
-      "saveError": "Nu am putut actualiza profilul"
+      "saveError": "Nu am putut actualiza profilul",
+      "save": "Salvează modificările",
+      "discard": "Renunță la modificări",
+      "usernameRequired": "Introdu un nume afișat",
+      "leaveTitle": "Modificări nesalvate",
+      "leaveContent": "Modificările profilului nu au fost încă salvate.",
+      "leaveStay": "Rămâi",
+      "leaveDiscard": "Ieși fără salvare",
+      "leaveSave": "Salvează și ieși",
+      "editCover": "Schimbă culoarea copertei",
+      "editAvatar": "Schimbă avatarul",
+      "editName": "Schimbă numele afișat",
+      "appearanceHint": "Apasă pe copertă, avatar sau nume pentru a le edita.",
+      "nameModalTitle": "Nume afișat",
+      "namePlaceholder": "Numele tău afișat",
+      "apply": "Aplică",
+      "savedInline": "Modificări salvate"
     },
     "privacy": {
       "title": "Confidențialitate",
-      "description": "Controlați cine poate vedea colecția dvs."
+      "description": "Controlează ce pot vedea ceilalți utilizatori.",
+      "lists": {
+        "title": "Liste în profilul public",
+        "profilePrivateNotice": "Profilul tău este privat. Listele rămân ascunse până când faci profilul public.",
+        "hiddenByProfile": "Ascunsă cât timp profilul este privat",
+        "empty": "Nu ai încă liste personale.",
+        "goToLists": "Mergi la listele personale",
+        "toggleAria": "Afișează lista {name} în profilul public"
+      }
     },
     "importExport": {
       "tabs": {

@@ -24,6 +24,7 @@ import {
   PhArrowClockwise as ResetIcon
 } from 'phosphor-vue'
 import { renderIcon } from '@/utils/render-icon'
+import { getContrastTextColor } from '@/utils/color'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
@@ -45,6 +46,10 @@ const props = defineProps({
   currentOptions: {
     type: Object,
     default: () => ({}),
+  },
+  coverColor: {
+    type: String,
+    default: '',
   },
 })
 
@@ -130,6 +135,19 @@ const styleOptions = computed(() => [
   },
 ])
 
+const previewTextColor = computed(() => (
+  props.coverColor ? getContrastTextColor(props.coverColor) : undefined
+))
+
+const previewStyle = computed(() => {
+  if (!props.coverColor) return { background: 'var(--n-modal-color)' }
+  return {
+    backgroundColor: props.coverColor,
+    color: previewTextColor.value,
+    backgroundImage: 'radial-gradient(circle at 14% 18%, rgba(255, 255, 255, 0.18), transparent 46%), linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.08))'
+  }
+})
+
 const previewUrl = computed(() => {
   const query = new URLSearchParams({
     seed: selectedSeed.value,
@@ -183,8 +201,8 @@ function handleSave() {
       <n-space
         vertical
         :size="0"
-        class="pb-3 rounded-base"
-        :style="{ background: 'var(--n-modal-color)' }"
+        class="avatar-picker-preview pb-3 rounded-base"
+        :style="previewStyle"
       >
         <n-space
           justify="center"
@@ -194,8 +212,8 @@ function handleSave() {
             round
             :size="140"
             :src="previewUrl"
-            class="bg-white border-4 shadow-level-1"
-            :style="{ borderColor: 'var(--n-border-color)' }"
+            :img-props="{ alt: t('avatarPicker.modalTitle') }"
+            class="avatar-picker-preview__avatar"
           />
         </n-space>
         <n-space
@@ -330,3 +348,15 @@ function handleSave() {
     </n-space>
   </n-modal>
 </template>
+
+<style scoped lang="scss">
+.avatar-picker-preview {
+  &__avatar {
+    flex: 0 0 auto;
+    background-color: rgba(255, 255, 255, 0.92);
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, currentColor 24%, transparent),
+      0 12px 28px rgba(0, 0, 0, 0.18);
+  }
+}
+</style>

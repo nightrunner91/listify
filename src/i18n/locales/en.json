@@ -168,7 +168,7 @@
     "rotate": "Rotation ({degrees}°)",
     "scale": "Scale ({percent}%)",
     "flip": "Flip Horizontally",
-    "confirm": "Confirm configuration",
+    "confirm": "Apply",
     "styles": {
       "adventurerNeutral": "Adventurer",
       "avataaarsNeutral": "Avataaars",
@@ -308,9 +308,6 @@
     "visibilityLabel": "Public Visibility",
     "visibilityOn": "Your profile is publicly visible",
     "visibilityOff": "Your profile is private",
-    "publicUrlLabel": "Public URL",
-    "copyLink": "Copy Link",
-    "copied": "Link copied!",
     "profilePrivate": "This profile is private",
     "profileNotFound": "Profile not found",
     "viewPublicProfile": "View public profile",
@@ -334,7 +331,16 @@
     "activityTitle": "Activity",
     "showMore": "Show more",
     "shownOf": "{shown} of {total}",
-    "viewCommunity": "View Community"
+    "viewCommunity": "View Community",
+    "visibilityEnableTitle": "Make profile public?",
+    "visibilityEnableConfirm": "Your profile will be visible by link and in the community. Published custom lists will also become visible.",
+    "visibilityDisableTitle": "Make profile private?",
+    "visibilityDisableConfirm": "Your profile and published lists will be hidden from other users. The public link will stop working.",
+    "visibilityEnableAction": "Make public",
+    "visibilityDisableAction": "Hide profile",
+    "visibilityEnabled": "Profile is now public",
+    "visibilityDisabled": "Profile is now private",
+    "visibilityError": "Could not update profile visibility"
   },
   "landing": {
     "meta": {
@@ -604,16 +610,36 @@
     "profile": {
       "title": "Profile",
       "appearanceTitle": "Avatar & cover",
-      "coverColor": "Cover colour",
-      "username": "Username",
-      "usernamePlaceholder": "Username",
-      "email": "Email",
       "saved": "Profile updated",
-      "saveError": "Failed to update profile"
+      "saveError": "Failed to update profile",
+      "save": "Save changes",
+      "discard": "Discard changes",
+      "usernameRequired": "Enter a display name",
+      "leaveTitle": "Unsaved changes",
+      "leaveContent": "Your profile changes have not been saved yet.",
+      "leaveStay": "Stay",
+      "leaveDiscard": "Leave without saving",
+      "leaveSave": "Save and leave",
+      "editCover": "Change cover colour",
+      "editAvatar": "Change avatar",
+      "editName": "Change display name",
+      "appearanceHint": "Click the cover, avatar or name to edit.",
+      "nameModalTitle": "Display name",
+      "namePlaceholder": "Your display name",
+      "apply": "Apply",
+      "savedInline": "Changes saved"
     },
     "privacy": {
       "title": "Privacy",
-      "description": "Control who can see your collection."
+      "description": "Control what other users can see.",
+      "lists": {
+        "title": "Lists in public profile",
+        "profilePrivateNotice": "Your profile is private. Lists will stay hidden until you make the profile public.",
+        "hiddenByProfile": "Hidden while profile is private",
+        "empty": "You don't have any custom lists yet.",
+        "goToLists": "Go to custom lists",
+        "toggleAria": "Show list {name} in public profile"
+      }
     },
     "importExport": {
       "tabs": {

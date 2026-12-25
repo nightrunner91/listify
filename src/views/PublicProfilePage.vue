@@ -12,7 +12,6 @@ import {
 } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import {
-  NAvatar,
   NButton,
   NCard,
   NEmpty,
@@ -27,7 +26,6 @@ import {
   NSpace,
   NSpin,
   NTab,
-  NTag,
   NTabs,
   NText,
   useThemeVars
@@ -43,11 +41,11 @@ import LyGithub from '@/components/base/ly-github/LyGithub.vue'
 import LyVersion from '@/components/base/ly-version/LyVersion.vue'
 import LyScroller from '@/components/base/ly-scroller/LyScroller.vue'
 import LyPublicActivity from '@/components/base/ly-public-activity/LyPublicActivity.vue'
+import LyProfileHero from '@/features/public/components/LyProfileHero.vue'
 import { darkThemeOverrides } from '@/theme.config.js'
 import {
   CATEGORIES, CATEGORY_ICONS, sortRecords
 } from '@/stores/records.store'
-import { avatarUrl as buildAvatarUrl } from '@/utils/avatar'
 
 const PAGE_SIZE = 40
 
@@ -103,41 +101,6 @@ const hasActivities = computed(() => {
 
 const totalRecords = computed(() => {
   return nonEmptyCategories.value.reduce((sum, cat) => sum + (sortedRecords.value[cat]?.length || 0), 0)
-})
-
-/** @description Avatar URL derived from user profile settings */
-const avatarUrl = computed(() => buildAvatarUrl(profileData.value?.user))
-
-const userColor = computed(() => profileData.value?.user?.backgroundColor || logoColor)
-
-/** @description Dynamic text color for header to maintain contrast */
-const headerTextColor = computed(() => {
-  const bg = userColor.value
-  if (!bg) return '#ffffff'
-
-  const hex = bg.replace('#', '')
-  const r = parseInt(hex.substr(0, 2), 16)
-  const g = parseInt(hex.substr(2, 2), 16)
-  const b = parseInt(hex.substr(4, 2), 16)
-
-  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255
-  return luminance > 0.5 ? '#000000' : '#ffffff'
-})
-
-/** @description Native NaiveUI tag color matching the hero contrast */
-const statChipColor = computed(() => ({
-  color: headerTextColor.value === '#000000' ? 'rgba(0, 0, 0, 0.1)' : 'rgba(255, 255, 255, 0.18)',
-  textColor: headerTextColor.value
-}))
-
-/** @description Month and year the profile was created, in the current locale */
-const memberSince = computed(() => {
-  const createdAt = profileData.value?.user?.createdAt
-  if (!createdAt) return ''
-  return new Intl.DateTimeFormat(locale.value, {
-    month: 'long',
-    year: 'numeric'
-  }).format(new Date(createdAt))
 })
 
 const categoryColor = (category) => {
@@ -492,52 +455,10 @@ watch(
     <!-- begin::Profile Content -->
     <template v-else-if="profileData">
       <!-- begin::Hero Section -->
-      <section
-        class="profile-hero"
-        :style="{ backgroundColor: userColor, color: headerTextColor }"
-      >
-        <div class="profile-hero__inner mx-auto max-w-1200 px-4 px-sm-6">
-          <n-avatar
-            round
-            :size="88"
-            :src="avatarUrl"
-            class="profile-hero__avatar"
-          />
-          <div class="profile-hero__body">
-            <div class="profile-hero__identity">
-              <h1 class="profile-hero__name">
-                {{ profileData.user.username || t('publicProfile.defaultUsername') }}
-              </h1>
-              <div
-                v-if="profileData.user.handle || memberSince"
-                class="profile-hero__meta"
-              >
-                <span v-if="profileData.user.handle">@{{ profileData.user.handle }}</span>
-                <span
-                  v-if="profileData.user.handle && memberSince"
-                  class="profile-hero__meta-dot"
-                  aria-hidden="true"
-                />
-                <span v-if="memberSince">{{ t('publicProfile.memberSince', { date: memberSince }) }}</span>
-              </div>
-            </div>
-            <div
-              v-if="statChips.length"
-              class="profile-hero__stats"
-            >
-              <n-tag
-                v-for="chip in statChips"
-                :key="chip"
-                size="small"
-                :bordered="false"
-                :color="statChipColor"
-              >
-                {{ chip }}
-              </n-tag>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ly-profile-hero
+        :user="profileData.user"
+        :chips="statChips"
+      />
       <!-- end::Hero Section -->
 
       <!-- begin::Profile Tabs -->
@@ -847,7 +768,6 @@ watch(
 }
 
 .public-profile__navbar-inner,
-.profile-hero__inner,
 .profile-bar__inner,
 .profile-content,
 .profile-footer__inner {
@@ -877,88 +797,6 @@ watch(
       border-radius: 3px;
     }
   }
-}
-
-.profile-hero {
-  position: relative;
-  overflow: hidden;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-      radial-gradient(circle at 14% 18%, rgba(255, 255, 255, 0.18), transparent 46%),
-      linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.08));
-  }
-
-  &__inner {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    padding-top: 36px;
-    padding-bottom: 36px;
-  }
-
-  &__avatar {
-    flex: 0 0 auto;
-    background-color: rgba(255, 255, 255, 0.92);
-    box-shadow:
-      0 0 0 4px color-mix(in srgb, currentColor 24%, transparent),
-      0 12px 28px rgba(0, 0, 0, 0.18);
-  }
-
-  &__body {
-    display: flex;
-    flex: 1;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px 24px;
-    min-width: 0;
-  }
-
-  &__identity {
-    min-width: 0;
-  }
-
-  &__name {
-    margin: 0;
-    color: inherit;
-    font-size: 30px;
-    font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    overflow-wrap: anywhere;
-  }
-
-  &__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 10px;
-    margin-top: 8px;
-    font-size: 14px;
-    opacity: 0.82;
-  }
-
-  &__meta-dot {
-    flex: 0 0 auto;
-    width: 3px;
-    height: 3px;
-    border-radius: 3px;
-    background-color: currentColor;
-    opacity: 0.55;
-  }
-
-  &__stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
 }
 
 .profile-bar {
@@ -1177,31 +1015,6 @@ watch(
 }
 
 @media (max-width: 640px) {
-  .profile-hero {
-    &__inner {
-      flex-direction: column;
-      gap: 14px;
-      padding-top: 28px;
-      padding-bottom: 28px;
-      text-align: center;
-    }
-
-    &__body {
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    &__name {
-      font-size: 24px;
-    }
-
-    &__meta,
-    &__stats {
-      justify-content: center;
-    }
-  }
-
   .profile-content {
     padding-top: 20px;
     padding-bottom: 40px;

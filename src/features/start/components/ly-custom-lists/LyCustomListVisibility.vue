@@ -1,23 +1,13 @@
 <script setup>
-import {
-  ref,
-  computed
-} from 'vue'
+import {computed} from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
   NButton,
-  NTooltip,
-  useDialog,
-  useMessage
+  NTooltip
 } from 'naive-ui'
-import {
-  PhGlobeSimple,
-  PhLockSimple
-} from 'phosphor-vue'
 import { renderIcon } from '@/utils/render-icon'
-import { useRecordsStore } from '@/stores/records.store'
-import { useAuthStore } from '@/stores/auth.store'
 import { useGridStore } from '@/stores/grid.store'
+import { useCustomListVisibility } from '@/composables/useCustomListVisibility'
 
 const props = defineProps({
   listId: {
@@ -27,71 +17,20 @@ const props = defineProps({
 })
 
 const { t } = useI18n()
-const recordsStore = useRecordsStore()
-const authStore = useAuthStore()
 const gridStore = useGridStore()
-const dialog = useDialog()
-const message = useMessage()
 
-const visibilitySaving = ref(false)
-
-const customList = computed(() => recordsStore.getCustomList(props.listId))
-const isListPublic = computed(() => customList.value?.isPublic ?? false)
-const listIsEmpty = computed(() => !customList.value?.records?.length)
-const profileIsPublic = computed(() => authStore.user?.isPublic ?? false)
-
-const isVisibilityDisabled = computed(() => (
-  !isListPublic.value && (!profileIsPublic.value || listIsEmpty.value)
-))
-
-/** @description Translation key explaining why the action is locked or the list is hidden */
-const visibilityHint = computed(() => {
-  if (isListPublic.value) {
-    if (!profileIsPublic.value) return 'customLists.hiddenProfilePrivate'
-    if (listIsEmpty.value) return 'customLists.hiddenEmpty'
-    return ''
-  }
-  if (!profileIsPublic.value) return 'customLists.profilePrivateHint'
-  if (listIsEmpty.value) return 'customLists.emptyHint'
-  return ''
-})
-
-const buttonLabel = computed(() => (
-  isListPublic.value ? t('customLists.visibilityPublic') : t('customLists.visibilityPrivate')
-))
-
-const buttonIcon = computed(() => (
-  isListPublic.value ? PhGlobeSimple : PhLockSimple
-))
+const {
+  isListPublic,
+  profileIsPublic,
+  visibilitySaving,
+  isVisibilityDisabled,
+  visibilityHint,
+  buttonLabel,
+  buttonIcon,
+  handleClick,
+} = useCustomListVisibility(() => props.listId)
 
 const showLabel = computed(() => gridStore.screenLargerThen('s'))
-
-async function saveVisibility(value) {
-  visibilitySaving.value = true
-  try {
-    await recordsStore.setCustomListVisibility(props.listId, value)
-    message.success(value ? t('customLists.publicSaved') : t('customLists.privateSaved'))
-  } catch (e) {
-    message.error(e?.message || t('customLists.visibilitySaveError'))
-  } finally {
-    visibilitySaving.value = false
-  }
-}
-
-function handleClick() {
-  if (isVisibilityDisabled.value) return
-  if (isListPublic.value) {
-    saveVisibility(false)
-    return
-  }
-  dialog.warning({
-    title: t('customLists.publishConfirmTitle'),
-    content: t('customLists.publishConfirm'),
-    positiveText: t('customLists.publish'),
-    negativeText: t('common.cancel'),
-    onPositiveClick: () => saveVisibility(true),
-  })
-}
 </script>
 
 <template>

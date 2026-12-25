@@ -168,7 +168,7 @@
     "rotate": "Поворот ({degrees}°)",
     "scale": "Масштаб ({percent}%)",
     "flip": "Віддзеркалити горизонтально",
-    "confirm": "Підтвердити конфігурацію",
+    "confirm": "Застосувати",
     "styles": {
       "adventurerNeutral": "Авантюрист",
       "avataaarsNeutral": "Аватари",
@@ -308,9 +308,6 @@
     "visibilityLabel": "Публічна видимість",
     "visibilityOn": "Ваш профіль видно публічно",
     "visibilityOff": "Ваш профіль приватний",
-    "publicUrlLabel": "Публічне посилання",
-    "copyLink": "Скопіювати посилання",
-    "copied": "Посилання скопійовано!",
     "profilePrivate": "Цей профіль приватний",
     "profileNotFound": "Профіль не знайдено",
     "viewPublicProfile": "Переглянути публічний профіль",
@@ -334,7 +331,16 @@
     "activityTitle": "Активність",
     "showMore": "Показати ще",
     "shownOf": "{shown} з {total}",
-    "viewCommunity": "Переглянути спільноту"
+    "viewCommunity": "Переглянути спільноту",
+    "visibilityEnableTitle": "Зробити профіль публічним?",
+    "visibilityEnableConfirm": "Профіль стане доступним за посиланням і в спільноті. Опубліковані списки також стануть видимими.",
+    "visibilityDisableTitle": "Приховати профіль?",
+    "visibilityDisableConfirm": "Профіль і опубліковані списки перестануть бути видимими іншим користувачам. Публічне посилання перестане працювати.",
+    "visibilityEnableAction": "Зробити публічним",
+    "visibilityDisableAction": "Приховати профіль",
+    "visibilityEnabled": "Профіль тепер публічний",
+    "visibilityDisabled": "Профіль тепер приватний",
+    "visibilityError": "Не вдалося змінити видимість профілю"
   },
   "landing": {
     "meta": {
@@ -604,16 +610,36 @@
     "profile": {
       "title": "Профіль",
       "appearanceTitle": "Аватар і обкладинка",
-      "coverColor": "Колір обкладинки",
-      "username": "Ім'я користувача",
-      "usernamePlaceholder": "Ім'я користувача",
-      "email": "Email",
       "saved": "Профіль оновлено",
-      "saveError": "Не вдалося оновити профіль"
+      "saveError": "Не вдалося оновити профіль",
+      "save": "Зберегти зміни",
+      "discard": "Скасувати зміни",
+      "usernameRequired": "Введіть відображуване ім'я",
+      "leaveTitle": "Незбережені зміни",
+      "leaveContent": "Зміни в профілі ще не збережено.",
+      "leaveStay": "Залишитися",
+      "leaveDiscard": "Вийти без збереження",
+      "leaveSave": "Зберегти й вийти",
+      "editCover": "Змінити колір обкладинки",
+      "editAvatar": "Змінити аватар",
+      "editName": "Змінити відображуване ім'я",
+      "appearanceHint": "Натисніть на обкладинку, аватар або ім'я, щоб змінити їх.",
+      "nameModalTitle": "Відображуване ім'я",
+      "namePlaceholder": "Ваше відображуване ім'я",
+      "apply": "Застосувати",
+      "savedInline": "Зміни збережено"
     },
     "privacy": {
       "title": "Приватність",
-      "description": "Керуйте тим, хто бачить вашу колекцію."
+      "description": "Керуйте тим, що бачать інші користувачі.",
+      "lists": {
+        "title": "Списки в публічному профілі",
+        "profilePrivateNotice": "Профіль зараз закритий. Списки залишаться прихованими, доки ви не зробите профіль публічним.",
+        "hiddenByProfile": "Прихований, доки профіль закритий",
+        "empty": "У вас ще немає власних списків.",
+        "goToLists": "Перейти до власних списків",
+        "toggleAria": "Показувати список {name} у публічному профілі"
+      }
     },
     "importExport": {
       "tabs": {

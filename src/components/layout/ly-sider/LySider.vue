@@ -13,6 +13,7 @@ const gridStore = useGridStore()
     bordered
     collapse-mode="width"
     position="absolute"
+    :native-scrollbar="false"
     :collapsed-width="gridStore.screenLargerThen('s') ? 64 : 0"
     :width="300"
     :show-trigger="gridStore.screenLargerThen('s')"

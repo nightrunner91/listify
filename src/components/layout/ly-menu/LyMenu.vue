@@ -207,8 +207,8 @@ const menuOptions = computed(() => {
       key: 'divider-about',
       type: 'divider' 
     },
-    aboutOption,
     settingsOption,
+    aboutOption,
   ]
 })
 

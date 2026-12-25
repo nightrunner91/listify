@@ -168,7 +168,7 @@
     "rotate": "Obrót ({degrees}°)",
     "scale": "Skala ({percent}%)",
     "flip": "Obróć w poziomie",
-    "confirm": "Potwierdź konfigurację",
+    "confirm": "Zastosuj",
     "styles": {
       "adventurerNeutral": "Poszukiwacz przygód",
       "avataaarsNeutral": "Awatary",
@@ -308,9 +308,6 @@
     "visibilityLabel": "Widoczność publiczna",
     "visibilityOn": "Twój profil jest widoczny publicznie",
     "visibilityOff": "Twój profil jest prywatny",
-    "publicUrlLabel": "Publiczny URL",
-    "copyLink": "Kopiuj link",
-    "copied": "Link skopiowany!",
     "profilePrivate": "Ten profil jest prywatny",
     "profileNotFound": "Profil nie znaleziony",
     "viewPublicProfile": "Wyświetl profil publiczny",
@@ -334,7 +331,16 @@
     "activityTitle": "Aktywność",
     "showMore": "Pokaż więcej",
     "shownOf": "{shown} z {total}",
-    "viewCommunity": "Zobacz społeczność"
+    "viewCommunity": "Zobacz społeczność",
+    "visibilityEnableTitle": "Udostępnić profil publicznie?",
+    "visibilityEnableConfirm": "Twój profil będzie widoczny przez link i w społeczności. Opublikowane listy również staną się widoczne.",
+    "visibilityDisableTitle": "Ukryć profil?",
+    "visibilityDisableConfirm": "Twój profil i opublikowane listy zostaną ukryte przed innymi użytkownikami. Publiczny link przestanie działać.",
+    "visibilityEnableAction": "Udostępnij publicznie",
+    "visibilityDisableAction": "Ukryj profil",
+    "visibilityEnabled": "Profil jest teraz publiczny",
+    "visibilityDisabled": "Profil jest teraz prywatny",
+    "visibilityError": "Nie udało się zmienić widoczności profilu"
   },
   "landing": {
     "meta": {
@@ -604,16 +610,36 @@
     "profile": {
       "title": "Profil",
       "appearanceTitle": "Awatar i okładka",
-      "coverColor": "Kolor okładki",
-      "username": "Nazwa użytkownika",
-      "usernamePlaceholder": "Nazwa użytkownika",
-      "email": "Email",
       "saved": "Profil zaktualizowany",
-      "saveError": "Nie udało się zaktualizować profilu"
+      "saveError": "Nie udało się zaktualizować profilu",
+      "save": "Zapisz zmiany",
+      "discard": "Odrzuć zmiany",
+      "usernameRequired": "Wprowadź wyświetlaną nazwę",
+      "leaveTitle": "Niezapisane zmiany",
+      "leaveContent": "Zmiany w profilu nie zostały jeszcze zapisane.",
+      "leaveStay": "Zostań",
+      "leaveDiscard": "Wyjdź bez zapisywania",
+      "leaveSave": "Zapisz i wyjdź",
+      "editCover": "Zmień kolor okładki",
+      "editAvatar": "Zmień awatar",
+      "editName": "Zmień wyświetlaną nazwę",
+      "appearanceHint": "Kliknij okładkę, awatar lub nazwę, aby je edytować.",
+      "nameModalTitle": "Wyświetlana nazwa",
+      "namePlaceholder": "Twoja wyświetlana nazwa",
+      "apply": "Zastosuj",
+      "savedInline": "Zmiany zapisane"
     },
     "privacy": {
       "title": "Prywatność",
-      "description": "Zarządzaj tym, kto widzi Twoją kolekcję."
+      "description": "Kontroluj, co widzą inni użytkownicy.",
+      "lists": {
+        "title": "Listy w publicznym profilu",
+        "profilePrivateNotice": "Twój profil jest prywatny. Listy pozostaną ukryte, dopóki nie udostępnisz profilu.",
+        "hiddenByProfile": "Ukryta, dopóki profil jest prywatny",
+        "empty": "Nie masz jeszcze własnych list.",
+        "goToLists": "Przejdź do własnych list",
+        "toggleAria": "Pokaż listę {name} w publicznym profilu"
+      }
     },
     "importExport": {
       "tabs": {

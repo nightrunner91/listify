@@ -5,6 +5,7 @@ import {
   watch
 } from 'vue'
 import {
+  NAlert,
   NSpace,
   NText,
   NSwitch,
@@ -12,12 +13,9 @@ import {
   NButton,
   NInputGroup,
   NInputGroupLabel,
+  useDialog,
   useMessage
 } from 'naive-ui'
-import {
-  PhCopySimple as CopyIcon,
-  PhArrowSquareOut as OpenIcon
-} from 'phosphor-vue'
 import { api } from '@/api/client'
 import { useAuthStore } from '@/stores/auth.store'
 import { useGridStore } from '@/stores/grid.store'
@@ -27,8 +25,10 @@ const { t } = useI18n()
 const gridStore = useGridStore()
 const authStore = useAuthStore()
 const message = useMessage()
+const dialog = useDialog()
 
 const isUpdating = ref(false)
+const visibilityUpdating = ref(false)
 
 const user = computed(() => authStore.user)
 const isPublic = computed(() => user.value?.isPublic ?? false)
@@ -140,29 +140,41 @@ const inputStatus = computed(() => {
   return undefined
 })
 
-async function toggleVisibility(newValue) {
-  if (isUpdating.value) return
-  isUpdating.value = true
+async function updateVisibility(newValue) {
+  if (visibilityUpdating.value) return
+  visibilityUpdating.value = true
   try {
-    await authStore.updateProfile({ isPublic: newValue })
+    const ok = await authStore.updateProfile({ isPublic: newValue })
+    if (ok) {
+      message.success(newValue
+        ? t('publicProfile.visibilityEnabled')
+        : t('publicProfile.visibilityDisabled'))
+    } else {
+      message.error(t('publicProfile.visibilityError'))
+    }
   } catch (e) {
     console.error('Failed to update visibility:', e)
+    message.error(e?.message || t('publicProfile.visibilityError'))
   } finally {
-    isUpdating.value = false
+    visibilityUpdating.value = false
   }
 }
 
-async function copyLink() {
-  try {
-    await navigator.clipboard.writeText(profileUrl.value)
-    message.success(t('publicProfile.copied'))
-  } catch (e) {
-    console.error('Failed to copy:', e)
-  }
-}
-
-function openProfile() {
-  window.open(profileUrl.value, '_blank', 'noopener,noreferrer')
+function requestVisibilityChange(newValue) {
+  if (visibilityUpdating.value || newValue === isPublic.value) return
+  dialog.warning({
+    title: newValue
+      ? t('publicProfile.visibilityEnableTitle')
+      : t('publicProfile.visibilityDisableTitle'),
+    content: newValue
+      ? t('publicProfile.visibilityEnableConfirm')
+      : t('publicProfile.visibilityDisableConfirm'),
+    positiveText: newValue
+      ? t('publicProfile.visibilityEnableAction')
+      : t('publicProfile.visibilityDisableAction'),
+    negativeText: t('common.cancel'),
+    onPositiveClick: () => updateVisibility(newValue),
+  })
 }
 </script>
 
@@ -194,14 +206,15 @@ function openProfile() {
       </n-space>
       <n-switch
         :value="isPublic"
-        :loading="isUpdating"
-        @update:value="toggleVisibility"
+        :loading="visibilityUpdating"
+        @update:value="requestVisibilityChange"
       />
     </n-space>
     <!-- end::Visibility Toggle -->
 
     <!-- begin::Handle Input Group -->
     <n-space
+      v-if="isPublic"
       vertical
       :size="6"
     >
@@ -214,13 +227,12 @@ function openProfile() {
           :status="inputStatus"
           :loading="handleStatus === 'checking'"
           :placeholder="t('publicProfile.handlePlaceholder')"
-          :disabled="!isPublic"
           @update:value="onHandleInput"
           @keyup.enter="saveHandle"
         />
         <n-button
           type="primary"
-          :disabled="!isSaveable || !isPublic"
+          :disabled="!isSaveable"
           :loading="isUpdating"
           @click="saveHandle"
         >
@@ -238,60 +250,40 @@ function openProfile() {
     <!-- end::Handle Input Group -->
 
     <!-- begin::Profile URL -->
-    <n-space
-      vertical
-      :size="6"
+    <n-alert
+      v-if="isPublic"
+      type="info"
+      :bordered="false"
     >
-      <n-text
-        depth="3"
-        class="fz-12 font-weight-600 letter-spacing-1"
+      <a
+        :href="profileUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="profile-url-link"
       >
-        {{ t('publicProfile.publicUrlLabel') }}
-      </n-text>
-      <n-space
-        align="center"
-        :size="8"
-        :wrap-item="false"
-      >
-        <n-input
-          :value="profileUrl"
-          readonly
-          size="small"
-          class="profile-url-input"
-        />
-        <n-button
-          text
-          type="primary"
-          size="small"
-          :disabled="!isPublic"
-          :title="t('publicProfile.copyLink')"
-          @click="copyLink"
-        >
-          <template #icon>
-            <copy-icon />
-          </template>
-        </n-button>
-        <n-button
-          text
-          type="primary"
-          size="small"
-          :disabled="!isPublic"
-          :title="t('publicProfile.viewPublicProfile')"
-          @click="openProfile"
-        >
-          <template #icon>
-            <open-icon />
-          </template>
-        </n-button>
-      </n-space>
-    </n-space>
+        {{ profileUrl }}
+      </a>
+    </n-alert>
     <!-- end::Profile URL -->
   </n-space>
 </template>
 
 <style scoped>
-.profile-url-input {
-  flex: 1;
-  min-width: 0;
+.profile-url-link {
+  color: var(--n-primary-color);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.profile-url-link:hover {
+  text-decoration: underline;
+}
+
+.profile-url-link:focus-visible {
+  outline: 2px solid var(--n-primary-color);
+  outline-offset: 2px;
+  border-radius: 3px;
 }
 </style>

@@ -168,7 +168,7 @@
     "rotate": "Rotation ({degrees}°)",
     "scale": "Échelle ({percent}%)",
     "flip": "Retourner horizontalement",
-    "confirm": "Confirmer la configuration",
+    "confirm": "Appliquer",
     "styles": {
       "adventurerNeutral": "Aventurier",
       "avataaarsNeutral": "Avataaars",
@@ -308,9 +308,6 @@
     "visibilityLabel": "Visibilité publique",
     "visibilityOn": "Votre profil est visible publiquement",
     "visibilityOff": "Votre profil est privé",
-    "publicUrlLabel": "URL publique",
-    "copyLink": "Copier le lien",
-    "copied": "Lien copié !",
     "profilePrivate": "Ce profil est privé",
     "profileNotFound": "Profil introuvable",
     "viewPublicProfile": "Voir le profil public",
@@ -334,7 +331,16 @@
     "activityTitle": "Activité",
     "showMore": "Afficher plus",
     "shownOf": "{shown} sur {total}",
-    "viewCommunity": "Voir la communauté"
+    "viewCommunity": "Voir la communauté",
+    "visibilityEnableTitle": "Rendre le profil public ?",
+    "visibilityEnableConfirm": "Votre profil sera visible par lien et dans la communauté. Les listes publiées deviendront aussi visibles.",
+    "visibilityDisableTitle": "Rendre le profil privé ?",
+    "visibilityDisableConfirm": "Votre profil et les listes publiées seront masqués aux autres utilisateurs. Le lien public ne fonctionnera plus.",
+    "visibilityEnableAction": "Rendre public",
+    "visibilityDisableAction": "Masquer le profil",
+    "visibilityEnabled": "Le profil est maintenant public",
+    "visibilityDisabled": "Le profil est maintenant privé",
+    "visibilityError": "Impossible de modifier la visibilité du profil"
   },
   "landing": {
     "meta": {
@@ -604,16 +610,36 @@
     "profile": {
       "title": "Profil",
       "appearanceTitle": "Avatar et couverture",
-      "coverColor": "Couleur de couverture",
-      "username": "Nom d'utilisateur",
-      "usernamePlaceholder": "Nom d'utilisateur",
-      "email": "E-mail",
       "saved": "Profil mis à jour",
-      "saveError": "Impossible de mettre à jour le profil"
+      "saveError": "Impossible de mettre à jour le profil",
+      "save": "Enregistrer les modifications",
+      "discard": "Annuler les modifications",
+      "usernameRequired": "Saisissez un nom affiché",
+      "leaveTitle": "Modifications non enregistrées",
+      "leaveContent": "Les modifications du profil n'ont pas encore été enregistrées.",
+      "leaveStay": "Rester",
+      "leaveDiscard": "Quitter sans enregistrer",
+      "leaveSave": "Enregistrer et quitter",
+      "editCover": "Modifier la couleur de couverture",
+      "editAvatar": "Modifier l’avatar",
+      "editName": "Modifier le nom affiché",
+      "appearanceHint": "Cliquez sur la couverture, l’avatar ou le nom pour les modifier.",
+      "nameModalTitle": "Nom affiché",
+      "namePlaceholder": "Votre nom affiché",
+      "apply": "Appliquer",
+      "savedInline": "Modifications enregistrées"
     },
     "privacy": {
       "title": "Confidentialité",
-      "description": "Contrôlez qui peut voir votre collection."
+      "description": "Contrôlez ce que les autres utilisateurs peuvent voir.",
+      "lists": {
+        "title": "Listes dans le profil public",
+        "profilePrivateNotice": "Votre profil est privé. Les listes resteront masquées jusqu’à ce que vous rendiez le profil public.",
+        "hiddenByProfile": "Masquée tant que le profil est privé",
+        "empty": "Vous n'avez encore aucune liste personnelle.",
+        "goToLists": "Aller aux listes personnelles",
+        "toggleAria": "Afficher la liste {name} dans le profil public"
+      }
     },
     "importExport": {
       "tabs": {
