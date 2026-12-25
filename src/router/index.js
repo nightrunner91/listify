@@ -6,12 +6,24 @@ import RecordsPage from '@/views/RecordsPage.vue'
 import StartingPage from '@/views/StartingPage.vue'
 import PublicProfilePage from '@/views/PublicProfilePage.vue'
 
+/** @description Tab switches inside one public profile keep their own scroll alignment */
+function isProfileTabChange(to, from) {
+  return (
+    to.name === 'PublicProfile' &&
+    from.name === 'PublicProfile' &&
+    to.params.identifier === from.params.identifier &&
+    to.query.tab !== from.query.tab
+  )
+}
+
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
-  scrollBehavior() {
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition
+    if (isProfileTabChange(to, from)) return false
     return {
       top: 0,
-      left: 0 
+      left: 0
     }
   },
   routes: [
@@ -259,7 +271,8 @@ router.beforeEach(async (to, from, next) => {
   }
 })
 
-router.afterEach(() => {
+router.afterEach((to, from) => {
+  if (isProfileTabChange(to, from)) return
   window.scrollTo(0, 0)
   scrollContentToTopFn?.()
 })

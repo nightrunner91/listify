@@ -327,7 +327,14 @@
     "handleTaken": "Acest nume este deja folosit.",
     "handleCheckError": "Eroare la verificarea disponibilității numelui.",
     "handleSaved": "Numele de utilizator a fost actualizat!",
-    "handleSaveError": "Eroare la salvarea numelui de utilizator."
+    "handleSaveError": "Eroare la salvarea numelui de utilizator.",
+    "categoriesCount": "{count} categorii",
+    "listsCount": "{count} liste",
+    "listsTitle": "Liste",
+    "activityTitle": "Activitate",
+    "showMore": "Afișează mai mult",
+    "shownOf": "{shown} din {total}",
+    "viewCommunity": "Vezi comunitatea"
   },
   "landing": {
     "meta": {

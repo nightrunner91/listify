@@ -327,7 +327,14 @@
     "handleTaken": "Ta nazwa jest już zajęta.",
     "handleCheckError": "Nie udało się sprawdzić dostępności nazwy.",
     "handleSaved": "Nazwa została pomyślnie zaktualizowana!",
-    "handleSaveError": "Nie udało się zapisać nazwy."
+    "handleSaveError": "Nie udało się zapisać nazwy.",
+    "categoriesCount": "{count} kategorii",
+    "listsCount": "{count} list",
+    "listsTitle": "Listy",
+    "activityTitle": "Aktywność",
+    "showMore": "Pokaż więcej",
+    "shownOf": "{shown} z {total}",
+    "viewCommunity": "Zobacz społeczność"
   },
   "landing": {
     "meta": {

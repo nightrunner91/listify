@@ -327,7 +327,14 @@
     "handleTaken": "Это имя уже занято.",
     "handleCheckError": "Не удалось проверить доступность имени.",
     "handleSaved": "Имя пользователя успешно обновлено!",
-    "handleSaveError": "Не удалось сохранить имя пользователя."
+    "handleSaveError": "Не удалось сохранить имя пользователя.",
+    "categoriesCount": "{count} категорий",
+    "listsCount": "{count} списков",
+    "listsTitle": "Списки",
+    "activityTitle": "Активность",
+    "showMore": "Показать ещё",
+    "shownOf": "{shown} из {total}",
+    "viewCommunity": "Посмотреть сообщество"
   },
   "landing": {
     "meta": {

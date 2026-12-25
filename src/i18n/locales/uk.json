@@ -327,7 +327,14 @@
     "handleTaken": "Це ім'я вже зайняте.",
     "handleCheckError": "Не вдалося перевірити доступність імені.",
     "handleSaved": "Ім'я успішно оновлено!",
-    "handleSaveError": "Не вдалося зберегти ім'я."
+    "handleSaveError": "Не вдалося зберегти ім'я.",
+    "categoriesCount": "{count} категорій",
+    "listsCount": "{count} списків",
+    "listsTitle": "Списки",
+    "activityTitle": "Активність",
+    "showMore": "Показати ще",
+    "shownOf": "{shown} з {total}",
+    "viewCommunity": "Переглянути спільноту"
   },
   "landing": {
     "meta": {

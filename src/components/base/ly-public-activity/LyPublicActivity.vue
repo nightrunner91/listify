@@ -3,9 +3,7 @@ import {computed} from 'vue'
 import {
   NTimeline,
   NTimelineItem,
-  NCard,
   NSpace,
-  NText,
   NEmpty,
   NRate,
   NButton
@@ -139,125 +137,100 @@ const formattedActivities = computed(() => {
 </script>
 
 <template>
-  <n-space
-    vertical
-    :size="16"
-  >
-    <n-space
-      justify="space-between"
-      align="center"
-    >
-      <n-text
-        depth="3"
-        class="fz-12 font-weight-600 letter-spacing-1"
+  <div class="public-activity">
+    <n-empty
+      v-if="activities.length === 0"
+      :description="t('timeline.empty')"
+      class="py-8"
+    />
+
+    <n-timeline v-else>
+      <n-timeline-item
+        v-for="activity in formattedActivities"
+        :key="activity.id"
+        :type="activity.category === 'system' ? 'info' : 'default'"
+        :color="getCategoryColor(activity.category)"
+        :time="activity.timeAgo"
+        class="activity-line"
       >
-        {{ t('timeline.title') }}
-      </n-text>
-    </n-space>
-
-    <n-card :bordered="true">
-      <n-empty
-        v-if="activities.length === 0"
-        :description="t('timeline.empty')"
-        class="py-8"
-      />
-
-      <div v-else>
-        <n-timeline>
-          <n-timeline-item
-            v-for="activity in formattedActivities"
-            :key="activity.id"
-            :type="activity.category === 'system' ? 'info' : 'default'"
-            :color="getCategoryColor(activity.category)"
-            :time="activity.timeAgo"
-            class="activity-line"
+        <template #default>
+          <n-space
+            vertical
+            :wrap-item="false"
+            :size="4"
+            class="mb-2"
+            style="margin-top: -.1em"
           >
-            <template #default>
-              <n-space
-                vertical
-                :wrap-item="false"
-                :size="4"
-                class="mb-2"
-                style="margin-top: -.1em"
+            <n-space
+              align="center"
+              :wrap-item="false"
+              :size="8"
+            >
+              <i18n-t
+                :keypath="activity.formatted.keypath"
+                tag="span"
+                class="mr-1"
               >
-                <n-space
-                  align="center"
-                  :wrap-item="false"
-                  :size="8"
-                >
-                  <i18n-t
-                    :keypath="activity.formatted.keypath"
-                    tag="span"
-                    class="mr-1"
-                  >
-                    <template #entity>
-                      <span
-                        v-if="activity.formatted.entity"
-                        class="font-weight-500"
-                      >{{ activity.formatted.entity }}</span>
-                    </template>
-                    <template #season>
-                      <span>{{ activity.formatted.season }}</span>
-                    </template>
-                    <template #episode>
-                      <span>{{ activity.formatted.episode }}</span>
-                    </template>
-                    <template #category>
-                      <span v-if="activity.formatted.category">{{ activity.formatted.category }}</span>
-                    </template>
-                    <template #status>
-                      <span v-if="activity.formatted.status">{{ activity.formatted.status }}</span>
-                    </template>
-                    <template #listName>
-                      <span
-                        v-if="activity.formatted.listName"
-                        class="font-weight-500"
-                      >{{ activity.formatted.listName }}</span>
-                    </template>
-                    <template #count>
-                      <span v-if="activity.formatted.count">{{ activity.formatted.count }}</span>
-                    </template>
-                    <template #action>
-                      <span v-if="activity.formatted.action">{{ activity.formatted.action }}</span>
-                    </template>
-                  </i18n-t>
-                </n-space>
-                <n-rate
-                  v-if="activity.formatted.type === 'rate'"
-                  allow-half
-                  readonly
-                  size="small"
-                  :value="activity.formatted.value"
-                  class="d-inline-flex align-items-center"
+                <template #entity>
+                  <span
+                    v-if="activity.formatted.entity"
+                    class="font-weight-500"
+                  >{{ activity.formatted.entity }}</span>
+                </template>
+                <template #season>
+                  <span>{{ activity.formatted.season }}</span>
+                </template>
+                <template #episode>
+                  <span>{{ activity.formatted.episode }}</span>
+                </template>
+                <template #category>
+                  <span v-if="activity.formatted.category">{{ activity.formatted.category }}</span>
+                </template>
+                <template #status>
+                  <span v-if="activity.formatted.status">{{ activity.formatted.status }}</span>
+                </template>
+                <template #listName>
+                  <span
+                    v-if="activity.formatted.listName"
+                    class="font-weight-500"
+                  >{{ activity.formatted.listName }}</span>
+                </template>
+                <template #count>
+                  <span v-if="activity.formatted.count">{{ activity.formatted.count }}</span>
+                </template>
+                <template #action>
+                  <span v-if="activity.formatted.action">{{ activity.formatted.action }}</span>
+                </template>
+              </i18n-t>
+            </n-space>
+            <n-rate
+              v-if="activity.formatted.type === 'rate'"
+              allow-half
+              readonly
+              size="small"
+              :value="activity.formatted.value"
+              class="d-inline-flex align-items-center"
+            />
+            <n-button
+              v-if="activity.formatted.type === 'like'"
+              quaternary
+              round
+              circle
+              type="error"
+              size="small"
+              class="no-events cursor-default max-w-16 max-h-16"
+            >
+              <template #icon>
+                <like-icon
+                  weight="fill"
+                  size="16"
                 />
-                <n-button
-                  v-if="activity.formatted.type === 'like'"
-                  quaternary
-                  round
-                  circle
-                  type="error"
-                  size="small"
-                  class="no-events cursor-default max-w-16 max-h-16"
-                >
-                  <template #icon>
-                    <like-icon
-                      weight="fill"
-                      size="16"
-                    />
-                  </template>
-                </n-button>
-              </n-space>
-            </template>
-          </n-timeline-item>
-        </n-timeline>
-      </div>
-    </n-card>
-  </n-space>
+              </template>
+            </n-button>
+          </n-space>
+        </template>
+      </n-timeline-item>
+    </n-timeline>
+  </div>
 </template>
 
-<style lang="scss" scoped>
-.n-timeline-item-content__time {
-  font-size: 12px;
-  margin-top: 4px;
-}
-</style>

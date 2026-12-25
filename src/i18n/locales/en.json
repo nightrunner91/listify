@@ -327,7 +327,14 @@
     "handleTaken": "This handle is already taken.",
     "handleCheckError": "Failed to check handle availability.",
     "handleSaved": "Handle updated successfully!",
-    "handleSaveError": "Failed to save handle."
+    "handleSaveError": "Failed to save handle.",
+    "categoriesCount": "{count} categories",
+    "listsCount": "{count} lists",
+    "listsTitle": "Lists",
+    "activityTitle": "Activity",
+    "showMore": "Show more",
+    "shownOf": "{shown} of {total}",
+    "viewCommunity": "View Community"
   },
   "landing": {
     "meta": {

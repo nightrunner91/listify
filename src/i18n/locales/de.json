@@ -327,7 +327,14 @@
     "handleTaken": "Dieser Name ist bereits vergeben.",
     "handleCheckError": "Verfügbarkeit konnte nicht geprüft werden.",
     "handleSaved": "Name erfolgreich aktualisiert!",
-    "handleSaveError": "Name konnte nicht gespeichert werden."
+    "handleSaveError": "Name konnte nicht gespeichert werden.",
+    "categoriesCount": "{count} Kategorien",
+    "listsCount": "{count} Listen",
+    "listsTitle": "Listen",
+    "activityTitle": "Aktivität",
+    "showMore": "Mehr anzeigen",
+    "shownOf": "{shown} von {total}",
+    "viewCommunity": "Community ansehen"
   },
   "landing": {
     "meta": {

@@ -327,7 +327,14 @@
     "handleTaken": "Ce nom est déjà utilisé.",
     "handleCheckError": "Impossible de vérifier la disponibilité du nom.",
     "handleSaved": "Nom mis à jour avec succès !",
-    "handleSaveError": "Erreur lors de la sauvegarde du nom."
+    "handleSaveError": "Erreur lors de la sauvegarde du nom.",
+    "categoriesCount": "{count} catégories",
+    "listsCount": "{count} listes",
+    "listsTitle": "Listes",
+    "activityTitle": "Activité",
+    "showMore": "Afficher plus",
+    "shownOf": "{shown} sur {total}",
+    "viewCommunity": "Voir la communauté"
   },
   "landing": {
     "meta": {
