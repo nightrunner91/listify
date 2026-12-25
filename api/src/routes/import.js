@@ -20,6 +20,7 @@ import {
 import { fetchSteamLibrary } from '../services/steam.service.js'
 import { parseLetterboxdZip } from '../services/letterboxd.service.js'
 import { parseGoodreadsExport } from '../services/goodreads.service.js'
+import { parseStorygraphExport } from '../services/storygraph.service.js'
 import { parseMalExport } from '../services/mal.service.js'
 import { parseImdbExport } from '../services/imdb.service.js'
 import { parseShikimoriExport } from '../services/shikimori.service.js'
@@ -341,6 +342,56 @@ export default async function importRoutes(app) {
     return reply.status(200).send(buildPreview('goodreads', importedRecords, existingRecords, warnings))
   })
 
+  app.post('/import/storygraph/preview', {
+    preHandler: authenticate,
+    config: {
+      rateLimit: {
+        max: 10,
+        timeWindow: '15 minutes',
+      },
+    },
+    schema: {
+      tags: ['Import'],
+      summary: 'Preview a StoryGraph CSV export import',
+      description: 'Uploads a StoryGraph library export CSV as multipart/form-data in the `file` field. Parses books in memory and returns a normalized preview with duplicates against the current collection.',
+    },
+  }, async (request, reply) => {
+    const userId = request.user.id
+
+    let upload
+    try {
+      upload = await request.file()
+    } catch (error) {
+      if (isFileTooLargeError(error)) {
+        throw createImportError(413, 'STORYGRAPH_FILE_TOO_LARGE', 'StoryGraph export file is too large (max 10 MB)')
+      }
+      throw createImportError(400, 'STORYGRAPH_INVALID_FILE', 'Could not read the uploaded StoryGraph export file')
+    }
+
+    if (!upload) {
+      throw createImportError(400, 'STORYGRAPH_INVALID_FILE', 'StoryGraph export file is required in the "file" field')
+    }
+
+    let buffer
+    try {
+      buffer = await upload.toBuffer()
+    } catch (error) {
+      if (isFileTooLargeError(error)) {
+        throw createImportError(413, 'STORYGRAPH_FILE_TOO_LARGE', 'StoryGraph export file is too large (max 10 MB)')
+      }
+      throw createImportError(400, 'STORYGRAPH_INVALID_FILE', 'Could not read the uploaded StoryGraph export file')
+    }
+    if (upload.file?.truncated) {
+      throw createImportError(413, 'STORYGRAPH_FILE_TOO_LARGE', 'StoryGraph export file is too large (max 10 MB)')
+    }
+
+    const {
+      records: importedRecords, warnings
+    } = parseStorygraphExport(buffer)
+    const existingRecords = await getExistingRecords(userId)
+    return reply.status(200).send(buildPreview('storygraph', importedRecords, existingRecords, warnings))
+  })
+
   app.post('/import/mal/preview', {
     preHandler: authenticate,
     config: {
@@ -589,14 +640,14 @@ export default async function importRoutes(app) {
     schema: {
       tags: ['Import'],
       summary: 'Commit a previewed external import',
-      description: 'Re-validates and deduplicates the normalized records from a Steam, Letterboxd, Goodreads, MyAnimeList, IMDb, Shikimori, HowLongToBeat or MyShows preview, then inserts them in a single transaction and logs a collection_imported activity.',
+      description: 'Re-validates and deduplicates the normalized records from a Steam, Letterboxd, Goodreads, StoryGraph, MyAnimeList, IMDb, Shikimori, HowLongToBeat or MyShows preview, then inserts them in a single transaction and logs a collection_imported activity.',
       body: {
         type: 'object',
         required: ['source', 'records'],
         properties: {
           source: {
             type: 'string',
-            enum: ['steam', 'letterboxd', 'goodreads', 'mal', 'imdb', 'shikimori', 'hltb', 'myshows'],
+            enum: ['steam', 'letterboxd', 'goodreads', 'storygraph', 'mal', 'imdb', 'shikimori', 'hltb', 'myshows'],
           },
           records: {
             type: 'array',

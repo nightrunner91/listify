@@ -624,6 +624,10 @@
           "title": "Goodreads",
           "description": "Livres, notes et étagères"
         },
+        "storygraph": {
+          "title": "The StoryGraph",
+          "description": "Livres, statuts de lecture et humeurs"
+        },
         "mal": {
           "title": "MyAnimeList",
           "description": "Catalogue d'anime et de manga"
@@ -704,6 +708,14 @@
         "dropzoneHint": "Les étagères Lus, En cours de lecture et À lire deviennent des statuts, et les étagères personnalisées did-not-finish et on-hold deviennent Abandonné et En pause. Votre note de 1 à 5 étoiles est importée ; les critiques, dates et autres étagères ne sont pas transférées.",
         "emptyDescription": "L'export Goodreads ne contient aucun livre à importer."
       },
+      "storygraph": {
+        "title": "Importer depuis The StoryGraph",
+        "instruction": "Dans The StoryGraph, ouvrez Gérer le compte → Gérer vos données → Exporter la bibliothèque StoryGraph et cliquez sur Générer l'export. Quand l'e-mail arrive, téléchargez le fichier CSV depuis la page d'export. Téléversez le CSV ci-dessous.",
+        "exportLink": "Ouvrir la page d'export The StoryGraph",
+        "dropzoneText": "Déposez l'export CSV StoryGraph ici ou cliquez pour choisir un fichier",
+        "dropzoneHint": "Les statuts Lus, En cours de lecture, À lire et Non terminés deviennent des statuts de lecture. Les notes au quart d'étoile sont arrondies au demi-point le plus proche ; avis, humeurs, dates et étiquettes ne sont pas transférés.",
+        "emptyDescription": "L'export The StoryGraph ne contient aucun livre à importer."
+      },
       "preview": {
         "summary": "Sera ajouté : {added}, ignoré : {skipped}",
         "addedTitle": "Sera ajouté ({count})",
@@ -731,6 +743,9 @@
         "GOODREADS_FILE_TOO_LARGE": "Le fichier d'export Goodreads est trop volumineux (maximum 10 Mo).",
         "GOODREADS_INVALID_FILE": "Ce fichier n'est pas un export CSV valide de la bibliothèque Goodreads.",
         "GOODREADS_EMPTY": "L'export Goodreads ne contient aucun livre à importer.",
+        "STORYGRAPH_FILE_TOO_LARGE": "Le fichier d'export The StoryGraph est trop volumineux (10 Mo maximum).",
+        "STORYGRAPH_INVALID_FILE": "Ce fichier n'est pas un export CSV valide de la bibliothèque StoryGraph.",
+        "STORYGRAPH_EMPTY": "L'export The StoryGraph ne contient aucun livre à importer.",
         "MAL_FILE_TOO_LARGE": "Le fichier d'export MyAnimeList est trop volumineux (10 Mo maximum).",
         "MAL_INVALID_FILE": "Ce fichier n'est pas un export XML MyAnimeList valide.",
         "MAL_EMPTY": "L'export MyAnimeList ne contient aucun anime ou manga à importer.",

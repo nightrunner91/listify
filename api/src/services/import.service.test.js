@@ -477,6 +477,27 @@ describe('validateExternalCommitPayload', () => {
     )
   })
 
+  test('accepts StoryGraph book records with book labels', () => {
+    const result = validateExternalCommitPayload('storygraph', [{
+      category: 'books',
+      title: 'Dune - Frank Herbert',
+      label: 'read',
+      score: 4.5,
+    }])
+    assert.deepStrictEqual(result.map(record => [record.category, record.label, record.score]), [
+      ['books', 'read', 4.5],
+    ])
+
+    assert.throws(
+      () => validateExternalCommitPayload('storygraph', [{
+        category: 'books',
+        title: 'Dune - Frank Herbert',
+        label: 'watched',
+      }]),
+      error => error.statusCode === 400 && error.code === 'VALIDATION_ERROR',
+    )
+  })
+
   test('enforces the record count limit', () => {
     const many = Array.from({ length: MAX_EXTERNAL_RECORDS + 1 }, (_, index) => ({
       ...valid,

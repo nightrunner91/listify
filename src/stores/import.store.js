@@ -11,7 +11,7 @@ function normalizeError(error) {
 }
 
 export const useImportStore = defineStore('import', () => {
-  const source = ref(null)       // 'steam' | 'letterboxd' | 'goodreads' | 'mal' | 'imdb' | 'shikimori' | 'hltb' | 'myshows' | null
+  const source = ref(null)       // 'steam' | 'letterboxd' | 'goodreads' | 'storygraph' | 'mal' | 'imdb' | 'shikimori' | 'hltb' | 'myshows' | null
   const preview = ref(null)
   const loading = ref(false)
   const committing = ref(false)
@@ -73,6 +73,13 @@ export const useImportStore = defineStore('import', () => {
     const formData = new FormData()
     formData.append('file', file)
     return runPreview(() => api.post('/import/goodreads/preview', formData))
+  }
+
+  function previewStorygraph(file) {
+    source.value = 'storygraph'
+    const formData = new FormData()
+    formData.append('file', file)
+    return runPreview(() => api.post('/import/storygraph/preview', formData))
   }
 
   function previewMal(file) {
@@ -142,6 +149,7 @@ export const useImportStore = defineStore('import', () => {
     previewSteam,
     previewLetterboxd,
     previewGoodreads,
+    previewStorygraph,
     previewMal,
     previewImdb,
     previewShikimori,

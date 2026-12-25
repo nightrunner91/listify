@@ -37,7 +37,7 @@ const category = computed(() => {
   if (importStore.source === 'steam' || importStore.source === 'hltb') return 'games'
   if (importStore.source === 'mal' || importStore.source === 'shikimori') return 'anime'
   if (importStore.source === 'imdb') return 'films'
-  if (importStore.source === 'goodreads') return 'books'
+  if (importStore.source === 'goodreads' || importStore.source === 'storygraph') return 'books'
   if (importStore.source === 'myshows') return 'tvshows'
   return 'films'
 })

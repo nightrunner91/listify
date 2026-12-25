@@ -624,6 +624,10 @@
           "title": "Goodreads",
           "description": "Bücher, Bewertungen, Regale"
         },
+        "storygraph": {
+          "title": "The StoryGraph",
+          "description": "Bücher, Lesestatus und Stimmungen"
+        },
         "mal": {
           "title": "MyAnimeList",
           "description": "Anime- und Manga-Datenbank"
@@ -704,6 +708,14 @@
         "dropzoneHint": "Die Regale Gelesen, Gerade am Lesen und Lesen wollen werden zu Status; benutzerdefinierte Regale wie did-not-finish und on-hold werden zu Abgebrochen und Pausiert. Deine 1–5-Sterne-Bewertung wird importiert; Rezensionen, Daten und andere Regale werden nicht übertragen.",
         "emptyDescription": "Der Goodreads-Export enthält keine Bücher zum Importieren."
       },
+      "storygraph": {
+        "title": "Import von The StoryGraph",
+        "instruction": "Öffne in The StoryGraph Konto verwalten → Daten verwalten → StoryGraph-Bibliothek exportieren und klicke auf Export erstellen. Wenn die E-Mail eintrifft, lade die CSV-Datei auf der Exportseite herunter. Lade die CSV unten hoch.",
+        "exportLink": "The-StoryGraph-Exportseite öffnen",
+        "dropzoneText": "Ziehe den StoryGraph-CSV-Export hierher oder klicke, um eine Datei auszuwählen",
+        "dropzoneHint": "Die Status Gelesen, Gerade am Lesen, Lesen wollen und Abgebrochen werden zu Lesestatus. Bewertungen mit Viertelsternen werden auf den nächsten halben Stern gerundet; Rezensionen, Stimmungen, Daten und Tags werden nicht übertragen.",
+        "emptyDescription": "Der The StoryGraph-Export enthält keine Bücher zum Importieren."
+      },
       "preview": {
         "summary": "Wird hinzugefügt: {added}, übersprungen: {skipped}",
         "addedTitle": "Wird hinzugefügt ({count})",
@@ -731,6 +743,9 @@
         "GOODREADS_FILE_TOO_LARGE": "Die Goodreads-Exportdatei ist zu groß (maximal 10 MB).",
         "GOODREADS_INVALID_FILE": "Diese Datei ist kein gültiger Goodreads-Bibliotheks-CSV-Export.",
         "GOODREADS_EMPTY": "Der Goodreads-Export enthält keine Bücher zum Importieren.",
+        "STORYGRAPH_FILE_TOO_LARGE": "Die The-StoryGraph-Exportdatei ist zu groß (maximal 10 MB).",
+        "STORYGRAPH_INVALID_FILE": "Diese Datei ist kein gültiger StoryGraph-Bibliotheks-CSV-Export.",
+        "STORYGRAPH_EMPTY": "Der The StoryGraph-Export enthält keine Bücher zum Importieren.",
         "MAL_FILE_TOO_LARGE": "Die MyAnimeList-Exportdatei ist zu groß (maximal 10 MB).",
         "MAL_INVALID_FILE": "Diese Datei ist kein gültiger MyAnimeList-XML-Export.",
         "MAL_EMPTY": "Der MyAnimeList-Export enthält keine Anime oder Manga zum Importieren.",

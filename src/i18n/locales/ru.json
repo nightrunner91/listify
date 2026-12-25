@@ -624,6 +624,10 @@
           "title": "Goodreads",
           "description": "Книги: прочитанное, оценки и подборки"
         },
+        "storygraph": {
+          "title": "The StoryGraph",
+          "description": "Книги: статусы чтения, оценки и настроения"
+        },
         "mal": {
           "title": "MyAnimeList",
           "description": "Крупный каталог аниме и манги"
@@ -704,6 +708,14 @@
         "dropzoneHint": "Полки «Прочитано», «Читаю» и «Хочу прочитать» переносятся в статусы, а пользовательские полки did-not-finish и on-hold — в «Брошено» и «Отложено». Оценка 1–5 звёзд импортируется; рецензии, даты и остальные полки не переносятся.",
         "emptyDescription": "В экспорте Goodreads нет книг для импорта."
       },
+      "storygraph": {
+        "title": "Импорт из The StoryGraph",
+        "instruction": "В The StoryGraph откройте «Управление аккаунтом» → «Управление данными» → «Экспорт библиотеки StoryGraph» и нажмите «Создать экспорт». Когда придёт письмо, скачайте CSV-файл со страницы экспорта. Загрузите CSV ниже.",
+        "exportLink": "Открыть страницу экспорта The StoryGraph",
+        "dropzoneText": "Перетащите CSV-экспорт The StoryGraph сюда или нажмите для выбора файла",
+        "dropzoneHint": "Статусы «Прочитано», «Читаю», «Хочу прочитать» и «Не дочитано» переносятся в статусы чтения. Оценки с четвертью звезды округляются до ближайшей половины звезды; рецензии, настроения, даты и теги не переносятся.",
+        "emptyDescription": "В экспорте The StoryGraph нет книг для импорта."
+      },
       "preview": {
         "summary": "Будет добавлено {added}, пропущено {skipped}",
         "addedTitle": "Будет добавлено ({count})",
@@ -731,6 +743,9 @@
         "GOODREADS_FILE_TOO_LARGE": "Файл экспорта Goodreads слишком большой (максимум 10 МБ).",
         "GOODREADS_INVALID_FILE": "Этот файл не является корректным CSV-экспортом библиотеки Goodreads.",
         "GOODREADS_EMPTY": "В экспорте Goodreads нет книг для импорта.",
+        "STORYGRAPH_FILE_TOO_LARGE": "Файл экспорта The StoryGraph слишком большой (максимум 10 МБ).",
+        "STORYGRAPH_INVALID_FILE": "Этот файл не является корректным CSV-экспортом библиотеки The StoryGraph.",
+        "STORYGRAPH_EMPTY": "В экспорте The StoryGraph нет книг для импорта.",
         "MAL_FILE_TOO_LARGE": "Файл экспорта MyAnimeList слишком большой (максимум 10 МБ).",
         "MAL_INVALID_FILE": "Этот файл не является корректным XML-экспортом MyAnimeList.",
         "MAL_EMPTY": "В экспорте MyAnimeList нет аниме или манги для импорта.",

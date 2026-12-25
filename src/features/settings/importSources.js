@@ -11,6 +11,7 @@ import imdbLogo from '@/assets/services/imdb.png'
 import shikimoriLogo from '@/assets/services/shikimori.png'
 import hltbLogo from '@/assets/services/hltb.png'
 import goodreadsLogo from '@/assets/services/goodreads.png'
+import storygraphLogo from '@/assets/services/storygraph.png'
 import myshowsLogo from '@/assets/services/myshows.png'
 import SteamImportFlow from '@/features/settings/components/SteamImportFlow.vue'
 import LetterboxdImportFlow from '@/features/settings/components/LetterboxdImportFlow.vue'
@@ -19,6 +20,7 @@ import ImdbImportFlow from '@/features/settings/components/ImdbImportFlow.vue'
 import ShikimoriImportFlow from '@/features/settings/components/ShikimoriImportFlow.vue'
 import HltbImportFlow from '@/features/settings/components/HltbImportFlow.vue'
 import GoodreadsImportFlow from '@/features/settings/components/GoodreadsImportFlow.vue'
+import StorygraphImportFlow from '@/features/settings/components/StorygraphImportFlow.vue'
 import MyshowsImportFlow from '@/features/settings/components/MyshowsImportFlow.vue'
 
 // Display order of category sections on the import page.
@@ -80,5 +82,11 @@ export const IMPORT_SOURCES = [
     category: 'books',
     logo: goodreadsLogo,
     flow: GoodreadsImportFlow
+  },
+  {
+    id: 'storygraph',
+    category: 'books',
+    logo: storygraphLogo,
+    flow: StorygraphImportFlow
   }
 ]

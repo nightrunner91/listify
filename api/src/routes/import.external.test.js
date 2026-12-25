@@ -50,6 +50,10 @@ describe('external import routes', () => {
       },
       {
         method: 'POST',
+        url: '/api/import/storygraph/preview'
+      },
+      {
+        method: 'POST',
         url: '/api/import/mal/preview'
       },
       {
@@ -109,7 +113,7 @@ describe('external import routes', () => {
       url: '/api/import/external/commit',
       headers: { authorization: `Bearer ${token}` },
       payload: {
-        source: 'storygraph',
+        source: 'unknown',
         records: [] 
       },
     })
@@ -167,6 +171,65 @@ describe('external import routes', () => {
         records: [{
           category: 'books',
           title: 'Dune - Frank Herbert (1965)',
+          label: 'completed',
+        }],
+      },
+    })
+    assert.strictEqual(wrongLabel.statusCode, 400)
+    assert.strictEqual(wrongLabel.json().error, 'VALIDATION_ERROR')
+  })
+
+  test('storygraph preview accepts multipart uploads and rejects invalid CSV files', async () => {
+    const boundary = '----listifytestboundary'
+    const payload = Buffer.from([
+      `--${boundary}`,
+      'Content-Disposition: form-data; name="file"; filename="storygraph-export.csv"',
+      'Content-Type: text/csv',
+      '',
+      'not a storygraph export',
+      `--${boundary}--`,
+      '',
+    ].join('\r\n'))
+
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/import/storygraph/preview',
+      headers: {
+        authorization: `Bearer ${token}`,
+        'content-type': `multipart/form-data; boundary=${boundary}`,
+      },
+      payload,
+    })
+    assert.strictEqual(response.statusCode, 400)
+    assert.strictEqual(response.json().error, 'STORYGRAPH_INVALID_FILE')
+  })
+
+  test('storygraph commit validates category and labels', async () => {
+    const wrongCategory = await app.inject({
+      method: 'POST',
+      url: '/api/import/external/commit',
+      headers: { authorization: `Bearer ${token}` },
+      payload: {
+        source: 'storygraph',
+        records: [{
+          category: 'films',
+          title: 'Dune - Frank Herbert',
+          label: 'read',
+        }],
+      },
+    })
+    assert.strictEqual(wrongCategory.statusCode, 400)
+    assert.strictEqual(wrongCategory.json().error, 'VALIDATION_ERROR')
+
+    const wrongLabel = await app.inject({
+      method: 'POST',
+      url: '/api/import/external/commit',
+      headers: { authorization: `Bearer ${token}` },
+      payload: {
+        source: 'storygraph',
+        records: [{
+          category: 'books',
+          title: 'Dune - Frank Herbert',
           label: 'completed',
         }],
       },

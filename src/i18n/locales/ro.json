@@ -624,6 +624,10 @@
           "title": "Goodreads",
           "description": "Cărți, note și rafturi"
         },
+        "storygraph": {
+          "title": "The StoryGraph",
+          "description": "Cărți, statusuri de citire și stări"
+        },
         "mal": {
           "title": "MyAnimeList",
           "description": "Catalog de anime și manga"
@@ -704,6 +708,14 @@
         "dropzoneHint": "Rafturile Citite, În curs de citire și De citit devin statusuri, iar rafturile personalizate did-not-finish și on-hold devin Abandonat și În pauză. Se importă evaluarea ta de 1–5 stele; recenziile, datele și celelalte rafturi nu sunt transferate.",
         "emptyDescription": "Exportul Goodreads nu conține cărți de importat."
       },
+      "storygraph": {
+        "title": "Import din The StoryGraph",
+        "instruction": "În The StoryGraph deschide Gestionare cont → Gestionare date → Exportă biblioteca StoryGraph și apasă Generează exportul. Când sosește e-mailul, descarcă fișierul CSV de pe pagina de export. Încarcă CSV-ul de mai jos.",
+        "exportLink": "Deschide pagina de export The StoryGraph",
+        "dropzoneText": "Trage fișierul CSV StoryGraph aici sau dă clic pentru a alege un fișier",
+        "dropzoneHint": "Statusurile Citit, În curs de citire, De citit și Neterminat devin statusuri de citire. Evaluările cu sfert de stea sunt rotunjite la cea mai apropiată jumătate de stea; recenziile, stările, datele și etichetele nu sunt transferate.",
+        "emptyDescription": "Exportul The StoryGraph nu conține cărți de importat."
+      },
       "preview": {
         "summary": "Se vor adăuga {added}, se vor ignora {skipped}",
         "addedTitle": "Se vor adăuga ({count})",
@@ -731,6 +743,9 @@
         "GOODREADS_FILE_TOO_LARGE": "Fișierul de export Goodreads este prea mare (maximum 10 MB).",
         "GOODREADS_INVALID_FILE": "Acest fișier nu este un export CSV valid al bibliotecii Goodreads.",
         "GOODREADS_EMPTY": "Exportul Goodreads nu conține cărți de importat.",
+        "STORYGRAPH_FILE_TOO_LARGE": "Fișierul exportului The StoryGraph este prea mare (maximum 10 MB).",
+        "STORYGRAPH_INVALID_FILE": "Acest fișier nu este un export CSV valid al bibliotecii StoryGraph.",
+        "STORYGRAPH_EMPTY": "Exportul The StoryGraph nu conține cărți de importat.",
         "MAL_FILE_TOO_LARGE": "Fișierul de export MyAnimeList este prea mare (maximum 10 MB).",
         "MAL_INVALID_FILE": "Acest fișier nu este un export XML MyAnimeList valid.",
         "MAL_EMPTY": "Exportul MyAnimeList nu conține anime sau manga de importat.",
