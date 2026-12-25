@@ -119,7 +119,7 @@ function goTo(name) {
 <style scoped lang="scss">
 .settings-layout {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
+  grid-template-columns: 280px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
 }
