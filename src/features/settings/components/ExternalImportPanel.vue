@@ -150,6 +150,8 @@ onUnmounted(() => {
 }
 
 .source-group {
+  container-type: inline-size;
+
   &__header {
     display: flex;
     align-items: center;
@@ -170,8 +172,20 @@ onUnmounted(() => {
 
 .sources-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+}
+
+@media (max-width: 1400px) {
+  .sources-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .sources-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .source-card {

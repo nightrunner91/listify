@@ -54,7 +54,7 @@ const activeName = computed(() => (
     : 'SettingsProfile'
 ))
 
-const isDesktop = computed(() => gridStore.screenLargerThen('m'))
+const isDesktop = computed(() => gridStore.screenLargerThen('l'))
 
 function goTo(name) {
   if (route.name !== name) router.push({ name })
