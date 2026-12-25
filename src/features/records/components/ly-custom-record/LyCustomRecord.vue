@@ -75,7 +75,9 @@ watch(localTitle, (newTitle) => {
  * @description Removes the custom record from the list
  */
 function handleDelete() {
-  recordsStore.removeCustomRecord(props.listId, props.id)
+  const recordId = record.value.id
+  if (!recordId) return
+  recordsStore.removeCustomRecord(props.listId, recordId)
 }
 
 onBeforeUnmount(() => {
