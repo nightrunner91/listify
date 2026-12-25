@@ -605,39 +605,44 @@
       "title": "Depuis d'autres services",
       "description": "Importez une collection existante dans Listify une fois pour toutes. Les éléments existants sont conservés et les titres identiques sont ignorés.",
       "backToSources": "Retour aux sources",
-      "open": "Ouvrir",
+      "categories": {
+        "films": "Films et séries",
+        "games": "Jeux",
+        "anime": "Anime et manga",
+        "books": "Livres"
+      },
       "sources": {
         "steam": {
           "title": "Steam",
-          "description": "Importez vos jeux depuis Steam."
+          "description": "Boutique et bibliothèque de jeux PC"
         },
         "letterboxd": {
           "title": "Letterboxd",
-          "description": "Importez vos films depuis Letterboxd."
+          "description": "Journal de films, notes et listes"
         },
         "goodreads": {
           "title": "Goodreads",
-          "description": "Importez des livres depuis votre export de bibliothèque Goodreads."
+          "description": "Livres, notes et étagères"
         },
         "mal": {
           "title": "MyAnimeList",
-          "description": "Importez des animes et mangas depuis votre export MyAnimeList."
+          "description": "Catalogue d'anime et de manga"
         },
         "imdb": {
           "title": "IMDb",
-          "description": "Importez des films et séries depuis vos exports de notes et de liste de suivi IMDb."
+          "description": "Base de films, séries et acteurs"
         },
         "shikimori": {
           "title": "Shikimori",
-          "description": "Importez des animes et mangas depuis un export Shikimori."
+          "description": "Suivi d'anime et de manga en russe"
         },
         "hltb": {
           "title": "HowLongToBeat",
-          "description": "Importez vos jeux depuis votre liste de parties HowLongToBeat."
+          "description": "Durée estimée des jeux vidéo"
         },
         "myshows": {
           "title": "MyShows",
-          "description": "Importez des séries et des films depuis votre profil public MyShows."
+          "description": "Suivi des séries et des films"
         }
       },
       "steam": {

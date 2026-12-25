@@ -605,39 +605,44 @@
       "title": "From other services",
       "description": "Move an existing collection into Listify once. Existing records are kept; matching titles are skipped.",
       "backToSources": "Back to sources",
-      "open": "Open",
+      "categories": {
+        "films": "Films & TV",
+        "games": "Games",
+        "anime": "Anime & manga",
+        "books": "Books"
+      },
       "sources": {
         "steam": {
           "title": "Steam",
-          "description": "Import games from your Steam library."
+          "description": "PC game store and library"
         },
         "letterboxd": {
           "title": "Letterboxd",
-          "description": "Import films from your Letterboxd export."
+          "description": "Film diary with ratings and lists"
         },
         "goodreads": {
           "title": "Goodreads",
-          "description": "Import books from your Goodreads library export."
+          "description": "Book ratings and reading shelves"
         },
         "mal": {
           "title": "MyAnimeList",
-          "description": "Import anime and manga from your MyAnimeList export."
+          "description": "Anime and manga database"
         },
         "imdb": {
           "title": "IMDb",
-          "description": "Import films and TV series from your IMDb ratings and watchlist exports."
+          "description": "Films, TV series and actors database"
         },
         "shikimori": {
           "title": "Shikimori",
-          "description": "Import anime and manga from a Shikimori export."
+          "description": "Russian anime and manga tracker"
         },
         "hltb": {
           "title": "HowLongToBeat",
-          "description": "Import games from your HowLongToBeat playthrough list."
+          "description": "Video game playtime estimates"
         },
         "myshows": {
           "title": "MyShows",
-          "description": "Import TV shows and movies from your public MyShows profile."
+          "description": "TV series and movie tracker"
         }
       },
       "steam": {

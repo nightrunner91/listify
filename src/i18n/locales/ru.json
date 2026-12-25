@@ -605,39 +605,44 @@
       "title": "Из других сервисов",
       "description": "Перенесите уже накопленную коллекцию в Listify один раз. Существующие записи сохраняются, совпадающие по названию пропускаются.",
       "backToSources": "К источникам",
-      "open": "Открыть",
+      "categories": {
+        "films": "Фильмы и сериалы",
+        "games": "Игры",
+        "anime": "Аниме и манга",
+        "books": "Книги"
+      },
       "sources": {
         "steam": {
           "title": "Steam",
-          "description": "Импортируйте игры из библиотеки Steam."
+          "description": "Каталог и библиотека компьютерных игр"
         },
         "letterboxd": {
           "title": "Letterboxd",
-          "description": "Импортируйте фильмы из экспорта Letterboxd."
+          "description": "Дневник кино: фильмы, оценки и списки"
         },
         "goodreads": {
           "title": "Goodreads",
-          "description": "Импортируйте книги из экспорта библиотеки Goodreads."
+          "description": "Книги: прочитанное, оценки и подборки"
         },
         "mal": {
           "title": "MyAnimeList",
-          "description": "Импортируйте аниме и мангу из экспорта MyAnimeList."
+          "description": "Крупный каталог аниме и манги"
         },
         "imdb": {
           "title": "IMDb",
-          "description": "Импортируйте фильмы и сериалы из экспорта оценок и списка просмотра IMDb."
+          "description": "Крупнейшая база кино, сериалов и актёров"
         },
         "shikimori": {
           "title": "Shikimori",
-          "description": "Импортируйте аниме и мангу из экспорта Shikimori."
+          "description": "Аниме и манга: списки, оценки, обзоры"
         },
         "hltb": {
           "title": "HowLongToBeat",
-          "description": "Импортируйте игры из списка прохождений HowLongToBeat."
+          "description": "Сколько времени занимает прохождение игры"
         },
         "myshows": {
           "title": "MyShows",
-          "description": "Импортируйте сериалы и фильмы из публичного профиля MyShows."
+          "description": "Учёт просмотренных сериалов и фильмов"
         }
       },
       "steam": {

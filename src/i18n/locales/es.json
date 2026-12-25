@@ -605,39 +605,44 @@
       "title": "De otros servicios",
       "description": "Mueve una colección existente a Listify una sola vez. Los registros existentes se conservan; los títulos coincidentes se omiten.",
       "backToSources": "Volver a las fuentes",
-      "open": "Abrir",
+      "categories": {
+        "films": "Películas y series",
+        "games": "Juegos",
+        "anime": "Anime y manga",
+        "books": "Libros"
+      },
       "sources": {
         "steam": {
           "title": "Steam",
-          "description": "Importa tus juegos de Steam."
+          "description": "Tienda y biblioteca de juegos de PC"
         },
         "letterboxd": {
           "title": "Letterboxd",
-          "description": "Importa películas de Letterboxd."
+          "description": "Diario de cine con notas y listas"
         },
         "goodreads": {
           "title": "Goodreads",
-          "description": "Importa libros desde tu exportación de la biblioteca de Goodreads."
+          "description": "Libros, valoraciones y estanterías"
         },
         "mal": {
           "title": "MyAnimeList",
-          "description": "Importa anime y manga desde tu exportación de MyAnimeList."
+          "description": "Catálogo de anime y manga"
         },
         "imdb": {
           "title": "IMDb",
-          "description": "Importa películas y series desde tus exportaciones de valoraciones y lista de seguimiento de IMDb."
+          "description": "Base de datos de cine y series"
         },
         "shikimori": {
           "title": "Shikimori",
-          "description": "Importa anime y manga desde una exportación de Shikimori."
+          "description": "Catálogo de anime y manga en ruso"
         },
         "hltb": {
           "title": "HowLongToBeat",
-          "description": "Importa juegos de tu lista de partidas de HowLongToBeat."
+          "description": "Duración estimada de videojuegos"
         },
         "myshows": {
           "title": "MyShows",
-          "description": "Importa series y películas desde tu perfil público de MyShows."
+          "description": "Seguimiento de series y películas"
         }
       },
       "steam": {

@@ -605,39 +605,44 @@
       "title": "Din alte servicii",
       "description": "Mutați o colecție existentă în Listify o singură dată. Înregistrările existente se păstrează; titlurile identice sunt ignorate.",
       "backToSources": "Înapoi la surse",
-      "open": "Deschide",
+      "categories": {
+        "films": "Filme și seriale",
+        "games": "Jocuri",
+        "anime": "Anime și manga",
+        "books": "Cărți"
+      },
       "sources": {
         "steam": {
           "title": "Steam",
-          "description": "Importați jocuri din biblioteca Steam."
+          "description": "Magazin și bibliotecă de jocuri PC"
         },
         "letterboxd": {
           "title": "Letterboxd",
-          "description": "Importați filme din exportul Letterboxd."
+          "description": "Jurnal de filme cu note și liste"
         },
         "goodreads": {
           "title": "Goodreads",
-          "description": "Importă cărți din exportul bibliotecii Goodreads."
+          "description": "Cărți, note și rafturi"
         },
         "mal": {
           "title": "MyAnimeList",
-          "description": "Importă anime și manga din exportul tău MyAnimeList."
+          "description": "Catalog de anime și manga"
         },
         "imdb": {
           "title": "IMDb",
-          "description": "Importă filme și seriale din exporturile tale de ratinguri și listă de vizionare IMDb."
+          "description": "Bază de filme, seriale și actori"
         },
         "shikimori": {
           "title": "Shikimori",
-          "description": "Importă anime și manga dintr-un export Shikimori."
+          "description": "Catalog de anime și manga în rusă"
         },
         "hltb": {
           "title": "HowLongToBeat",
-          "description": "Importă jocuri din lista ta de parcurgeri HowLongToBeat."
+          "description": "Durata estimată a jocurilor"
         },
         "myshows": {
           "title": "MyShows",
-          "description": "Importă seriale și filme din profilul tău public MyShows."
+          "description": "Urmărirea serialelor și filmelor"
         }
       },
       "steam": {

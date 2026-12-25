@@ -605,39 +605,44 @@
       "title": "Z innych serwisów",
       "description": "Przenieś istniejącą kolekcję do Listify jednorazowo. Istniejące wpisy zostają zachowane, a pasujące tytuły są pomijane.",
       "backToSources": "Wróć do źródeł",
-      "open": "Otwórz",
+      "categories": {
+        "films": "Filmy i seriale",
+        "games": "Gry",
+        "anime": "Anime i manga",
+        "books": "Książki"
+      },
       "sources": {
         "steam": {
           "title": "Steam",
-          "description": "Zaimportuj gry z biblioteki Steam."
+          "description": "Sklep i biblioteka gier na PC"
         },
         "letterboxd": {
           "title": "Letterboxd",
-          "description": "Zaimportuj filmy z eksportu Letterboxd."
+          "description": "Dziennik filmowy z ocenami"
         },
         "goodreads": {
           "title": "Goodreads",
-          "description": "Importuj książki z eksportu biblioteki Goodreads."
+          "description": "Książki, oceny i półki"
         },
         "mal": {
           "title": "MyAnimeList",
-          "description": "Importuj anime i mangę z eksportu MyAnimeList."
+          "description": "Katalog anime i mangi"
         },
         "imdb": {
           "title": "IMDb",
-          "description": "Zaimportuj filmy i seriale z eksportu ocen oraz listy do obejrzenia IMDb."
+          "description": "Baza filmów, seriali i aktorów"
         },
         "shikimori": {
           "title": "Shikimori",
-          "description": "Importuj anime i mangę z eksportu Shikimori."
+          "description": "Katalog anime i mangi po rosyjsku"
         },
         "hltb": {
           "title": "HowLongToBeat",
-          "description": "Zaimportuj gry z listy przejść HowLongToBeat."
+          "description": "Szacowany czas przejścia gier"
         },
         "myshows": {
           "title": "MyShows",
-          "description": "Importuj seriale i filmy z publicznego profilu MyShows."
+          "description": "Śledzenie seriali i filmów"
         }
       },
       "steam": {

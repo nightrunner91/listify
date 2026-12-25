@@ -605,39 +605,44 @@
       "title": "З інших сервісів",
       "description": "Перенесіть наявну колекцію в Listify один раз. Наявні записи зберігаються, однакові назви пропускаються.",
       "backToSources": "До джерел",
-      "open": "Відкрити",
+      "categories": {
+        "films": "Фільми й серіали",
+        "games": "Ігри",
+        "anime": "Аніме та манга",
+        "books": "Книги"
+      },
       "sources": {
         "steam": {
           "title": "Steam",
-          "description": "Імпортуйте ігри з бібліотеки Steam."
+          "description": "Магазин і бібліотека комп'ютерних ігор"
         },
         "letterboxd": {
           "title": "Letterboxd",
-          "description": "Імпортуйте фільми з експорту Letterboxd."
+          "description": "Щоденник кіно: фільми, оцінки, списки"
         },
         "goodreads": {
           "title": "Goodreads",
-          "description": "Імпортуйте книги з експорту бібліотеки Goodreads."
+          "description": "Книжки: прочитане, оцінки та добірки"
         },
         "mal": {
           "title": "MyAnimeList",
-          "description": "Імпортуйте аніме та манґу з експорту MyAnimeList."
+          "description": "Каталог аніме та манги з оцінками"
         },
         "imdb": {
           "title": "IMDb",
-          "description": "Імпортуйте фільми та серіали з експорту оцінок і списку перегляду IMDb."
+          "description": "База фільмів, серіалів та акторів"
         },
         "shikimori": {
           "title": "Shikimori",
-          "description": "Імпортуйте аніме та мангу з експорту Shikimori."
+          "description": "Аніме та манга: списки, оцінки, огляди"
         },
         "hltb": {
           "title": "HowLongToBeat",
-          "description": "Імпортуйте ігри зі списку проходжень HowLongToBeat."
+          "description": "Скільки часу триває проходження гри"
         },
         "myshows": {
           "title": "MyShows",
-          "description": "Імпортуйте серіали та фільми зі свого публічного профілю MyShows."
+          "description": "Облік переглянутих серіалів і фільмів"
         }
       },
       "steam": {

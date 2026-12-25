@@ -605,39 +605,44 @@
       "title": "Von anderen Diensten",
       "description": "Übertrage eine bestehende Sammlung einmalig nach Listify. Vorhandene Einträge bleiben erhalten; passende Titel werden übersprungen.",
       "backToSources": "Zurück zu den Quellen",
-      "open": "Öffnen",
+      "categories": {
+        "films": "Filme & Serien",
+        "games": "Spiele",
+        "anime": "Anime & Manga",
+        "books": "Bücher"
+      },
       "sources": {
         "steam": {
           "title": "Steam",
-          "description": "Importiere deine Spiele aus Steam."
+          "description": "PC-Spiele-Shop und Bibliothek"
         },
         "letterboxd": {
           "title": "Letterboxd",
-          "description": "Importiere deine Filme aus Letterboxd."
+          "description": "Filmtagebuch mit Bewertungen"
         },
         "goodreads": {
           "title": "Goodreads",
-          "description": "Importiere Bücher aus deinem Goodreads-Bibliotheksexport."
+          "description": "Bücher, Bewertungen, Regale"
         },
         "mal": {
           "title": "MyAnimeList",
-          "description": "Importiere Anime und Manga aus deinem MyAnimeList-Export."
+          "description": "Anime- und Manga-Datenbank"
         },
         "imdb": {
           "title": "IMDb",
-          "description": "Importiere Filme und Serien aus deinen IMDb-Bewertungen und deiner Watchlist."
+          "description": "Datenbank für Filme und Serien"
         },
         "shikimori": {
           "title": "Shikimori",
-          "description": "Importiere Anime und Manga aus einem Shikimori-Export."
+          "description": "Anime- und Manga-Tracker"
         },
         "hltb": {
           "title": "HowLongToBeat",
-          "description": "Importiere Spiele aus deiner HowLongToBeat-Durchspielliste."
+          "description": "Spieldauer-Schätzungen"
         },
         "myshows": {
           "title": "MyShows",
-          "description": "Importiere Serien und Filme aus deinem öffentlichen MyShows-Profil."
+          "description": "Serien- und Filmtracker"
         }
       },
       "steam": {
