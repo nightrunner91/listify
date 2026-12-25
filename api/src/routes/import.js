@@ -23,6 +23,7 @@ import { parseMalExport } from '../services/mal.service.js'
 import { parseImdbExport } from '../services/imdb.service.js'
 import { parseShikimoriExport } from '../services/shikimori.service.js'
 import { parseHltbExport } from '../services/hltb.service.js'
+import { fetchMyShowsLibrary } from '../services/myshows.service.js'
 
 async function getExistingRecords(userId) {
   return db.select({
@@ -489,6 +490,42 @@ export default async function importRoutes(app) {
     return reply.status(200).send(buildPreview('hltb', importedRecords, existingRecords, warnings))
   })
 
+  app.post('/import/myshows/preview', {
+    preHandler: authenticate,
+    config: {
+      rateLimit: {
+        max: 10,
+        timeWindow: '15 minutes',
+      },
+    },
+    schema: {
+      tags: ['Import'],
+      summary: 'Preview a MyShows public profile import',
+      description: 'Reads the public MyShows profile by login or profile URL, normalizes TV shows and movies and returns a preview with duplicates against the current collection.',
+      body: {
+        type: 'object',
+        required: ['profile'],
+        properties: {
+          profile: {
+            type: 'string',
+            minLength: 1,
+            maxLength: 500,
+          },
+        },
+        additionalProperties: false,
+      },
+    },
+  }, async (request, reply) => {
+    const userId = request.user.id
+    const {
+      records: importedRecords, warnings 
+    } = await fetchMyShowsLibrary(
+      request.body.profile,
+    )
+    const existingRecords = await getExistingRecords(userId)
+    return reply.status(200).send(buildPreview('myshows', importedRecords, existingRecords, warnings))
+  })
+
   app.post('/import/external/commit', {
     preHandler: authenticate,
     bodyLimit: 5 * 1024 * 1024,
@@ -501,14 +538,14 @@ export default async function importRoutes(app) {
     schema: {
       tags: ['Import'],
       summary: 'Commit a previewed external import',
-      description: 'Re-validates and deduplicates the normalized records from a Steam, Letterboxd, MyAnimeList, IMDb, Shikimori or HowLongToBeat preview, then inserts them in a single transaction and logs a collection_imported activity.',
+      description: 'Re-validates and deduplicates the normalized records from a Steam, Letterboxd, MyAnimeList, IMDb, Shikimori, HowLongToBeat or MyShows preview, then inserts them in a single transaction and logs a collection_imported activity.',
       body: {
         type: 'object',
         required: ['source', 'records'],
         properties: {
           source: {
             type: 'string',
-            enum: ['steam', 'letterboxd', 'mal', 'imdb', 'shikimori', 'hltb'],
+            enum: ['steam', 'letterboxd', 'mal', 'imdb', 'shikimori', 'hltb', 'myshows'],
           },
           records: {
             type: 'array',

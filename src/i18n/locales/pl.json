@@ -630,6 +630,10 @@
         "hltb": {
           "title": "HowLongToBeat",
           "description": "Zaimportuj gry z listy przejść HowLongToBeat."
+        },
+        "myshows": {
+          "title": "MyShows",
+          "description": "Importuj seriale i filmy z publicznego profilu MyShows."
         }
       },
       "steam": {
@@ -693,7 +697,8 @@
       },
       "warnings": {
         "RECENT_PLAYED_UNAVAILABLE": "Nie udało się wczytać ostatnio uruchamianych gier; wszystkie zaimportowane gry oznaczono jako Ukończone.",
-        "RECORDS_TRUNCATED": "Biblioteka przekracza limit importu; zachowano tylko pierwsze 10 000 wpisów."
+        "RECORDS_TRUNCATED": "Biblioteka przekracza limit importu; zachowano tylko pierwsze 10 000 wpisów.",
+        "MYSHOWS_MOVIES_UNAVAILABLE": "Nie udało się wczytać filmów z tego profilu MyShows; zaimportowano tylko seriale."
       },
       "success": "Zaimportowano wpisy: {count}",
       "errors": {
@@ -718,9 +723,24 @@
         "HLTB_FILE_TOO_LARGE": "Plik eksportu HowLongToBeat jest zbyt duży (maksymalnie 10 MB).",
         "HLTB_INVALID_FILE": "Ten plik nie jest prawidłowym eksportem CSV z HowLongToBeat.",
         "HLTB_EMPTY": "Eksport HowLongToBeat nie zawiera gier do importu.",
+        "MYSHOWS_PROFILE_INVALID": "Link do profilu lub login MyShows jest nieprawidłowy.",
+        "MYSHOWS_PROFILE_NOT_FOUND": "Nie znaleziono użytkownika MyShows. Sprawdź login lub link i spróbuj ponownie.",
+        "MYSHOWS_PROFILE_HIDDEN": "Ten profil MyShows jest prywatny. Ustaw go jako publiczny i spróbuj ponownie.",
+        "MYSHOWS_RATE_LIMITED": "MyShows ogranicza teraz liczbę zapytań. Spróbuj ponownie za kilka minut.",
+        "MYSHOWS_UPSTREAM_ERROR": "Nie udało się połączyć z MyShows. Spróbuj później.",
         "RATE_LIMITED": "Zbyt wiele prób. Odczekaj i spróbuj ponownie.",
         "VALIDATION_ERROR": "Dane importu są nieprawidłowe. Uruchom podgląd ponownie.",
         "UNKNOWN": "Coś poszło nie tak. Spróbuj ponownie."
+      },
+      "myshows": {
+        "title": "Import z MyShows",
+        "instruction": "Twój profil MyShows musi być publiczny. Listify odczytuje seriale, obejrzane filmy i listę filmów do obejrzenia; oceny są importowane, a postęp odcinków, daty i ulubione nie są przenoszone.",
+        "siteLink": "Otwórz MyShows",
+        "profileLabel": "Link do profilu lub login MyShows",
+        "profilePlaceholder": "https://myshows.me/… lub login",
+        "loadButton": "Wczytaj profil",
+        "retry": "Sprawdź ponownie",
+        "emptyDescription": "Ten profil MyShows nie zawiera seriali ani filmów do importu."
       }
     }
   }

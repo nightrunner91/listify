@@ -62,6 +62,11 @@ describe('external import routes', () => {
       },
       {
         method: 'POST',
+        url: '/api/import/myshows/preview',
+        payload: { profile: 'demo239' }
+      },
+      {
+        method: 'POST',
         url: '/api/import/external/commit',
         payload: {
           source: 'steam',
@@ -230,6 +235,35 @@ describe('external import routes', () => {
     })
     assert.strictEqual(response.statusCode, 400)
     assert.strictEqual(response.json().error, 'HLTB_INVALID_FILE')
+  })
+
+  test('myshows preview validates the profile before calling the upstream API', async () => {
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/import/myshows/preview',
+      headers: { authorization: `Bearer ${token}` },
+      payload: { profile: 'not a login!' },
+    })
+    assert.strictEqual(response.statusCode, 400)
+    assert.strictEqual(response.json().error, 'MYSHOWS_PROFILE_INVALID')
+  })
+
+  test('myshows commit validates labels against the record category', async () => {
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/import/external/commit',
+      headers: { authorization: `Bearer ${token}` },
+      payload: {
+        source: 'myshows',
+        records: [{
+          category: 'tvshows',
+          title: 'Show',
+          label: 'watched' 
+        }],
+      },
+    })
+    assert.strictEqual(response.statusCode, 400)
+    assert.strictEqual(response.json().error, 'VALIDATION_ERROR')
   })
 
   test('steam preview reports STEAM_NOT_CONFIGURED and is rate-limited', async () => {

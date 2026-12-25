@@ -630,6 +630,10 @@
         "hltb": {
           "title": "HowLongToBeat",
           "description": "Import games from your HowLongToBeat playthrough list."
+        },
+        "myshows": {
+          "title": "MyShows",
+          "description": "Import TV shows and movies from your public MyShows profile."
         }
       },
       "steam": {
@@ -693,7 +697,8 @@
       },
       "warnings": {
         "RECENT_PLAYED_UNAVAILABLE": "Recently played games could not be loaded; all imported games are marked as Completed.",
-        "RECORDS_TRUNCATED": "The library was larger than the import limit; only the first 10,000 records were kept."
+        "RECORDS_TRUNCATED": "The library was larger than the import limit; only the first 10,000 records were kept.",
+        "MYSHOWS_MOVIES_UNAVAILABLE": "Movies could not be loaded from this MyShows profile; only TV shows were imported."
       },
       "success": "Imported {count} records",
       "errors": {
@@ -718,9 +723,24 @@
         "HLTB_FILE_TOO_LARGE": "HowLongToBeat export file is too large (max 10 MB).",
         "HLTB_INVALID_FILE": "This file is not a valid HowLongToBeat CSV export.",
         "HLTB_EMPTY": "The HowLongToBeat export contains no games to import.",
+        "MYSHOWS_PROFILE_INVALID": "This MyShows profile link or login is invalid.",
+        "MYSHOWS_PROFILE_NOT_FOUND": "MyShows user was not found. Check the login or link and try again.",
+        "MYSHOWS_PROFILE_HIDDEN": "This MyShows profile is private. Make it public and try again.",
+        "MYSHOWS_RATE_LIMITED": "MyShows is rate-limiting requests right now. Please try again in a few minutes.",
+        "MYSHOWS_UPSTREAM_ERROR": "MyShows could not be reached. Please try again later.",
         "RATE_LIMITED": "Too many attempts. Please wait and try again.",
         "VALIDATION_ERROR": "The import data is invalid. Start the preview again.",
         "UNKNOWN": "Something went wrong. Please try again."
+      },
+      "myshows": {
+        "title": "Import from MyShows",
+        "instruction": "Your MyShows profile must be public. Listify reads your TV shows, watched movies and movie watchlist; ratings are imported, while episode progress, dates and favourites are not transferred.",
+        "siteLink": "Open MyShows",
+        "profileLabel": "MyShows profile link or login",
+        "profilePlaceholder": "https://myshows.me/… or login",
+        "loadButton": "Load profile",
+        "retry": "Check again",
+        "emptyDescription": "This MyShows profile has no TV shows or movies to import."
       }
     }
   }

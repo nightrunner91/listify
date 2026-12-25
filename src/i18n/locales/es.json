@@ -630,6 +630,10 @@
         "hltb": {
           "title": "HowLongToBeat",
           "description": "Importa juegos de tu lista de partidas de HowLongToBeat."
+        },
+        "myshows": {
+          "title": "MyShows",
+          "description": "Importa series y películas desde tu perfil público de MyShows."
         }
       },
       "steam": {
@@ -693,7 +697,8 @@
       },
       "warnings": {
         "RECENT_PLAYED_UNAVAILABLE": "No se pudieron cargar los juegos jugados recientemente; todos los juegos importados se marcan como Completados.",
-        "RECORDS_TRUNCATED": "La biblioteca supera el límite de importación; solo se conservaron los primeros 10.000 registros."
+        "RECORDS_TRUNCATED": "La biblioteca supera el límite de importación; solo se conservaron los primeros 10.000 registros.",
+        "MYSHOWS_MOVIES_UNAVAILABLE": "No se pudieron cargar las películas de este perfil de MyShows; solo se importaron las series."
       },
       "success": "Registros importados: {count}",
       "errors": {
@@ -718,9 +723,24 @@
         "HLTB_FILE_TOO_LARGE": "El archivo de exportación de HowLongToBeat es demasiado grande (máximo 10 MB).",
         "HLTB_INVALID_FILE": "Este archivo no es una exportación CSV válida de HowLongToBeat.",
         "HLTB_EMPTY": "La exportación de HowLongToBeat no contiene juegos para importar.",
+        "MYSHOWS_PROFILE_INVALID": "El enlace o usuario de MyShows no es válido.",
+        "MYSHOWS_PROFILE_NOT_FOUND": "No se encontró el usuario de MyShows. Revisa el usuario o el enlace e inténtalo de nuevo.",
+        "MYSHOWS_PROFILE_HIDDEN": "Este perfil de MyShows es privado. Hazlo público e inténtalo de nuevo.",
+        "MYSHOWS_RATE_LIMITED": "MyShows está limitando las solicitudes. Inténtalo de nuevo dentro de unos minutos.",
+        "MYSHOWS_UPSTREAM_ERROR": "No se pudo conectar con MyShows. Inténtalo más tarde.",
         "RATE_LIMITED": "Demasiados intentos. Espera e inténtalo de nuevo.",
         "VALIDATION_ERROR": "Los datos de importación no son válidos. Vuelve a iniciar la vista previa.",
         "UNKNOWN": "Algo salió mal. Inténtalo de nuevo."
+      },
+      "myshows": {
+        "title": "Importar desde MyShows",
+        "instruction": "Tu perfil de MyShows debe ser público. Listify lee tus series, películas vistas y lista de películas por ver; las valoraciones se importan, pero el progreso de episodios, las fechas y los favoritos no se transfieren.",
+        "siteLink": "Abrir MyShows",
+        "profileLabel": "Enlace al perfil o usuario de MyShows",
+        "profilePlaceholder": "https://myshows.me/… o usuario",
+        "loadButton": "Cargar perfil",
+        "retry": "Comprobar de nuevo",
+        "emptyDescription": "Este perfil de MyShows no tiene series ni películas para importar."
       }
     }
   }

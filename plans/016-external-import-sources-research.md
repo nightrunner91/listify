@@ -10,7 +10,7 @@
 
 1. **Официальный путь**: экспорт из настроек сервиса или документированный API, без скрейпинга и приватных токенов.
 2. **Доступ**: в идеале файл (как Letterboxd) или публичный username/API (как Steam); OAuth и серверные ключи — отдельный уровень сложности.
-3. **Маппинг в Listify**: статус → `label`, оценка → `score` 0–10, избранное → `liked`, название → `title` в формате, совместимом с поиском Listify.
+3. **Маппинг в Listify**: статус → `label`, оценка → `score` 0–5 с шагом 0.5 (например, 2,5), избранное → `liked`, название → `title` в формате, совместимом с поиском Listify.
 4. **Стабильность**: формат не обязан быть документирован, но должен быть предсказуемым и покрываться фикстурами.
 5. **Бесплатность и лимиты**: платные тарифы и экспорт «по письму/через N дней» допустимы, но должны быть понятны в инструкции.
 
@@ -28,7 +28,7 @@
 | `books` | `read_now`, `plan_to_read`, `on_hold`, `read`, `dropped` |
 | `music` | `listening_now`, `on_repeat`, `plan_to_listen`, `listened_all`, `dropped` |
 
-Поля записи: `title`, `label`, `score` (целое 0–10), `liked`, `season`, `episode` (есть только у части категорий в UI).
+Поля записи: `title`, `label`, `score` (0–5 с шагом 0.5), `liked`, `season`, `episode` (есть только у части категорий в UI).
 
 Формат `title`, который генерирует поиск Listify (`api/src/services/external.service.js`) — важно для дедупликации по точному нормализованному названию:
 
@@ -96,7 +96,7 @@
 
 - **Как получить**: `myanimelist.net/panel.php?go=export`, выбрать Anime List или Manga List, скачать `.xml.gz` (отдельный файл на каждый список). Бесплатно, без OAuth.
 - **Формат**: gzip-XML в формате MAL. В `<anime>`/`<manga>` есть `series_animedb_id`, `series_title`, `series_type`, `my_status`, `my_score` (0–10), `my_watched_episodes`/`my_read_chapters`, `my_read_volumes`, даты; статусы: watching/reading, completed, on-hold, dropped, plan to watch/read.
-- **Маппинг**: статусы и оценки ложатся напрямую: `my_score` 0–10 → `score`; `Watching/Reading` → `watching_now`/`read_now`, `Completed` → `watched_all`/`read`, `On-Hold` → `on_hold`, `Dropped` → `dropped`, `Plan to Watch/Read` → `plan_to_watch`/`plan_to_read`. Год в XML может отсутствовать — либо брать `Title` без года, либо дозаполнять год через Jikan по MAL ID (Jikan уже используется в проекте). Прогресс эпизодов/глав в `records` напрямую не хранится (`season`/`episode` — не абсолютный прогресс), поэтому его либо не переносить, либо решить продуктово.
+- **Маппинг**: статусы и оценки ложатся напрямую: `my_score` 0–10 → `score` 0–5 (деление на 2 с шагом 0.5); `Watching/Reading` → `watching_now`/`read_now`, `Completed` → `watched_all`/`read`, `On-Hold` → `on_hold`, `Dropped` → `dropped`, `Plan to Watch/Read` → `plan_to_watch`/`plan_to_read`. Год в XML может отсутствовать — либо брать `Title` без года, либо дозаполнять год через Jikan по MAL ID (Jikan уже используется в проекте). Прогресс эпизодов/глав в `records` напрямую не хранится (`season`/`episode` — не абсолютный прогресс), поэтому его либо не переносить, либо решить продуктово.
 - **Плюсы**: массовый сервис, два файла, простой и стабильный XML, уже знакомый Jikan.
 - **Риски**: `.xml.gz` требует `zlib.gunzip` (встроен в Node) и XML-парсера (`fast-xml-parser`); два файла; оценки могут быть 0 (не оценено).
 
@@ -104,7 +104,7 @@
 
 - **Как получить**: публичный GraphQL API `https://graphql.anilist.co` по `userName` без авторизации, если список публичный (как Steam по username); приватные списки — OAuth. Официальный GDPR JSON в настройках аккаунта — это дамп аккаунта, не готовый файл списка (по отзывам, без удобных названий), для импорта не подходит.
 - **Формат**: запрос `MediaListCollection(userName, type: ANIME|MANGA)` → группы статусов `CURRENT`, `REPEATING`, `COMPLETED`, `PAUSED` (on hold), `DROPPED`, `PLANNING`; в записях есть `score(format: POINT_10)` / `scoreRaw` (0–100 в зависимости от настроек аккаунта — обязательно фиксировать формат или делить `scoreRaw` на 10), прогресс, даты, `media.title` и `startDate`.
-- **Маппинг**: статусы почти один-в-один; рейтинг нормализовать к целому 0–10; названия + год из `media.startDate` → `Title (Year)` (близко к Jikan).
+- **Маппинг**: статусы почти один-в-один; рейтинг нормализовать к 0–5 с шагом 0.5; названия + год из `media.startDate` → `Title (Year)` (близко к Jikan).
 - **Плюсы**: не нужен файл и OAuth для публичных списков; один запрос на две категории; популярен у аниме-аудитории.
 - **Риски**: у пользователя список должен быть публичным (иначе понятная ошибка + инструкция); rate limit GraphQL; `score` зависит от формата аккаунта, если не передать `format`; лимит `MediaListCollection` — 11 000 самых недавно обновлённых записей.
 
@@ -141,7 +141,7 @@
 - **Формат**: CSV, колонки: `Book Id`, `Title`, `Author`, `ISBN`, `ISBN13`, `My Rating` (0–5, 0 = без оценки), `Original Publication Year`, `Date Read`, `Bookshelves`, `Exclusive Shelf` (`read`, `currently-reading`, `to-read` или кастомный), `My Review`, `Read Count` и др.
 - **Маппинг**:
   - `Exclusive Shelf`: `read` → `read`; `currently-reading` → `read_now`; `to-read` → `plan_to_read`; кастомные `did-not-finish`/`dnf` → `dropped` (по согласованному списку названий), `on-hold` → `on_hold`;
-  - `My Rating` 1–5 ×2 → `score` 1–10, 0 → 0;
+  - `My Rating` 1–5 → `score` 0–5 напрямую, 0 → 0;
   - `Title` содержит серию в скобках (`Dune (Dune, #1)`) — очищать или оставлять? Для совпадения с поиском iTunes лучше `Title - Author (Year)`, год из `Original Publication Year`/`Year Published`;
   - лайк не выдумывать (или считать 5★ → `liked`, это продуктовое решение).
 - **Плюсы**: крупнейшая книжная соцсеть, один CSV, огромные библиотеки, все нужные поля.
@@ -151,7 +151,7 @@
 
 - **Как получить**: Manage Account → Manage Your Data → Export StoryGraph Library → Generate export; CSV приходит ссылкой на почту, ссылка живёт ограниченное время (по отзывам ~30 дней).
 - **Формат**: CSV, по строке на книгу: `Title`, `Authors`, `Contributors`, `ISBN/UID`, `Format`, `Read Status` (`read`, `currently reading`, `to-read`, `did-not-finish`), `Date Added`, `Last Date Read`, `Dates Read`, `Read Count`, `Star Rating` (до четверти звезды), `Review`, `Moods`, `Pace`, `Content Warnings`, `Tags`, `Owned?`.
-- **Маппинг**: статусы почти прямые (`did-not-finish` → `dropped`); `Star Rating` 0.25–5 ×2 и округление до целого 0–10 (правило округления зафиксировать, например `Math.round(rating * 2)`); `Title - Authors (Year)` — года в экспорте может не быть (по отзывам, publication year отсутствует), тогда без года.
+- **Маппинг**: статусы почти прямые (`did-not-finish` → `dropped`); `Star Rating` 0.25–5 → `score` 0–5 с округлением до шага 0.5 (например, `Math.round(rating * 2) / 2`); `Title - Authors (Year)` — года в экспорте может не быть (по отзывам, publication year отсутствует), тогда без года.
 - **Плюсы**: современный конкурент Goodreads, один CSV, богатые статусы, включая DNF.
 - **Риски**: ссылка на скачивание по email, истекает; quarter-star рейтинг; формат колонок стоит проверить на реальном файле.
 
@@ -200,7 +200,7 @@
 - **Маппинг**:
   - `Completed`/`Replay` → `completed`, `Playing` → `playing_now`, `Backlog` → `plan_to_play`, `Stalled`/`Blocked` → `on_hold` (или `dropped` для `Retired`), `Retired` → `dropped`;
   - игра может быть в нескольких списках одновременно — нужен приоритет (например, Completed > Playing > On hold > Backlog);
-  - оценка в HLTB — шкала 0–100 (или review score), конвертировать в 0–10 с округлением.
+  - оценка в HLTB — шкала 0–100 (или review score), конвертировать в 0–5 с шагом 0.5.
 - **Плюсы**: популярный игровой трекер, официальный CSV, есть статусы, которых нет в Steam (backlog, dropped, on hold).
 - **Риски**: нестандартная «широкая» таблица с галочками, дубли по платформам/прохождениям; время прохождения Listify не хранит.
 
@@ -232,7 +232,7 @@
 
 - **Как получить**: Collection → Export My Collection → Request Data Export; Wantlist → Export My Wantlist; CSV приходит на почту/становится доступным после запроса. Бесплатно.
 - **Формат**: CSV по строке на релиз: `Artist`, `Title`, `Label`, `Format`, `Released`, `Rating` (0–5), `release_id`, `CollectionFolder`, `Date Added`, заметки и состояния.
-- **Маппинг**: Collection → `listened_all` (или `on_repeat`), Wantlist → `plan_to_listen`; `Rating` 0–5 ×2 → `score`; `title` — `Artist - Title (Year)` (это альбом, а не трек — совместимость с iTunes-поиском ограничена).
+- **Маппинг**: Collection → `listened_all` (или `on_repeat`), Wantlist → `plan_to_listen`; `Rating` 0–5 → `score` 0–5 напрямую; `title` — `Artist - Title (Year)` (это альбом, а не трек — совместимость с iTunes-поиском ограничена).
 - **Плюсы**: стабильный CSV, явные коллекция/вишлист, RU/международная аудитория коллекционеров.
 - **Риски**: альбомная модель против трековой в Listify; нет статусов прослушивания; запрос экспорта асинхронный (письмо).
 
@@ -285,7 +285,7 @@
 10. **Simkl** (`films` + `tvshows` + `anime`, OAuth 2.0 + JSON) — лучший маппинг статусов, но требует OAuth-инфраструктуры и клиентского секрета.
 11. **Spotify** (`music`, Account data JSON или OAuth API) — только после решения, как Listify хранит музыку (трек/альбом, статус по умолчанию).
 12. **Discogs** (`music`, CSV) — если принимаем альбомы как записи.
-13. **MyShows** (`tvshows`, API OAuth JSON) — для RU-аудитории, но только через API/скрипт.
+13. **MyShows** (`tvshows` + `films`, публичный JSON-RPC v3 по логину) — для RU-аудитории; без OAuth в v1.
 
 ### Точечные кандидаты на будущее
 
@@ -313,8 +313,8 @@ GOG, Epic Games, PlayStation, Xbox, Nintendo, Backloggd, Serializd, TV Time (з�
 3. **Парсеры и зависимости**: `papaparse` и `fflate` уже есть; для MAL/Shikimori нужен XML-парсер (например `fast-xml-parser`) и `node:zlib` для `.xml.gz`; JSON — штатный `JSON.parse`; `.xlsx` (Deezer) — только если дойдём до него.
 4. **Лимиты**: текущий commit принимает до 10 000 записей и тело до 5 МБ; большие Trakt/Spotify-библиотеки нужно либо ужимать в предпросмотре, либо поднимать лимит тела/делать потоковую загрузку. ZIP — только в память, с лимитами размера файла и распакованного объёма, как у Letterboxd.
 5. **Формат `title` и дедупликация**: дедуп точный по нормализованному названию внутри категории. Для фильмов/сериалов/аниме/манги логично `Title (Year)` (как TMDB/Jikan/Letterboxd), для книг/музыки — `Title - Author/Artist (Year)` (как iTunes), с оговоркой, что если года/автора нет в источнике, совпадение с ручной записью может не сработать. Нужны фикстуры на реальные форматы Trakt/MAL/Goodreads/StoryGraph.
-6. **Статусы и шкалы**: для каждой новой категории нужно явно зафиксировать таблицу маппинга и правило округления оценок: Goodreads 1–5 ×2; StoryGraph 0.25–5 ×2 с округлением; HLTB 0–100 → 0–10; Discogs 0–5 ×2; Trakt/IMDb/Simkl/MAL — уже 0–10. Для `liked` использовать только явный источник (лайк/избранное), не выводить из высокой оценки без продуктового решения.
-7. **Прогресс сезонов/эпизодов**: в `records` есть только `season` и `episode`, без абсолютного прогресса; Trakt/Simkl/MyShows могут дать последний просмотренный эпизод, MAL/AniList дают число эпизодов/глав — не путать эти поля и решить, переносить ли прогресс.
+6. **Статусы и шкалы**: Listify хранит `score` 0–5 с шагом 0.5. Для каждой новой категории нужно явно зафиксировать таблицу маппинга и правило округления оценок: Goodreads 1–5 → 0–5 напрямую; StoryGraph 0.25–5 → 0–5 с округлением до 0.5; HLTB 0–100 → 0–5; Discogs 0–5 → 0–5 напрямую; Trakt/IMDb/Simkl — 1–10 делить на 2; MAL/Shikimori/AniList — пересчёт в 0–5 с шагом 0.5; MyShows 1–5 (включая половины) → 0–5 напрямую. Для `liked` использовать только явный источник (лайк/избранное), не выводить из высокой оценки без продуктового решения.
+7. **Прогресс сезонов/эпизодов**: в `records` есть только `season` и `episode`, без абсолютного прогресса; Trakt/Simkl/MyShows могут дать последний просмотренный эпизод, MAL/AniList дают число эпизодов/глав — не путать эти поля. Для MyShows прогресс эпизодов в v1 игнорируется.
 8. **UI/i18n**: карточки источников и инструкции (куда идти за экспортом, какие файлы грузить, какие ограничения) на 8 локалей; для источников с двумя файлами — мультизагрузка или пошаговый ввод; для username-источников — инструкция про публичность списка (как у Steam).
 
 ## Проверенные источники (на 2026-12-24)

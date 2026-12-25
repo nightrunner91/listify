@@ -42,6 +42,12 @@ export const EXTERNAL_SOURCES = {
       manga: ['read_now', 'plan_to_read', 'on_hold', 'read', 'dropped'],
     },
   },
+  myshows: {
+    categories: {
+      tvshows: ['watching_ongoing', 'watching_now', 'plan_to_watch', 'on_hold', 'watched_all', 'dropped'],
+      films: ['plan_to_watch', 'watched', 'dropped'],
+    },
+  },
 }
 
 function getSourceCategories(config) {
@@ -186,7 +192,7 @@ export function dedupeRecords(candidates, existingRecords, {
 /**
  * Build the stateless preview response for an external source.
  *
- * @param {'steam'|'letterboxd'|'mal'|'imdb'|'shikimori'|'hltb'} source
+ * @param {'steam'|'letterboxd'|'mal'|'imdb'|'shikimori'|'hltb'|'myshows'} source
  * @param {Object[]} rawRecords
  * @param {Object[]} existingRecords
  * @param {string[]} [warnings]
