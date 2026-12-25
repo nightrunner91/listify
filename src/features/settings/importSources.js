@@ -31,7 +31,7 @@ import StorygraphImportFlow from '@/features/settings/components/StorygraphImpor
 import MyshowsImportFlow from '@/features/settings/components/MyshowsImportFlow.vue'
 
 // Display order of category sections on the import page.
-export const IMPORT_CATEGORIES = ['films', 'games', 'anime', 'books', 'music']
+export const IMPORT_CATEGORIES = ['games', 'films', 'anime', 'books', 'music']
 
 export const IMPORT_CATEGORY_ICONS = {
   films: PhFilmSlate,

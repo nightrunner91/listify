@@ -107,7 +107,7 @@ export async function buildApp() {
         info: {
           title: 'Listify API',
           description: [
-            'REST API for Listify — a personal tracker for games, TV shows, anime, films, manga, books and music.',
+            'REST API for Listify — a personal tracker for games, TV shows, films, anime, manga, books and music.',
             '',
             '**Authentication.** `POST /api/auth/login` returns `accessToken` and also sets an httpOnly `refreshToken` cookie. ' +
             'Send the access token as `Authorization: Bearer <token>`. When it expires (15 min), call `POST /api/auth/refresh` ' +
@@ -130,7 +130,7 @@ export async function buildApp() {
           },
           {
             name: 'Records',
-            description: 'Media records per category (games, films, books, …)' 
+            description: 'Media records per category (games, TV shows, films, anime, manga, books, music)' 
           },
           {
             name: 'Custom lists',

@@ -1,4 +1,4 @@
-/* The seven categories, in the app's order, with the hero's own order beside it.
+/* The seven categories, in the app's order.
 
    One list feeds the hero dots and pills, the sider, both category grids, the export dialog and the
    sidebar counts. Colours are token references rather than values, so the palette stays in
@@ -30,6 +30,15 @@ export const categories = [
     note: 'S2 E7'
   },
   {
+    slug: 'films',
+    key: 'categories.films',
+    label: 'Films',
+    colour: 'var(--c-films)',
+    icon: 'i-films',
+    count: 666,
+    example: 'Dune: Part Two'
+  },
+  {
     slug: 'anime',
     key: 'categories.anime',
     label: 'Anime',
@@ -38,15 +47,6 @@ export const categories = [
     count: 105,
     example: 'Frieren',
     note: 'S1 E12'
-  },
-  {
-    slug: 'films',
-    key: 'categories.films',
-    label: 'Films',
-    colour: 'var(--c-films)',
-    icon: 'i-films',
-    count: 666,
-    example: 'Dune: Part Two'
   },
   {
     slug: 'manga',
@@ -78,9 +78,8 @@ export const categories = [
   },
 ]
 
-/* The opening screen lists the categories in a different order: the four the section leads with
-   come first, then the rest. */
-const heroOrder = ['games', 'films', 'tvshows', 'anime', 'manga', 'books', 'music']
+/* The opening screen lists the categories in the app's order. */
+const heroOrder = ['games', 'tvshows', 'films', 'anime', 'manga', 'books', 'music']
 
 export const heroCategories = heroOrder.map(slug => categories.find(category => category.slug === slug))
 

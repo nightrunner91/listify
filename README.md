@@ -32,7 +32,7 @@ Built from the ground up as the successor to [Nightlist](https://github.com/nigh
 
 ## Key Features
 
-- **Create & Manage Lists** — Organize games, films, TV shows, anime, manga, books, and music.
+- **Create & Manage Lists** — Organize games, TV shows, films, anime, manga, books, and music.
 - **Share Your Collections** — Personalized public profiles for your library.
 - **Intuitive UI** — Lightweight design powered by Naive UI.
 - **Data Sovereignty** — Full export/import capabilities, no lock-in.
@@ -57,7 +57,7 @@ Built from the ground up as the successor to [Nightlist](https://github.com/nigh
 Listify integrates with several high-quality external APIs to provide instant autocompletion and rich metadata for your collections:
 
 - **[RAWG API](https://rawg.io/apidocs)**: The primary source for the **Games** category.
-- **[TMDB API](https://www.themoviedb.org/documentation/api)**: Powers discovery for **Films** and **TV Shows**.
+- **[TMDB API](https://www.themoviedb.org/documentation/api)**: Powers discovery for **TV Shows** and **Films**.
 - **[Jikan API](https://jikan.moe/)**: A free, open-source API for the MyAnimeList DB, used for **Anime** and **Manga**.
 - **[iTunes API](https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/index.html)**: Provides a reliable catalog for **Books** and **Music**.
 

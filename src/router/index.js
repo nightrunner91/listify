@@ -110,17 +110,6 @@ const router = createRouter({
           }
         },
         {
-          path: '/anime',
-          name: 'Anime',
-          component: RecordsPage,
-          meta: {
-            requiresAuth: true,
-            tag: 'anime',
-            title: 'categories.anime',
-            thing: 'Anime'
-          }
-        },
-        {
           path: '/films',
           name: 'Films',
           component: RecordsPage,
@@ -129,6 +118,17 @@ const router = createRouter({
             tag: 'films',
             title: 'categories.films',
             thing: 'Film',
+          }
+        },
+        {
+          path: '/anime',
+          name: 'Anime',
+          component: RecordsPage,
+          meta: {
+            requiresAuth: true,
+            tag: 'anime',
+            title: 'categories.anime',
+            thing: 'Anime'
           }
         },
         {

@@ -3,7 +3,7 @@
  *
  * IMDb exports ratings and the watchlist as separate CSV files. The parser
  * accepts either file, detects its kind from the header row and normalizes
- * films and TV series into Listify records. Episodes, video games and other
+ * TV series and films into Listify records. Episodes, video games and other
  * title types are skipped.
  */
 import Papa from 'papaparse'
@@ -17,15 +17,15 @@ export const IMDB_TRUNCATED_WARNING = 'RECORDS_TRUNCATED'
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 
 const TITLE_TYPE_CATEGORIES = {
-  movie: 'films',
-  tvmovie: 'films',
   tvseries: 'tvshows',
   tvminiseries: 'tvshows',
+  movie: 'films',
+  tvmovie: 'films',
 }
 
 const RATING_LABELS = {
-  films: 'watched',
   tvshows: 'watched_all',
+  films: 'watched',
 }
 
 function invalidFile(message = 'Uploaded file is not a valid IMDb CSV export') {
@@ -161,7 +161,7 @@ export function parseImdbExport(input) {
     throw createImportError(
       422,
       'IMDB_EMPTY',
-      'IMDb export contains no films or TV series to import',
+      'IMDb export contains no TV series or films to import',
     )
   }
 

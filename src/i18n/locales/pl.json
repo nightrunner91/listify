@@ -23,8 +23,8 @@
     "start": "Moja kolekcja",
     "games": "Gry",
     "tvshows": "Seriale",
-    "anime": "Anime",
     "films": "Filmy",
+    "anime": "Anime",
     "manga": "Manga",
     "books": "Książki",
     "music": "Muzyka",
@@ -55,8 +55,8 @@
     "searchPlaceholder": {
       "games": "Dodaj grę...",
       "tvshows": "Dodaj serial...",
-      "anime": "Dodaj anime...",
       "films": "Dodaj film...",
+      "anime": "Dodaj anime...",
       "manga": "Dodaj mangę...",
       "books": "Dodaj książkę...",
       "music": "Dodaj utwór lub album..."
@@ -179,8 +179,8 @@
   "things": {
     "game": "grę",
     "tvshow": "serial",
-    "anime": "anime",
     "film": "film",
+    "anime": "anime",
     "manga": "mangę",
     "book": "książkę",
     "music": "muzykę",
@@ -274,7 +274,7 @@
     "signUp": "Utwórz konto",
     "eyebrow": "PUBLICZNE KOLEKCJE",
     "title": "Publiczne kolekcje",
-    "subtitle": "Kolekcje udostępnione publicznie w Listify: gry, filmy, seriale, anime, manga, książki i muzyka.",
+    "subtitle": "Kolekcje udostępnione publicznie w Listify: gry, seriale, filmy, anime, manga, książki i muzyka.",
     "meta": "{count} publicznych kolekcji",
     "active": "Aktywność: {time}",
     "noActivity": "Brak aktywności",
@@ -319,13 +319,13 @@
   "landing": {
     "meta": {
       "title": "Listify: osobisty tracker mediów dla kolekcjonerów",
-      "description": "Trzymaj gry, filmy, seriale, anime, mangę, książki i muzykę na jednej prywatnej liście, a kolekcję eksportuj do JSON lub CSV, kiedy chcesz.",
+      "description": "Trzymaj gry, seriale, filmy, anime, mangę, książki i muzykę na jednej prywatnej liście, a kolekcję eksportuj do JSON lub CSV, kiedy chcesz.",
       "ogTitle": "Listify: osobisty tracker mediów dla kolekcjonerów",
       "ogDescription": "Siedem kategorii, osiem języków, bez reklam i trackerów. Trzymaj kolekcję na jednej prywatnej liście i eksportuj ją, kiedy chcesz.",
       "ogLocale": "pl_PL",
-      "imageAlt": "Kolekcja Listify: gry, filmy, seriale, anime, manga, książki i muzyka na jednej liście",
+      "imageAlt": "Kolekcja Listify: gry, seriale, filmy, anime, manga, książki i muzyka na jednej liście",
       "featureList": [
-        "Gry, filmy, seriale, anime, manga, książki i muzyka na jednej liście",
+        "Gry, seriale, filmy, anime, manga, książki i muzyka na jednej liście",
         "Wyszukiwanie w RAWG, TMDB, Jikan i iTunes w trakcie pisania",
         "Statusy dla każdej kategorii, ocena oraz pola sezonu i odcinka",
         "Własne listy dla wszystkiego, co nie jest mediami",
@@ -354,7 +354,7 @@
     },
     "hero": {
       "title": "Osobisty tracker mediów dla kolekcjonerów.",
-      "leadSr": "Gry, filmy, seriale, anime, manga, książki i muzyka na jednej prywatnej liście.",
+      "leadSr": "Gry, seriale, filmy, anime, manga, książki i muzyka na jednej prywatnej liście.",
       "leadTail": "na jednej prywatnej liście.",
       "primary": "Zacznij kolekcję",
       "secondary": "Zobacz, jak to działa",
@@ -490,7 +490,7 @@
         },
         "metadata": {
           "question": "Skąd pochodzą metadane?",
-          "answer": "Gry, filmy i seriale z RAWG i TMDB, anime z Jikan, muzyka z iTunes. Klucze API zostają na serwerze i nigdy nie trafiają do przeglądarki."
+          "answer": "Gry, seriale i filmy z RAWG i TMDB, anime z Jikan, muzyka z iTunes. Klucze API zostają na serwerze i nigdy nie trafiają do przeglądarki."
         },
         "languages": {
           "question": "W jakich językach jest dostępne?",
@@ -606,8 +606,8 @@
       "description": "Przenieś istniejącą kolekcję do Listify jednorazowo. Istniejące wpisy zostają zachowane, a pasujące tytuły są pomijane.",
       "backToSources": "Wróć do źródeł",
       "categories": {
-        "films": "Filmy i seriale",
         "games": "Gry",
+        "films": "Filmy i seriale",
         "anime": "Anime i manga",
         "books": "Książki",
         "music": "Muzyka"

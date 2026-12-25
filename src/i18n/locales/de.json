@@ -23,8 +23,8 @@
     "start": "Meine Sammlung",
     "games": "Spiele",
     "tvshows": "Serien",
-    "anime": "Anime",
     "films": "Filme",
+    "anime": "Anime",
     "manga": "Manga",
     "books": "Bücher",
     "music": "Musik",
@@ -55,8 +55,8 @@
     "searchPlaceholder": {
       "games": "Spiel hinzufügen...",
       "tvshows": "Serie hinzufügen...",
-      "anime": "Anime hinzufügen...",
       "films": "Film hinzufügen...",
+      "anime": "Anime hinzufügen...",
       "manga": "Manga hinzufügen...",
       "books": "Buch hinzufügen...",
       "music": "Titel oder Album hinzufügen..."
@@ -179,8 +179,8 @@
   "things": {
     "game": "Spiel",
     "tvshow": "Serie",
-    "anime": "Anime",
     "film": "Film",
+    "anime": "Anime",
     "manga": "Manga",
     "book": "Buch",
     "music": "Musik",
@@ -274,7 +274,7 @@
     "signUp": "Konto erstellen",
     "eyebrow": "ÖFFENTLICHE SAMMLUNGEN",
     "title": "Öffentliche Sammlungen",
-    "subtitle": "Öffentlich geteilte Sammlungen auf Listify: Spiele, Filme, Serien, Anime, Manga, Bücher und Musik.",
+    "subtitle": "Öffentlich geteilte Sammlungen auf Listify: Spiele, Serien, Filme, Anime, Manga, Bücher und Musik.",
     "meta": "{count} öffentliche Sammlungen",
     "active": "Zuletzt aktiv: {time}",
     "noActivity": "Noch keine Aktivität",
@@ -319,13 +319,13 @@
   "landing": {
     "meta": {
       "title": "Listify: Ein persönlicher Media-Tracker für Sammler",
-      "description": "Behalte Spiele, Filme, Serien, Anime, Manga, Bücher und Musik in einer privaten Liste und exportiere deine Sammlung jederzeit als JSON oder CSV.",
+      "description": "Behalte Spiele, Serien, Filme, Anime, Manga, Bücher und Musik in einer privaten Liste und exportiere deine Sammlung jederzeit als JSON oder CSV.",
       "ogTitle": "Listify: Ein persönlicher Media-Tracker für Sammler",
       "ogDescription": "Sieben Kategorien, acht Sprachen, keine Werbung und keine Tracker. Behalte deine Sammlung in einer privaten Liste und exportiere sie, wann du willst.",
       "ogLocale": "de_DE",
-      "imageAlt": "Eine Listify-Sammlung: Spiele, Filme, Serien, Anime, Manga, Bücher und Musik in einer Liste",
+      "imageAlt": "Eine Listify-Sammlung: Spiele, Serien, Filme, Anime, Manga, Bücher und Musik in einer Liste",
       "featureList": [
-        "Spiele, Filme, Serien, Anime, Manga, Bücher und Musik in einer Liste",
+        "Spiele, Serien, Filme, Anime, Manga, Bücher und Musik in einer Liste",
         "Suche RAWG, TMDB, Jikan und iTunes beim Tippen nach einem Titel",
         "Kategorieeigene Status, eine Bewertung sowie Staffel- und Episodenfelder",
         "Eigene Listen für alles, was keine Medien sind",
@@ -354,7 +354,7 @@
     },
     "hero": {
       "title": "Ein persönlicher Media-Tracker für Sammler.",
-      "leadSr": "Spiele, Filme, Serien, Anime, Manga, Bücher und Musik in einer privaten Liste.",
+      "leadSr": "Spiele, Serien, Filme, Anime, Manga, Bücher und Musik in einer privaten Liste.",
       "leadTail": "in einer privaten Liste.",
       "primary": "Sammlung starten",
       "secondary": "So funktioniert's",
@@ -490,7 +490,7 @@
         },
         "metadata": {
           "question": "Woher kommen die Metadaten?",
-          "answer": "Spiele, Filme und Serien kommen von RAWG und TMDB, Anime von Jikan, Musik von iTunes. Die API-Schlüssel bleiben auf dem Server, nie im Browser."
+          "answer": "Spiele, Serien und Filme kommen von RAWG und TMDB, Anime von Jikan, Musik von iTunes. Die API-Schlüssel bleiben auf dem Server, nie im Browser."
         },
         "languages": {
           "question": "Welche Sprachen spricht es?",
@@ -606,8 +606,8 @@
       "description": "Übertrage eine bestehende Sammlung einmalig nach Listify. Vorhandene Einträge bleiben erhalten; passende Titel werden übersprungen.",
       "backToSources": "Zurück zu den Quellen",
       "categories": {
-        "films": "Filme & Serien",
         "games": "Spiele",
+        "films": "Filme & Serien",
         "anime": "Anime & Manga",
         "books": "Bücher",
         "music": "Musik"

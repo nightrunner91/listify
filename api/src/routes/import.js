@@ -57,8 +57,8 @@ function isFileTooLargeError(error) {
  * {
  *   games: [...],
  *   tvshows: [...],
- *   anime: [...],
  *   films: [...],
+ *   anime: [...],
  *   manga: [...],
  *   books: [...],
  *   music: [...],
@@ -84,8 +84,8 @@ export default async function importRoutes(app) {
         properties: {
           games:       { type: 'array' },
           tvshows:     { type: 'array' },
-          anime:       { type: 'array' },
           films:       { type: 'array' },
+          anime:       { type: 'array' },
           manga:       { type: 'array' },
           books:       { type: 'array' },
           music:       { type: 'array' },
@@ -556,7 +556,7 @@ export default async function importRoutes(app) {
     schema: {
       tags: ['Import'],
       summary: 'Preview an IMDb CSV export import',
-      description: 'Uploads an IMDb ratings or watchlist CSV export as multipart/form-data in the `file` field. Parses films and TV series in memory and returns a normalized preview with duplicates against the current collection.',
+      description: 'Uploads an IMDb ratings or watchlist CSV export as multipart/form-data in the `file` field. Parses TV series and films in memory and returns a normalized preview with duplicates against the current collection.',
     },
   }, async (request, reply) => {
     const userId = request.user.id

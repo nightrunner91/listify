@@ -1,7 +1,7 @@
 /**
  * @module useRecordsStore
  * @description This is the core store of the application. It manages all records
- * (games, films, etc.), custom lists, sorting, searching, and collection export/import.
+ * (games, TV shows, films, anime, manga, books and music), custom lists, sorting, searching, and collection export/import.
  */
 
 import {
@@ -31,8 +31,8 @@ import {
   PhList as StatusIcon,
   PhGameController as GamesIcon,
   PhTelevision as TvShowsIcon,
-  PhSmileyWink as AnimeIcon,
   PhFilmStrip as FilmsIcon,
+  PhSmileyWink as AnimeIcon,
   PhImageSquare as MangaIcon,
   PhBooks as BooksIcon,
   PhMusicNotes as MusicCategoryIcon
@@ -44,7 +44,7 @@ import i18n from '@/i18n'
 
 const RECORDS_KEY = 'rec_'
 
-export const CATEGORIES = ['games', 'tvshows', 'anime', 'films', 'manga', 'books', 'music']
+export const CATEGORIES = ['games', 'tvshows', 'films', 'anime', 'manga', 'books', 'music']
 
 export const CATEGORY_ICONS = {
   games: GamesIcon,
@@ -1067,7 +1067,7 @@ export const useRecordsStore = defineStore('records', () => {
 
   /** @type {import('vue').Ref<Array>} */
   const selectedCategories = ref([
-    'games', 'tvshows', 'anime', 'films', 'manga', 'books', 'music'
+    'games', 'tvshows', 'films', 'anime', 'manga', 'books', 'music'
   ])
 
   /** @type {import('vue').Ref<Array>} */

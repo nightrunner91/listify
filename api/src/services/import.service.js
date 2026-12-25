@@ -44,8 +44,8 @@ export const EXTERNAL_SOURCES = {
   },
   imdb: {
     categories: {
-      films: ['plan_to_watch', 'watched', 'dropped'],
       tvshows: ['watching_ongoing', 'watching_now', 'plan_to_watch', 'on_hold', 'watched_all', 'dropped'],
+      films: ['plan_to_watch', 'watched', 'dropped'],
     },
   },
   shikimori: {

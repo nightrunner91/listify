@@ -23,8 +23,8 @@
     "start": "Colecția mea",
     "games": "Jocuri",
     "tvshows": "Seriale",
-    "anime": "Anime",
     "films": "Filme",
+    "anime": "Anime",
     "manga": "Manga",
     "books": "Cărți",
     "music": "Muzică",
@@ -55,8 +55,8 @@
     "searchPlaceholder": {
       "games": "Adaugă un joc...",
       "tvshows": "Adaugă un serial...",
-      "anime": "Adaugă un anime...",
       "films": "Adaugă un film...",
+      "anime": "Adaugă un anime...",
       "manga": "Adaugă o manga...",
       "books": "Adaugă o carte...",
       "music": "Adaugă o piesă sau un album..."
@@ -179,8 +179,8 @@
   "things": {
     "game": "un joc",
     "tvshow": "un serial",
-    "anime": "un anime",
     "film": "un film",
+    "anime": "un anime",
     "manga": "o manga",
     "book": "o carte",
     "music": "muzică",
@@ -274,7 +274,7 @@
     "signUp": "Creează cont",
     "eyebrow": "COLECȚII PUBLICE",
     "title": "Colecții publice",
-    "subtitle": "Colecții partajate public pe Listify: jocuri, filme, seriale, anime, manga, cărți și muzică.",
+    "subtitle": "Colecții partajate public pe Listify: jocuri, seriale, filme, anime, manga, cărți și muzică.",
     "meta": "{count} colecții publice",
     "active": "Ultima activitate: {time}",
     "noActivity": "Încă nu există activitate",
@@ -319,13 +319,13 @@
   "landing": {
     "meta": {
       "title": "Listify: un tracker personal de media pentru colecționari",
-      "description": "Păstrează jocuri, filme, seriale, anime, manga, cărți și muzică într-o singură listă privată și exportă colecția în JSON sau CSV oricând vrei.",
+      "description": "Păstrează jocuri, seriale, filme, anime, manga, cărți și muzică într-o singură listă privată și exportă colecția în JSON sau CSV oricând vrei.",
       "ogTitle": "Listify: un tracker personal de media pentru colecționari",
       "ogDescription": "Șapte categorii, opt limbi, fără reclame și fără trackere. Ține colecția într-o singură listă privată și export-o oricând vrei.",
       "ogLocale": "ro_RO",
-      "imageAlt": "O colecție Listify: jocuri, filme, seriale, anime, manga, cărți și muzică într-o singură listă",
+      "imageAlt": "O colecție Listify: jocuri, seriale, filme, anime, manga, cărți și muzică într-o singură listă",
       "featureList": [
-        "Jocuri, filme, seriale, anime, manga, cărți și muzică într-o singură listă",
+        "Jocuri, seriale, filme, anime, manga, cărți și muzică într-o singură listă",
         "Caută în RAWG, TMDB, Jikan și iTunes în timp ce tipezi",
         "Statuturi specifice fiecărei categorii, o notă și câmpuri de sezon și episod",
         "Liste personalizate pentru orice nu este media",
@@ -354,7 +354,7 @@
     },
     "hero": {
       "title": "Un tracker personal de media pentru colecționari.",
-      "leadSr": "Jocuri, filme, seriale, anime, manga, cărți și muzică într-o singură listă privată.",
+      "leadSr": "Jocuri, seriale, filme, anime, manga, cărți și muzică într-o singură listă privată.",
       "leadTail": "într-o singură listă privată.",
       "primary": "Începe colecția",
       "secondary": "Vezi cum funcționează",
@@ -490,7 +490,7 @@
         },
         "metadata": {
           "question": "De unde vin metadatele?",
-          "answer": "Jocurile, filmele și serialele vin din RAWG și TMDB, anime din Jikan, muzica din iTunes. Cheile API rămân pe server, niciodată în browser."
+          "answer": "Jocurile, serialele și filmele vin din RAWG și TMDB, anime din Jikan, muzica din iTunes. Cheile API rămân pe server, niciodată în browser."
         },
         "languages": {
           "question": "Ce limbi vorbește?",
@@ -606,8 +606,8 @@
       "description": "Mutați o colecție existentă în Listify o singură dată. Înregistrările existente se păstrează; titlurile identice sunt ignorate.",
       "backToSources": "Înapoi la surse",
       "categories": {
-        "films": "Filme și seriale",
         "games": "Jocuri",
+        "films": "Filme și seriale",
         "anime": "Anime și manga",
         "books": "Cărți",
         "music": "Muzică"

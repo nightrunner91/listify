@@ -23,8 +23,8 @@
     "start": "Ma Collection",
     "games": "Jeux",
     "tvshows": "Séries TV",
-    "anime": "Animes",
     "films": "Films",
+    "anime": "Animes",
     "manga": "Mangas",
     "books": "Livres",
     "music": "Musique",
@@ -55,8 +55,8 @@
     "searchPlaceholder": {
       "games": "Ajouter un jeu...",
       "tvshows": "Ajouter une série TV...",
-      "anime": "Ajouter un anime...",
       "films": "Ajouter un film...",
+      "anime": "Ajouter un anime...",
       "manga": "Ajouter un manga...",
       "books": "Ajouter un livre...",
       "music": "Ajouter une piste ou un album..."
@@ -179,8 +179,8 @@
   "things": {
     "game": "un jeu",
     "tvshow": "une série TV",
-    "anime": "un anime",
     "film": "un film",
+    "anime": "un anime",
     "manga": "un manga",
     "book": "un livre",
     "music": "de la musique",
@@ -274,7 +274,7 @@
     "signUp": "Créer un compte",
     "eyebrow": "COLLECTIONS PUBLIQUES",
     "title": "Collections publiques",
-    "subtitle": "Des collections partagées publiquement sur Listify : jeux, films, séries, anime, mangas, livres et musique.",
+    "subtitle": "Des collections partagées publiquement sur Listify : jeux, séries, films, anime, mangas, livres et musique.",
     "meta": "{count} collections publiques",
     "active": "Dernière activité : {time}",
     "noActivity": "Pas encore d’activité",
@@ -319,13 +319,13 @@
   "landing": {
     "meta": {
       "title": "Listify : un tracker personnel de médias pour les collectionneurs",
-      "description": "Gardez jeux, films, séries, animes, mangas, livres et musique dans une liste privée, et exportez votre collection en JSON ou CSV quand vous voulez.",
+      "description": "Gardez jeux, séries, films, animes, mangas, livres et musique dans une liste privée, et exportez votre collection en JSON ou CSV quand vous voulez.",
       "ogTitle": "Listify : un tracker personnel de médias pour les collectionneurs",
       "ogDescription": "Sept catégories, huit langues, sans publicité ni traqueurs. Gardez votre collection dans une liste privée et exportez-la quand vous voulez.",
       "ogLocale": "fr_FR",
-      "imageAlt": "Une collection Listify : jeux, films, séries, animes, mangas, livres et musique dans une liste",
+      "imageAlt": "Une collection Listify : jeux, séries, films, animes, mangas, livres et musique dans une liste",
       "featureList": [
-        "Jeux, films, séries, animes, mangas, livres et musique dans une liste",
+        "Jeux, séries, films, animes, mangas, livres et musique dans une liste",
         "Recherchez un titre dans RAWG, TMDB, Jikan et iTunes pendant la saisie",
         "Des statuts propres à chaque catégorie, une note et des champs saison et épisode",
         "Des listes personnalisées pour tout ce qui n'est pas un média",
@@ -354,7 +354,7 @@
     },
     "hero": {
       "title": "Un tracker personnel de médias pour les collectionneurs.",
-      "leadSr": "Jeux, films, séries, animes, mangas, livres et musique dans une liste privée.",
+      "leadSr": "Jeux, séries, films, animes, mangas, livres et musique dans une liste privée.",
       "leadTail": "dans une liste privée.",
       "primary": "Commencer votre collection",
       "secondary": "Voir comment ça marche",
@@ -490,7 +490,7 @@
         },
         "metadata": {
           "question": "D'où viennent les métadonnées ?",
-          "answer": "Les jeux, films et séries viennent de RAWG et TMDB, les animes de Jikan, la musique d'iTunes. Les clés API restent sur le serveur, jamais dans le navigateur."
+          "answer": "Les jeux, séries et films viennent de RAWG et TMDB, les animes de Jikan, la musique d'iTunes. Les clés API restent sur le serveur, jamais dans le navigateur."
         },
         "languages": {
           "question": "Quelles langues parle-t-il ?",
@@ -606,8 +606,8 @@
       "description": "Importez une collection existante dans Listify une fois pour toutes. Les éléments existants sont conservés et les titres identiques sont ignorés.",
       "backToSources": "Retour aux sources",
       "categories": {
-        "films": "Films et séries",
         "games": "Jeux",
+        "films": "Films et séries",
         "anime": "Anime et manga",
         "books": "Livres",
         "music": "Musique"

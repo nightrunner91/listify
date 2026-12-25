@@ -65,7 +65,7 @@
   --bento-6-bg: #e9e8d6; --bento-6-surface: #f6f5e8; --bento-6-accent: #a8b82c;
 
   /* category hues: the app's own, constant across themes */
-  --c-games: #db574e; --c-films: #f0a020; --c-tvshows: #20b5f0; --c-anime: #e6649e;
+  --c-games: #db574e; --c-tvshows: #20b5f0; --c-films: #f0a020; --c-anime: #e6649e;
   --c-manga: #9574f7; --c-books: #13e344; --c-music: #a8b82c;
 
   /* the public profiles' own colours, read from the directory's data; constant across themes */

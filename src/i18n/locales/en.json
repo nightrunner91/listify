@@ -23,8 +23,8 @@
     "start": "My Collection",
     "games": "Games",
     "tvshows": "TV Shows",
-    "anime": "Anime",
     "films": "Films",
+    "anime": "Anime",
     "manga": "Manga",
     "books": "Books",
     "music": "Music",
@@ -55,8 +55,8 @@
     "searchPlaceholder": {
       "games": "Add a game...",
       "tvshows": "Add a TV show...",
-      "anime": "Add an anime...",
       "films": "Add a film...",
+      "anime": "Add an anime...",
       "manga": "Add a manga...",
       "books": "Add a book...",
       "music": "Add a track or album..."
@@ -179,8 +179,8 @@
   "things": {
     "game": "Game",
     "tvshow": "TV Show",
-    "anime": "Anime",
     "film": "Film",
+    "anime": "Anime",
     "manga": "Manga",
     "book": "Book",
     "music": "Music",
@@ -274,7 +274,7 @@
     "signUp": "Create account",
     "eyebrow": "PUBLIC COLLECTIONS",
     "title": "Public collections",
-    "subtitle": "Collections shared publicly on Listify: games, films, TV, anime, manga, books and music.",
+    "subtitle": "Collections shared publicly on Listify: games, TV shows, films, anime, manga, books and music.",
     "meta": "{count} public collections",
     "active": "Active {time}",
     "noActivity": "No activity yet",
@@ -319,13 +319,13 @@
   "landing": {
     "meta": {
       "title": "Listify: A personal media tracker for collectors",
-      "description": "Keep games, films, TV shows, anime, manga, books and music in one private list, and export the collection as JSON or CSV whenever you want.",
+      "description": "Keep games, TV shows, films, anime, manga, books and music in one private list, and export the collection as JSON or CSV whenever you want.",
       "ogTitle": "Listify: A personal media tracker for collectors",
       "ogDescription": "Seven categories, eight languages, no ads and no trackers. Keep your collection in one private list and export it whenever you want.",
       "ogLocale": "en_US",
-      "imageAlt": "A Listify collection: games, films, TV shows, anime, manga, books and music in one list",
+      "imageAlt": "A Listify collection: games, TV shows, films, anime, manga, books and music in one list",
       "featureList": [
-        "Games, films, TV shows, anime, manga, books and music in one list",
+        "Games, TV shows, films, anime, manga, books and music in one list",
         "Search RAWG, TMDB, Jikan and iTunes for a title as you type",
         "Category-specific statuses, a rating and season/episode fields",
         "Custom lists for anything that is not media",
@@ -354,7 +354,7 @@
     },
     "hero": {
       "title": "A personal media tracker for collectors.",
-      "leadSr": "Games, films, TV shows, anime, manga, books and music in one private list.",
+      "leadSr": "Games, TV shows, films, anime, manga, books and music in one private list.",
       "leadTail": "in one private list.",
       "primary": "Start your collection",
       "secondary": "See how it works",
@@ -490,7 +490,7 @@
         },
         "metadata": {
           "question": "Where does the metadata come from?",
-          "answer": "Games, films and TV come from RAWG and TMDB, anime from Jikan, music from iTunes. The API keys stay on the server, never in the browser."
+          "answer": "Games, TV shows and films come from RAWG and TMDB, anime from Jikan, music from iTunes. The API keys stay on the server, never in the browser."
         },
         "languages": {
           "question": "Which languages does it speak?",
@@ -606,8 +606,8 @@
       "description": "Move an existing collection into Listify once. Existing records are kept; matching titles are skipped.",
       "backToSources": "Back to sources",
       "categories": {
-        "films": "Films & TV",
         "games": "Games",
+        "films": "Films & TV",
         "anime": "Anime & manga",
         "books": "Books",
         "music": "Music"
