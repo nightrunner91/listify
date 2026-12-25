@@ -35,7 +35,7 @@ const added = computed(() => preview.value?.toAdd || [])
 const skipped = computed(() => preview.value?.duplicates || [])
 const category = computed(() => {
   if (importStore.source === 'steam') return 'games'
-  if (importStore.source === 'mal') return 'anime'
+  if (importStore.source === 'mal' || importStore.source === 'shikimori') return 'anime'
   if (importStore.source === 'imdb') return 'films'
   return 'films'
 })

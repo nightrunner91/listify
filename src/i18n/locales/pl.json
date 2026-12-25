@@ -622,6 +622,10 @@
         "imdb": {
           "title": "IMDb",
           "description": "Zaimportuj filmy i seriale z eksportu ocen oraz listy do obejrzenia IMDb."
+        },
+        "shikimori": {
+          "title": "Shikimori",
+          "description": "Importuj anime i mangę z eksportu Shikimori."
         }
       },
       "steam": {
@@ -659,6 +663,14 @@
         "dropzoneHint": "Importowane są tylko filmy i seriale. Oceny stają się obejrzanymi z oceną, lista do obejrzenia trafia do Plan to Watch; odcinki, gry wideo i inne typy są pomijane.",
         "emptyDescription": "Eksport IMDb nie zawiera filmów ani seriali do importu."
       },
+      "shikimori": {
+        "title": "Import z Shikimori",
+        "instruction": "W Shikimori otwórz Ustawienia profilu → Lista anime i mangi → Eksportuj listę i pobierz plik JSON lub XML. Anime i manga są eksportowane osobno — prześlij drugi plik po tym imporcie.",
+        "exportLink": "Otwórz ustawienia listy Shikimori",
+        "dropzoneText": "Przeciągnij tutaj plik JSON lub XML z Shikimori albo kliknij, aby wybrać plik",
+        "dropzoneHint": "Importowane są statusy i oceny. Obejrzane odcinki i przeczytane rozdziały nie są przenoszone.",
+        "emptyDescription": "Eksport Shikimori nie zawiera anime ani mangi do importu."
+      },
       "preview": {
         "summary": "Zostanie dodane {added}, pominięte {skipped}",
         "addedTitle": "Zostanie dodane ({count})",
@@ -688,6 +700,9 @@
         "IMDB_FILE_TOO_LARGE": "Plik eksportu IMDb jest za duży (maksymalnie 10 MB).",
         "IMDB_INVALID_FILE": "Ten plik nie jest prawidłowym eksportem CSV ocen lub listy do obejrzenia IMDb.",
         "IMDB_EMPTY": "Eksport IMDb nie zawiera filmów ani seriali do importu.",
+        "SHIKIMORI_FILE_TOO_LARGE": "Plik eksportu Shikimori jest zbyt duży (maksymalnie 10 MB).",
+        "SHIKIMORI_INVALID_FILE": "Ten plik nie jest prawidłowym eksportem JSON lub XML z Shikimori.",
+        "SHIKIMORI_EMPTY": "Eksport Shikimori nie zawiera anime ani mangi do importu.",
         "RATE_LIMITED": "Zbyt wiele prób. Odczekaj i spróbuj ponownie.",
         "VALIDATION_ERROR": "Dane importu są nieprawidłowe. Uruchom podgląd ponownie.",
         "UNKNOWN": "Coś poszło nie tak. Spróbuj ponownie."

@@ -21,6 +21,7 @@ import { fetchSteamLibrary } from '../services/steam.service.js'
 import { parseLetterboxdZip } from '../services/letterboxd.service.js'
 import { parseMalExport } from '../services/mal.service.js'
 import { parseImdbExport } from '../services/imdb.service.js'
+import { parseShikimoriExport } from '../services/shikimori.service.js'
 
 async function getExistingRecords(userId) {
   return db.select({
@@ -387,6 +388,56 @@ export default async function importRoutes(app) {
     return reply.status(200).send(buildPreview('imdb', importedRecords, existingRecords, warnings))
   })
 
+  app.post('/import/shikimori/preview', {
+    preHandler: authenticate,
+    config: {
+      rateLimit: {
+        max: 10,
+        timeWindow: '15 minutes',
+      },
+    },
+    schema: {
+      tags: ['Import'],
+      summary: 'Preview a Shikimori export import',
+      description: 'Uploads a Shikimori JSON or MAL-compatible XML export as multipart/form-data in the `file` field. Parses anime and manga entries in memory and returns a normalized preview with duplicates against the current collection.',
+    },
+  }, async (request, reply) => {
+    const userId = request.user.id
+
+    let upload
+    try {
+      upload = await request.file()
+    } catch (error) {
+      if (isFileTooLargeError(error)) {
+        throw createImportError(413, 'SHIKIMORI_FILE_TOO_LARGE', 'Shikimori export file is too large (max 10 MB)')
+      }
+      throw createImportError(400, 'SHIKIMORI_INVALID_FILE', 'Could not read the uploaded Shikimori export file')
+    }
+
+    if (!upload) {
+      throw createImportError(400, 'SHIKIMORI_INVALID_FILE', 'Shikimori export file is required in the "file" field')
+    }
+
+    let buffer
+    try {
+      buffer = await upload.toBuffer()
+    } catch (error) {
+      if (isFileTooLargeError(error)) {
+        throw createImportError(413, 'SHIKIMORI_FILE_TOO_LARGE', 'Shikimori export file is too large (max 10 MB)')
+      }
+      throw createImportError(400, 'SHIKIMORI_INVALID_FILE', 'Could not read the uploaded Shikimori export file')
+    }
+    if (upload.file?.truncated) {
+      throw createImportError(413, 'SHIKIMORI_FILE_TOO_LARGE', 'Shikimori export file is too large (max 10 MB)')
+    }
+
+    const {
+      records: importedRecords, warnings
+    } = parseShikimoriExport(buffer)
+    const existingRecords = await getExistingRecords(userId)
+    return reply.status(200).send(buildPreview('shikimori', importedRecords, existingRecords, warnings))
+  })
+
   app.post('/import/external/commit', {
     preHandler: authenticate,
     bodyLimit: 5 * 1024 * 1024,
@@ -399,14 +450,14 @@ export default async function importRoutes(app) {
     schema: {
       tags: ['Import'],
       summary: 'Commit a previewed external import',
-      description: 'Re-validates and deduplicates the normalized records from a Steam, Letterboxd, MyAnimeList or IMDb preview, then inserts them in a single transaction and logs a collection_imported activity.',
+      description: 'Re-validates and deduplicates the normalized records from a Steam, Letterboxd, MyAnimeList, IMDb or Shikimori preview, then inserts them in a single transaction and logs a collection_imported activity.',
       body: {
         type: 'object',
         required: ['source', 'records'],
         properties: {
           source: {
             type: 'string',
-            enum: ['steam', 'letterboxd', 'mal', 'imdb'],
+            enum: ['steam', 'letterboxd', 'mal', 'imdb', 'shikimori'],
           },
           records: {
             type: 'array',

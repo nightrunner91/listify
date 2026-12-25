@@ -622,6 +622,10 @@
         "imdb": {
           "title": "IMDb",
           "description": "Importez des films et séries depuis vos exports de notes et de liste de suivi IMDb."
+        },
+        "shikimori": {
+          "title": "Shikimori",
+          "description": "Importez des animes et mangas depuis un export Shikimori."
         }
       },
       "steam": {
@@ -659,6 +663,14 @@
         "dropzoneHint": "Seuls les films et séries sont importés. Les notes deviennent des titres vus avec leur note, la liste de suivi devient Plan to Watch ; les épisodes, jeux vidéo et autres types sont ignorés.",
         "emptyDescription": "L'export IMDb ne contient aucun film ou série à importer."
       },
+      "shikimori": {
+        "title": "Importer depuis Shikimori",
+        "instruction": "Dans Shikimori, ouvrez Paramètres du profil → Liste d'animes et de mangas → Exporter la liste et téléchargez le fichier JSON ou XML. Les animes et mangas sont exportés séparément — importez le second fichier après cet import.",
+        "exportLink": "Ouvrir les paramètres de liste Shikimori",
+        "dropzoneText": "Déposez un fichier JSON ou XML Shikimori ici ou cliquez pour choisir un fichier",
+        "dropzoneHint": "Les statuts et les notes sont importés. Les épisodes regardés et les chapitres lus ne sont pas transférés.",
+        "emptyDescription": "L'export Shikimori ne contient aucun anime ni manga à importer."
+      },
       "preview": {
         "summary": "Sera ajouté : {added}, ignoré : {skipped}",
         "addedTitle": "Sera ajouté ({count})",
@@ -688,6 +700,9 @@
         "IMDB_FILE_TOO_LARGE": "Le fichier d'export IMDb est trop volumineux (10 Mo maximum).",
         "IMDB_INVALID_FILE": "Ce fichier n'est pas un export CSV valide de notes ou de liste de suivi IMDb.",
         "IMDB_EMPTY": "L'export IMDb ne contient aucun film ou série à importer.",
+        "SHIKIMORI_FILE_TOO_LARGE": "Le fichier d'export Shikimori est trop volumineux (maximum 10 Mo).",
+        "SHIKIMORI_INVALID_FILE": "Ce fichier n'est pas un export JSON ou XML Shikimori valide.",
+        "SHIKIMORI_EMPTY": "L'export Shikimori ne contient aucun anime ni manga à importer.",
         "RATE_LIMITED": "Trop de tentatives. Veuillez patienter et réessayer.",
         "VALIDATION_ERROR": "Les données d’import sont invalides. Relancez l’aperçu.",
         "UNKNOWN": "Une erreur est survenue. Veuillez réessayer."

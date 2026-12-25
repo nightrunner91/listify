@@ -622,6 +622,10 @@
         "imdb": {
           "title": "IMDb",
           "description": "Importă filme și seriale din exporturile tale de ratinguri și listă de vizionare IMDb."
+        },
+        "shikimori": {
+          "title": "Shikimori",
+          "description": "Importă anime și manga dintr-un export Shikimori."
         }
       },
       "steam": {
@@ -659,6 +663,14 @@
         "dropzoneHint": "Se importă doar filme și seriale. Ratingurile devin vizionate cu nota lor, lista de vizionare devine Plan to Watch; episoadele, jocurile video și alte tipuri sunt ignorate.",
         "emptyDescription": "Exportul IMDb nu conține filme sau seriale de importat."
       },
+      "shikimori": {
+        "title": "Import din Shikimori",
+        "instruction": "În Shikimori deschide Setările profilului → Lista de anime și manga → Exportă lista și descarcă fișierul JSON sau XML. Anime și manga se exportă separat — încarcă al doilea fișier după acest import.",
+        "exportLink": "Deschide setările listei Shikimori",
+        "dropzoneText": "Trage aici un fișier JSON sau XML Shikimori sau fă clic pentru a alege un fișier",
+        "dropzoneHint": "Se importă statusurile și notele. Episoadele vizionate și capitolele citite nu sunt transferate.",
+        "emptyDescription": "Exportul Shikimori nu conține anime sau manga de importat."
+      },
       "preview": {
         "summary": "Se vor adăuga {added}, se vor ignora {skipped}",
         "addedTitle": "Se vor adăuga ({count})",
@@ -688,6 +700,9 @@
         "IMDB_FILE_TOO_LARGE": "Fișierul de export IMDb este prea mare (maximum 10 MB).",
         "IMDB_INVALID_FILE": "Acest fișier nu este un export CSV valid de ratinguri sau listă de vizionare IMDb.",
         "IMDB_EMPTY": "Exportul IMDb nu conține filme sau seriale de importat.",
+        "SHIKIMORI_FILE_TOO_LARGE": "Fișierul de export Shikimori este prea mare (maximum 10 MB).",
+        "SHIKIMORI_INVALID_FILE": "Acest fișier nu este un export JSON sau XML Shikimori valid.",
+        "SHIKIMORI_EMPTY": "Exportul Shikimori nu conține anime sau manga de importat.",
         "RATE_LIMITED": "Prea multe încercări. Așteptați și încercați din nou.",
         "VALIDATION_ERROR": "Datele de import sunt invalide. Reluați previzualizarea.",
         "UNKNOWN": "Ceva a mers greșit. Încercați din nou."

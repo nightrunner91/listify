@@ -622,6 +622,10 @@
         "imdb": {
           "title": "IMDb",
           "description": "Importiere Filme und Serien aus deinen IMDb-Bewertungen und deiner Watchlist."
+        },
+        "shikimori": {
+          "title": "Shikimori",
+          "description": "Importiere Anime und Manga aus einem Shikimori-Export."
         }
       },
       "steam": {
@@ -659,6 +663,14 @@
         "dropzoneHint": "Nur Filme und Serien werden importiert. Bewertungen werden als gesehen mit ihrer Bewertung importiert, die Watchlist als Plan to Watch; Folgen, Videospiele und andere Typen werden übersprungen.",
         "emptyDescription": "Der IMDb-Export enthält keine Filme oder Serien zum Importieren."
       },
+      "shikimori": {
+        "title": "Import aus Shikimori",
+        "instruction": "Öffne in Shikimori die Profileinstellungen → Anime- und Mangaliste → Liste exportieren und lade die JSON- oder XML-Datei herunter. Anime und Manga werden getrennt exportiert — lade die zweite Datei nach diesem Import hoch.",
+        "exportLink": "Shikimori-Listeneinstellungen öffnen",
+        "dropzoneText": "Ziehe eine Shikimori-JSON- oder XML-Datei hierher oder klicke, um eine Datei auszuwählen",
+        "dropzoneHint": "Status und Bewertungen werden importiert. Gesehene Episoden und gelesene Kapitel werden nicht übertragen.",
+        "emptyDescription": "Der Shikimori-Export enthält keine Anime oder Manga zum Importieren."
+      },
       "preview": {
         "summary": "Wird hinzugefügt: {added}, übersprungen: {skipped}",
         "addedTitle": "Wird hinzugefügt ({count})",
@@ -688,6 +700,9 @@
         "IMDB_FILE_TOO_LARGE": "Die IMDb-Exportdatei ist zu groß (maximal 10 MB).",
         "IMDB_INVALID_FILE": "Diese Datei ist kein gültiger CSV-Export von IMDb-Bewertungen oder der Watchlist.",
         "IMDB_EMPTY": "Der IMDb-Export enthält keine Filme oder Serien zum Importieren.",
+        "SHIKIMORI_FILE_TOO_LARGE": "Die Shikimori-Exportdatei ist zu groß (maximal 10 MB).",
+        "SHIKIMORI_INVALID_FILE": "Diese Datei ist kein gültiger Shikimori-JSON- oder XML-Export.",
+        "SHIKIMORI_EMPTY": "Der Shikimori-Export enthält keine Anime oder Manga zum Importieren.",
         "RATE_LIMITED": "Zu viele Versuche. Bitte warte und versuche es erneut.",
         "VALIDATION_ERROR": "Die Importdaten sind ungültig. Starte die Vorschau erneut.",
         "UNKNOWN": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
