@@ -615,6 +615,10 @@
           "title": "Letterboxd",
           "description": "Імпортуйте фільми з експорту Letterboxd."
         },
+        "goodreads": {
+          "title": "Goodreads",
+          "description": "Імпортуйте книги з експорту бібліотеки Goodreads."
+        },
         "mal": {
           "title": "MyAnimeList",
           "description": "Імпортуйте аніме та манґу з експорту MyAnimeList."
@@ -687,6 +691,14 @@
         "dropzoneHint": "Списки Playing, Backlog, Replay, Completed і Retired переносяться в статуси, оцінка 0–100 перераховується у шкалу 0–5. Час проходження, платформи, дати й нотатки не переносяться.",
         "emptyDescription": "В експорті HowLongToBeat немає ігор для імпорту."
       },
+      "goodreads": {
+        "title": "Імпорт із Goodreads",
+        "instruction": "У Goodreads відкрийте «Мої книги» → «Інструменти» → «Імпорт і експорт» → «Експортувати бібліотеку» і завантажте CSV-файл. Завантажте CSV нижче.",
+        "exportLink": "Відкрити імпорт і експорт Goodreads",
+        "dropzoneText": "Перетягніть CSV-експорт Goodreads сюди або натисніть для вибору файлу",
+        "dropzoneHint": "Полиці «Прочитано», «Читаю» та «Хочу прочитати» стають статусами, а користувацькі полиці did-not-finish і on-hold — статусами «Покинуто» та «Відкладено». Оцінка 1–5 зірок імпортується; рецензії, дати та інші полиці не переносяться.",
+        "emptyDescription": "В експорті Goodreads немає книг для імпорту."
+      },
       "preview": {
         "summary": "Буде додано {added}, пропущено {skipped}",
         "addedTitle": "Буде додано ({count})",
@@ -711,6 +723,9 @@
         "LETTERBOXD_INVALID_ZIP": "Цей файл не є коректним ZIP-експортом Letterboxd.",
         "LETTERBOXD_MISSING_WATCHED": "В архіві немає watched.csv. Завантажте новий експорт із Letterboxd і спробуйте знову.",
         "LETTERBOXD_EMPTY": "В експорті Letterboxd немає фільмів для імпорту.",
+        "GOODREADS_FILE_TOO_LARGE": "Файл експорту Goodreads завеликий (максимум 10 МБ).",
+        "GOODREADS_INVALID_FILE": "Цей файл не є коректним CSV-експортом бібліотеки Goodreads.",
+        "GOODREADS_EMPTY": "В експорті Goodreads немає книг для імпорту.",
         "MAL_FILE_TOO_LARGE": "Файл експорту MyAnimeList занадто великий (максимум 10 МБ).",
         "MAL_INVALID_FILE": "Цей файл не є коректним XML-експортом MyAnimeList.",
         "MAL_EMPTY": "В експорті MyAnimeList немає аніме чи манґи для імпорту.",

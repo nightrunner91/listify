@@ -456,6 +456,27 @@ describe('validateExternalCommitPayload', () => {
     )
   })
 
+  test('accepts Goodreads book records with book labels', () => {
+    const result = validateExternalCommitPayload('goodreads', [{
+      category: 'books',
+      title: 'Dune - Frank Herbert (1965)',
+      label: 'read',
+      score: 4.5,
+    }])
+    assert.deepStrictEqual(result.map(record => [record.category, record.label, record.score]), [
+      ['books', 'read', 4.5],
+    ])
+
+    assert.throws(
+      () => validateExternalCommitPayload('goodreads', [{
+        category: 'books',
+        title: 'Dune - Frank Herbert (1965)',
+        label: 'watched',
+      }]),
+      error => error.statusCode === 400 && error.code === 'VALIDATION_ERROR',
+    )
+  })
+
   test('enforces the record count limit', () => {
     const many = Array.from({ length: MAX_EXTERNAL_RECORDS + 1 }, (_, index) => ({
       ...valid,

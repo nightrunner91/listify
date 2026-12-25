@@ -615,6 +615,10 @@
           "title": "Letterboxd",
           "description": "Importați filme din exportul Letterboxd."
         },
+        "goodreads": {
+          "title": "Goodreads",
+          "description": "Importă cărți din exportul bibliotecii Goodreads."
+        },
         "mal": {
           "title": "MyAnimeList",
           "description": "Importă anime și manga din exportul tău MyAnimeList."
@@ -687,6 +691,14 @@
         "dropzoneHint": "Listele Playing, Backlog, Replay, Completed și Retired devin statusuri, iar nota ta 0–100 este convertită la 0–5. Timpul de joc, platformele, datele și notițele nu sunt transferate.",
         "emptyDescription": "Exportul HowLongToBeat nu conține jocuri de importat."
       },
+      "goodreads": {
+        "title": "Import din Goodreads",
+        "instruction": "În Goodreads deschide Cărțile mele → Instrumente → Import și export → Exportă biblioteca și descarcă fișierul CSV. Încarcă CSV-ul de mai jos.",
+        "exportLink": "Deschide importul și exportul Goodreads",
+        "dropzoneText": "Trage fișierul CSV Goodreads aici sau dă clic pentru a alege un fișier",
+        "dropzoneHint": "Rafturile Citite, În curs de citire și De citit devin statusuri, iar rafturile personalizate did-not-finish și on-hold devin Abandonat și În pauză. Se importă evaluarea ta de 1–5 stele; recenziile, datele și celelalte rafturi nu sunt transferate.",
+        "emptyDescription": "Exportul Goodreads nu conține cărți de importat."
+      },
       "preview": {
         "summary": "Se vor adăuga {added}, se vor ignora {skipped}",
         "addedTitle": "Se vor adăuga ({count})",
@@ -711,6 +723,9 @@
         "LETTERBOXD_INVALID_ZIP": "Acest fișier nu este un export ZIP valid Letterboxd.",
         "LETTERBOXD_MISSING_WATCHED": "Arhiva nu conține watched.csv. Descărcați un export nou din Letterboxd și încercați din nou.",
         "LETTERBOXD_EMPTY": "Exportul Letterboxd nu conține filme de importat.",
+        "GOODREADS_FILE_TOO_LARGE": "Fișierul de export Goodreads este prea mare (maximum 10 MB).",
+        "GOODREADS_INVALID_FILE": "Acest fișier nu este un export CSV valid al bibliotecii Goodreads.",
+        "GOODREADS_EMPTY": "Exportul Goodreads nu conține cărți de importat.",
         "MAL_FILE_TOO_LARGE": "Fișierul de export MyAnimeList este prea mare (maximum 10 MB).",
         "MAL_INVALID_FILE": "Acest fișier nu este un export XML MyAnimeList valid.",
         "MAL_EMPTY": "Exportul MyAnimeList nu conține anime sau manga de importat.",

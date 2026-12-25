@@ -615,6 +615,10 @@
           "title": "Letterboxd",
           "description": "Importez vos films depuis Letterboxd."
         },
+        "goodreads": {
+          "title": "Goodreads",
+          "description": "Importez des livres depuis votre export de bibliothèque Goodreads."
+        },
         "mal": {
           "title": "MyAnimeList",
           "description": "Importez des animes et mangas depuis votre export MyAnimeList."
@@ -687,6 +691,14 @@
         "dropzoneHint": "Les listes Playing, Backlog, Replay, Completed et Retired deviennent des statuts, et votre note sur 100 est convertie sur 5. Le temps de jeu, les plateformes, les dates et les notes ne sont pas transférés.",
         "emptyDescription": "L'export HowLongToBeat ne contient aucun jeu à importer."
       },
+      "goodreads": {
+        "title": "Importer depuis Goodreads",
+        "instruction": "Dans Goodreads, ouvrez Mes livres → Outils → Importer et exporter → Exporter la bibliothèque et téléchargez le fichier CSV. Téléversez le CSV ci-dessous.",
+        "exportLink": "Ouvrir l'import et l'export Goodreads",
+        "dropzoneText": "Déposez l'export CSV Goodreads ici ou cliquez pour choisir un fichier",
+        "dropzoneHint": "Les étagères Lus, En cours de lecture et À lire deviennent des statuts, et les étagères personnalisées did-not-finish et on-hold deviennent Abandonné et En pause. Votre note de 1 à 5 étoiles est importée ; les critiques, dates et autres étagères ne sont pas transférées.",
+        "emptyDescription": "L'export Goodreads ne contient aucun livre à importer."
+      },
       "preview": {
         "summary": "Sera ajouté : {added}, ignoré : {skipped}",
         "addedTitle": "Sera ajouté ({count})",
@@ -711,6 +723,9 @@
         "LETTERBOXD_INVALID_ZIP": "Ce fichier n’est pas un export ZIP Letterboxd valide.",
         "LETTERBOXD_MISSING_WATCHED": "L’archive ne contient pas watched.csv. Téléchargez un nouvel export depuis Letterboxd et réessayez.",
         "LETTERBOXD_EMPTY": "L’export Letterboxd ne contient aucun film à importer.",
+        "GOODREADS_FILE_TOO_LARGE": "Le fichier d'export Goodreads est trop volumineux (maximum 10 Mo).",
+        "GOODREADS_INVALID_FILE": "Ce fichier n'est pas un export CSV valide de la bibliothèque Goodreads.",
+        "GOODREADS_EMPTY": "L'export Goodreads ne contient aucun livre à importer.",
         "MAL_FILE_TOO_LARGE": "Le fichier d'export MyAnimeList est trop volumineux (10 Mo maximum).",
         "MAL_INVALID_FILE": "Ce fichier n'est pas un export XML MyAnimeList valide.",
         "MAL_EMPTY": "L'export MyAnimeList ne contient aucun anime ou manga à importer.",

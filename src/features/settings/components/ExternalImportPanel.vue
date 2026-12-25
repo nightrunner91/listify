@@ -14,6 +14,7 @@ import {
   PhFilmStrip as ImdbIcon,
   PhSparkle as ShikimoriIcon,
   PhHourglass as HltbIcon,
+  PhBooks as GoodreadsIcon,
   PhMonitorPlay as MyShowsIcon
 } from 'phosphor-vue'
 import { useI18n } from 'vue-i18n'
@@ -24,6 +25,7 @@ import MalImportFlow from './MalImportFlow.vue'
 import ImdbImportFlow from './ImdbImportFlow.vue'
 import ShikimoriImportFlow from './ShikimoriImportFlow.vue'
 import HltbImportFlow from './HltbImportFlow.vue'
+import GoodreadsImportFlow from './GoodreadsImportFlow.vue'
 import MyshowsImportFlow from './MyshowsImportFlow.vue'
 
 const { t } = useI18n()
@@ -298,6 +300,47 @@ onUnmounted(() => {
             size="small"
             tabindex="0"
             role="button"
+            @click="importStore.openSource('goodreads')"
+            @keyup.enter="importStore.openSource('goodreads')"
+          >
+            <n-space
+              vertical
+              :size="12"
+            >
+              <n-space
+                align="center"
+                :size="12"
+                :wrap-item="false"
+              >
+                <n-icon
+                  :component="GoodreadsIcon"
+                  :size="32"
+                />
+                <n-text class="font-weight-500 fz-18">
+                  {{ t('settings.external.sources.goodreads.title') }}
+                </n-text>
+              </n-space>
+              <n-text
+                depth="3"
+                class="source-card__description"
+              >
+                {{ t('settings.external.sources.goodreads.description') }}
+              </n-text>
+              <n-button
+                secondary
+                size="small"
+                @click.stop="importStore.openSource('goodreads')"
+              >
+                {{ t('settings.external.open') }}
+              </n-button>
+            </n-space>
+          </n-card>
+
+          <n-card
+            class="source-card"
+            size="small"
+            tabindex="0"
+            role="button"
             @click="importStore.openSource('myshows')"
             @keyup.enter="importStore.openSource('myshows')"
           >
@@ -357,6 +400,7 @@ onUnmounted(() => {
         <letterboxd-import-flow v-else-if="importStore.source === 'letterboxd'" />
         <mal-import-flow v-else-if="importStore.source === 'mal'" />
         <imdb-import-flow v-else-if="importStore.source === 'imdb'" />
+        <goodreads-import-flow v-else-if="importStore.source === 'goodreads'" />
         <hltb-import-flow v-else-if="importStore.source === 'hltb'" />
         <myshows-import-flow v-else-if="importStore.source === 'myshows'" />
         <shikimori-import-flow v-else />

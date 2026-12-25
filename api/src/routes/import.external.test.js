@@ -46,6 +46,10 @@ describe('external import routes', () => {
       },
       {
         method: 'POST',
+        url: '/api/import/goodreads/preview'
+      },
+      {
+        method: 'POST',
         url: '/api/import/mal/preview'
       },
       {
@@ -105,11 +109,70 @@ describe('external import routes', () => {
       url: '/api/import/external/commit',
       headers: { authorization: `Bearer ${token}` },
       payload: {
-        source: 'goodreads',
+        source: 'storygraph',
         records: [] 
       },
     })
     assert.strictEqual(response.statusCode, 400)
+  })
+
+  test('goodreads preview accepts multipart uploads and rejects invalid CSV files', async () => {
+    const boundary = '----listifytestboundary'
+    const payload = Buffer.from([
+      `--${boundary}`,
+      'Content-Disposition: form-data; name="file"; filename="goodreads_library_export.csv"',
+      'Content-Type: text/csv',
+      '',
+      'not a goodreads export',
+      `--${boundary}--`,
+      '',
+    ].join('\r\n'))
+
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/import/goodreads/preview',
+      headers: {
+        authorization: `Bearer ${token}`,
+        'content-type': `multipart/form-data; boundary=${boundary}`,
+      },
+      payload,
+    })
+    assert.strictEqual(response.statusCode, 400)
+    assert.strictEqual(response.json().error, 'GOODREADS_INVALID_FILE')
+  })
+
+  test('goodreads commit validates category and labels', async () => {
+    const wrongCategory = await app.inject({
+      method: 'POST',
+      url: '/api/import/external/commit',
+      headers: { authorization: `Bearer ${token}` },
+      payload: {
+        source: 'goodreads',
+        records: [{
+          category: 'films',
+          title: 'Dune - Frank Herbert (1965)',
+          label: 'read',
+        }],
+      },
+    })
+    assert.strictEqual(wrongCategory.statusCode, 400)
+    assert.strictEqual(wrongCategory.json().error, 'VALIDATION_ERROR')
+
+    const wrongLabel = await app.inject({
+      method: 'POST',
+      url: '/api/import/external/commit',
+      headers: { authorization: `Bearer ${token}` },
+      payload: {
+        source: 'goodreads',
+        records: [{
+          category: 'books',
+          title: 'Dune - Frank Herbert (1965)',
+          label: 'completed',
+        }],
+      },
+    })
+    assert.strictEqual(wrongLabel.statusCode, 400)
+    assert.strictEqual(wrongLabel.json().error, 'VALIDATION_ERROR')
   })
 
   test('letterboxd preview accepts multipart uploads and rejects broken ZIP files', async () => {
