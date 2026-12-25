@@ -11,7 +11,7 @@ function normalizeError(error) {
 }
 
 export const useImportStore = defineStore('import', () => {
-  const source = ref(null)       // 'steam' | 'letterboxd' | 'goodreads' | 'storygraph' | 'mal' | 'imdb' | 'shikimori' | 'hltb' | 'mvgl' | 'myshows' | null
+  const source = ref(null)       // 'steam' | 'letterboxd' | 'spotify' | 'apple_music' | 'goodreads' | 'storygraph' | 'mal' | 'imdb' | 'shikimori' | 'hltb' | 'mvgl' | 'myshows' | null
   const preview = ref(null)
   const loading = ref(false)
   const committing = ref(false)
@@ -66,6 +66,20 @@ export const useImportStore = defineStore('import', () => {
     const formData = new FormData()
     formData.append('file', file)
     return runPreview(() => api.post('/import/letterboxd/preview', formData))
+  }
+
+  function previewSpotify(file) {
+    source.value = 'spotify'
+    const formData = new FormData()
+    formData.append('file', file)
+    return runPreview(() => api.post('/import/spotify/preview', formData))
+  }
+
+  function previewAppleMusic(file) {
+    source.value = 'apple_music'
+    const formData = new FormData()
+    formData.append('file', file)
+    return runPreview(() => api.post('/import/apple-music/preview', formData))
   }
 
   function previewGoodreads(file) {
@@ -155,6 +169,8 @@ export const useImportStore = defineStore('import', () => {
     reset,
     previewSteam,
     previewLetterboxd,
+    previewSpotify,
+    previewAppleMusic,
     previewGoodreads,
     previewStorygraph,
     previewMal,

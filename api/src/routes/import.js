@@ -19,6 +19,8 @@ import {
 } from '../services/import.service.js'
 import { fetchSteamLibrary } from '../services/steam.service.js'
 import { parseLetterboxdZip } from '../services/letterboxd.service.js'
+import { parseAppleMusicXml } from '../services/apple-music.service.js'
+import { parseSpotifyZip } from '../services/spotify.service.js'
 import { parseGoodreadsExport } from '../services/goodreads.service.js'
 import { parseStorygraphExport } from '../services/storygraph.service.js'
 import { parseMalExport } from '../services/mal.service.js'
@@ -291,6 +293,106 @@ export default async function importRoutes(app) {
     } = parseLetterboxdZip(buffer)
     const existingRecords = await getExistingRecords(userId)
     return reply.status(200).send(buildPreview('letterboxd', importedRecords, existingRecords, warnings))
+  })
+
+  app.post('/import/spotify/preview', {
+    preHandler: authenticate,
+    config: {
+      rateLimit: {
+        max: 10,
+        timeWindow: '15 minutes',
+      },
+    },
+    schema: {
+      tags: ['Import'],
+      summary: 'Preview a Spotify account data import',
+      description: 'Uploads a Spotify account data ZIP export as multipart/form-data in the `file` field. Reads YourLibrary.json in memory and returns saved tracks as a normalized preview.',
+    },
+  }, async (request, reply) => {
+    const userId = request.user.id
+
+    let upload
+    try {
+      upload = await request.file()
+    } catch (error) {
+      if (isFileTooLargeError(error)) {
+        throw createImportError(413, 'SPOTIFY_FILE_TOO_LARGE', 'Spotify ZIP file is too large (max 10 MB)')
+      }
+      throw createImportError(400, 'SPOTIFY_INVALID_ZIP', 'Could not read the uploaded ZIP file')
+    }
+
+    if (!upload) {
+      throw createImportError(400, 'SPOTIFY_INVALID_ZIP', 'ZIP file is required in the "file" field')
+    }
+
+    let buffer
+    try {
+      buffer = await upload.toBuffer()
+    } catch (error) {
+      if (isFileTooLargeError(error)) {
+        throw createImportError(413, 'SPOTIFY_FILE_TOO_LARGE', 'Spotify ZIP file is too large (max 10 MB)')
+      }
+      throw createImportError(400, 'SPOTIFY_INVALID_ZIP', 'Could not read the uploaded ZIP file')
+    }
+    if (upload.file?.truncated) {
+      throw createImportError(413, 'SPOTIFY_FILE_TOO_LARGE', 'Spotify ZIP file is too large (max 10 MB)')
+    }
+
+    const {
+      records: importedRecords, warnings
+    } = parseSpotifyZip(buffer)
+    const existingRecords = await getExistingRecords(userId)
+    return reply.status(200).send(buildPreview('spotify', importedRecords, existingRecords, warnings))
+  })
+
+  app.post('/import/apple-music/preview', {
+    preHandler: authenticate,
+    config: {
+      rateLimit: {
+        max: 10,
+        timeWindow: '15 minutes',
+      },
+    },
+    schema: {
+      tags: ['Import'],
+      summary: 'Preview an Apple Music library XML import',
+      description: 'Uploads an Apple Music or iTunes Library XML export as multipart/form-data in the `file` field. Parses music tracks in memory and returns a normalized preview.',
+    },
+  }, async (request, reply) => {
+    const userId = request.user.id
+
+    let upload
+    try {
+      upload = await request.file()
+    } catch (error) {
+      if (isFileTooLargeError(error)) {
+        throw createImportError(413, 'APPLE_MUSIC_FILE_TOO_LARGE', 'Apple Music export file is too large (max 10 MB)')
+      }
+      throw createImportError(400, 'APPLE_MUSIC_INVALID_XML', 'Could not read the uploaded Apple Music export file')
+    }
+
+    if (!upload) {
+      throw createImportError(400, 'APPLE_MUSIC_INVALID_XML', 'Apple Music export file is required in the "file" field')
+    }
+
+    let buffer
+    try {
+      buffer = await upload.toBuffer()
+    } catch (error) {
+      if (isFileTooLargeError(error)) {
+        throw createImportError(413, 'APPLE_MUSIC_FILE_TOO_LARGE', 'Apple Music export file is too large (max 10 MB)')
+      }
+      throw createImportError(400, 'APPLE_MUSIC_INVALID_XML', 'Could not read the uploaded Apple Music export file')
+    }
+    if (upload.file?.truncated) {
+      throw createImportError(413, 'APPLE_MUSIC_FILE_TOO_LARGE', 'Apple Music export file is too large (max 10 MB)')
+    }
+
+    const {
+      records: importedRecords, warnings
+    } = parseAppleMusicXml(buffer)
+    const existingRecords = await getExistingRecords(userId)
+    return reply.status(200).send(buildPreview('apple_music', importedRecords, existingRecords, warnings))
   })
 
   app.post('/import/goodreads/preview', {
@@ -691,14 +793,14 @@ export default async function importRoutes(app) {
     schema: {
       tags: ['Import'],
       summary: 'Commit a previewed external import',
-      description: 'Re-validates and deduplicates the normalized records from a Steam, Letterboxd, Goodreads, StoryGraph, MyAnimeList, IMDb, Shikimori, HowLongToBeat, MyVideoGameList or MyShows preview, then inserts them in a single transaction and logs a collection_imported activity.',
+      description: 'Re-validates and deduplicates the normalized records from a Steam, Letterboxd, Spotify, Apple Music, Goodreads, StoryGraph, MyAnimeList, IMDb, Shikimori, HowLongToBeat, MyVideoGameList or MyShows preview, then inserts them in a single transaction and logs a collection_imported activity.',
       body: {
         type: 'object',
         required: ['source', 'records'],
         properties: {
           source: {
             type: 'string',
-            enum: ['steam', 'letterboxd', 'goodreads', 'storygraph', 'mal', 'imdb', 'shikimori', 'hltb', 'mvgl', 'myshows'],
+            enum: ['steam', 'letterboxd', 'spotify', 'apple_music', 'goodreads', 'storygraph', 'mal', 'imdb', 'shikimori', 'hltb', 'mvgl', 'myshows'],
           },
           records: {
             type: 'array',

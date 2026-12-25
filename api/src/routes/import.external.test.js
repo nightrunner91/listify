@@ -46,6 +46,14 @@ describe('external import routes', () => {
       },
       {
         method: 'POST',
+        url: '/api/import/spotify/preview'
+      },
+      {
+        method: 'POST',
+        url: '/api/import/apple-music/preview'
+      },
+      {
+        method: 'POST',
         url: '/api/import/goodreads/preview'
       },
       {
@@ -265,6 +273,90 @@ describe('external import routes', () => {
     })
     assert.strictEqual(response.statusCode, 400)
     assert.strictEqual(response.json().error, 'LETTERBOXD_INVALID_ZIP')
+  })
+
+  test('spotify preview accepts multipart uploads and rejects broken ZIP files', async () => {
+    const boundary = '----listifytestboundary'
+    const payload = Buffer.from([
+      `--${boundary}`,
+      'Content-Disposition: form-data; name="file"; filename="Spotify Account Data.zip"',
+      'Content-Type: application/zip',
+      '',
+      'not a zip file',
+      `--${boundary}--`,
+      '',
+    ].join('\r\n'))
+
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/import/spotify/preview',
+      headers: {
+        authorization: `Bearer ${token}`,
+        'content-type': `multipart/form-data; boundary=${boundary}`,
+      },
+      payload,
+    })
+    assert.strictEqual(response.statusCode, 400)
+    assert.strictEqual(response.json().error, 'SPOTIFY_INVALID_ZIP')
+  })
+
+  test('music commit validates category and labels for Spotify and Apple Music', async () => {
+    const wrongCategory = await app.inject({
+      method: 'POST',
+      url: '/api/import/external/commit',
+      headers: { authorization: `Bearer ${token}` },
+      payload: {
+        source: 'spotify',
+        records: [{
+          category: 'films',
+          title: 'One More Time - Daft Punk',
+          label: 'on_repeat',
+        }],
+      },
+    })
+    assert.strictEqual(wrongCategory.statusCode, 400)
+    assert.strictEqual(wrongCategory.json().error, 'VALIDATION_ERROR')
+
+    const wrongLabel = await app.inject({
+      method: 'POST',
+      url: '/api/import/external/commit',
+      headers: { authorization: `Bearer ${token}` },
+      payload: {
+        source: 'apple_music',
+        records: [{
+          category: 'music',
+          title: 'One More Time - Daft Punk (2001)',
+          label: 'watched',
+        }],
+      },
+    })
+    assert.strictEqual(wrongLabel.statusCode, 400)
+    assert.strictEqual(wrongLabel.json().error, 'VALIDATION_ERROR')
+  })
+
+  test('apple music preview accepts multipart uploads and rejects invalid XML', async () => {
+    const boundary = '----listifytestboundary'
+    const payload = Buffer.from([
+      `--${boundary}`,
+      'Content-Disposition: form-data; name="file"; filename="Music Library.xml"',
+      'Content-Type: application/xml',
+      '',
+      'not an apple music library',
+      `--${boundary}--`,
+      '',
+    ].join('\r\n'))
+
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/import/apple-music/preview',
+      headers: {
+        authorization: `Bearer ${token}`,
+        'content-type': `multipart/form-data; boundary=${boundary}`,
+      },
+      payload,
+    })
+    assert.strictEqual(response.statusCode, 400)
+    assert.strictEqual(response.json().error, 'APPLE_MUSIC_INVALID_XML')
   })
 
   test('mal preview accepts multipart uploads and rejects invalid files', async () => {

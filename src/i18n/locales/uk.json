@@ -609,7 +609,8 @@
         "films": "Фільми й серіали",
         "games": "Ігри",
         "anime": "Аніме та манга",
-        "books": "Книги"
+        "books": "Книги",
+        "music": "Музика"
       },
       "sources": {
         "steam": {
@@ -619,6 +620,14 @@
         "letterboxd": {
           "title": "Letterboxd",
           "description": "Щоденник кіно: фільми, оцінки, списки"
+        },
+        "spotify": {
+          "title": "Spotify",
+          "description": "Збережені треки й улюблене з бібліотеки Spotify"
+        },
+        "apple_music": {
+          "title": "Apple Music",
+          "description": "Медіатека, оцінки та улюблені треки з застосунку «Музика» на Mac"
         },
         "goodreads": {
           "title": "Goodreads",
@@ -670,6 +679,22 @@
         "dropzoneText": "Перетягніть ZIP-архів Letterboxd сюди або натисніть, щоб вибрати файл",
         "dropzoneHint": "Імпортуються лише переглянуті фільми, оцінки, вподобання та список до перегляду. Щоденник і рецензії ігноруються.",
         "emptyDescription": "В експорті Letterboxd немає фільмів для імпорту."
+      },
+      "spotify": {
+        "title": "Імпорт із Spotify",
+        "instruction": "У Spotify відкрийте «Обліковий запис» → «Приватність» → «Завантажити ваші дані», виберіть «Дані облікового запису» та завантажте ZIP-архів. Spotify може надіслати посилання для завантаження на пошту. Завантажте архів нижче.",
+        "dataLink": "Відкрити налаштування приватності Spotify",
+        "dropzoneText": "Перетягніть ZIP-архів даних облікового запису Spotify сюди або натисніть, щоб вибрати файл",
+        "dropzoneHint": "Імпортуються лише збережені треки з YourLibrary.json — зі статусом «На повторі» та позначкою «Вподобано». Збережені альбоми, відстежувані виконавці, плейлисти й історія прослуховування ігноруються.",
+        "emptyDescription": "В експорті Spotify немає збережених треків для імпорту."
+      },
+      "apple_music": {
+        "title": "Імпорт із Apple Music",
+        "instruction": "На Mac відкрийте застосунок «Музика», виберіть «Файл» → «Медіатека» → «Експортувати медіатеку…» і збережіть XML-файл. Експорту медіатеки через сайт Apple Music немає, тому знадобиться Mac. Завантажте XML-файл нижче.",
+        "dataLink": "Відкрити посібник Apple Music",
+        "dropzoneText": "Перетягніть XML медіатеки Apple Music сюди або натисніть, щоб вибрати файл",
+        "dropzoneHint": "Треки з медіатеки імпортуються зі статусом «Завершено», а з позначкою «Вподобано» або оцінкою 4–5 зірок — зі статусом «На повторі». Оцінки переходять у бали, а вподобані треки отримують позначку «Вподобано». Плейлисти, подкасти, відео й аудіокниги пропускаються.",
+        "emptyDescription": "В експорті Apple Music немає треків для імпорту."
       },
       "mal": {
         "title": "Імпорт із MyAnimeList",
@@ -752,6 +777,15 @@
         "LETTERBOXD_INVALID_ZIP": "Цей файл не є коректним ZIP-експортом Letterboxd.",
         "LETTERBOXD_MISSING_WATCHED": "В архіві немає watched.csv. Завантажте новий експорт із Letterboxd і спробуйте знову.",
         "LETTERBOXD_EMPTY": "В експорті Letterboxd немає фільмів для імпорту.",
+        "SPOTIFY_FILE_TOO_LARGE": "ZIP-файл Spotify завеликий (максимум 10 МБ).",
+        "SPOTIFY_INVALID_ZIP": "Цей файл не є коректним ZIP-експортом даних облікового запису Spotify.",
+        "SPOTIFY_MISSING_LIBRARY": "В архіві немає YourLibrary.json. Завантажте «Дані облікового запису» зі Spotify і спробуйте знову.",
+        "SPOTIFY_INVALID_LIBRARY": "Файл YourLibrary.json в архіві пошкоджений або має невідомий формат.",
+        "SPOTIFY_EMPTY": "В експорті Spotify немає збережених треків для імпорту.",
+        "APPLE_MUSIC_FILE_TOO_LARGE": "XML-файл Apple Music завеликий (максимум 10 МБ).",
+        "APPLE_MUSIC_INVALID_XML": "Цей файл не є коректним XML-експортом медіатеки Apple Music.",
+        "APPLE_MUSIC_INVALID_LIBRARY": "XML-файл не є plist-медіатекою Apple Music або iTunes з розділом Tracks.",
+        "APPLE_MUSIC_EMPTY": "В експорті Apple Music немає треків для імпорту.",
         "GOODREADS_FILE_TOO_LARGE": "Файл експорту Goodreads завеликий (максимум 10 МБ).",
         "GOODREADS_INVALID_FILE": "Цей файл не є коректним CSV-експортом бібліотеки Goodreads.",
         "GOODREADS_EMPTY": "В експорті Goodreads немає книг для імпорту.",

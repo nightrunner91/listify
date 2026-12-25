@@ -498,6 +498,49 @@ describe('validateExternalCommitPayload', () => {
     )
   })
 
+  test('accepts Spotify music records with music labels', () => {
+    const result = validateExternalCommitPayload('spotify', [{
+      category: 'music',
+      title: 'One More Time - Daft Punk',
+      label: 'on_repeat',
+      liked: true,
+    }])
+    assert.deepStrictEqual(result.map(record => [record.category, record.label, record.liked]), [
+      ['music', 'on_repeat', true],
+    ])
+
+    assert.throws(
+      () => validateExternalCommitPayload('spotify', [{
+        category: 'music',
+        title: 'One More Time - Daft Punk',
+        label: 'watched',
+      }]),
+      error => error.statusCode === 400 && error.code === 'VALIDATION_ERROR',
+    )
+  })
+
+  test('accepts Apple Music records with music labels', () => {
+    const result = validateExternalCommitPayload('apple_music', [{
+      category: 'music',
+      title: 'One More Time - Daft Punk (2001)',
+      label: 'on_repeat',
+      score: 5,
+      liked: true,
+    }])
+    assert.deepStrictEqual(result.map(record => [record.category, record.label, record.score, record.liked]), [
+      ['music', 'on_repeat', 5, true],
+    ])
+
+    assert.throws(
+      () => validateExternalCommitPayload('apple_music', [{
+        category: 'music',
+        title: 'One More Time - Daft Punk (2001)',
+        label: 'completed',
+      }]),
+      error => error.statusCode === 400 && error.code === 'VALIDATION_ERROR',
+    )
+  })
+
   test('enforces the record count limit', () => {
     const many = Array.from({ length: MAX_EXTERNAL_RECORDS + 1 }, (_, index) => ({
       ...valid,

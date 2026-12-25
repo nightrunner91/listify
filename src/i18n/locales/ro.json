@@ -609,7 +609,8 @@
         "films": "Filme și seriale",
         "games": "Jocuri",
         "anime": "Anime și manga",
-        "books": "Cărți"
+        "books": "Cărți",
+        "music": "Muzică"
       },
       "sources": {
         "steam": {
@@ -619,6 +620,14 @@
         "letterboxd": {
           "title": "Letterboxd",
           "description": "Jurnal de filme cu note și liste"
+        },
+        "spotify": {
+          "title": "Spotify",
+          "description": "Piese salvate și favorite din biblioteca ta Spotify"
+        },
+        "apple_music": {
+          "title": "Apple Music",
+          "description": "Bibliotecă muzicală, evaluări și piese favorite exportate din aplicația Muzică de pe Mac"
         },
         "goodreads": {
           "title": "Goodreads",
@@ -670,6 +679,22 @@
         "dropzoneText": "Trageți arhiva ZIP Letterboxd aici sau faceți clic pentru a alege un fișier",
         "dropzoneHint": "Se importă doar filmele vizionate, evaluările, aprecierile și lista de vizionat. Jurnalul și recenziile sunt ignorate.",
         "emptyDescription": "Exportul Letterboxd nu conține filme de importat."
+      },
+      "spotify": {
+        "title": "Importă din Spotify",
+        "instruction": "În Spotify deschide Cont → Confidențialitate → Descarcă datele, alege Datele contului și descarcă arhiva ZIP. Spotify îți poate trimite linkul de descărcare pe e-mail. Încarcă arhiva mai jos.",
+        "dataLink": "Deschide confidențialitatea contului Spotify",
+        "dropzoneText": "Trage aici arhiva ZIP cu datele contului Spotify sau apasă pentru a alege un fișier",
+        "dropzoneHint": "Doar piesele salvate din YourLibrary.json sunt importate cu statusul „Pe repeat” și ca favorite. Albumele salvate, artiștii urmăriți, playlisturile și istoricul ascultării sunt ignorate.",
+        "emptyDescription": "Exportul Spotify nu conține piese salvate de importat."
+      },
+      "apple_music": {
+        "title": "Importă din Apple Music",
+        "instruction": "Pe un Mac deschide aplicația Muzică, alege Fișier → Bibliotecă → Exportă biblioteca… și salvează fișierul XML. Apple Music nu are export web pentru bibliotecă, deci este nevoie de un Mac. Încarcă fișierul XML mai jos.",
+        "dataLink": "Deschide ghidul Apple Music",
+        "dropzoneText": "Trage aici fișierul XML al bibliotecii Apple Music sau apasă pentru a alege un fișier",
+        "dropzoneHint": "Piesele din bibliotecă sunt importate ca „Finalizat”, iar cele marcate ca favorite sau cu 4–5 stele ca „Pe repeat”. Evaluările devin punctaje, iar piesele favorite primesc like. Playlisturile, podcasturile, videoclipurile și audiobookurile sunt ignorate.",
+        "emptyDescription": "Exportul Apple Music nu conține piese de importat."
       },
       "mal": {
         "title": "Import din MyAnimeList",
@@ -752,6 +777,15 @@
         "LETTERBOXD_INVALID_ZIP": "Acest fișier nu este un export ZIP valid Letterboxd.",
         "LETTERBOXD_MISSING_WATCHED": "Arhiva nu conține watched.csv. Descărcați un export nou din Letterboxd și încercați din nou.",
         "LETTERBOXD_EMPTY": "Exportul Letterboxd nu conține filme de importat.",
+        "SPOTIFY_FILE_TOO_LARGE": "Fișierul ZIP Spotify este prea mare (maximum 10 MB).",
+        "SPOTIFY_INVALID_ZIP": "Acest fișier nu este un export ZIP valid al datelor contului Spotify.",
+        "SPOTIFY_MISSING_LIBRARY": "Arhiva nu conține YourLibrary.json. Descarcă datele contului din Spotify și încearcă din nou.",
+        "SPOTIFY_INVALID_LIBRARY": "YourLibrary.json din arhivă este deteriorat sau are un format necunoscut.",
+        "SPOTIFY_EMPTY": "Exportul Spotify nu conține piese salvate de importat.",
+        "APPLE_MUSIC_FILE_TOO_LARGE": "Fișierul de export Apple Music este prea mare (maximum 10 MB).",
+        "APPLE_MUSIC_INVALID_XML": "Acest fișier nu este un export XML valid al bibliotecii Apple Music.",
+        "APPLE_MUSIC_INVALID_LIBRARY": "Fișierul XML nu este o bibliotecă plist Apple Music sau iTunes cu o secțiune Tracks.",
+        "APPLE_MUSIC_EMPTY": "Exportul Apple Music nu conține piese de importat.",
         "GOODREADS_FILE_TOO_LARGE": "Fișierul de export Goodreads este prea mare (maximum 10 MB).",
         "GOODREADS_INVALID_FILE": "Acest fișier nu este un export CSV valid al bibliotecii Goodreads.",
         "GOODREADS_EMPTY": "Exportul Goodreads nu conține cărți de importat.",

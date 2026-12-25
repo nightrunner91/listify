@@ -60,6 +60,14 @@ export const EXTERNAL_SOURCES = {
       films: ['plan_to_watch', 'watched', 'dropped'],
     },
   },
+  spotify: {
+    category: 'music',
+    labels: ['listening_now', 'on_repeat', 'plan_to_listen', 'listened_all', 'dropped'],
+  },
+  apple_music: {
+    category: 'music',
+    labels: ['listening_now', 'on_repeat', 'plan_to_listen', 'listened_all', 'dropped'],
+  },
 }
 
 function getSourceCategories(config) {
@@ -204,7 +212,7 @@ export function dedupeRecords(candidates, existingRecords, {
 /**
  * Build the stateless preview response for an external source.
  *
- * @param {'steam'|'letterboxd'|'goodreads'|'storygraph'|'mal'|'imdb'|'shikimori'|'hltb'|'mvgl'|'myshows'} source
+ * @param {'steam'|'letterboxd'|'goodreads'|'storygraph'|'mal'|'imdb'|'shikimori'|'hltb'|'mvgl'|'myshows'|'spotify'|'apple_music'} source
  * @param {Object[]} rawRecords
  * @param {Object[]} existingRecords
  * @param {string[]} [warnings]

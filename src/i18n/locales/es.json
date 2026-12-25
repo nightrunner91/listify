@@ -609,7 +609,8 @@
         "films": "Películas y series",
         "games": "Juegos",
         "anime": "Anime y manga",
-        "books": "Libros"
+        "books": "Libros",
+        "music": "Música"
       },
       "sources": {
         "steam": {
@@ -619,6 +620,14 @@
         "letterboxd": {
           "title": "Letterboxd",
           "description": "Diario de cine con notas y listas"
+        },
+        "spotify": {
+          "title": "Spotify",
+          "description": "Canciones guardadas y favoritas de tu biblioteca de Spotify"
+        },
+        "apple_music": {
+          "title": "Apple Music",
+          "description": "Biblioteca musical, valoraciones y canciones favoritas exportadas desde la app Música en Mac"
         },
         "goodreads": {
           "title": "Goodreads",
@@ -670,6 +679,22 @@
         "dropzoneText": "Arrastra aquí el ZIP de Letterboxd o haz clic para elegir un archivo",
         "dropzoneHint": "Solo se importan películas vistas, valoraciones, favoritos y la lista de pendientes. El diario y las reseñas se ignoran.",
         "emptyDescription": "La exportación de Letterboxd no contiene películas para importar."
+      },
+      "spotify": {
+        "title": "Importar desde Spotify",
+        "instruction": "En Spotify abre Cuenta → Privacidad → Descargar tus datos, elige Datos de la cuenta y descarga el archivo ZIP. Spotify puede enviarte un enlace de descarga por correo. Sube el archivo abajo.",
+        "dataLink": "Abrir la privacidad de la cuenta de Spotify",
+        "dropzoneText": "Arrastra aquí el ZIP de datos de la cuenta de Spotify o haz clic para elegir un archivo",
+        "dropzoneHint": "Solo se importan las canciones guardadas de YourLibrary.json como «En bucle» y favoritas. Los álbumes guardados, los artistas seguidos, las listas y el historial de escucha se ignoran.",
+        "emptyDescription": "La exportación de Spotify no contiene canciones guardadas para importar."
+      },
+      "apple_music": {
+        "title": "Importar desde Apple Music",
+        "instruction": "En un Mac abre la app Música, elige Archivo → Biblioteca → Exportar biblioteca… y guarda el archivo XML. Apple Music no tiene exportación web de la biblioteca, por lo que se necesita un Mac. Sube el archivo XML abajo.",
+        "dataLink": "Abrir la guía de usuario de Apple Music",
+        "dropzoneText": "Arrastra aquí el XML de la biblioteca de Apple Music o haz clic para elegir un archivo",
+        "dropzoneHint": "Las canciones de la biblioteca se importan como «Completado», y como «En bucle» si están marcadas como favoritas o tienen 4–5 estrellas. Las valoraciones pasan a ser puntuaciones y las favoritas se marcan como me gusta. Las listas, pódcast, vídeos y audiolibros se omiten.",
+        "emptyDescription": "La exportación de Apple Music no contiene canciones para importar."
       },
       "mal": {
         "title": "Importar desde MyAnimeList",
@@ -752,6 +777,15 @@
         "LETTERBOXD_INVALID_ZIP": "Este archivo no es una exportación ZIP válida de Letterboxd.",
         "LETTERBOXD_MISSING_WATCHED": "El archivo no contiene watched.csv. Descarga una exportación nueva de Letterboxd e inténtalo de nuevo.",
         "LETTERBOXD_EMPTY": "La exportación de Letterboxd no contiene películas para importar.",
+        "SPOTIFY_FILE_TOO_LARGE": "El archivo ZIP de Spotify es demasiado grande (máximo 10 MB).",
+        "SPOTIFY_INVALID_ZIP": "Este archivo no es una exportación ZIP válida de datos de la cuenta de Spotify.",
+        "SPOTIFY_MISSING_LIBRARY": "El archivo no contiene YourLibrary.json. Descarga los datos de la cuenta desde Spotify e inténtalo de nuevo.",
+        "SPOTIFY_INVALID_LIBRARY": "YourLibrary.json en el archivo está dañado o tiene un formato desconocido.",
+        "SPOTIFY_EMPTY": "La exportación de Spotify no contiene canciones guardadas para importar.",
+        "APPLE_MUSIC_FILE_TOO_LARGE": "El archivo de exportación de Apple Music es demasiado grande (máximo 10 MB).",
+        "APPLE_MUSIC_INVALID_XML": "Este archivo no es una exportación XML válida de la biblioteca de Apple Music.",
+        "APPLE_MUSIC_INVALID_LIBRARY": "El archivo XML no es una biblioteca plist de Apple Music o iTunes con una sección Tracks.",
+        "APPLE_MUSIC_EMPTY": "La exportación de Apple Music no contiene canciones para importar.",
         "GOODREADS_FILE_TOO_LARGE": "El archivo de exportación de Goodreads es demasiado grande (máximo 10 MB).",
         "GOODREADS_INVALID_FILE": "Este archivo no es una exportación CSV válida de la biblioteca de Goodreads.",
         "GOODREADS_EMPTY": "La exportación de Goodreads no contiene libros para importar.",

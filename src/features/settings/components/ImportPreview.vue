@@ -38,6 +38,7 @@ const category = computed(() => {
   if (importStore.source === 'mal' || importStore.source === 'shikimori') return 'anime'
   if (importStore.source === 'imdb') return 'films'
   if (importStore.source === 'goodreads' || importStore.source === 'storygraph') return 'books'
+  if (importStore.source === 'spotify' || importStore.source === 'apple_music') return 'music'
   if (importStore.source === 'myshows') return 'tvshows'
   return 'films'
 })

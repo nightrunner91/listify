@@ -609,7 +609,8 @@
         "films": "Filmy i seriale",
         "games": "Gry",
         "anime": "Anime i manga",
-        "books": "Książki"
+        "books": "Książki",
+        "music": "Muzyka"
       },
       "sources": {
         "steam": {
@@ -619,6 +620,14 @@
         "letterboxd": {
           "title": "Letterboxd",
           "description": "Dziennik filmowy z ocenami"
+        },
+        "spotify": {
+          "title": "Spotify",
+          "description": "Zapisane utwory i polubione piosenki z biblioteki Spotify"
+        },
+        "apple_music": {
+          "title": "Apple Music",
+          "description": "Biblioteka muzyczna, oceny i ulubione utwory wyeksportowane z aplikacji Muzyka na Maca"
         },
         "goodreads": {
           "title": "Goodreads",
@@ -670,6 +679,22 @@
         "dropzoneText": "Przeciągnij archiwum ZIP Letterboxd tutaj lub kliknij, aby wybrać plik",
         "dropzoneHint": "Importowane są tylko obejrzane filmy, oceny, polubienia i lista do obejrzenia. Dziennik i recenzje są ignorowane.",
         "emptyDescription": "Eksport Letterboxd nie zawiera filmów do importu."
+      },
+      "spotify": {
+        "title": "Importuj z Spotify",
+        "instruction": "W Spotify otwórz Konto → Prywatność → Pobierz swoje dane, wybierz Dane konta i pobierz archiwum ZIP. Spotify może wysłać link do pobrania e-mailem. Prześlij archiwum poniżej.",
+        "dataLink": "Otwórz ustawienia prywatności konta Spotify",
+        "dropzoneText": "Przeciągnij tutaj archiwum ZIP z danymi konta Spotify lub kliknij, aby wybrać plik",
+        "dropzoneHint": "Importowane są tylko zapisane utwory z YourLibrary.json ze statusem „Zapętlone” i jako polubione. Zapisane albumy, obserwowani artyści, playlisty i historia odtwarzania są pomijane.",
+        "emptyDescription": "Eksport Spotify nie zawiera zapisanych utworów do importu."
+      },
+      "apple_music": {
+        "title": "Importuj z Apple Music",
+        "instruction": "Na Macu otwórz aplikację Muzyka, wybierz Plik → Biblioteka → Eksportuj bibliotekę… i zapisz plik XML. Apple Music nie udostępnia eksportu biblioteki przez stronę internetową, więc potrzebny jest Mac. Prześlij plik XML poniżej.",
+        "dataLink": "Otwórz instrukcję obsługi Apple Music",
+        "dropzoneText": "Przeciągnij tutaj plik XML biblioteki Apple Music lub kliknij, aby wybrać plik",
+        "dropzoneHint": "Utwory z biblioteki są importowane ze statusem „Ukończone”, a oznaczone jako ulubione lub ocenione na 4–5 gwiazdek — ze statusem „Zapętlone”. Oceny stają się punktami, a ulubione utwory otrzymują polubienie. Playlisty, podcasty, filmy wideo i audiobooki są pomijane.",
+        "emptyDescription": "Eksport Apple Music nie zawiera utworów do importu."
       },
       "mal": {
         "title": "Import z MyAnimeList",
@@ -752,6 +777,15 @@
         "LETTERBOXD_INVALID_ZIP": "Ten plik nie jest prawidłowym eksportem ZIP z Letterboxd.",
         "LETTERBOXD_MISSING_WATCHED": "Archiwum nie zawiera watched.csv. Pobierz nowy eksport z Letterboxd i spróbuj ponownie.",
         "LETTERBOXD_EMPTY": "Eksport Letterboxd nie zawiera filmów do importu.",
+        "SPOTIFY_FILE_TOO_LARGE": "Plik ZIP Spotify jest za duży (maksymalnie 10 MB).",
+        "SPOTIFY_INVALID_ZIP": "Ten plik nie jest prawidłowym eksportem ZIP danych konta Spotify.",
+        "SPOTIFY_MISSING_LIBRARY": "Archiwum nie zawiera pliku YourLibrary.json. Pobierz dane konta z Spotify i spróbuj ponownie.",
+        "SPOTIFY_INVALID_LIBRARY": "Plik YourLibrary.json w archiwum jest uszkodzony lub ma nieznany format.",
+        "SPOTIFY_EMPTY": "Eksport Spotify nie zawiera zapisanych utworów do importu.",
+        "APPLE_MUSIC_FILE_TOO_LARGE": "Plik eksportu Apple Music jest za duży (maksymalnie 10 MB).",
+        "APPLE_MUSIC_INVALID_XML": "Ten plik nie jest prawidłowym eksportem XML biblioteki Apple Music.",
+        "APPLE_MUSIC_INVALID_LIBRARY": "Plik XML nie jest biblioteką plist Apple Music lub iTunes z sekcją Tracks.",
+        "APPLE_MUSIC_EMPTY": "Eksport Apple Music nie zawiera utworów do importu.",
         "GOODREADS_FILE_TOO_LARGE": "Plik eksportu Goodreads jest zbyt duży (maksymalnie 10 MB).",
         "GOODREADS_INVALID_FILE": "Ten plik nie jest prawidłowym eksportem CSV biblioteki Goodreads.",
         "GOODREADS_EMPTY": "Eksport Goodreads nie zawiera książek do zaimportowania.",
