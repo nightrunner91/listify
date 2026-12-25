@@ -626,6 +626,10 @@
         "shikimori": {
           "title": "Shikimori",
           "description": "Импортируйте аниме и мангу из экспорта Shikimori."
+        },
+        "hltb": {
+          "title": "HowLongToBeat",
+          "description": "Импортируйте игры из списка прохождений HowLongToBeat."
         }
       },
       "steam": {
@@ -671,6 +675,14 @@
         "dropzoneHint": "Импортируются статусы и оценки. Просмотренные эпизоды и прочитанные главы не переносятся.",
         "emptyDescription": "В экспорте Shikimori нет аниме или манги для импорта."
       },
+      "hltb": {
+        "title": "Импорт из HowLongToBeat",
+        "instruction": "В HowLongToBeat откройте «Мои игры» → «Опции» → «Управление списками игр» → «Экспортировать список игр» и скачайте CSV (All Playthrough Data). Загрузите CSV ниже.",
+        "siteLink": "Открыть HowLongToBeat",
+        "dropzoneText": "Перетащите CSV-экспорт HowLongToBeat сюда или нажмите для выбора файла",
+        "dropzoneHint": "Списки Playing, Backlog, Replay, Completed и Retired переносятся в статусы, оценка 0–100 пересчитывается в шкалу 0–5. Время прохождения, платформы, даты и заметки не переносятся.",
+        "emptyDescription": "В экспорте HowLongToBeat нет игр для импорта."
+      },
       "preview": {
         "summary": "Будет добавлено {added}, пропущено {skipped}",
         "addedTitle": "Будет добавлено ({count})",
@@ -703,6 +715,9 @@
         "SHIKIMORI_FILE_TOO_LARGE": "Файл экспорта Shikimori слишком большой (максимум 10 МБ).",
         "SHIKIMORI_INVALID_FILE": "Этот файл не является корректным JSON- или XML-экспортом Shikimori.",
         "SHIKIMORI_EMPTY": "В экспорте Shikimori нет аниме или манги для импорта.",
+        "HLTB_FILE_TOO_LARGE": "Файл экспорта HowLongToBeat слишком большой (максимум 10 МБ).",
+        "HLTB_INVALID_FILE": "Этот файл не является корректным CSV-экспортом HowLongToBeat.",
+        "HLTB_EMPTY": "В экспорте HowLongToBeat нет игр для импорта.",
         "RATE_LIMITED": "Слишком много попыток. Подождите и попробуйте снова.",
         "VALIDATION_ERROR": "Данные импорта некорректны. Запустите предпросмотр заново.",
         "UNKNOWN": "Что-то пошло не так. Попробуйте снова."

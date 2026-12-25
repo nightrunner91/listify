@@ -359,6 +359,7 @@ const formattedActivities = computed(() => {
                 </n-space>
                 <n-rate
                   v-if="activity.formatted.type === 'rate'"
+                  allow-half
                   readonly
                   size="small"
                   :value="activity.formatted.value"

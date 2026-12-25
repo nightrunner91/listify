@@ -74,12 +74,12 @@ describe('parseShikimoriExport', () => {
     assert.deepStrictEqual(
       records.map(record => [record.category, record.title, record.label, record.score]),
       [
-        ['anime', 'Fullmetal Alchemist: Brotherhood', 'watched_all', 10],
-        ['anime', 'Steins;Gate', 'watching_now', 9],
+        ['anime', 'Fullmetal Alchemist: Brotherhood', 'watched_all', 5],
+        ['anime', 'Steins;Gate', 'watching_now', 4.5],
         ['anime', 'Mushishi', 'on_hold', 0],
-        ['anime', 'Berserk', 'dropped', 4],
+        ['anime', 'Berserk', 'dropped', 2],
         ['anime', 'Monster', 'plan_to_watch', 0],
-        ['anime', 'Cowboy Bebop', 'watching_now', 8],
+        ['anime', 'Cowboy Bebop', 'watching_now', 4],
       ],
     )
     assert.strictEqual(records[0].liked, false)
@@ -128,8 +128,8 @@ describe('parseShikimoriExport', () => {
     assert.deepStrictEqual(
       records.map(record => [record.category, record.title, record.label, record.score]),
       [
-        ['manga', 'Берсерк', 'read_now', 9],
-        ['manga', 'Вагабонд', 'read', 10],
+        ['manga', 'Берсерк', 'read_now', 4.5],
+        ['manga', 'Вагабонд', 'read', 5],
         ['manga', 'Blame!', 'on_hold', 0],
         ['manga', 'Gantz', 'dropped', 0],
         ['manga', '20th Century Boys', 'plan_to_read', 0],
@@ -156,8 +156,8 @@ describe('parseShikimoriExport', () => {
     assert.deepStrictEqual(
       records.map(record => [record.category, record.title, record.label, record.score]),
       [
-        ['anime', 'Re:Zero & Friends', 'watching_now', 8],
-        ['manga', 'One Piece', 'read_now', 9],
+        ['anime', 'Re:Zero & Friends', 'watching_now', 4],
+        ['manga', 'One Piece', 'read_now', 4.5],
       ],
     )
   })
@@ -181,8 +181,8 @@ describe('parseShikimoriExport', () => {
       assert.deepStrictEqual(
         records.map(record => [record.category, record.title, record.label, record.score]),
         [
-          ['anime', 'Berserk', 'watching_now', 10],
-          ['manga', 'Vagabond', 'read_now', 9],
+          ['anime', 'Berserk', 'watching_now', 5],
+          ['manga', 'Vagabond', 'read_now', 4.5],
         ],
       )
     }
@@ -213,7 +213,7 @@ describe('parseShikimoriExport', () => {
 
     assert.deepStrictEqual(
       records.map(record => [record.title, record.score]),
-      [['Clamped Score', 10]],
+      [['Clamped Score', 5]],
     )
   })
 

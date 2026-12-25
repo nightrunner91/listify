@@ -22,6 +22,7 @@ import { parseLetterboxdZip } from '../services/letterboxd.service.js'
 import { parseMalExport } from '../services/mal.service.js'
 import { parseImdbExport } from '../services/imdb.service.js'
 import { parseShikimoriExport } from '../services/shikimori.service.js'
+import { parseHltbExport } from '../services/hltb.service.js'
 
 async function getExistingRecords(userId) {
   return db.select({
@@ -438,6 +439,56 @@ export default async function importRoutes(app) {
     return reply.status(200).send(buildPreview('shikimori', importedRecords, existingRecords, warnings))
   })
 
+  app.post('/import/hltb/preview', {
+    preHandler: authenticate,
+    config: {
+      rateLimit: {
+        max: 10,
+        timeWindow: '15 minutes',
+      },
+    },
+    schema: {
+      tags: ['Import'],
+      summary: 'Preview a HowLongToBeat CSV export import',
+      description: 'Uploads a HowLongToBeat CSV export as multipart/form-data in the `file` field. Parses games in memory and returns a normalized preview with duplicates against the current collection.',
+    },
+  }, async (request, reply) => {
+    const userId = request.user.id
+
+    let upload
+    try {
+      upload = await request.file()
+    } catch (error) {
+      if (isFileTooLargeError(error)) {
+        throw createImportError(413, 'HLTB_FILE_TOO_LARGE', 'HowLongToBeat export file is too large (max 10 MB)')
+      }
+      throw createImportError(400, 'HLTB_INVALID_FILE', 'Could not read the uploaded HowLongToBeat export file')
+    }
+
+    if (!upload) {
+      throw createImportError(400, 'HLTB_INVALID_FILE', 'HowLongToBeat export file is required in the "file" field')
+    }
+
+    let buffer
+    try {
+      buffer = await upload.toBuffer()
+    } catch (error) {
+      if (isFileTooLargeError(error)) {
+        throw createImportError(413, 'HLTB_FILE_TOO_LARGE', 'HowLongToBeat export file is too large (max 10 MB)')
+      }
+      throw createImportError(400, 'HLTB_INVALID_FILE', 'Could not read the uploaded HowLongToBeat export file')
+    }
+    if (upload.file?.truncated) {
+      throw createImportError(413, 'HLTB_FILE_TOO_LARGE', 'HowLongToBeat export file is too large (max 10 MB)')
+    }
+
+    const {
+      records: importedRecords, warnings
+    } = parseHltbExport(buffer)
+    const existingRecords = await getExistingRecords(userId)
+    return reply.status(200).send(buildPreview('hltb', importedRecords, existingRecords, warnings))
+  })
+
   app.post('/import/external/commit', {
     preHandler: authenticate,
     bodyLimit: 5 * 1024 * 1024,
@@ -450,14 +501,14 @@ export default async function importRoutes(app) {
     schema: {
       tags: ['Import'],
       summary: 'Commit a previewed external import',
-      description: 'Re-validates and deduplicates the normalized records from a Steam, Letterboxd, MyAnimeList, IMDb or Shikimori preview, then inserts them in a single transaction and logs a collection_imported activity.',
+      description: 'Re-validates and deduplicates the normalized records from a Steam, Letterboxd, MyAnimeList, IMDb, Shikimori or HowLongToBeat preview, then inserts them in a single transaction and logs a collection_imported activity.',
       body: {
         type: 'object',
         required: ['source', 'records'],
         properties: {
           source: {
             type: 'string',
-            enum: ['steam', 'letterboxd', 'mal', 'imdb', 'shikimori'],
+            enum: ['steam', 'letterboxd', 'mal', 'imdb', 'shikimori', 'hltb'],
           },
           records: {
             type: 'array',

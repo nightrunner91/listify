@@ -589,6 +589,7 @@ onBeforeUnmount(() => {
           <n-rate
             v-if="!props.readonly"
             v-model:value="record.score"
+            allow-half
             clearable
             class="mr-0 ml-0 ml-xl-10 mr-s-3 mr-xl-2"
           />
@@ -596,6 +597,7 @@ onBeforeUnmount(() => {
           <n-rate
             v-else
             :value="record.score"
+            allow-half
             readonly
             size="small"
             class="mr-0 ml-0 ml-xl-10 mr-s-3 mr-xl-2"

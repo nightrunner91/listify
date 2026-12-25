@@ -82,7 +82,7 @@ function parseRating(value) {
   if (!raw) return 0
   const rating = Number(raw)
   if (!Number.isFinite(rating) || rating < 1 || rating > 10) return 0
-  return Math.round(rating)
+  return Math.min(5, Math.max(0.5, Math.round(rating) / 2))
 }
 
 function decodeUpload(input) {

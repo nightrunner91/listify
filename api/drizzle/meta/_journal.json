@@ -85,6 +85,13 @@
       "when": 1798133621922,
       "tag": "0011_lucky_namora",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1798184779276,
+      "tag": "0012_easy_yellow_claw",
+      "breakpoints": true
     }
   ]
 }

@@ -128,7 +128,7 @@ function parseRating(value) {
   if (!normalized) return 0
   const rating = Number(normalized)
   if (!Number.isFinite(rating) || rating < 0.5 || rating > 5) return 0
-  return Math.min(10, Math.max(1, Math.round(rating * 2)))
+  return Math.min(5, Math.max(0.5, Math.round(rating * 2) / 2))
 }
 
 /**

@@ -1280,7 +1280,7 @@ export const useRecordsStore = defineStore('records', () => {
           id: await generateUniqueId(),
           category: type,
           title: title,
-          score: parseInt(row.Score) || 0,
+          score: parseFloat(row.Score) || 0,
           label: row.Status || getDefaultLabel(type).key,
           liked: row.Liked === 'true' || row.Liked === true,
           season: row.Season !== '' ? parseInt(row.Season) || null : null,

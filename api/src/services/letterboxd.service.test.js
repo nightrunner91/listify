@@ -33,7 +33,7 @@ describe('parseLetterboxdZip', () => {
         ['Date', 'Name', 'Year', 'Letterboxd URI', 'Rating'],
         [
           ['2024-01-01', 'Dune', '2021', 'https://boxd.it/aaa', '4.5'],
-          ['2024-01-03', 'Arrival', '2016', 'https://boxd.it/ccc', '3'],
+          ['2024-01-03', 'Arrival', '2016', 'https://boxd.it/ccc', '3.5'],
           ['2024-01-04', 'Bad Rating', '2000', 'https://boxd.it/bad', '9'],
         ],
       ),
@@ -72,7 +72,7 @@ describe('parseLetterboxdZip', () => {
       {
         title: 'Dune (2021)',
         label: 'watched',
-        score: 9,
+        score: 4.5,
         liked: true 
       },
       {
@@ -84,7 +84,7 @@ describe('parseLetterboxdZip', () => {
       {
         title: 'Arrival (2016)',
         label: 'watched',
-        score: 6,
+        score: 3.5,
         liked: false 
       },
       {
@@ -129,7 +129,7 @@ describe('parseLetterboxdZip', () => {
     assert.strictEqual(records.length, 1)
     assert.strictEqual(records[0].title, 'The Matrix (1999)')
     assert.strictEqual(records[0].label, 'watched')
-    assert.strictEqual(records[0].score, 10)
+    assert.strictEqual(records[0].score, 5)
     assert.strictEqual(records[0].liked, true)
   })
 

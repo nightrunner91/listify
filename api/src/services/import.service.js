@@ -16,6 +16,10 @@ export const EXTERNAL_SOURCES = {
     category: 'games',
     labels: ['playing_now', 'plan_to_play', 'on_hold', 'completed', 'dropped'],
   },
+  hltb: {
+    category: 'games',
+    labels: ['playing_now', 'plan_to_play', 'on_hold', 'completed', 'dropped'],
+  },
   letterboxd: {
     category: 'films',
     labels: ['plan_to_watch', 'watched', 'dropped'],
@@ -67,6 +71,19 @@ export function normalizeTitle(title) {
 }
 
 /**
+ * Round a score to Listify's 0–5 half-point scale.
+ * Non-numeric values and non-finite numbers become 0.
+ *
+ * @param {unknown} raw
+ * @returns {number}
+ */
+export function normalizeScore(raw) {
+  if (typeof raw !== 'number' || !Number.isFinite(raw)) return 0
+  const clamped = Math.min(5, Math.max(0, raw))
+  return Math.round(clamped * 2) / 2
+}
+
+/**
  * Sanitize a record before inserting it into the database.
  *
  * Defaults preserve the exact behaviour of the native `POST /api/import`
@@ -98,7 +115,7 @@ export function sanitizeRecord(raw, category, {
   return {
     category,
     title: title.slice(0, 500),
-    score: Number.isInteger(raw.score) ? Math.min(10, Math.max(0, raw.score)) : 0,
+    score: normalizeScore(raw.score),
     liked: typeof raw.liked === 'boolean' ? raw.liked : false,
     label: label.slice(0, 100),
     season: raw.season != null ? Math.min(9999, Math.max(0, Number(raw.season))) : null,
@@ -169,7 +186,7 @@ export function dedupeRecords(candidates, existingRecords, {
 /**
  * Build the stateless preview response for an external source.
  *
- * @param {'steam'|'letterboxd'|'mal'|'imdb'|'shikimori'} source
+ * @param {'steam'|'letterboxd'|'mal'|'imdb'|'shikimori'|'hltb'} source
  * @param {Object[]} rawRecords
  * @param {Object[]} existingRecords
  * @param {string[]} [warnings]
@@ -277,11 +294,19 @@ export function validateExternalCommitPayload(source, rawRecords) {
         `${label}.label must be one of: ${allowedLabels.join(', ')}`,
       )
     }
-    if (raw.score !== undefined && (!Number.isInteger(raw.score) || raw.score < 0 || raw.score > 10)) {
+    if (
+      raw.score !== undefined && (
+        typeof raw.score !== 'number' ||
+        !Number.isFinite(raw.score) ||
+        raw.score < 0 ||
+        raw.score > 5 ||
+        !Number.isInteger(raw.score * 2)
+      )
+    ) {
       throw createImportError(
         400,
         'VALIDATION_ERROR',
-        `${label}.score must be an integer between 0 and 10`,
+        `${label}.score must be a number between 0 and 5 in increments of 0.5`,
       )
     }
     if (raw.liked !== undefined && typeof raw.liked !== 'boolean') {

@@ -25,9 +25,10 @@ const RECORD_BODY_SCHEMA = {
       maxLength: 500 
     },
     score: {
-      type: 'integer',
+      type: 'number',
       minimum: 0,
-      maximum: 5 
+      maximum: 5,
+      multipleOf: 0.5
     },
     liked: { type: 'boolean' },
     label: {

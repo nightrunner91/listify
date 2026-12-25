@@ -626,6 +626,10 @@
         "shikimori": {
           "title": "Shikimori",
           "description": "Importa anime y manga desde una exportación de Shikimori."
+        },
+        "hltb": {
+          "title": "HowLongToBeat",
+          "description": "Importa juegos de tu lista de partidas de HowLongToBeat."
         }
       },
       "steam": {
@@ -671,6 +675,14 @@
         "dropzoneHint": "Se importan los estados y las puntuaciones. Los episodios vistos y los capítulos leídos no se transfieren.",
         "emptyDescription": "La exportación de Shikimori no contiene anime ni manga para importar."
       },
+      "hltb": {
+        "title": "Importar desde HowLongToBeat",
+        "instruction": "En HowLongToBeat abre Mis juegos → Opciones → Gestionar listas de juegos → Exportar lista de juegos y descarga el CSV (All Playthrough Data). Sube el CSV a continuación.",
+        "siteLink": "Abrir HowLongToBeat",
+        "dropzoneText": "Arrastra aquí un CSV de HowLongToBeat o haz clic para elegir un archivo",
+        "dropzoneHint": "Las listas Playing, Backlog, Replay, Completed y Retired se convierten en estados y tu nota de 0–100 se convierte a 0–5. El tiempo de juego, las plataformas, las fechas y las notas no se transfieren.",
+        "emptyDescription": "La exportación de HowLongToBeat no contiene juegos para importar."
+      },
       "preview": {
         "summary": "Se añadirán {added}, se omitirán {skipped}",
         "addedTitle": "Se añadirán ({count})",
@@ -703,6 +715,9 @@
         "SHIKIMORI_FILE_TOO_LARGE": "El archivo de exportación de Shikimori es demasiado grande (máximo 10 MB).",
         "SHIKIMORI_INVALID_FILE": "Este archivo no es una exportación JSON o XML válida de Shikimori.",
         "SHIKIMORI_EMPTY": "La exportación de Shikimori no contiene anime ni manga para importar.",
+        "HLTB_FILE_TOO_LARGE": "El archivo de exportación de HowLongToBeat es demasiado grande (máximo 10 MB).",
+        "HLTB_INVALID_FILE": "Este archivo no es una exportación CSV válida de HowLongToBeat.",
+        "HLTB_EMPTY": "La exportación de HowLongToBeat no contiene juegos para importar.",
         "RATE_LIMITED": "Demasiados intentos. Espera e inténtalo de nuevo.",
         "VALIDATION_ERROR": "Los datos de importación no son válidos. Vuelve a iniciar la vista previa.",
         "UNKNOWN": "Algo salió mal. Inténtalo de nuevo."

@@ -626,6 +626,10 @@
         "shikimori": {
           "title": "Shikimori",
           "description": "Importuj anime i mangę z eksportu Shikimori."
+        },
+        "hltb": {
+          "title": "HowLongToBeat",
+          "description": "Zaimportuj gry z listy przejść HowLongToBeat."
         }
       },
       "steam": {
@@ -671,6 +675,14 @@
         "dropzoneHint": "Importowane są statusy i oceny. Obejrzane odcinki i przeczytane rozdziały nie są przenoszone.",
         "emptyDescription": "Eksport Shikimori nie zawiera anime ani mangi do importu."
       },
+      "hltb": {
+        "title": "Import z HowLongToBeat",
+        "instruction": "W HowLongToBeat otwórz Moje gry → Opcje → Zarządzaj listami gier → Eksportuj listę gier i pobierz plik CSV (All Playthrough Data). Prześlij CSV poniżej.",
+        "siteLink": "Otwórz HowLongToBeat",
+        "dropzoneText": "Przeciągnij tutaj eksport CSV HowLongToBeat albo kliknij, aby wybrać plik",
+        "dropzoneHint": "Listy Playing, Backlog, Replay, Completed i Retired stają się statusami, a ocena 0–100 jest przeliczana na skalę 0–5. Czas gry, platformy, daty i notatki nie są przenoszone.",
+        "emptyDescription": "Eksport HowLongToBeat nie zawiera gier do importu."
+      },
       "preview": {
         "summary": "Zostanie dodane {added}, pominięte {skipped}",
         "addedTitle": "Zostanie dodane ({count})",
@@ -703,6 +715,9 @@
         "SHIKIMORI_FILE_TOO_LARGE": "Plik eksportu Shikimori jest zbyt duży (maksymalnie 10 MB).",
         "SHIKIMORI_INVALID_FILE": "Ten plik nie jest prawidłowym eksportem JSON lub XML z Shikimori.",
         "SHIKIMORI_EMPTY": "Eksport Shikimori nie zawiera anime ani mangi do importu.",
+        "HLTB_FILE_TOO_LARGE": "Plik eksportu HowLongToBeat jest zbyt duży (maksymalnie 10 MB).",
+        "HLTB_INVALID_FILE": "Ten plik nie jest prawidłowym eksportem CSV z HowLongToBeat.",
+        "HLTB_EMPTY": "Eksport HowLongToBeat nie zawiera gier do importu.",
         "RATE_LIMITED": "Zbyt wiele prób. Odczekaj i spróbuj ponownie.",
         "VALIDATION_ERROR": "Dane importu są nieprawidłowe. Uruchom podgląd ponownie.",
         "UNKNOWN": "Coś poszło nie tak. Spróbuj ponownie."

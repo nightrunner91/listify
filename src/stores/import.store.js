@@ -11,7 +11,7 @@ function normalizeError(error) {
 }
 
 export const useImportStore = defineStore('import', () => {
-  const source = ref(null)       // 'steam' | 'letterboxd' | 'mal' | 'imdb' | 'shikimori' | null
+  const source = ref(null)       // 'steam' | 'letterboxd' | 'mal' | 'imdb' | 'shikimori' | 'hltb' | null
   const preview = ref(null)
   const loading = ref(false)
   const committing = ref(false)
@@ -89,6 +89,13 @@ export const useImportStore = defineStore('import', () => {
     return runPreview(() => api.post('/import/shikimori/preview', formData))
   }
 
+  function previewHltb(file) {
+    source.value = 'hltb'
+    const formData = new FormData()
+    formData.append('file', file)
+    return runPreview(() => api.post('/import/hltb/preview', formData))
+  }
+
   async function commit() {
     if (!source.value || !preview.value) return null
     const records = preview.value.toAdd || []
@@ -125,6 +132,7 @@ export const useImportStore = defineStore('import', () => {
     previewMal,
     previewImdb,
     previewShikimori,
+    previewHltb,
     commit,
   }
 })

@@ -34,7 +34,7 @@ describe('sanitizeRecord', () => {
     assert.deepStrictEqual(record, {
       category: 'games',
       title: '  Portal 2  ',
-      score: 10,
+      score: 5,
       liked: true,
       label: 'completed',
       season: 9999,
@@ -42,7 +42,7 @@ describe('sanitizeRecord', () => {
     })
   })
 
-  test('drops malformed records and non-integer scores', () => {
+  test('accepts half-point scores and drops non-numeric scores', () => {
     assert.strictEqual(sanitizeRecord({ label: 'watched' }, 'films'), null)
     assert.strictEqual(sanitizeRecord({ title: 'Film' }, 'films'), null)
     assert.strictEqual(sanitizeRecord({
@@ -50,12 +50,26 @@ describe('sanitizeRecord', () => {
       label: 'watched' 
     }, 'films'), null)
 
-    const record = sanitizeRecord({
+    const half = sanitizeRecord({
       title: 'Film',
       label: 'watched',
       score: 4.5 
     }, 'films')
-    assert.strictEqual(record.score, 0)
+    assert.strictEqual(half.score, 4.5)
+
+    const rounded = sanitizeRecord({
+      title: 'Film',
+      label: 'watched',
+      score: 4.2
+    }, 'films')
+    assert.strictEqual(rounded.score, 4)
+
+    const nonNumeric = sanitizeRecord({
+      title: 'Film',
+      label: 'watched',
+      score: '4.5'
+    }, 'films')
+    assert.strictEqual(nonNumeric.score, 0)
   })
 
   test('trims and enforces allowed labels for external imports', () => {
@@ -63,7 +77,7 @@ describe('sanitizeRecord', () => {
       {
         title: '  Film  ',
         label: ' watched ',
-        score: 8,
+        score: 4,
         liked: true 
       },
       'films',
@@ -75,7 +89,7 @@ describe('sanitizeRecord', () => {
     assert.deepStrictEqual(record, {
       category: 'films',
       title: 'Film',
-      score: 8,
+      score: 4,
       liked: true,
       label: 'watched',
       season: null,
@@ -264,7 +278,7 @@ describe('buildPreview', () => {
         category: 'anime',
         title: 'Berserk',
         label: 'watched_all',
-        score: 9,
+        score: 4,
         liked: false,
       },
       {
@@ -301,7 +315,7 @@ describe('buildPreview', () => {
         category: 'anime',
         title: 'Berserk',
         label: 'watched_all',
-        score: 9,
+        score: 4,
         liked: false,
       },
       {
@@ -327,9 +341,17 @@ describe('validateExternalCommitPayload', () => {
     category: 'films',
     title: ' Dune (2021) ',
     label: 'watched',
-    score: 9,
+    score: 4,
     liked: true,
   }
+
+  test('accepts half-point scores', () => {
+    const result = validateExternalCommitPayload('letterboxd', [{
+      ...valid,
+      score: 4.5,
+    }])
+    assert.strictEqual(result[0].score, 4.5)
+  })
 
   test('accepts and normalizes valid records', () => {
     assert.deepStrictEqual(validateExternalCommitPayload('letterboxd', [valid]), [
@@ -337,7 +359,7 @@ describe('validateExternalCommitPayload', () => {
         category: 'films',
         title: 'Dune (2021)',
         label: 'watched',
-        score: 9,
+        score: 4,
         liked: true,
         season: null,
         episode: null,
@@ -375,11 +397,11 @@ describe('validateExternalCommitPayload', () => {
       }]],
       ['letterboxd', [{
         ...valid,
-        score: 11 
+        score: 6
       }]],
       ['letterboxd', [{
         ...valid,
-        score: 4.5 
+        score: 4.3
       }]],
       ['letterboxd', [{
         ...valid,
@@ -411,7 +433,7 @@ describe('validateExternalCommitPayload', () => {
         category: 'anime',
         title: ' Berserk ',
         label: 'watched_all',
-        score: 10,
+        score: 5,
       },
       {
         category: 'manga',

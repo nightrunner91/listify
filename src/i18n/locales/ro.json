@@ -626,6 +626,10 @@
         "shikimori": {
           "title": "Shikimori",
           "description": "Importă anime și manga dintr-un export Shikimori."
+        },
+        "hltb": {
+          "title": "HowLongToBeat",
+          "description": "Importă jocuri din lista ta de parcurgeri HowLongToBeat."
         }
       },
       "steam": {
@@ -671,6 +675,14 @@
         "dropzoneHint": "Se importă statusurile și notele. Episoadele vizionate și capitolele citite nu sunt transferate.",
         "emptyDescription": "Exportul Shikimori nu conține anime sau manga de importat."
       },
+      "hltb": {
+        "title": "Import din HowLongToBeat",
+        "instruction": "În HowLongToBeat deschide Jocurile mele → Opțiuni → Gestionează listele de jocuri → Exportă lista de jocuri și descarcă fișierul CSV (All Playthrough Data). Încarcă CSV-ul mai jos.",
+        "siteLink": "Deschide HowLongToBeat",
+        "dropzoneText": "Trage aici un export CSV HowLongToBeat sau fă clic pentru a alege un fișier",
+        "dropzoneHint": "Listele Playing, Backlog, Replay, Completed și Retired devin statusuri, iar nota ta 0–100 este convertită la 0–5. Timpul de joc, platformele, datele și notițele nu sunt transferate.",
+        "emptyDescription": "Exportul HowLongToBeat nu conține jocuri de importat."
+      },
       "preview": {
         "summary": "Se vor adăuga {added}, se vor ignora {skipped}",
         "addedTitle": "Se vor adăuga ({count})",
@@ -703,6 +715,9 @@
         "SHIKIMORI_FILE_TOO_LARGE": "Fișierul de export Shikimori este prea mare (maximum 10 MB).",
         "SHIKIMORI_INVALID_FILE": "Acest fișier nu este un export JSON sau XML Shikimori valid.",
         "SHIKIMORI_EMPTY": "Exportul Shikimori nu conține anime sau manga de importat.",
+        "HLTB_FILE_TOO_LARGE": "Fișierul de export HowLongToBeat este prea mare (maximum 10 MB).",
+        "HLTB_INVALID_FILE": "Acest fișier nu este un export CSV HowLongToBeat valid.",
+        "HLTB_EMPTY": "Exportul HowLongToBeat nu conține jocuri de importat.",
         "RATE_LIMITED": "Prea multe încercări. Așteptați și încercați din nou.",
         "VALIDATION_ERROR": "Datele de import sunt invalide. Reluați previzualizarea.",
         "UNKNOWN": "Ceva a mers greșit. Încercați din nou."

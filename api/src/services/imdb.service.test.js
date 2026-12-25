@@ -109,7 +109,7 @@ describe('parseImdbExport', () => {
         category: 'films',
         title: 'The Matrix (1999)',
         label: 'watched',
-        score: 10,
+        score: 5,
         liked: false,
         season: null,
         episode: null,
@@ -118,7 +118,7 @@ describe('parseImdbExport', () => {
         category: 'tvshows',
         title: 'Breaking Bad (2008)',
         label: 'watched_all',
-        score: 9,
+        score: 4.5,
         liked: false,
         season: null,
         episode: null,
@@ -127,7 +127,7 @@ describe('parseImdbExport', () => {
         category: 'tvshows',
         title: 'Chernobyl (2019)',
         label: 'watched_all',
-        score: 10,
+        score: 5,
         liked: false,
         season: null,
         episode: null,
@@ -136,7 +136,7 @@ describe('parseImdbExport', () => {
         category: 'films',
         title: 'The Normal Heart (2014)',
         label: 'watched',
-        score: 7,
+        score: 3.5,
         liked: false,
         season: null,
         episode: null,
@@ -204,9 +204,9 @@ tt4,6,2024-01-01,,movie,2020
     assert.deepStrictEqual(
       records.map(record => [record.title, record.category, record.score]),
       [
-        ['The Good, the Bad and the Ugly (1966)', 'films', 8],
-        ['Title Without Year', 'tvshows', 5],
-        ['Title With Bad Year', 'films', 4],
+        ['The Good, the Bad and the Ugly (1966)', 'films', 4],
+        ['Title Without Year', 'tvshows', 2.5],
+        ['Title With Bad Year', 'films', 2],
       ],
     )
   })

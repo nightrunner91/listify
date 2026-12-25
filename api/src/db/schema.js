@@ -5,9 +5,9 @@ import {
   smallint,
   boolean,
   timestamp,
-  text,
   index,
-  jsonb
+  jsonb,
+  real
 } from 'drizzle-orm/pg-core'
 
 // ─── Constants ───────────────────────────────────────────────────────────────
@@ -66,7 +66,7 @@ export const records = pgTable('records', {
   userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
   category: varchar('category', { length: 50 }).notNull(),
   title: varchar('title', { length: 500 }).notNull().default(''),
-  score: smallint('score').notNull().default(0),
+  score: real('score').notNull().default(0),
   liked: boolean('liked').notNull().default(false),
   label: varchar('label', { length: 100 }).notNull(),
   season: smallint('season'),

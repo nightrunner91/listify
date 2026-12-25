@@ -81,7 +81,7 @@ describe('parseMalExport', () => {
         category: 'anime',
         title: 'Fullmetal Alchemist: Brotherhood',
         label: 'watched_all',
-        score: 10,
+        score: 5,
         liked: false,
         season: null,
         episode: null,
@@ -90,7 +90,7 @@ describe('parseMalExport', () => {
         category: 'anime',
         title: 'Steins;Gate',
         label: 'watching_now',
-        score: 9,
+        score: 4.5,
         liked: false,
         season: null,
         episode: null,
@@ -108,7 +108,7 @@ describe('parseMalExport', () => {
         category: 'anime',
         title: 'Berserk',
         label: 'dropped',
-        score: 4,
+        score: 2,
         liked: false,
         season: null,
         episode: null,
@@ -161,10 +161,10 @@ describe('parseMalExport', () => {
     assert.deepStrictEqual(
       records.map(record => [record.category, record.title, record.label, record.score]),
       [
-        ['manga', 'Berserk', 'read_now', 9],
-        ['manga', 'Vagabond', 'read', 10],
+        ['manga', 'Berserk', 'read_now', 4.5],
+        ['manga', 'Vagabond', 'read', 5],
         ['manga', 'Blame!', 'on_hold', 0],
-        ['manga', 'Gantz', 'dropped', 5],
+        ['manga', 'Gantz', 'dropped', 2.5],
         ['manga', '20th Century Boys', 'plan_to_read', 0],
       ],
     )
@@ -181,7 +181,7 @@ describe('parseMalExport', () => {
 
     assert.strictEqual(records.length, 1)
     assert.strictEqual(records[0].title, 'Re:Zero & Friends')
-    assert.strictEqual(records[0].score, 8)
+    assert.strictEqual(records[0].score, 4)
     assert.strictEqual(records[0].label, 'watching_now')
   })
 
@@ -205,7 +205,7 @@ describe('parseMalExport', () => {
 
     assert.deepStrictEqual(
       records.map(record => [record.title, record.score]),
-      [['Bad Score', 10]],
+      [['Bad Score', 5]],
     )
   })
 

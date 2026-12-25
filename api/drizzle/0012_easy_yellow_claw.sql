@@ -1,0 +1,1 @@
+ALTER TABLE "records" ALTER COLUMN "score" SET DATA TYPE real;

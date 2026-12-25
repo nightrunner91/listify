@@ -58,6 +58,10 @@ describe('external import routes', () => {
       },
       {
         method: 'POST',
+        url: '/api/import/hltb/preview'
+      },
+      {
+        method: 'POST',
         url: '/api/import/external/commit',
         payload: {
           source: 'steam',
@@ -201,6 +205,31 @@ describe('external import routes', () => {
     })
     assert.strictEqual(response.statusCode, 400)
     assert.strictEqual(response.json().error, 'SHIKIMORI_INVALID_FILE')
+  })
+
+  test('hltb preview accepts multipart uploads and rejects invalid CSV files', async () => {
+    const boundary = '----listifytestboundary'
+    const payload = Buffer.from([
+      `--${boundary}`,
+      'Content-Disposition: form-data; name="file"; filename="HLTB_Games_2026-12-24.csv"',
+      'Content-Type: text/csv',
+      '',
+      'not a hltb export',
+      `--${boundary}--`,
+      '',
+    ].join('\r\n'))
+
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/import/hltb/preview',
+      headers: {
+        authorization: `Bearer ${token}`,
+        'content-type': `multipart/form-data; boundary=${boundary}`,
+      },
+      payload,
+    })
+    assert.strictEqual(response.statusCode, 400)
+    assert.strictEqual(response.json().error, 'HLTB_INVALID_FILE')
   })
 
   test('steam preview reports STEAM_NOT_CONFIGURED and is rate-limited', async () => {

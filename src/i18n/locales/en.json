@@ -626,6 +626,10 @@
         "shikimori": {
           "title": "Shikimori",
           "description": "Import anime and manga from a Shikimori export."
+        },
+        "hltb": {
+          "title": "HowLongToBeat",
+          "description": "Import games from your HowLongToBeat playthrough list."
         }
       },
       "steam": {
@@ -671,6 +675,14 @@
         "dropzoneHint": "Statuses and scores are imported. Watched episodes and read chapters are not transferred.",
         "emptyDescription": "The Shikimori export contains no anime or manga to import."
       },
+      "hltb": {
+        "title": "Import from HowLongToBeat",
+        "instruction": "In HowLongToBeat open My Games → Options → Manage Game Lists → Export Games List and download the CSV (All Playthrough Data). Upload the CSV below.",
+        "siteLink": "Open HowLongToBeat",
+        "dropzoneText": "Drop a HowLongToBeat CSV export here or click to choose a file",
+        "dropzoneHint": "Playing, Backlog, Replay, Completed and Retired lists become statuses, and your 0–100 review score is converted to 0–5. Playtime, platforms, dates and notes are not transferred.",
+        "emptyDescription": "The HowLongToBeat export contains no games to import."
+      },
       "preview": {
         "summary": "Will add {added}, skip {skipped}",
         "addedTitle": "Will be added ({count})",
@@ -703,6 +715,9 @@
         "SHIKIMORI_FILE_TOO_LARGE": "Shikimori export file is too large (max 10 MB).",
         "SHIKIMORI_INVALID_FILE": "This file is not a valid Shikimori JSON or XML export.",
         "SHIKIMORI_EMPTY": "The Shikimori export contains no anime or manga to import.",
+        "HLTB_FILE_TOO_LARGE": "HowLongToBeat export file is too large (max 10 MB).",
+        "HLTB_INVALID_FILE": "This file is not a valid HowLongToBeat CSV export.",
+        "HLTB_EMPTY": "The HowLongToBeat export contains no games to import.",
         "RATE_LIMITED": "Too many attempts. Please wait and try again.",
         "VALIDATION_ERROR": "The import data is invalid. Start the preview again.",
         "UNKNOWN": "Something went wrong. Please try again."

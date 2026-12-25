@@ -73,7 +73,7 @@ function parseScore(value) {
   if (!raw) return 0
   const score = Number(raw)
   if (!Number.isFinite(score) || score <= 0) return 0
-  return Math.min(10, Math.max(1, Math.round(score)))
+  return Math.min(5, Math.max(0.5, Math.round(score) / 2))
 }
 
 function isGzip(buffer) {
