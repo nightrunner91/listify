@@ -55,14 +55,19 @@ const router = createRouter({
       }
     },
     {
-      path: '/community',
-      name: 'Community',
+      path: '/collections',
+      name: 'Collections',
       component: () => import('@/views/PublicDirectoryPage.vue'),
       meta: {
         requiresAuth: false,
         isPublic: true,
         title: 'directory.title'
       }
+    },
+    {
+      // Legacy redirect — keep old /community links working
+      path: '/community',
+      redirect: '/collections'
     },
     {
       path: '/u/:identifier',

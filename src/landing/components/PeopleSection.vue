@@ -18,7 +18,7 @@
         <div class="ppl-actions">
           <a
             class="link"
-            href="/cabinet/#/community"
+            href="/cabinet/#/collections"
           >{{ t('landing.people.browse') }}</a>
           <button
             class="ppl-pause"

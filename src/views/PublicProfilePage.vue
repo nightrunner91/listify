@@ -418,7 +418,7 @@ watch(
           </n-text>
         </div>
         <router-link
-          to="/community"
+          to="/collections"
           class="public-profile__navlink"
         >
           {{ t('publicProfile.viewCommunity') }}
