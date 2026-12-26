@@ -3,6 +3,7 @@
  * @description This store is used to save, update and get grid parameters
  */
 
+import { prefersReducedMotion } from '@/utils/motion'
 import {
   ref,
   computed,
@@ -125,7 +126,7 @@ export const useGridStore = defineStore('grid', () => {
     requestAnimationFrame(() => {
       window.scrollTo({
         top: document.documentElement.scrollHeight,
-        behavior: 'smooth'
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth'
       })
     })
   }

@@ -39,10 +39,13 @@ import {
 import LyRecord from '@/features/records/components/ly-record/LyRecord.vue'
 import LyGithub from '@/components/base/ly-github/LyGithub.vue'
 import LyVersion from '@/components/base/ly-version/LyVersion.vue'
+import LyThemeSwitcher from '@/components/base/ly-theme-switcher/LyThemeSwitcher.vue'
+import LyLanguageSwitcher from '@/components/base/ly-language-switcher/LyLanguageSwitcher.vue'
 import LyScroller from '@/components/base/ly-scroller/LyScroller.vue'
 import LyPublicActivity from '@/components/base/ly-public-activity/LyPublicActivity.vue'
 import LyProfileHero from '@/features/public/components/LyProfileHero.vue'
 import { darkThemeOverrides } from '@/theme.config.js'
+import { prefersReducedMotion as motionReduced } from '@/utils/motion'
 import {
   CATEGORIES, CATEGORY_ICONS, sortRecords
 } from '@/stores/records.store'
@@ -266,7 +269,7 @@ function resetPaneState() {
 }
 
 function prefersReducedMotion() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  return motionReduced()
 }
 
 /**
@@ -417,12 +420,16 @@ watch(
             stify
           </n-text>
         </div>
-        <router-link
-          to="/collections"
-          class="public-profile__navlink"
-        >
-          {{ t('publicProfile.viewCommunity') }}
-        </router-link>
+        <div class="public-profile__actions">
+          <ly-theme-switcher />
+          <ly-language-switcher />
+          <router-link
+            to="/collections"
+            class="public-profile__navlink"
+          >
+            {{ t('publicProfile.viewCommunity') }}
+          </router-link>
+        </div>
       </div>
     </n-layout-header>
     <!-- end::Branding Navbar -->
@@ -776,6 +783,12 @@ watch(
 }
 
 .public-profile {
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
   &__navbar {
     transition: opacity 0.2s ease, background-color 0.2s ease;
   }

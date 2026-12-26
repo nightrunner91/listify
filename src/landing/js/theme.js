@@ -1,12 +1,15 @@
-/* The theme control. The page's theme is one attribute on <html>, resolved before paint by the
-   bootstrap in index.html; this module owns the button, storage and the cabinet sync.
+/* The theme and appearance control. The page's theme is one attribute on <html>, resolved before
+   paint by the bootstrap in index.html; this module owns the button, storage and the account sync
+   for theme, motion and language.
 
-   The cabinet's three modes are the contract: `theme` holds 'light', 'dark' or 'system' (missing
-   reads as light here). 'system' follows prefers-color-scheme. A click picks an explicit side,
-   stores it in the same key and, when the visitor is signed in, saves it to /api/settings so the
-   cabinet opens on the same choice. On load the saved account setting comes back the other way,
-   and a change in another tab arrives through the storage event. */
-import { tClient } from '../i18n.js'
+   The cabinet's contract is shared: `theme` holds 'light', 'dark' or 'system' (missing reads as
+   light here), `motion` holds 'on' or 'off' (missing means animations on), and `ly_i18n_locale`
+   holds the interface language. The same choices are saved to /api/settings so the cabinet,
+   public collection pages and the landing all open on the same ones. */
+import {
+  tClient, resolveDocumentLocale 
+} from '../i18n.js'
+import { landingLocaleCodes } from '../locales.mjs'
 import {
   THEME_KEY,
   isThemeMode,
@@ -15,9 +18,59 @@ import {
   writeThemeMode
 } from '@/utils/theme.js'
 import {
-  getAccountTheme,
-  setAccountTheme
+  MOTION_KEY,
+  MOTION_OFF,
+  readMotionPreference,
+  writeMotionPreference
+} from '@/utils/motion.js'
+import {
+  getAccountSettings,
+  setAccountSettings
 } from '@/utils/theme-sync.js'
+
+const LOCALE_KEY = 'ly_i18n_locale'
+const PENDING_LOCALE_KEY = 'listify_locale_pending'
+
+const readStoredLocale = () => {
+  try {
+    const value = localStorage.getItem(LOCALE_KEY)
+    return landingLocaleCodes.includes(value) ? value : null
+  } catch {
+    return null
+  }
+}
+
+const writeStoredLocale = code => {
+  try {
+    localStorage.setItem(LOCALE_KEY, code)
+  } catch { /* private mode: the navigation still lands on the chosen language */ }
+}
+
+const readPendingLocale = () => {
+  try {
+    return sessionStorage.getItem(PENDING_LOCALE_KEY)
+  } catch {
+    return null
+  }
+}
+
+const clearPendingLocale = () => {
+  try {
+    sessionStorage.removeItem(PENDING_LOCALE_KEY)
+  } catch { /* private mode */ }
+}
+
+const localePath = code => (code === 'en' ? '/' : `/${code}/`)
+
+const navigateToLocale = code => {
+  const current = resolveDocumentLocale()
+  if (current === code) return
+  const url = new URL(location.href)
+  const segments = url.pathname.split('/').filter(Boolean)
+  if (segments.length && landingLocaleCodes.includes(segments[0])) segments.shift()
+  url.pathname = localePath(code) + segments.join('/')
+  location.replace(url.href)
+}
 
 const root = document.documentElement
 const button = document.querySelector('[data-theme-toggle]')
@@ -71,7 +124,14 @@ function apply(mode, persist = null) {
   if (flipped) root.dispatchEvent(new CustomEvent('themechange', { detail: { theme: mode } }))
 }
 
+function applyMotion(off) {
+  root.dataset.motion = off ? MOTION_OFF : ''
+  if (off) root.classList.add('m-enter-done')
+  window.dispatchEvent(new CustomEvent('motionchange', { detail: { off } }))
+}
+
 apply(read())
+applyMotion(readMotionPreference())
 
 /* The switch moves the whole palette, so it is crossfaded rather than cut: one root snapshot, the
    same 200ms the kit's menus open on. A browser without the API, reduced motion or the page's motion
@@ -81,7 +141,7 @@ const flip = () => {
   const commit = () => {
     revision += 1
     apply(next, next)
-    void setAccountTheme(next)
+    void setAccountSettings({ theme: next })
   }
   const cut = root.dataset.motion === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches
   if (cut || !document.startViewTransition) {
@@ -95,13 +155,23 @@ const flip = () => {
 
 button?.addEventListener('click', flip)
 
-/* The cabinet's restoreTheme writes the account setting into localStorage; when it changes there,
-   keep this page — and any other open landing tab — on the same side immediately. */
 const onStorage = event => {
-  if (event.key !== THEME_KEY) return
-  const mode = isThemeMode(event.newValue) ? event.newValue : 'light'
-  revision += 1
-  apply(resolve(mode))
+  if (event.key === THEME_KEY) {
+    const mode = isThemeMode(event.newValue) ? event.newValue : 'light'
+    revision += 1
+    apply(resolve(mode))
+    return
+  }
+  if (event.key === MOTION_KEY) {
+    const off = event.newValue === MOTION_OFF
+    applyMotion(off)
+    /* Reload once so every script (hero entrance, demos, Lenis) starts from the new switch. */
+    location.reload()
+    return
+  }
+  if (event.key === LOCALE_KEY && landingLocaleCodes.includes(event.newValue)) {
+    navigateToLocale(event.newValue)
+  }
 }
 
 const onSchemeChange = () => {
@@ -114,17 +184,62 @@ const onSchemeChange = () => {
 const resync = () => {
   const mode = readMode()
   const next = resolve(mode)
-  if (root.dataset.theme === next) return
-  revision += 1
-  apply(next)
+  if (root.dataset.theme !== next) {
+    revision += 1
+    apply(next)
+  }
+  const off = readMotionPreference()
+  if ((root.dataset.motion === MOTION_OFF) !== off) applyMotion(off)
 }
 
 async function syncFromAccount() {
   const atStart = revision
-  const mode = await getAccountTheme()
-  if (!mode || revision !== atStart) return
-  if (readThemeMode() === mode && root.dataset.theme === resolve(mode)) return
-  apply(resolve(mode), mode)
+  const settings = await getAccountSettings()
+  if (!settings) return
+
+  const mode = isThemeMode(settings.theme) ? settings.theme : null
+  if (mode && revision === atStart) {
+    if (readThemeMode() !== mode || root.dataset.theme !== resolve(mode)) {
+      apply(resolve(mode), mode)
+    }
+  }
+
+  let needsReload = false
+  if (typeof settings.reduceMotion === 'boolean') {
+    const wasOff = root.dataset.motion === MOTION_OFF
+    const off = settings.reduceMotion
+    if (off !== wasOff) {
+      writeMotionPreference(off)
+      applyMotion(off)
+      needsReload = true
+    }
+  }
+
+  const serverLocale = landingLocaleCodes.includes(settings.locale) ? settings.locale : null
+  if (serverLocale) {
+    const current = resolveDocumentLocale()
+    const pending = readPendingLocale()
+    const stored = readStoredLocale()
+    if (pending && pending === current && pending !== serverLocale) {
+      /* The visitor just picked a language here; the PUT can still be in flight. Keep the local
+         choice and let the account catch up instead of bouncing the page back. */
+      if (stored !== current) writeStoredLocale(current)
+      clearPendingLocale()
+      void setAccountSettings({ locale: current })
+    } else if (serverLocale !== current || stored !== serverLocale) {
+      if (stored !== serverLocale) writeStoredLocale(serverLocale)
+      clearPendingLocale()
+      navigateToLocale(serverLocale)
+      return
+    } else if (pending) {
+      clearPendingLocale()
+    }
+  }
+
+  if (needsReload) {
+    /* Reload so every script starts from the account's motion choice (and stops anything running). */
+    location.reload()
+  }
 }
 
 addEventListener('storage', onStorage)

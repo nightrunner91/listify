@@ -102,6 +102,8 @@ export const customListRecords = pgTable('custom_list_records', {
 export const userSettings = pgTable('user_settings', {
   userId: uuid('user_id').primaryKey().references(() => users.id, { onDelete: 'cascade' }),
   theme: varchar('theme', { length: 10 }).notNull().default('system'),
+  locale: varchar('locale', { length: 5 }),
+  reduceMotion: boolean('reduce_motion').notNull().default(false),
   updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
 })
 

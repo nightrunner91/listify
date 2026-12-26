@@ -16,10 +16,15 @@ import fr from './locales/fr.json'
 import es from './locales/es.json'
 import de from './locales/de.json'
 
+export const LOCALE_KEY = 'ly_i18n_locale'
+export const SUPPORTED_LOCALES = ['en', 'ru', 'ro', 'uk', 'pl', 'fr', 'es', 'de']
+
+export const isSupportedLocale = value => SUPPORTED_LOCALES.includes(value)
+
 // Try to get saved language from localStorage
 const getSavedLocale = () => {
   try {
-    const saved = localStorage.getItem('ly_i18n_locale')
+    const saved = localStorage.getItem(LOCALE_KEY)
     if (saved) return saved
   } catch (e) {
     console.error('Error reading locale from localStorage', e)
@@ -37,12 +42,11 @@ const getBrowserLocale = () => {
 
 const getStartingLocale = () => {
   const saved = getSavedLocale()
-  const allowedLocales = ['en', 'ru', 'ro', 'uk', 'pl', 'fr', 'es', 'de']
-  if (saved && allowedLocales.includes(saved)) {
+  if (saved && isSupportedLocale(saved)) {
     return saved
   }
   const browser = getBrowserLocale()
-  if (allowedLocales.includes(browser)) {
+  if (isSupportedLocale(browser)) {
     return browser
   }
   return 'en'
@@ -69,8 +73,14 @@ const i18n = createI18n({
   }
 })
 
+if (typeof document !== 'undefined') {
+  document.documentElement.lang = startingLocale
+}
+
 // Add a hook to save locale changes
 export const setI18nLanguage = (locale) => {
+  if (!isSupportedLocale(locale)) return false
+
   if (i18n.mode === 'legacy') {
     i18n.global.locale = locale
   } else {
@@ -79,13 +89,19 @@ export const setI18nLanguage = (locale) => {
 
   // Update moment locale
   moment.locale(locale)
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = locale
+  }
 
   try {
-    localStorage.setItem('ly_i18n_locale', locale)
+    localStorage.setItem(LOCALE_KEY, locale)
   } catch (e) {
     console.error('Error saving locale to localStorage', e)
   }
+  return true
 }
+
+export { getSavedLocale }
 
 export default i18n
 

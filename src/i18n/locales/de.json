@@ -639,7 +639,8 @@
       "profile": "Profil",
       "privacy": "Privatsphäre",
       "import": "Import",
-      "export": "Export"
+      "export": "Export",
+      "appearance": "Darstellung"
     },
     "profile": {
       "title": "Profil",
@@ -919,6 +920,24 @@
         "retry": "Erneut prüfen",
         "emptyDescription": "Dieses MyShows-Profil enthält keine Serien oder Filme zum Importieren."
       }
+    },
+    "appearance": {
+      "title": "Darstellung",
+      "description": "Passe an, wie Listify für dich aussieht und sich verhält. Änderungen gelten sofort und werden im Konto gespeichert.",
+      "theme": {
+        "title": "Design",
+        "description": "Wähle eine helle oder dunkle Darstellung oder folge deiner Systemeinstellung."
+      },
+      "language": {
+        "title": "Sprache",
+        "description": "Sprache der Oberfläche im Konto, auf öffentlichen Sammlungsseiten und auf der Startseite."
+      },
+      "motion": {
+        "title": "Animationen",
+        "description": "Alle Übergänge, Effekte und das weiche Scrollen auf der ganzen Seite ausschalten, einschließlich der Startseite.",
+        "disable": "Animationen deaktivieren"
+      },
+      "autoSaved": "Änderungen werden automatisch gespeichert."
     }
   }
 }

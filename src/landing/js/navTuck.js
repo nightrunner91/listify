@@ -13,6 +13,7 @@ if (nav) {
   let tuckedNext = tucked
 
   onFrame(() => {
+    if (document.documentElement.dataset.motion === 'off') { tuckedNext = false; return }
     const y = Math.max(0, scrollY)
     const dy = y - last
     if (Math.abs(dy) < 4) { tuckedNext = tucked; return }

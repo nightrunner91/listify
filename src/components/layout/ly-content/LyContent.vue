@@ -33,6 +33,7 @@ import {
 } from '@/stores/records.store'
 import { useI18n } from 'vue-i18n'
 import { setScrollContentToTop } from '@/router'
+import { prefersReducedMotion } from '@/utils/motion'
 
 const { t } = useI18n()
 const menuStore = useMenuStore()
@@ -48,6 +49,10 @@ const isCategoryPage = computed(() => CATEGORIES.includes(route.meta.tag))
 
 function goToProfileSettings() {
   router.push({ name: 'SettingsProfile' })
+}
+
+function scrollBehavior() {
+  return prefersReducedMotion() ? 'auto' : 'smooth'
 }
 
 function scrollContentToTop() {
@@ -168,8 +173,8 @@ function confirmDeleteList() {
     <!-- end::Content Layout -->
 
     <ly-scroller
-      @scroll-top="contentRef?.scrollTo({ top: 0, behavior: 'smooth' })"
-      @scroll-bottom="contentRef?.scrollTo({ top: 999999999, behavior: 'smooth' })"
+      @scroll-top="contentRef?.scrollTo({ top: 0, behavior: scrollBehavior() })"
+      @scroll-bottom="contentRef?.scrollTo({ top: 999999999, behavior: scrollBehavior() })"
     />
   </n-layout-content>
 </template>

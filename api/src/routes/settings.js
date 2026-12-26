@@ -4,6 +4,7 @@ import { eq } from 'drizzle-orm'
 import { authenticate } from '../middleware/authenticate.js'
 
 const VALID_THEMES = ['light', 'dark', 'system']
+const VALID_LOCALES = ['en', 'ru', 'ro', 'uk', 'pl', 'fr', 'es', 'de']
 
 export default async function settingsRoutes(app) {
 
@@ -15,7 +16,7 @@ export default async function settingsRoutes(app) {
     schema: {
       tags: ['Settings'],
       summary: 'Get user settings',
-      description: 'Returns the stored settings, or defaults (`theme: "system"`) when nothing is saved yet.',
+      description: 'Returns the stored settings, or defaults (`theme: "system"`, `locale: null`, `reduceMotion: false`) when nothing is saved yet.',
     },
   }, async (request) => {
     const userId = request.user.id
@@ -28,7 +29,9 @@ export default async function settingsRoutes(app) {
 
     return settings ?? {
       userId,
-      theme: 'system' 
+      theme: 'system',
+      locale: null,
+      reduceMotion: false,
     }
   })
 
@@ -38,13 +41,21 @@ export default async function settingsRoutes(app) {
     schema: {
       tags: ['Settings'],
       summary: 'Update user settings',
+      description: 'Partial update: any subset of theme, locale and reduceMotion.',
       body: {
         type: 'object',
-        required: ['theme'],
+        minProperties: 1,
         properties: {
           theme: {
             type: 'string',
-            enum: VALID_THEMES 
+            enum: VALID_THEMES
+          },
+          locale: {
+            type: 'string',
+            enum: VALID_LOCALES
+          },
+          reduceMotion: {
+            type: 'boolean'
           },
         },
         additionalProperties: false,
@@ -52,19 +63,24 @@ export default async function settingsRoutes(app) {
     },
   }, async (request, reply) => {
     const userId = request.user.id
-    const { theme } = request.body
+    const { theme, locale, reduceMotion } = request.body
+    const changes = {}
+
+    if (theme !== undefined) changes.theme = theme
+    if (locale !== undefined) changes.locale = locale
+    if (reduceMotion !== undefined) changes.reduceMotion = reduceMotion
 
     const [updated] = await db
       .insert(userSettings)
       .values({
         userId,
-        theme 
+        ...changes
       })
       .onConflictDoUpdate({
         target: userSettings.userId,
         set: {
-          theme,
-          updatedAt: new Date() 
+          ...changes,
+          updatedAt: new Date()
         },
       })
       .returning()

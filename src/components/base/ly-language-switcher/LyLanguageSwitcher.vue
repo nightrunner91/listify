@@ -9,9 +9,10 @@ import {
   NIcon
 } from 'naive-ui'
 import { useI18n } from 'vue-i18n'
-import { setI18nLanguage } from '@/i18n'
+import { useThemeStore } from '@/stores/theme.store'
 
 const { locale } = useI18n()
+const themeStore = useThemeStore()
 
 const flagMap = {
   en: 'gb', // English
@@ -74,7 +75,7 @@ const options = [
 const currentFlag = computed(() => flagMap[locale.value] || flagMap.en)
 
 const handleSelect = (key) => {
-  setI18nLanguage(key)
+  themeStore.setLocale(key)
 }
 </script>
 

@@ -40,6 +40,7 @@
   <link rel="stylesheet" href="/assets/system.css">
   <link rel="stylesheet" href="/assets/ui/cards.css">
   <link rel="stylesheet" href="/assets/motion/motion.css">
+  <link rel="stylesheet" href="/assets/motion/off.css">
   <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
   <link rel="stylesheet" href="/assets/layout/layout.css">
   <link rel="stylesheet" href="/assets/icons/icon.css">
@@ -50,13 +51,14 @@
       var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       var themeMode = storedTheme === 'dark' || (storedTheme === 'system' && prefersDark) ? 'dark' : 'light';
       document.documentElement.dataset.theme = themeMode;
+      if (localStorage.getItem('motion') === 'off') document.documentElement.dataset.motion = 'off';
       var themeMeta = document.querySelector('meta[name="theme-color"]');
       var themePaper = getComputedStyle(document.documentElement).getPropertyValue('--p-bg').trim();
       if (themeMeta && themePaper) themeMeta.setAttribute('content', themePaper);
     } catch (e) { document.documentElement.dataset.theme = 'light'; }
   </script>
   <!-- locale-redirect -->
-  <script>document.documentElement.classList.add('m-enter'); setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700)</script>
+  <script>if (document.documentElement.dataset.motion !== 'off') { document.documentElement.classList.add('m-enter'); setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700) }</script>
   <script defer src="/assets/backgrounds/backgrounds.js"></script>
   <script>document.documentElement.classList.add('mo-js'); setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500)</script>
   <link rel="modulepreload" href="/assets/moments/moments.js">

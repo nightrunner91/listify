@@ -43,7 +43,7 @@
 */
 const BASE = new URL('./', import.meta.url);
 const reducedQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
-export const reduced = () => !!(reducedQuery && reducedQuery.matches);
+export const reduced = () => !!(reducedQuery && reducedQuery.matches) || (typeof document !== 'undefined' && document.documentElement.dataset.motion === 'off');
 /** true when el sits under data-ui-still: it shows its finished picture and never cycles */
 export const isStill = el => !!(el && el.closest && el.closest('[data-ui-still]'));
 

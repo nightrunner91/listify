@@ -27,11 +27,11 @@ import {
 } from 'naive-ui'
 import {
   PhMagnifyingGlass as SearchIcon,
-  PhMoon as DarkIcon,
-  PhSun as LightIcon,
   PhUsersThree as UsersIcon
 } from 'phosphor-vue'
 import LyGithub from '@/components/base/ly-github/LyGithub.vue'
+import LyThemeSwitcher from '@/components/base/ly-theme-switcher/LyThemeSwitcher.vue'
+import LyLanguageSwitcher from '@/components/base/ly-language-switcher/LyLanguageSwitcher.vue'
 import LyVersion from '@/components/base/ly-version/LyVersion.vue'
 import LyMemberCard from '@/features/public/components/LyMemberCard.vue'
 import { darkThemeOverrides } from '@/theme.config.js'
@@ -67,16 +67,6 @@ const loadingMore = ref(false)
 const error = ref(null)
 const searchQuery = ref('')
 const sortKey = ref('activity')
-
-const isDark = computed(() => Boolean(themeStore.currentTheme))
-const themeToggleIcon = computed(() => (isDark.value ? LightIcon : DarkIcon))
-const themeToggleLabel = computed(() => t(
-  isDark.value ? 'landing.nav.themeDark' : 'landing.nav.themeLight'
-))
-
-function toggleTheme() {
-  themeStore.setTheme(isDark.value ? 'light' : 'dark')
-}
 
 const heroChipColor = {
   color: 'rgba(255, 255, 255, 0.14)',
@@ -265,21 +255,8 @@ onMounted(() => {
           </n-text>
         </div>
         <div class="directory__actions">
-          <n-button
-            quaternary
-            circle
-            class="directory__theme-toggle"
-            :aria-label="themeToggleLabel"
-            :title="themeToggleLabel"
-            @click="toggleTheme"
-          >
-            <template #icon>
-              <n-icon
-                :component="themeToggleIcon"
-                :size="18"
-              />
-            </template>
-          </n-button>
+          <ly-theme-switcher />
+          <ly-language-switcher />
           <router-link
             v-if="authStore.user"
             :to="{ name: 'Start' }"

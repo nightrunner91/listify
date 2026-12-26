@@ -14,6 +14,7 @@ import {
 } from 'naive-ui'
 import {
   PhUserCircle as ProfileIcon,
+  PhPalette as AppearanceIcon,
   PhShieldCheck as PrivacyIcon,
   PhDownloadSimple as ImportIcon,
   PhExport as ExportIcon
@@ -30,6 +31,11 @@ const sections = computed(() => [
     name: 'SettingsProfile',
     label: t('settings.navigation.profile'),
     icon: ProfileIcon,
+  },
+  {
+    name: 'SettingsAppearance',
+    label: t('settings.navigation.appearance'),
+    icon: AppearanceIcon,
   },
   {
     name: 'SettingsPrivacy',

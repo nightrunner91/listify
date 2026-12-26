@@ -22,7 +22,7 @@ function placeHeroThumb(animate = true) {
     x: tabRect.left - wrapRect.left - heroTabsWrap.clientLeft,
     w: tabRect.width 
   }
-  if (!animate || !thumbW) {
+  if (!animate || !thumbW || document.documentElement.dataset.motion === 'off') {
     heroThumb.style.transition = 'none'
     heroThumb.style.width = `${to.w}px`
     heroThumb.style.transform = `translateX(${to.x}px) scaleX(1)`

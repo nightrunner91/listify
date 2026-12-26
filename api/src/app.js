@@ -138,7 +138,7 @@ export async function buildApp() {
           },
           {
             name: 'Settings',
-            description: 'Per-user settings such as theme' 
+            description: 'Per-user appearance settings: theme, language and reduced motion' 
           },
           {
             name: 'Activities',

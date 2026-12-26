@@ -1,0 +1,118 @@
+/*
+  User motion preference: <html data-motion="off">.
+  Switches off every CSS animation, transition, smooth scroll and hover move in both the landing
+  and the cabinet (including public collection pages). JS entry points also check the same attribute
+  or the shared `motion` localStorage key; this sheet is the final guarantee for anything CSS-driven.
+*/
+
+html[data-motion="off"],
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-motion="off"]::view-transition-old(root),
+html[data-motion="off"]::view-transition-new(root) {
+  animation: none !important;
+}
+
+/* Controls that only exist to pause motion are not needed when all motion is off. */
+html[data-motion="off"] .loop-pause,
+html[data-motion="off"] .ppl-pause {
+  display: none !important;
+}
+
+/* Mirrors of the landing's prefers-reduced-motion keeps. */
+html[data-motion="off"] .card:hover,
+html[data-motion="off"] .card--open:hover > .panel,
+html[data-motion="off"] :is(a, .card:has(a), .m-zoom):hover :is(.frame__img, .tile__media > img, img, video),
+html[data-motion="off"] :is(a, button):active,
+html[data-motion="off"] .btn:is(:hover, :active),
+html[data-motion="off"] :is(.btn--arrow, .link):hover::after,
+html[data-motion="off"] :is(a, button):hover > .m-arrow :is(.m-arrow__head, .m-arrow__stem) {
+  transform: none !important;
+}
+
+html[data-motion="off"] .m-arrow__stem {
+  opacity: 1;
+  transform: none;
+}
+
+html[data-motion="off"] .nav__menu {
+  transform: none !important;
+}
+
+html[data-motion="off"] .nav,
+html[data-motion="off"] .nav.is-tucked {
+  transition: none !important;
+}
+
+html[data-motion="off"] .nav.is-tucked {
+  transform: none !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+html[data-motion="off"] .m-tab-ind {
+  transition: none !important;
+}
+
+html[data-motion="off"] .m-switch::before {
+  transition: none !important;
+}
+
+html[data-motion="off"] .m-switch:active::before {
+  transform: none !important;
+}
+
+html[data-motion="off"] .m-switch[aria-checked="true"]::before,
+html[data-motion="off"] .m-switch[aria-checked="true"]:active::before {
+  transform: translateX(16px);
+}
+
+html[data-motion="off"] .m-check::before {
+  transform: rotate(-45deg) scale(1);
+  transition: none !important;
+}
+
+html[data-motion="off"] .bento:has(> .card:is(:hover, :focus-within)) > .card:not(:is(:hover, :focus-within)) {
+  scale: none;
+}
+
+html[data-motion="off"] .cat-index.is-reveal > li {
+  opacity: 1 !important;
+  translate: none !important;
+}
+
+html[data-motion="off"] .cat-row--custom:hover .cat-row__chev {
+  translate: none !important;
+}
+
+html[data-motion="off"] .ppl-card:hover {
+  transform: none !important;
+}
+
+html[data-motion="off"] .theme-toggle:active {
+  transform: none !important;
+}
+
+html[data-motion="off"] .m-switch,
+html[data-motion="off"] .m-check {
+  transition: none !important;
+}
+
+/* One card helper in the public cards sheet sets its fade with !important; match its weight. */
+html[data-motion="off"] .plan.is-featured.is-fading > .fx-canvas {
+  transition: none !important;
+}
+
+/* A CSS loop [data-m-loop] keeps its finished frame instead of snapping to frame zero. */
+html[data-motion="off"] [data-m-loop] * {
+  animation-duration: var(--m-cycle) !important;
+  animation-iteration-count: infinite !important;
+  animation-delay: calc(-1 * var(--m-still) * var(--m-cycle)) !important;
+  animation-play-state: paused !important;
+}

@@ -639,7 +639,8 @@
       "profile": "Profile",
       "privacy": "Privacy",
       "import": "Import",
-      "export": "Export"
+      "export": "Export",
+      "appearance": "Appearance"
     },
     "profile": {
       "title": "Profile",
@@ -919,6 +920,24 @@
         "retry": "Check again",
         "emptyDescription": "This MyShows profile has no TV shows or movies to import."
       }
+    },
+    "appearance": {
+      "title": "Appearance",
+      "description": "Personalise how Listify looks and behaves for you. Changes apply immediately and are saved to your account.",
+      "theme": {
+        "title": "Theme",
+        "description": "Choose a light or dark look, or follow your system setting."
+      },
+      "language": {
+        "title": "Language",
+        "description": "Interface language for the cabinet, public collection pages and the home page."
+      },
+      "motion": {
+        "title": "Animations",
+        "description": "Turn off every transition, animated effect and smooth scroll across the site, including the home page.",
+        "disable": "Disable animations"
+      },
+      "autoSaved": "Changes are saved automatically."
     }
   }
 }

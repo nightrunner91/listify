@@ -16,8 +16,19 @@ import {
   THEME_KEY,
   isThemeMode,
   readThemeMode,
-  resolveTheme
+  resolveTheme,
+  writeThemeMode
 } from '@/utils/theme'
+import {
+  setI18nLanguage, isSupportedLocale, LOCALE_KEY 
+} from '@/i18n'
+import {
+  MOTION_KEY,
+  MOTION_OFF,
+  applyMotionPreference,
+  readMotionPreference,
+  writeMotionPreference
+} from '@/utils/motion'
 
 export const useThemeStore = defineStore('theme', () => {
   /** @description Media query to watch for system color scheme changes */
@@ -31,6 +42,11 @@ export const useThemeStore = defineStore('theme', () => {
    * @description Current theme mode: 'light', 'dark', or 'system'
    */
   const themeMode = ref('system')
+
+  /** @type {import('vue').Ref<boolean>} */
+  const reduceMotion = ref(readMotionPreference())
+
+  applyMotionPreference(reduceMotion.value)
 
   /**
    * @function categoryColor
@@ -48,16 +64,17 @@ export const useThemeStore = defineStore('theme', () => {
    * @function applyThemeMode
    * @description Internal logic to apply a theme mode and update the body class
    * @param {string} mode - 'light', 'dark', or 'system'
-   * @param {boolean} [save=true] - Whether to trigger side effects
    */
-  function applyThemeMode(mode, save = true) {
+  function applyThemeMode(mode) {
     themeMode.value = mode
 
     /* same rule as the landing: 'system' follows the OS, an unknown value falls back to light */
     const prefersDark = window.matchMedia
       ? window.matchMedia('(prefers-color-scheme: dark)').matches
       : true
-    currentTheme.value = resolveTheme(mode, prefersDark) === 'dark' ? darkTheme : null
+    const resolved = resolveTheme(mode, prefersDark)
+    currentTheme.value = resolved === 'dark' ? darkTheme : null
+    document.documentElement.dataset.theme = resolved
 
     applyBodyClassname()
   }
@@ -69,10 +86,11 @@ export const useThemeStore = defineStore('theme', () => {
    * @param {string} mode - 'light', 'dark', or 'system'
    */
   async function setTheme(mode) {
+    if (!isThemeMode(mode)) return
     applyThemeMode(mode)
 
     // Save to local storage as fallback
-    localStorage.setItem(THEME_KEY, mode)
+    writeThemeMode(mode)
 
     // Save to API if authenticated
     const authStore = useAuthStore()
@@ -82,6 +100,39 @@ export const useThemeStore = defineStore('theme', () => {
       } catch (e) {
         // ignore errors
       }
+    }
+  }
+
+  /**
+   * @function setLocale
+   * @description Applies and persists the interface language in localStorage and the account settings
+   * @param {string} locale
+   */
+  function setLocale(locale) {
+    if (!isSupportedLocale(locale)) return false
+    setI18nLanguage(locale)
+
+    const authStore = useAuthStore()
+    if (authStore.user) {
+      api.put('/settings', { locale }).catch(() => {})
+    }
+    return true
+  }
+
+  /**
+   * @function setReduceMotion
+   * @description Applies and persists the user's animation preference
+   * @param {boolean} disabled
+   */
+  function setReduceMotion(disabled) {
+    const next = Boolean(disabled)
+    reduceMotion.value = next
+    writeMotionPreference(next)
+    applyMotionPreference(next)
+
+    const authStore = useAuthStore()
+    if (authStore.user) {
+      api.put('/settings', { reduceMotion: next }).catch(() => {})
     }
   }
 
@@ -113,20 +164,28 @@ export const useThemeStore = defineStore('theme', () => {
         const settings = await api.get('/settings')
         if (isThemeMode(settings.theme)) {
           savedTheme = settings.theme
-          localStorage.setItem(THEME_KEY, savedTheme)
+          writeThemeMode(savedTheme)
+        }
+        if (isSupportedLocale(settings.locale)) {
+          setI18nLanguage(settings.locale)
+        }
+        if (typeof settings.reduceMotion === 'boolean') {
+          reduceMotion.value = settings.reduceMotion
+          writeMotionPreference(settings.reduceMotion)
+          applyMotionPreference(settings.reduceMotion)
         }
       } catch (e) {
         // use local fallback
       }
     }
 
-    applyThemeMode(savedTheme, false)
+    applyThemeMode(savedTheme)
   }
 
   // Side effects (Watchers / Event listeners)
   mediaQuery.addEventListener('change', () => {
     if (themeMode.value === 'system') {
-      applyThemeMode('system', false)
+      applyThemeMode('system')
     }
   })
 
@@ -134,11 +193,19 @@ export const useThemeStore = defineStore('theme', () => {
      missed the storage event while this page was frozen) */
   const syncStoredTheme = () => {
     const stored = readThemeMode()
-    if (stored && stored !== themeMode.value) applyThemeMode(stored, false)
+    if (stored && stored !== themeMode.value) applyThemeMode(stored)
   }
   window.addEventListener('storage', event => {
     if (event.key === THEME_KEY && isThemeMode(event.newValue) && event.newValue !== themeMode.value) {
-      applyThemeMode(event.newValue, false)
+      applyThemeMode(event.newValue)
+    }
+    if (event.key === LOCALE_KEY && isSupportedLocale(event.newValue)) {
+      setI18nLanguage(event.newValue)
+    }
+    if (event.key === MOTION_KEY) {
+      const disabled = event.newValue === MOTION_OFF
+      reduceMotion.value = disabled
+      applyMotionPreference(disabled)
     }
   })
   window.addEventListener('pageshow', syncStoredTheme)
@@ -147,7 +214,10 @@ export const useThemeStore = defineStore('theme', () => {
     currentTheme,
     themeMode,
     categoryColor,
+    reduceMotion,
     setTheme,
+    setLocale,
+    setReduceMotion,
     restoreTheme,
   }
 })

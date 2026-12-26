@@ -172,7 +172,14 @@ function getIconColor(key) {
               justify="space-between"
             >
               <n-statistic :label="cat.label">
+                <span
+                  v-if="themeStore.reduceMotion"
+                  class="font-weight-500"
+                >
+                  {{ getCount(cat.key).value }}
+                </span>
                 <n-number-animation
+                  v-else
                   :to="getCount(cat.key).value"
                   class="font-weight-500"
                 />

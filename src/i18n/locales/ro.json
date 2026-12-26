@@ -639,7 +639,8 @@
       "profile": "Profil",
       "privacy": "Confidențialitate",
       "import": "Import",
-      "export": "Export"
+      "export": "Export",
+      "appearance": "Aspect"
     },
     "profile": {
       "title": "Profil",
@@ -919,6 +920,24 @@
         "retry": "Verifică din nou",
         "emptyDescription": "Acest profil MyShows nu are seriale sau filme de importat."
       }
+    },
+    "appearance": {
+      "title": "Aspect",
+      "description": "Personalizează aspectul și comportamentul Listify. Modificările se aplică imediat și se salvează în cont.",
+      "theme": {
+        "title": "Temă",
+        "description": "Alege un aspect luminos sau întunecat ori urmează setarea sistemului."
+      },
+      "language": {
+        "title": "Limbă",
+        "description": "Limba interfeței în panou, pe paginile de colecții publice și pe pagina principală."
+      },
+      "motion": {
+        "title": "Animații",
+        "description": "Dezactivează toate tranzițiile, efectele și derularea fluidă pe tot site-ul, inclusiv pe pagina principală.",
+        "disable": "Dezactivează animațiile"
+      },
+      "autoSaved": "Modificările se salvează automat."
     }
   }
 }

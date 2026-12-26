@@ -1,6 +1,7 @@
-/* The landing's side of the per-user theme setting. The cabinet uses the API client with a Pinia
-   store; the landing has neither, so it talks to the same /api/settings endpoint directly, reading
-   the tokens the cabinet stores on this origin and refreshing an expired access token once. */
+/* The landing's side of the per-user appearance settings. The cabinet uses the API client with a
+   Pinia store; the landing has neither, so it talks to the same /api/settings endpoint directly,
+   reading the tokens the cabinet stores on this origin and refreshing an expired access token
+   once. */
 
 import { isThemeMode } from './theme.js'
 import { publicApiBase } from './public-api.js'
@@ -57,6 +58,7 @@ async function requestSettings(options = {}) {
     },
     credentials: 'include',
     body: options.body ? JSON.stringify(options.body) : undefined,
+    keepalive: Boolean(options.keepalive),
   })
 
   try {
@@ -74,6 +76,20 @@ async function requestSettings(options = {}) {
   }
 }
 
+export async function getAccountSettings() {
+  return requestSettings()
+}
+
+export async function setAccountSettings(payload, { keepalive = false } = {}) {
+  if (!payload || typeof payload !== 'object') return false
+  const data = await requestSettings({
+    method: 'PUT',
+    body: payload,
+    keepalive,
+  })
+  return Boolean(data)
+}
+
 export async function getAccountTheme() {
   const data = await requestSettings()
   return isThemeMode(data?.theme) ? data.theme : null
@@ -81,9 +97,13 @@ export async function getAccountTheme() {
 
 export async function setAccountTheme(mode) {
   if (!isThemeMode(mode)) return false
-  const data = await requestSettings({
-    method: 'PUT',
-    body: { theme: mode },
-  })
-  return Boolean(data)
+  return setAccountSettings({ theme: mode })
+}
+
+export async function setAccountLocale(locale, options) {
+  return setAccountSettings({ locale }, options)
+}
+
+export async function setAccountMotion(reduceMotion, options) {
+  return setAccountSettings({ reduceMotion: Boolean(reduceMotion) }, options)
 }

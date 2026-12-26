@@ -210,6 +210,11 @@ const router = createRouter({
               component: () => import('@/features/settings/components/SettingsProfileSection.vue'),
             },
             {
+              path: 'appearance',
+              name: 'SettingsAppearance',
+              component: () => import('@/features/settings/components/SettingsAppearanceSection.vue'),
+            },
+            {
               path: 'privacy',
               name: 'SettingsPrivacy',
               component: () => import('@/features/settings/components/SettingsPrivacySection.vue'),

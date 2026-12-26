@@ -55,12 +55,17 @@ watch(
   async () => {
     if (route.meta.requiresAuth === false) return
     
-    barWidth.value = barSize
-    await new Promise((resolve) => setTimeout(resolve, barSpeed * 1.5))
-    // The route can resolve to a public page while the bar is animating.
-    if (route.meta.requiresAuth === false) return
-    barWidth.value = '70px'
-    barColor.value = themeStore.categoryColor(route.meta.tag)
+    if (themeStore.reduceMotion) {
+      barWidth.value = '70px'
+      barColor.value = themeStore.categoryColor(route.meta.tag)
+    } else {
+      barWidth.value = barSize
+      await new Promise((resolve) => setTimeout(resolve, barSpeed * 1.5))
+      // The route can resolve to a public page while the bar is animating.
+      if (route.meta.requiresAuth === false) return
+      barWidth.value = '70px'
+      barColor.value = themeStore.categoryColor(route.meta.tag)
+    }
     if (isCustomList.value && customList.value) {
       listName.value = customList.value.name
       lastSavedName = customList.value.name

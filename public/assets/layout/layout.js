@@ -28,7 +28,7 @@
 */
 import ui from '../ui/ui.js';
 
-const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off';
 const phone = () => innerWidth < 640;
 // kind other (a cafe, a shop, a studio) and a place: nothing moves by itself (MO-07); the first word,
 // the first set and the finished steps show, still

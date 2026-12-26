@@ -31,7 +31,7 @@
   clamp, lerp, ease    the maths.
 */
 const rq = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
-export const reduced = () => !!(rq && rq.matches);
+export const reduced = () => !!(rq && rq.matches) || (typeof document !== 'undefined' && document.documentElement.dataset.motion === 'off');
 const pq = typeof matchMedia === 'function' ? [matchMedia('(max-width: 639px)'), matchMedia('(pointer: coarse) and (max-height: 499px) and (max-width: 959px)')] : [];
 export const phone = () => pq.some(q => q.matches);
 export const still = () => reduced() || phone();

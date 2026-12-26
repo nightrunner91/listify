@@ -6,6 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <title>Listify</title>
+    <script>
+      try {
+        var root = document.documentElement;
+        var storedTheme = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.dataset.theme = storedTheme === 'dark' || (storedTheme === 'system' && prefersDark) ? 'dark' : 'light';
+        if (localStorage.getItem('motion') === 'off') root.dataset.motion = 'off';
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="/assets/motion/off.css">
     <style>
       :root {
         --preloader-bg: #ffffff;

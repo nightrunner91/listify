@@ -50,13 +50,16 @@ import {
 } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { LANDING_LOCALES } from '../locales.mjs'
+import { setAccountLocale } from '@/utils/theme-sync.js'
 
 /* The language control, right of the name. Each item is a link to that language's static page:
    the build prerenders one page per locale, so a switch is a normal navigation and the copy,
    <html lang> and metadata change together. The choice is stored under the cabinet's key, so the
    app opens in the same language afterwards. */
 
-const { t, locale } = useI18n()
+const {
+  t, locale 
+} = useI18n()
 const locales = LANDING_LOCALES
 const open = ref(false)
 const root = ref(null)
@@ -80,14 +83,29 @@ const toggle = () => {
   else openMenu()
 }
 
-const choose = (option, event) => {
+const choose = async (option, event) => {
+  const same = option.code === current.value.code
+  event.preventDefault()
+  close()
   try {
     localStorage.setItem('ly_i18n_locale', option.code)
+    if (!same) sessionStorage.setItem('listify_locale_pending', option.code)
   } catch {
     /* private mode: the navigation still lands on the chosen language */
   }
-  close()
-  if (option.code === current.value.code) event.preventDefault()
+  if (same) {
+    try { sessionStorage.removeItem('listify_locale_pending') } catch { /* private mode */ }
+    void setAccountLocale(option.code)
+    return
+  }
+  /* Save to the account before navigating so the next page cannot read the old language and
+     bounce back. A slow request does not hold the link longer than a moment; the pending marker
+     lets the next page keep the local choice and finish the sync. */
+  await Promise.race([
+    setAccountLocale(option.code, { keepalive: true }),
+    new Promise(resolve => setTimeout(resolve, 700)),
+  ])
+  window.location.assign(option.path)
 }
 
 const onPointerDown = event => {

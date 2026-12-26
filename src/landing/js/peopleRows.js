@@ -56,7 +56,8 @@ if (rails.length) {
 
       if (!row.placed) {
         row.placed = true
-        row.offset = reduced.matches ? 0 : width + (row.direction === 1 ? width * 0.25 : 0)
+        const frozen = reduced.matches || document.documentElement.dataset.motion === 'off'
+        row.offset = frozen ? 0 : width + (row.direction === 1 ? width * 0.25 : 0)
         row.rail.scrollLeft = row.offset
       }
     }
@@ -66,6 +67,7 @@ if (rails.length) {
     document.documentElement.dataset.motion === 'off'
 
   const tick = now => {
+    if (document.documentElement.dataset.motion === 'off') return
     const delta = last ? Math.min(0.064, (now - last) / 1000) : 0
     last = now
     const frozen = still()
@@ -120,7 +122,7 @@ if (rails.length) {
   if (document.fonts?.ready) document.fonts.ready.then(measure)
   addEventListener('resize', measure, { passive: true })
   reduced.addEventListener('change', () => {
-    if (reduced.matches) {
+    if (reduced.matches || document.documentElement.dataset.motion === 'off') {
       for (const row of rows) {
         row.offset = 0
         row.rail.scrollLeft = 0

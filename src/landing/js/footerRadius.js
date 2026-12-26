@@ -8,11 +8,12 @@ const footer = document.getElementById('start')
 
 if (footer) {
   const FLAT = 240
-  const still = matchMedia('(prefers-reduced-motion: reduce)')
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const still = () => reduced.matches || document.documentElement.dataset.motion === 'off'
   let footR = 48
   const writeFoot = () => footer.style.setProperty('--foot-r', `${footR.toFixed(2)}px`)
   onFrame(() => {
-    if (still.matches) return
+    if (still()) return
     const gap = Math.max(0, footer.getBoundingClientRect().bottom - innerHeight)
     footR = Math.min(48, (gap / FLAT) * 48)
   }, () => {
@@ -20,11 +21,11 @@ if (footer) {
     footer.dataset.footR = footR.toFixed(1)
     writeFoot()
   })
-  still.addEventListener?.('change', () => {
-    if (!still.matches) return
+  reduced.addEventListener?.('change', () => {
+    if (!still()) return
     footR = 0
     requestFrame()
   })
-  if (still.matches) { footR = 0; writeFoot() }
+  if (still()) { footR = 0; writeFoot() }
   requestFrame()
 }
