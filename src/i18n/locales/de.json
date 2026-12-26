@@ -475,7 +475,7 @@
     "imports": {
       "title": "Nimm deine Sammlung mit.",
       "titleMuted": "Zwölf Dienste, eine Liste.",
-      "lead": "Steam, Letterboxd, IMDb, MyAnimeList, Goodreads, Spotify und sechs weitere. Jeder Titel erscheint vor dem Import in der Vorschau; was schon auf deiner Liste steht, wird übersprungen.",
+      "lead": "Sammle deine Listen aus verschiedenen Diensten an einem Ort: Wähle eine Quelle, sieh dir jeden Titel vor dem Import in der Vorschau an und überspringe, was schon in deiner Sammlung steht.",
       "sourcesLabel": "Importquellen nach Kategorie",
       "groups": {
         "games": "Spiele",

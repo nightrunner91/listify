@@ -475,7 +475,7 @@
     "imports": {
       "title": "Bring your collection over.",
       "titleMuted": "Twelve services, one list.",
-      "lead": "Steam, Letterboxd, IMDb, MyAnimeList, Goodreads, Spotify and six more. Every title is previewed before it lands, and records already in your list are skipped.",
+      "lead": "Bring your lists from different services into one place: pick a source, preview every title before it lands, and skip what is already in your collection.",
       "sourcesLabel": "Import sources by category",
       "groups": {
         "games": "Games",

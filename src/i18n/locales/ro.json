@@ -475,7 +475,7 @@
     "imports": {
       "title": "Adu-ți colecția aici.",
       "titleMuted": "Douăsprezece servicii, o singură listă.",
-      "lead": "Steam, Letterboxd, IMDb, MyAnimeList, Goodreads, Spotify și încă șase. Fiecare titlu apare în previzualizare înainte de import, iar înregistrările care există deja în listă sunt sărite.",
+      "lead": "Adună listele din mai multe servicii într-un singur loc: alege o sursă, previzualizează fiecare titlu înainte de import și omite ce există deja în colecția ta.",
       "sourcesLabel": "Surse de import pe categorii",
       "groups": {
         "games": "Jocuri",
