@@ -17,6 +17,18 @@
   background-repeat: no-repeat, no-repeat, repeat;
 }
 
+/* the source lead stays inside 70% of its column instead of running to the end of the text track;
+   on a phone the full width keeps the sentence readable in a few lines */
+#source .section-head p {
+  max-width: 70%;
+}
+
+@media (max-width: 639px) {
+  #source .section-head p {
+    max-width: none;
+  }
+}
+
 .footer--dark {
   background-color: var(--p-inv-bg);
   background-image: radial-gradient(70% 46% at 50% 0%, var(--footer-glow), transparent 72%);

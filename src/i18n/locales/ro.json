@@ -401,7 +401,8 @@
         "categories": "Categorii",
         "people": "Oameni",
         "features": "Funcții",
-        "faq": "Întrebări"
+        "faq": "Întrebări",
+        "imports": "Import"
       },
       "signIn": "Conectare",
       "register": "Creează un cont",
@@ -470,6 +471,27 @@
           "label": "Dialogul Partajează profilul cu vizibilitate publică activă, numele de utilizator reader și un link către profilul public"
         }
       }
+    },
+    "imports": {
+      "title": "Adu-ți colecția aici.",
+      "titleMuted": "Douăsprezece servicii, o singură listă.",
+      "lead": "Steam, Letterboxd, IMDb, MyAnimeList, Goodreads, Spotify și încă șase. Fiecare titlu apare în previzualizare înainte de import, iar înregistrările care există deja în listă sunt sărite.",
+      "sourcesLabel": "Surse de import pe categorii",
+      "groups": {
+        "games": "Jocuri",
+        "films": "Filme și seriale",
+        "anime": "Anime și manga",
+        "books": "Cărți",
+        "music": "Muzică"
+      },
+      "preview": {
+        "title": "Importă colecția",
+        "toAdd": "înregistrări de adăugat",
+        "skipped": "deja în lista ta"
+      },
+      "primary": "Importă colecția",
+      "secondary": "Autentifică-te pentru a importa",
+      "status": "{source}: {added} înregistrări de adăugat, {skipped} deja în lista ta."
     },
     "people": {
       "title": "Colecții pe care le-au publicat alții.",
@@ -578,7 +600,8 @@
         "github": "GitHub",
         "licence": "AGPL-3.0",
         "signIn": "Conectare",
-        "register": "Creează un cont"
+        "register": "Creează un cont",
+        "imports": "Import"
       },
       "privacy": "Confidențialitate",
       "version": "Interfață din Listify 1.4.0"

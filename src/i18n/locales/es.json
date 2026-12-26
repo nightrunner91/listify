@@ -401,7 +401,8 @@
         "categories": "Categorías",
         "people": "Personas",
         "features": "Funciones",
-        "faq": "Preguntas"
+        "faq": "Preguntas",
+        "imports": "Importar"
       },
       "signIn": "Iniciar sesión",
       "register": "Crear una cuenta",
@@ -470,6 +471,27 @@
           "label": "El diálogo Compartir perfil con la visibilidad pública activada, el identificador reader y un enlace para ver el perfil público"
         }
       }
+    },
+    "imports": {
+      "title": "Trae tu colección.",
+      "titleMuted": "Doce servicios, una sola lista.",
+      "lead": "Steam, Letterboxd, IMDb, MyAnimeList, Goodreads, Spotify y seis más. Cada título se ve en la vista previa antes de importarlo, y lo que ya está en tu lista se omite.",
+      "sourcesLabel": "Fuentes de importación por categoría",
+      "groups": {
+        "games": "Juegos",
+        "films": "Películas y series",
+        "anime": "Anime y manga",
+        "books": "Libros",
+        "music": "Música"
+      },
+      "preview": {
+        "title": "Importar colección",
+        "toAdd": "registros por añadir",
+        "skipped": "ya están en tu lista"
+      },
+      "primary": "Importar tu colección",
+      "secondary": "Inicia sesión para importar",
+      "status": "{source}: {added} registros por añadir, {skipped} ya están en tu lista."
     },
     "people": {
       "title": "Colecciones que otras personas han publicado.",
@@ -578,7 +600,8 @@
         "github": "GitHub",
         "licence": "AGPL-3.0",
         "signIn": "Iniciar sesión",
-        "register": "Crear una cuenta"
+        "register": "Crear una cuenta",
+        "imports": "Importar"
       },
       "privacy": "Privacidad",
       "version": "Interfaz de Listify 1.4.0"

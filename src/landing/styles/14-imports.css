@@ -1,0 +1,521 @@
+/* ---------------------------------------------------------------- import desk
+   The shelves Listify fills from: five ruled rows, one per shelf, each holding the real marks of
+   the services that feed it. Pointing at, focusing or tapping a chip swaps the example preview on
+   the right: an app sheet standing on a stage tinted with that source's own category hue. The
+   left side stays on the paper (a catalogue, like the category index); only the preview is a
+   stage, so the section reads as one desk rather than a grid of cards. */
+
+#imports {
+  height: auto;
+  min-height: 100svh;
+}
+
+.imports__head {
+  max-width: 960px;
+}
+
+.imports__head p {
+  max-width: 68ch;
+}
+
+.imports__desk {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: var(--s-8);
+  align-items: stretch;
+  margin-top: var(--s-2);
+}
+
+/* ---------------------------------------------------------------- the source shelves */
+.imports__sources {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.imp-group {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--s-4);
+  padding-block: 11px;
+  border-top: 1px solid var(--line);
+}
+
+.imp-group__label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.imp-group__ic {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border: 1px solid color-mix(in oklab, var(--c) 32%, transparent);
+  border-radius: var(--r-sm);
+  background: color-mix(in oklab, var(--c) 12%, transparent);
+  color: color-mix(in oklab, var(--c) 78%, var(--ink));
+}
+
+.imp-group__ic svg {
+  width: 17px;
+  height: 17px;
+}
+
+.imp-group__name {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+}
+
+.imp-group__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* one real service per pill: its own mark in colour, the name in the page's text face. 44px tall
+   at every width so a pointer and a thumb hit the same target; the chip under the preview takes
+   its shelf's hue on the ring, so the chip and the stage always agree. */
+.imp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 15px 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+.imp-chip img {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.imp-chip.is-active {
+  border-color: color-mix(in oklab, var(--c) 72%, var(--ink));
+  background: color-mix(in oklab, var(--c) 10%, var(--card));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .imp-chip:hover {
+    border-color: color-mix(in oklab, var(--c) 55%, var(--line));
+  }
+
+  .imp-chip.is-active:hover {
+    border-color: color-mix(in oklab, var(--c) 72%, var(--ink));
+  }
+}
+
+.imp-chip:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+html[data-motion="off"] .imp-chip {
+  transition: none;
+}
+
+html[data-motion="off"] .imports__preview {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imp-chip {
+    transition: none;
+  }
+
+  .imports__preview {
+    transition: none;
+  }
+}
+
+/* the hand-off under the shelves: the section's one filled button, and a quiet way back in for
+   people who already have an account */
+.imports__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.imports__actions .link {
+  min-height: 44px;
+  color: var(--muted);
+}
+
+.imports__actions .link:hover {
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .imports__actions .link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* ---------------------------------------------------------------- the example preview */
+/* the stage's tint is a registered colour so switching shelf blends the wash and the sheet's
+   hue accents instead of jumping between them */
+@property --imp-hue {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+.imports__preview {
+  display: flex;
+  min-width: 0;
+  transition: --imp-hue 420ms var(--m-ease);
+}
+
+.imp-stage {
+  --stage-a: color-mix(in oklab, var(--imp-hue, var(--accent)) 32%, transparent);
+  --stage-b: color-mix(in oklab, var(--air) 20%, transparent);
+  --stage-base: color-mix(in oklab, var(--imp-hue, var(--accent)) 7%, var(--p-surface));
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 26px;
+}
+
+.imp-sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  overflow: hidden;
+  border: 1px solid var(--lf-border);
+  border-radius: 12px;
+  background: var(--lf-bg);
+  color: var(--lf-ink);
+  box-shadow: var(--shadow-stage-app);
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.imp-sheet__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 34px;
+  padding: 0 14px;
+  flex: none;
+  border-bottom: 1px solid var(--lf-line);
+  background: var(--lf-chrome);
+}
+
+.imp-sheet__title {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--lf-muted);
+}
+
+.imp-sheet__brand {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--lf-ink);
+}
+
+.imp-sheet__brand span {
+  color: var(--lf-teal-ink);
+}
+
+.imp-sheet__body {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 14px 16px 14px;
+}
+
+.imp-sheet__source {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.imp-sheet__source img {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.imp-sheet__name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.imp-sheet__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  height: 24px;
+  padding: 0 9px;
+  flex: none;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--imp-hue, var(--accent)) 13%, transparent);
+  color: color-mix(in oklab, var(--imp-hue, var(--accent)) 76%, var(--lf-ink));
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.imp-sheet__tag svg {
+  width: 12px;
+  height: 12px;
+}
+
+.imp-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--lf-format-line);
+  border-radius: 8px;
+}
+
+.imp-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 8px 12px 9px;
+}
+
+.imp-stats > div + div {
+  border-left: 1px solid var(--lf-format-line);
+}
+
+.imp-stats > div:first-child {
+  background: color-mix(in oklab, var(--imp-hue, var(--accent)) 9%, transparent);
+}
+
+.imp-stats b {
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--lf-h1);
+}
+
+.imp-stats span {
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--lf-muted);
+}
+
+.imp-rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.imp-rows li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 31px;
+  border-top: 1px solid var(--lf-row-line);
+}
+
+.imp-rows li:first-child {
+  border-top: 0;
+}
+
+.imp-rows__no {
+  width: 14px;
+  flex: none;
+  font-size: 10px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--lf-index);
+}
+
+.imp-rows__title {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--lf-row-title);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.imp-rows__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--lf-status);
+  white-space: nowrap;
+}
+
+.imp-rows__status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--imp-hue, var(--accent)) 72%, var(--lf-faint));
+}
+
+.imp-rows__status.is-live {
+  color: var(--lf-teal-ink);
+}
+
+.imp-rows__status.is-live::before {
+  background: var(--lf-teal);
+}
+
+.imp-sheet__foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 11px;
+  border-top: 1px solid var(--lf-line);
+}
+
+.imp-sheet__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 16px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--action);
+  color: var(--action-ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* a 1280 laptop leaves the shelves 30px narrower than a 1440 screen: tighten the label column and
+   the chips so a three-service shelf (Games, Films & TV) still sits on one line */
+@media (max-width: 1365px) and (min-width: 1100px) {
+  .imp-group {
+    grid-template-columns: 148px minmax(0, 1fr);
+    column-gap: var(--s-3);
+  }
+
+  .imp-chip {
+    gap: 7px;
+    padding: 0 11px 0 7px;
+    font-size: 13.5px;
+  }
+}
+
+/* ---------------------------------------------------------------- tablet and phone */
+@media (max-width: 1099px) {
+  .imports__desk {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--s-6);
+  }
+
+  .imports__preview .imp-stage {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .imp-group {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+    padding-block: 13px;
+  }
+
+  .imp-group__name {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 639px) {
+  .imports__desk {
+    row-gap: var(--s-5);
+  }
+
+  .imports__preview .imp-stage {
+    padding: 12px;
+  }
+
+  .imports__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding-top: 18px;
+  }
+
+  .imports__actions .btn {
+    width: 100%;
+  }
+
+  .imports__actions .link {
+    justify-content: center;
+  }
+
+  .imp-sheet__body {
+    padding: 12px 12px 12px;
+    gap: 10px;
+  }
+
+  .imp-rows li {
+    min-height: 30px;
+  }
+
+  .imp-sheet__name {
+    font-size: 17px;
+  }
+}

@@ -401,7 +401,8 @@
         "categories": "Categories",
         "people": "People",
         "features": "Features",
-        "faq": "FAQ"
+        "faq": "FAQ",
+        "imports": "Import"
       },
       "signIn": "Sign in",
       "register": "Create an account",
@@ -470,6 +471,27 @@
           "label": "The Share profile dialog with public visibility on, the handle reader and a link to view the public profile"
         }
       }
+    },
+    "imports": {
+      "title": "Bring your collection over.",
+      "titleMuted": "Twelve services, one list.",
+      "lead": "Steam, Letterboxd, IMDb, MyAnimeList, Goodreads, Spotify and six more. Every title is previewed before it lands, and records already in your list are skipped.",
+      "sourcesLabel": "Import sources by category",
+      "groups": {
+        "games": "Games",
+        "films": "Films & TV",
+        "anime": "Anime & manga",
+        "books": "Books",
+        "music": "Music"
+      },
+      "preview": {
+        "title": "Import collection",
+        "toAdd": "records to add",
+        "skipped": "already in your list"
+      },
+      "primary": "Import your collection",
+      "secondary": "Sign in to import",
+      "status": "{source}: {added} records to add, {skipped} already in your collection."
     },
     "people": {
       "title": "Collections other people have published.",
@@ -578,7 +600,8 @@
         "github": "GitHub",
         "licence": "AGPL-3.0",
         "signIn": "Sign in",
-        "register": "Create an account"
+        "register": "Create an account",
+        "imports": "Importing"
       },
       "privacy": "Privacy",
       "version": "Interface shown from Listify 1.4.0"

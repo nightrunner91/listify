@@ -401,7 +401,8 @@
         "categories": "Kategorie",
         "people": "Ludzie",
         "features": "Funkcje",
-        "faq": "FAQ"
+        "faq": "FAQ",
+        "imports": "Import"
       },
       "signIn": "Zaloguj się",
       "register": "Załóż konto",
@@ -470,6 +471,27 @@
           "label": "Okno Udostępnij profil z włączoną widocznością publiczną, nazwą użytkownika reader i linkiem do publicznego profilu"
         }
       }
+    },
+    "imports": {
+      "title": "Przenieś swoją kolekcję.",
+      "titleMuted": "Dwanaście serwisów, jedna lista.",
+      "lead": "Steam, Letterboxd, IMDb, MyAnimeList, Goodreads, Spotify i sześć innych. Każdy tytuł zobaczysz w podglądzie przed importem, a pozycje już na liście zostaną pominięte.",
+      "sourcesLabel": "Źródła importu według kategorii",
+      "groups": {
+        "games": "Gry",
+        "films": "Filmy i seriale",
+        "anime": "Anime i manga",
+        "books": "Książki",
+        "music": "Muzyka"
+      },
+      "preview": {
+        "title": "Import kolekcji",
+        "toAdd": "rekordów do dodania",
+        "skipped": "już na Twojej liście"
+      },
+      "primary": "Zaimportuj kolekcję",
+      "secondary": "Zaloguj się i zaimportuj",
+      "status": "{source}: do dodania {added}, już na liście {skipped}."
     },
     "people": {
       "title": "Kolekcje, które opublikowali inni.",
@@ -578,7 +600,8 @@
         "github": "GitHub",
         "licence": "AGPL-3.0",
         "signIn": "Zaloguj się",
-        "register": "Załóż konto"
+        "register": "Załóż konto",
+        "imports": "Import"
       },
       "privacy": "Prywatność",
       "version": "Interfejs z Listify 1.4.0"

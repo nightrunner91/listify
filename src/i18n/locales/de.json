@@ -401,7 +401,8 @@
         "categories": "Kategorien",
         "people": "Leute",
         "features": "Funktionen",
-        "faq": "FAQ"
+        "faq": "FAQ",
+        "imports": "Import"
       },
       "signIn": "Anmelden",
       "register": "Konto erstellen",
@@ -470,6 +471,27 @@
           "label": "Der Dialog Profil teilen mit aktivierter öffentlicher Sichtbarkeit, dem Handle reader und einem Link zum öffentlichen Profil"
         }
       }
+    },
+    "imports": {
+      "title": "Nimm deine Sammlung mit.",
+      "titleMuted": "Zwölf Dienste, eine Liste.",
+      "lead": "Steam, Letterboxd, IMDb, MyAnimeList, Goodreads, Spotify und sechs weitere. Jeder Titel erscheint vor dem Import in der Vorschau; was schon auf deiner Liste steht, wird übersprungen.",
+      "sourcesLabel": "Importquellen nach Kategorie",
+      "groups": {
+        "games": "Spiele",
+        "films": "Filme & Serien",
+        "anime": "Anime & Manga",
+        "books": "Bücher",
+        "music": "Musik"
+      },
+      "preview": {
+        "title": "Sammlung importieren",
+        "toAdd": "Einträge kommen dazu",
+        "skipped": "stehen schon auf deiner Liste"
+      },
+      "primary": "Sammlung importieren",
+      "secondary": "Anmelden und importieren",
+      "status": "{source}: {added} Einträge kommen dazu, {skipped} stehen schon auf deiner Liste."
     },
     "people": {
       "title": "Sammlungen, die andere veröffentlicht haben.",
@@ -578,7 +600,8 @@
         "github": "GitHub",
         "licence": "AGPL-3.0",
         "signIn": "Anmelden",
-        "register": "Konto erstellen"
+        "register": "Konto erstellen",
+        "imports": "Importieren"
       },
       "privacy": "Datenschutz",
       "version": "Oberfläche aus Listify 1.4.0"

@@ -8,8 +8,9 @@
       </div>
       <nav class="nav__links" :aria-label="t('landing.nav.sections')">
         <a class="nav__link" href="#categories">{{ t('landing.nav.links.categories') }}</a>
-        <a class="nav__link nav__link--people" href="#people">{{ t('landing.nav.links.people') }}</a>
         <a class="nav__link" href="#features">{{ t('landing.nav.links.features') }}</a>
+        <a class="nav__link" href="#imports">{{ t('landing.nav.links.imports') }}</a>
+        <a class="nav__link nav__link--people" href="#people">{{ t('landing.nav.links.people') }}</a>
         <a class="nav__link" href="#faq">{{ t('landing.nav.links.faq') }}</a>
       </nav>
       <div class="nav__actions">

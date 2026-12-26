@@ -27,6 +27,7 @@
               <li><a href="#categories">{{ t('landing.footer.links.categories') }}</a></li>
               <li><a href="/cabinet/#/collections">{{ t('landing.footer.links.public') }}</a></li>
               <li><a href="#features">{{ t('landing.footer.links.features') }}</a></li>
+              <li><a href="#imports">{{ t('landing.footer.links.imports') }}</a></li>
               <li><a href="#faq">{{ t('landing.footer.links.questions') }}</a></li>
             </ul>
           </div>

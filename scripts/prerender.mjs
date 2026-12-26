@@ -70,6 +70,7 @@ const required = [
   'id="showcase-h"',
   'id="categories-h"',
   'id="features-h"',
+  'id="imports-h"',
   'id="people-h"',
   'id="privacy-h"',
   'id="source-h"',

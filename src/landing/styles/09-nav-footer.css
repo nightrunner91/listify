@@ -493,10 +493,16 @@ html:not([data-theme="dark"]) .theme-toggle__moon {
 }
 
 /* a tablet has room for the section words between the name and the button; a phone does not, so the
-   landing bar keeps the name, the theme control and the main button there */
+   landing bar keeps the name, the theme control and the main button there. Five words (Import joins
+   the bar) take tighter padding between 768 and 1023 so the row never reaches the name or the button */
 @media (min-width: 768px) and (max-width: 1023px) {
   .nav__links {
     display: flex;
+    gap: 0;
+  }
+
+  .nav__links>.nav__link {
+    padding-inline: var(--s-2);
   }
 }
 
