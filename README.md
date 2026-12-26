@@ -1,7 +1,7 @@
 # <p align="center">Listify</p>
 
 <p align="center">
-  <strong>Your personal media collection. Always accessible, entirely yours.</strong>
+  <strong>Your personal media collection, always accessible and entirely yours.</strong>
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.6.0-blue?style=for-the-badge" alt="Version">
+  <img src="https://img.shields.io/badge/Version-1.7.0-blue?style=for-the-badge" alt="Version">
   <img src="https://img.shields.io/badge/License-AGPL--3.0-green?style=for-the-badge" alt="License">
   <img src="https://img.shields.io/badge/Node.js-%3E%3D20.0.0-6da55f?style=for-the-badge&logo=node.js" alt="Node Version">
   <img src="https://img.shields.io/badge/Vue-3.2.47-4fc08d?style=for-the-badge&logo=vue.js" alt="Vue Version">
@@ -22,68 +22,83 @@
   <img src="https://img.shields.io/badge/Drizzle--ORM-0.43.1-c5f74f?style=for-the-badge&logo=drizzle" alt="Drizzle ORM">
 </p>
 
----
+## Table of Contents
 
-## What is it?
+- [Project Overview](#project-overview)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+  - [Quick Start](#quick-start)
+- [Usage](#usage)
+- [Configuration](#configuration)
+  - [Environment Variables](#environment-variables)
+- [How It Works](#how-it-works)
+- [API Reference](#api-reference)
+- [Deployment](#deployment)
+- [Development](#development)
+  - [Running Tests](#running-tests)
+- [Contributing](#contributing)
+- [License](#license)
 
-**Listify** is a sleek, modern media tracker designed for those who want to keep their collections organized without the clutter of social features or ads. Whether you're logging games, movies, books, or anything in between, Listify provides an intuitive and fast UI to manage your personal library.
+## Project Overview
 
-Built from the ground up as the successor to [Nightlist](https://github.com/nightrunner91/nightlist), it leverages **Vue 3**, **Fastify**, and **PostgreSQL** to deliver a fast, secure, and highly customizable experience.
+**Listify** is a self-hostable media tracker for games, TV shows, films, anime, manga, books and music. It keeps everything in one private collection without ads, social feeds or third-party trackers. The project is the successor to [Nightlist](https://github.com/nightrunner91/nightlist) and is built with Vue 3, Fastify and PostgreSQL.
 
-## Key Features
+## Features
 
-- **Create & Manage Lists** — Organize games, TV shows, films, anime, manga, books, and music.
-- **Share Your Collections** — Personalized public profiles for your library.
-- **Intuitive UI** — Lightweight design powered by Naive UI.
-- **Data Sovereignty** — Full export/import capabilities, no lock-in.
-- **Privacy Focused** — No ads, no trackers, and no third-party data sharing.
-- **High Performance** — Lightning fast, optimized Vue 3 / Vite and a lightweight Fastify backend.
-- **Open-source** — Inspect, fork, or self-host the entire project.
-- **Multi-Language Support** — EN, DE, ES, FR, PL, RO, RU, UK.
+- **Seven media categories** — games, TV shows, films, anime, manga, books and music with statuses, ratings, favourites, notes and progress.
+- **Custom lists** — build separate collections for anything that does not fit the default categories.
+- **Public profiles and open collections** — opt-in read-only profile pages with per-category and per-list visibility controls.
+- **Collection migration** — one-time import from 12 external services plus native JSON/CSV import and export.
+- **Metadata search** — autocompletion powered by RAWG, TMDB, Jikan and the iTunes Search API.
+- **Privacy and accounts** — email/password login, optional Google sign-in, optional self-hosted ALTCHA captcha on registration, no ads or trackers.
+- **Interface** — eight languages (EN, DE, ES, FR, PL, RO, RU, UK), light/dark/system theme and reduced-motion preference synced to the account.
+- **Open source** — AGPL-3.0, self-hosted with Docker or plain Node.js.
 
 ## Tech Stack
 
 | Component | Technology | Description |
 | :--- | :--- | :--- |
-| **Frontend** | [Vue 3](https://vuejs.org/) | Composition API & Script Setup |
-| **Backend** | [Fastify](https://fastify.dev/) | High-performance Node.js framework |
-| **Database** | [PostgreSQL](https://www.postgresql.org/) | Relational database via [Drizzle ORM](https://orm.drizzle.team/) |
-| **Styling** | [Naive UI](https://www.naiveui.com/) | Curated component library & design system |
-| **State** | [Pinia](https://pinia.vuejs.org/) | Modern Vue store management |
-| **Build** | [Vite](https://vitejs.dev/) | Next-generation frontend tooling |
+| **Frontend** | [Vue 3](https://vuejs.org/) | Composition API, Vue Router and Pinia |
+| **Build** | [Vite](https://vitejs.dev/) | Client bundle and prerendered landing pages |
+| **Backend** | [Fastify](https://fastify.dev/) | REST API, JWT auth and OpenAPI docs |
+| **Database** | [PostgreSQL](https://www.postgresql.org/) | Relational storage via [Drizzle ORM](https://orm.drizzle.team/) |
+| **UI** | [Naive UI](https://www.naiveui.com/) | Component library and theming |
+| **Runtime** | Node.js >= 20 | Backend, build scripts and static server |
 
-## External Data Sources
+## Project Structure
 
-Listify integrates with several high-quality external APIs to provide instant autocompletion and rich metadata for your collections:
-
-- **[RAWG API](https://rawg.io/apidocs)**: The primary source for the **Games** category.
-- **[TMDB API](https://www.themoviedb.org/documentation/api)**: Powers discovery for **TV Shows** and **Films**.
-- **[Jikan API](https://jikan.moe/)**: A free, open-source API for the MyAnimeList DB, used for **Anime** and **Manga**.
-- **[iTunes API](https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/index.html)**: Provides a reliable catalog for **Books** and **Music**.
-
-> [!IMPORTANT]
-> Some providers (RAWG, TMDB) require an API key. If you're hosting your own application ensure these are correctly configured in your `api/.env` file to enable autocompletion features.
-
-## Importing Your Collection
-
-Settings (`/settings/import` → *From other services*) can migrate an existing collection once, after a mandatory preview:
-
-- **Steam** — enter a public profile URL, SteamID64 or vanity name. The API uses the server-side `STEAM_API_KEY` to call `GetOwnedGames` and `GetRecentlyPlayedGames`: owned games become *Completed*, games played in the last two weeks become *Playing Now*. Playtime and `rtime_last_played` are not imported. The Steam profile and *Game details* must be public; otherwise the UI returns a clear privacy error and a retry button. Without `STEAM_API_KEY` the endpoint reports `STEAM_NOT_CONFIGURED`.
-- **Letterboxd** — upload the ZIP from *Settings → Data → Export your data*. The server reads `watched.csv`, `ratings.csv`, `watchlist.csv` and `likes/films.csv` in memory (10 MB ZIP / 50 MB unpacked limits). Ratings 0.5–5 map directly to Listify's 0–5 scale with half points preserved, likes become favourites and the watchlist becomes *Plan to Watch*; diary, reviews and dates are ignored.
-- **MyAnimeList** — upload an Anime List or Manga List export (`.xml.gz` or plain `.xml`) from `myanimelist.net/panel.php?go=export`. The server decompresses and parses the export in memory (10 MB file / 50 MB unpacked limits). MAL statuses map directly to Listify labels and `my_score` 0–10 is halved to Listify's 0–5 record score, keeping half points; anime and manga are exported separately, so upload the second file after the first import. Watched episodes and read chapters are not transferred, and titles have no year suffix.
-- **IMDb** — upload a ratings or watchlist CSV export from *Your Ratings* or *Watchlist* (Export → CSV). The server parses the CSV in memory (10 MB limit): movies and TV movies become films, TV series and mini-series become TV shows, and ratings 1–10 are halved to Listify's 0–5 record score, keeping half points. Ratings become *Watched* / *Watched All* and the watchlist becomes *Plan to Watch*; episodes, video games and other title types are skipped. Titles use `Title (Year)` with the series start year, and the ratings and watchlist files are uploaded separately.
-- **Shikimori** — upload an anime or manga list export (JSON or MAL-compatible XML, optionally gzipped) from *Profile settings → Anime and manga list → Export list*. The server parses the export in memory (10 MB file / 50 MB unpacked limits). Shikimori statuses map directly to Listify labels and `score` 0–10 is halved to Listify's 0–5 record score, keeping half points; the original title is used with the Russian title as a fallback. Anime and manga are exported separately, so upload the second file after the first import. Watched episodes and read chapters are not transferred.
-- **HowLongToBeat** — upload the CSV from *My Games → Options → Manage Game Lists → Export Games List → All Playthrough Data*. The server parses the CSV in memory (10 MB limit): the Playing list becomes *Playing Now*, Backlog becomes *Plan to Play*, Replay and Completed become *Completed*, Retired becomes *Dropped*, and Stalled/Blocked become *On Hold*. The `Review` score 0–100 is converted to 0–5, keeping half points, repeated playthrough rows are collapsed into one record per title, and playtime, platforms, dates and notes are ignored. Titles have no year suffix.
-- **MyVideoGameList** — upload the complete game list export as CSV or JSON from your MyVideoGameList account. The server parses the file in memory (10 MB limit): Playing and Continuously Playing become *Playing Now*, Replay and Completed become *Completed*, On Hold stays *On Hold*, Dropped becomes *Dropped*, and Plan to Play becomes *Plan to Play*. Ratings 1–10 are halved to Listify's 0–5 scale with half points preserved; repeated platform rows are collapsed into one record per title with the strongest status and highest rating. Platforms, ownership, priority, dates, notes, favourites and wishlists are not transferred, and titles have no year suffix.
-- **MyShows** — enter a public profile URL or login. The server calls the public MyShows JSON-RPC API without OAuth or an API key: `watching` becomes *Watching Now*, `later` becomes *Plan to Watch*, `finished` becomes *Watched All* and `cancelled` becomes *Dropped*; watched movies become *Watched* and unwatched movies become *Plan to Watch*. Ratings 1–5, including halves, map directly to Listify's 0–5 score, and titles use `Title (Year)`. Profile privacy, episode progress, dates, rewatches and favourites are not transferred; the profile must be public.
-
-- **StoryGraph** — upload the CSV from *Manage Account → Manage Your Data → Export StoryGraph Library*. The server parses the CSV in memory (10 MB limit): read, currently-reading, to-read and did-not-finish statuses map to Listify labels, quarter-star ratings 0.25–5 are rounded to the nearest half star on Listify's 0–5 scale, and titles use `Title - Authors` without a year because the export has no publication year. Reviews, moods, dates and tags are not transferred.
-
-Existing records are kept and matching titles are skipped by normalized name within the category. External IDs, tokens and raw library responses are not stored. For production hosting, Steam Web API Terms require a privacy policy.
-
-## Registration Protection
-
-Registration can be protected by a self-hosted [ALTCHA](https://altcha.org/) proof-of-work captcha with an additional honeypot field. No third-party service, account or API key is involved: the widget and challenge verification are served by Listify itself. Set `ALTCHA_HMAC_SECRET` in `api/.env` (a random 32-byte hex string) to enable it; leave it empty to disable.
+```text
+listify/
+├── api/                      # Fastify backend
+│   ├── drizzle/              # SQL migrations
+│   ├── scripts/              # Migration wrapper and demo seeding
+│   └── src/
+│       ├── db/               # Database client, schema and migrate script
+│       ├── middleware/       # Auth and request hooks
+│       ├── plugins/          # Fastify plugins (i18n)
+│       ├── routes/           # REST endpoints
+│       └── services/         # Business logic, external search and imports
+├── cabinet/                  # Application HTML entry (/cabinet/)
+├── public/                   # Static assets for the landing page
+├── scripts/                  # Prerender, CSS optimisation and checks
+├── src/                      # Vue 3 frontend
+│   ├── api/                  # API client
+│   ├── components/           # Shared UI components
+│   ├── features/             # Feature modules (auth, records, settings, public)
+│   ├── i18n/                 # Eight locale catalogs
+│   ├── landing/              # Prerendered landing page
+│   ├── router/               # Vue Router routes
+│   ├── stores/               # Pinia stores
+│   └── views/                # Page-level components
+├── index.html                # Landing page entry
+├── server.mjs                # Production static server for dist/
+├── site.config.mjs           # Public site URL used by the build
+└── package.json              # Root scripts and dependencies
+```
 
 ## Getting Started
 
@@ -91,42 +106,37 @@ Registration can be protected by a self-hosted [ALTCHA](https://altcha.org/) pro
 
 - **Node.js** >= 20.0.0
 - **npm** >= 9.0.0
-- **PostgreSQL** (running locally or via Docker)
+- **PostgreSQL** 16 (local, Docker, or any hosted instance)
+- **Docker** with the Compose plugin for the recommended quick start
 
-### Quick Start with Docker (Recommended)
-
-Requires only Docker with the Compose plugin. Node.js and PostgreSQL are **not** needed on the host.
+### Installation
 
 ```bash
-cp api/.env.example api/.env   # then fill in the secrets / API keys
+git clone https://github.com/nightrunner91/listify.git
+cd listify
+npm install
+cd api && npm install && cd ..
+cp api/.env.example api/.env
+```
+
+Then edit `api/.env` before the first launch. At minimum set `PORT`, `DATABASE_URL`, both JWT secrets and `COOKIE_SECRET`; see [Configuration](#configuration) for the full list and generation commands.
+
+### Quick Start
+
+**Docker Compose (recommended).** Edit `api/.env` first and set `PORT=3001` so the API matches the published host port. Compose overrides `DATABASE_URL` to reach the bundled PostgreSQL container, starts the database, applies migrations and runs both dev servers with hot reload.
+
+```bash
 docker compose up --build
 ```
 
-| Service  | URL                     |
-| :------- | :---------------------- |
-| Frontend | http://localhost:5173   |
-| API      | http://localhost:3001   |
-| Swagger  | http://localhost:3001/api/docs |
-| Postgres | `localhost:5433`        |
+| Service | URL |
+| :--- | :--- |
+| Frontend | http://localhost:5173 |
+| API | http://localhost:3001 |
+| Swagger UI | http://localhost:3001/api/docs |
+| PostgreSQL | `localhost:5433` |
 
-The API waits for Postgres and applies migrations automatically on every start. Source folders are bind-mounted, so hot reload works for both the frontend and the backend.
-
-### API documentation (Swagger)
-
-Interactive OpenAPI docs are served by the API itself:
-
-| URL | What it is |
-| :-- | :--------- |
-| `/api/docs` | Swagger UI |
-| `/api/docs/json` | Raw OpenAPI 3 document |
-
-They are enabled automatically when `NODE_ENV` is not `production`. Override with `SWAGGER_ENABLED=true|false` in `api/.env`.
-
-To call protected endpoints: log in with `POST /api/auth/login` (or register), copy `accessToken` from the response, click **Authorize** in the UI and paste the token. The token is kept across page reloads.
-
-Routes that use the refresh cookie (`POST /api/auth/refresh`) work in Swagger only if the browser holds the cookie — that happens after a login/register request sent from the same origin (`http://localhost:3001`). For anything else, paste `refreshToken` into the request body.
-
-The public landing page is served at `/`. The application and your collection live at `/cabinet/`; its routes stay in the hash (`/cabinet/#/start`, `/cabinet/#/register`), and old `/#/...` links redirect there.
+Useful commands:
 
 ```bash
 docker compose up -d --build   # start in the background
@@ -136,93 +146,157 @@ docker compose down -v         # stop and delete the database volume
 ```
 
 > [!NOTE]
-> After changing `package.json` in the root or in `api/`, rebuild the images: `docker compose up -d --build`.
+> After changing `package.json` in the root or in `api/`, rebuild the images with `docker compose up -d --build`.
 
-### Manual Setup (without Docker)
+**Manual setup.** Create an empty PostgreSQL database, then set in `api/.env`:
 
-The steps below run everything directly on the host.
-
-### 1. Clone & Install
-
-```bash
-git clone https://github.com/nightrunner91/listify.git
-cd listify
-npm install
-cd api && npm install && cd ..
+```env
+PORT=3001
+DATABASE_URL=postgresql://listify:listify_secret@localhost:5432/listify
 ```
 
-### 2. Environment Setup
+Generate the secrets as shown in [Environment Variables](#environment-variables), apply the existing migrations once, and start both servers in separate terminals:
 
-Create a `.env` file in the `api/` directory:
+```bash
+# Terminal 1 — API (migrations first)
+cd api
+npm run db:migrate
+npm run dev
+
+# Terminal 2 — frontend
+npm run dev
+```
+
+The frontend dev server expects the API at `http://localhost:3001`. The landing page is served at `/` and the application at `/cabinet/`.
+
+## Usage
+
+Create an account at `/cabinet/#/register` or sign in with Google when it is configured. After login, add titles to any of the seven categories from the cabinet, rate and mark them, and group extras into custom lists. Appearance settings under `/cabinet/#/settings/appearance` control theme, language and animation preferences.
+
+**Import from other services.** Open `Settings → Import → From other services` and pick one of 12 sources: IMDb, Letterboxd and MyShows (films and TV); Steam, HowLongToBeat and MyVideoGameList (games); MyAnimeList and Shikimori (anime and manga); Goodreads and The StoryGraph (books); Spotify and Apple Music (music). Provide the service export file or a public profile, review the preview and confirm. Existing records stay, duplicates by normalized title are skipped, and uploaded files are parsed in memory (10 MB limit). External IDs and tokens are not stored.
+
+**Public pages.** A profile stays private until you enable it. When public, choose which categories and custom lists are visible; open profiles are listed in the `/collections` directory. Native export/import of the complete Listify collection is available as JSON or CSV under `Settings → Export` and `Settings → Import`.
+
+## Configuration
+
+All backend settings live in `api/.env`; the frontend uses `VITE_API_URL` only at build time. Copy the example file and fill in values:
 
 ```bash
 cp api/.env.example api/.env
+node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"  # JWT secrets
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"  # cookie / altcha secret
 ```
 
-Edit `api/.env` with your database credentials and secret keys.
+### Environment Variables
 
-### 3. Database Migration
+| Variable | Required | Description |
+| :--- | :--- | :--- |
+| `NODE_ENV` | yes | `development` or `production`. Production enables secure cookies and disables Swagger by default. |
+| `PORT` | yes | API port. Use `3001` for local development and the Docker Compose setup. |
+| `DATABASE_URL` | yes | PostgreSQL connection string. Inside Compose it is overridden to `…@db:5432/listify`. |
+| `JWT_ACCESS_SECRET` | yes | Random 64-byte hex secret for access tokens. |
+| `JWT_REFRESH_SECRET` | yes | Random 64-byte hex secret for refresh tokens. |
+| `JWT_ACCESS_EXPIRES_IN` | no | Access token lifetime, default `15m`. |
+| `JWT_REFRESH_EXPIRES_IN` | no | Refresh token lifetime, default `30d` (the example uses `1y`). |
+| `COOKIE_SECRET` | yes | Random 32-byte hex secret used to sign cookies. |
+| `FRONTEND_ORIGINS` | production | Comma-separated allowed frontend origins for CORS. |
+| `FRONTEND_URL` | no | Public cabinet origin used after Google sign-in. Falls back to the first `FRONTEND_ORIGINS` entry. |
+| `RAWG_API_KEY` | no | Games search via RAWG. Without it games autocompletion returns no results. |
+| `TMDB_API_KEY` | no | Films and TV search via TMDB. |
+| `STEAM_API_KEY` | no | Enables Steam library import. Requires public Steam profile and Game details. |
+| `ALTCHA_HMAC_SECRET` | no | Random 32-byte hex secret. Enables self-hosted ALTCHA captcha on registration; leave empty to disable. |
+| `GOOGLE_CLIENT_ID` | no | Google OAuth client ID. Together with the secret enables Google sign-in. |
+| `GOOGLE_CLIENT_SECRET` | no | Google OAuth client secret. |
+| `GOOGLE_OAUTH_REDIRECT_URI` | no | OAuth callback, e.g. `http://localhost:3001/api/auth/google/callback` or `https://<api-host>/api/auth/google/callback`. |
+| `SWAGGER_ENABLED` | no | `true` or `false`; defaults to enabled outside production. |
+
+> [!NOTE]
+> `GOOGLE_BOOKS_API_KEY` is present in `api/.env.example` but is not read by the current code; book search uses the iTunes Search API. Jikan (anime and manga) and iTunes (books and music) need no API keys.
+
+The frontend build variable `VITE_API_URL` sets the API origin (for example `https://api.example.com`). If omitted, the cabinet calls `/api` on the same origin. The public site URL used for canonical links, Open Graph, `robots.txt` and `sitemap.xml` is defined in `site.config.mjs`.
+
+## How It Works
+
+The frontend is a Vue 3 single-page application built by Vite; the landing page is prerendered per locale at build time, and the cabinet uses hash routing under `/cabinet/`. The Fastify API stores users, records, custom lists, activities and appearance preferences in PostgreSQL through Drizzle ORM. Authentication uses short-lived JWT access tokens and an httpOnly refresh cookie that is rotated on refresh.
+
+External metadata search is proxied through the API: RAWG for games, TMDB for films and TV, Jikan for anime and manga, and the iTunes Search API for books and music. External imports follow the same preview-then-commit flow: the server parses a file or reads a public profile in memory, returns normalized preview entries with duplicates marked, and only inserts records after confirmation in a transaction.
+
+## API Reference
+
+Interactive OpenAPI documentation is served by the API when `NODE_ENV` is not `production` or when `SWAGGER_ENABLED=true`:
+
+| URL | Description |
+| :--- | :--- |
+| `/api/docs` | Swagger UI |
+| `/api/docs/json` | Raw OpenAPI 3 document |
+
+To call protected endpoints, log in with `POST /api/auth/login` (or register), copy `accessToken` from the response, click **Authorize** in Swagger UI and paste the token. Protected routes expect `Authorization: Bearer <token>`. The refresh endpoint `POST /api/auth/refresh` uses the refresh cookie when called from the same origin, or accepts `refreshToken` in the request body.
+
+## Deployment
+
+The repository ships a development Compose stack; for production run the API and the built frontend as two Node.js services (or put them behind one reverse proxy) with a managed PostgreSQL instance. Set environment variables in your hosting panel — production processes read them from the environment, not from `api/.env`.
+
+1. Provision PostgreSQL and set `DATABASE_URL`, `NODE_ENV=production`, `PORT`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `COOKIE_SECRET`, `FRONTEND_ORIGINS` and `FRONTEND_URL` for the API.
+2. Install API dependencies, apply migrations and start the server:
 
 ```bash
 cd api
-npm run db:generate
-npm run db:migrate
+npm ci --omit=dev
+npm run db:migrate:prod
+npm run start:prod
 ```
 
-### 4. Run Development Servers
+3. Set `SITE_URL` in `site.config.mjs` to your public site origin, then build and serve the frontend. `VITE_API_URL` is baked in at build time, so set it before `npm run build` when the API is on another origin:
 
-**Frontend:**
 ```bash
-npm run dev
+npm ci
+VITE_API_URL=https://api.example.com npm run build
+PORT=8080 npm start
 ```
 
-**Backend:**
+`npm start` runs `server.mjs`, which serves `dist/` with proper 404s, cache headers and gzip. Any static host can serve `dist/` instead.
+
+4. If Google sign-in is enabled, add the production callback URI (`https://<api-host>/api/auth/google/callback`) to the Google OAuth client and set `GOOGLE_OAUTH_REDIRECT_URI` and `FRONTEND_URL`. Production cookies require HTTPS and `FRONTEND_ORIGINS` must contain the exact frontend origin.
+5. For optional metadata features add `RAWG_API_KEY`, `TMDB_API_KEY`, `STEAM_API_KEY` or `ALTCHA_HMAC_SECRET`. To seed demo accounts in production, run the seeding script from `api/` (see `api/scripts/seed-demo-users.js`).
+
+## Development
+
+```bash
+npm run dev          # Vite dev server with hot reload
+npm run build        # checks, client build, prerender and CSS optimisation
+npm run lint         # ESLint with autofix
+npm run preview      # serve the production build locally
+```
+
+Backend development:
+
 ```bash
 cd api
-npm run dev
-npm run db:studio
+npm run dev          # Fastify with --watch
+npm run db:generate  # generate a migration after editing src/db/schema.js
+npm run db:migrate   # apply migrations
+npm run db:studio    # Drizzle Studio
 ```
 
-## Project Structure
+### Running Tests
 
-```text
-.
-├── api/                    # Backend (Node.js + Fastify)
-│   ├── src/
-│   │   ├── db/             # Database connection & Drizzle schemas
-│   │   ├── routes/         # API endpoints (Auth, Records, Lists)
-│   │   ├── plugins/        # Fastify plugins (i18n, Rate limit, etc.)
-│   │   ├── middleware/     # Custom Fastify hooks
-│   │   ├── services/       # Business logic layer
-│   │   └── app.js          # Fastify application setup
-│   └── drizzle/            # SQL migration files
-│
-├── src/                    # Frontend (Vue 3 + Vite)
-│   ├── api/                # API client configuration
-│   ├── components/         # Reusable UI components
-│   ├── features/           # Feature-based components & logic
-│   ├── i18n/               # Localization files
-│   ├── router/             # Vue Router configuration
-│   ├── stores/             # Pinia state management
-│   ├── views/              # Main application pages
-│   └── theme.config.js     # Naive UI theme overrides
-├── public/                 # Static assets & favicon
-└── package.json            # Root scripts & dependencies
+```bash
+cd api && npm test
 ```
+
+The API test suite uses Node's built-in test runner and expects `api/.env` to exist.
 
 ## Contributing
 
-Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
-
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+1. Fork the project.
+2. Create a feature branch: `git checkout -b feature/AmazingFeature`.
+3. Commit your changes: `git commit -m 'Add some AmazingFeature'`.
+4. Push the branch: `git push origin feature/AmazingFeature`.
+5. Open a pull request.
 
 ## License
 
-Distributed under the GNU Affero General Public License v3.0. See `LICENSE` for more information.
+Distributed under the GNU Affero General Public License v3.0. See [LICENSE](LICENSE) for more information.
 
 ---
 
