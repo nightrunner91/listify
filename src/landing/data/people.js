@@ -97,19 +97,19 @@ export const rowRight = [
     handle: 'dima_mp3',
     name: 'Dima',
     colour: 'var(--u-dima-mp3)',
-    total: 37,
+    total: 297,
     top: [
       {
         slug: 'music',
-        count: 27 
-      },
-      {
-        slug: 'books',
-        count: 3 
+        count: 243
       },
       {
         slug: 'films',
-        count: 3 
+        count: 17
+      },
+      {
+        slug: 'books',
+        count: 15
       },
     ],
     titles: 'A Love Supreme · Bitches Brew · Songs in the Key of Life',
@@ -205,19 +205,19 @@ export const rowLeft = [
     handle: 'tomasreads',
     name: 'Tomas',
     colour: 'var(--u-tomasreads)',
-    total: 52,
+    total: 285,
     top: [
       {
         slug: 'books',
-        count: 24 
+        count: 214
       },
       {
         slug: 'films',
-        count: 18 
+        count: 40
       },
       {
         slug: 'tvshows',
-        count: 4 
+        count: 12
       },
     ],
     titles: 'Stalker · The Turin Horse · The Mirror',

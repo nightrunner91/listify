@@ -9,6 +9,20 @@
  * `liked` defaults to `score >= 9`, with a few deliberate exceptions.
  */
 
+import {
+  dimaBooks,
+  dimaFilms,
+  dimaGames,
+  dimaMusic,
+  dimaTvShows,
+  expandRecords,
+  tomasBooks,
+  tomasFilms,
+  tomasGames,
+  tomasMusic,
+  tomasTvShows,
+} from './heavy-collections.js'
+
 const rec = (category, title, score, label, extra = {}) => ({
   category,
   title,
@@ -427,24 +441,29 @@ export const personas = [
         mu('Marvin Gaye — What\u2019s Going On', 10),
         mu('Bobby Hutcherson — Dialogue', 8),
         mu('McCoy Tyner — Sahara', 8),
+        ...expandRecords('music', dimaMusic),
       ],
       books: [
         bk('Geoff Dyer — But Beautiful', 9),
         bk('Ted Gioia — The History of Jazz', 8),
         bk('Val Wilmer — As Serious As Your Life', 8),
+        ...expandRecords('books', dimaBooks),
       ],
       films: [
         f('Round Midnight', 9),
         f('Whiplash', 7),
         f('Chasing Trane', 7),
+        ...expandRecords('films', dimaFilms),
       ],
       games: [
         g('Tetris Effect', 8),
         g('Jazzpunk', 7),
+        ...expandRecords('games', dimaGames),
       ],
       tvshows: [
         tv('Treme', 9),
         tv('Cowboy Bebop', 8),
+        ...expandRecords('tvshows', dimaTvShows),
       ],
     },
     customLists: [
@@ -911,6 +930,7 @@ export const personas = [
         bk('Behind the Beautiful Forevers', 8),
         bk('Thinking, Fast and Slow', 6, { label: 'on_hold' }),
         bk('The Black Swan', 6, { label: 'dropped' }),
+        ...expandRecords('books', tomasBooks),
       ],
       films: [
         f('Stalker', 10),
@@ -931,22 +951,26 @@ export const personas = [
         f('Sátántangó', 9),
         f('The Round-Up', 8),
         f('Damnation', 8),
+        ...expandRecords('films', tomasFilms),
       ],
       tvshows: [
         tv('Chernobyl', 10),
         tv('The Last Dance', 7),
         tv('Planet Earth II', 9),
         tv('The Vietnam War', 10),
+        ...expandRecords('tvshows', tomasTvShows),
       ],
       music: [
         mu('Max Richter — The Blue Notebooks', 9),
         mu('Nils Frahm — Spaces', 9),
         mu('Arvo Pärt — Tabula Rasa', 9),
         mu('Jóhann Jóhannsson — Orphée', 8),
+        ...expandRecords('music', tomasMusic),
       ],
       games: [
         g('Disco Elysium', 10),
         g('Return of the Obra Dinn', 8),
+        ...expandRecords('games', tomasGames),
       ],
     },
     customLists: [
