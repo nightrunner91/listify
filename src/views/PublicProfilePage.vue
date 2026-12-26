@@ -407,7 +407,7 @@ watch(
       bordered
       class="public-profile__navbar w-100 d-flex justify-content-center align-items-center h-56"
     >
-      <div class="public-profile__navbar-inner d-flex align-items-center justify-content-between w-100 max-w-1200 px-4">
+      <div class="public-profile__navbar-inner d-flex align-items-center justify-content-between w-100 max-w-1200 px-4 px-sm-6">
         <div
           class="d-flex fz-20 font-weight-500 no-select cursor-pointer"
           @click="goHome"
@@ -691,8 +691,8 @@ watch(
       @scroll-bottom="scrollToBottom"
     />
 
-    <n-layout-footer class="mt-auto px-4">
-      <div class="profile-footer__inner mx-auto py-4 max-w-1200">
+    <n-layout-footer class="mt-auto">
+      <div class="profile-footer__inner mx-auto max-w-1200 px-4 px-sm-6 py-4">
         <n-space
           :wrap-item="false"
           align="center"

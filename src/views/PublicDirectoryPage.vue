@@ -643,8 +643,8 @@ onMounted(() => {
       <!-- end::CTA -->
     </main>
 
-    <n-layout-footer class="mt-auto px-4">
-      <div class="directory-footer__inner mx-auto py-4 max-w-1200">
+    <n-layout-footer class="mt-auto">
+      <div class="directory-footer__inner mx-auto max-w-1200 px-4 px-sm-6 py-4">
         <n-space
           :wrap-item="false"
           align="center"
