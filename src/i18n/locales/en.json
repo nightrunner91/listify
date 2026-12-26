@@ -603,9 +603,7 @@
         "signIn": "Sign in",
         "register": "Create an account",
         "imports": "Importing"
-      },
-      "privacy": "Privacy",
-      "version": "Interface shown from Listify 1.4.0"
+      }
     },
     "demo": {
       "windowAria": "The Listify app, drawn in the page: its sidebar and the screen picked above",

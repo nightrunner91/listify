@@ -603,9 +603,7 @@
         "signIn": "Anmelden",
         "register": "Konto erstellen",
         "imports": "Importieren"
-      },
-      "privacy": "Datenschutz",
-      "version": "Oberfläche aus Listify 1.4.0"
+      }
     },
     "demo": {
       "windowAria": "Die Listify-App, auf der Seite gezeichnet: ihre Seitenleiste und der oben gewählte Bildschirm",

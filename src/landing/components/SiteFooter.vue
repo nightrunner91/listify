@@ -49,9 +49,7 @@
         </div>
         <div class="footer__legal">
           <span>&copy; 2026 Listify</span>
-          <a href="#privacy">{{ t('landing.footer.privacy') }}</a>
           <a href="https://github.com/nightrunner91/listify/blob/main/LICENSE">{{ t('landing.footer.links.licence') }}</a>
-          <span>{{ t('landing.footer.version') }}</span>
         </div>
       </div>
     </div>

@@ -101,19 +101,26 @@ html:not([data-motion="off"]) .btn--xl:hover {
   outline-color: var(--ink);
 }
 
-/* the closing primary inverts under the pointer: the filled teal turns into a teal frame on the dark
-   ground, the label and the drawn arrow taking the brand colour instead of a darker fill */
+/* the closing button is monochrome on the always-dark band: inverse ink on the inverse ground,
+   stepping a little toward the ground under the pointer instead of turning brand-hued */
 .closing .btn--primary.btn--xl {
+  background: var(--p-inv-ink);
+  color: var(--p-inv-bg);
   transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
     box-shadow var(--dur) var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .closing .btn--primary.btn--xl:hover {
-    background: transparent;
-    color: var(--accent);
-    box-shadow: inset 0 0 0 2px var(--accent);
+    background: color-mix(in oklab, var(--p-inv-ink) 84%, var(--p-inv-bg));
+    color: var(--p-inv-bg);
+    box-shadow: none;
   }
+}
+
+.closing .btn--primary.btn--xl:active {
+  background: color-mix(in oklab, var(--p-inv-ink) 74%, var(--p-inv-bg));
+  color: var(--p-inv-bg);
 }
 
 /* the closing headline keeps the display scale it had with the ripple; only the pointer effect is gone.

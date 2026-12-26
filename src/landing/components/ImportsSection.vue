@@ -52,7 +52,7 @@
           </div>
 
           <div class="imports__actions">
-            <a class="btn btn--primary" :href="primaryHref">{{ t('landing.imports.primary') }}</a>
+            <a class="btn btn--primary" href="/cabinet/#/register">{{ t('landing.imports.primary') }}</a>
           </div>
         </div>
 
@@ -124,7 +124,7 @@
 
 <script setup>
 import {
-  computed, onBeforeUnmount, onMounted, ref,
+  computed, ref,
 } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
@@ -155,39 +155,4 @@ const select = id => {
 
 const liveStatuses = new Set(['playing_now', 'watching_now', 'read_now', 'on_repeat'])
 const isLive = status => liveStatuses.has(status)
-
-/* Signed-in readers land straight on the import shelves; guests go through registration. The
-   profile lives in the same origin's localStorage (as SiteNav reads it), so the prerendered guest
-   link is swapped after mount and the browser back/forward cache refreshes it again. */
-const user = ref(null)
-const primaryHref = computed(() =>
-  user.value ? '/cabinet/#/settings/import' : '/cabinet/#/register',
-)
-
-const syncUser = () => {
-  try {
-    const token = localStorage.getItem('listify_access_token')
-    const raw = localStorage.getItem('listify_user')
-    user.value = token && raw ? JSON.parse(raw) : null
-  } catch {
-    user.value = null
-  }
-}
-
-const onStorage = event => {
-  if (!event.key || event.key.startsWith('listify_')) syncUser()
-}
-
-onMounted(() => {
-  syncUser()
-  addEventListener('storage', onStorage)
-  addEventListener('pageshow', syncUser)
-  addEventListener('focus', syncUser)
-})
-
-onBeforeUnmount(() => {
-  removeEventListener('storage', onStorage)
-  removeEventListener('pageshow', syncUser)
-  removeEventListener('focus', syncUser)
-})
 </script>

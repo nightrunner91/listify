@@ -163,6 +163,18 @@ html[data-motion="off"] .imports__preview {
   border-top: 1px solid var(--line);
 }
 
+/* the import button is neutral, not brand-hued: black on paper and white on the dark page,
+   the same fill as the hero and the bar; the pointer opens it a step toward the ground */
+#imports .imports__actions .btn--primary {
+  background: var(--p-solid);
+  color: var(--p-on-solid);
+}
+
+#imports .imports__actions .btn--primary:hover {
+  background: color-mix(in oklab, var(--p-solid) 84%, var(--p-bg));
+  color: var(--p-on-solid);
+}
+
 .imports__actions .link {
   min-height: 44px;
   color: var(--muted);

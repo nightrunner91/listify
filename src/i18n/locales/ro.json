@@ -603,9 +603,7 @@
         "signIn": "Conectare",
         "register": "Creează un cont",
         "imports": "Import"
-      },
-      "privacy": "Confidențialitate",
-      "version": "Interfață din Listify 1.4.0"
+      }
     },
     "demo": {
       "windowAria": "Aplicația Listify, desenată în pagină: bara laterală și ecranul ales mai sus",
