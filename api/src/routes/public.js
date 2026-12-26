@@ -132,6 +132,27 @@ export default async function publicRoutes(app) {
       .from(users)
       .where(and(eq(users.isPublic, true), isNotNull(users.handle)))
 
+    // Aggregate the whole public directory, respecting each profile's chosen public categories.
+    const statsRows = await db
+      .select({
+        category: records.category,
+        count: sql`count(*)::int`,
+      })
+      .from(records)
+      .innerJoin(users, eq(records.userId, users.id))
+      .where(and(
+        eq(users.isPublic, true),
+        isNotNull(users.handle),
+        sql`${users.publicCategories} @> jsonb_build_array(${records.category})`
+      ))
+      .groupBy(records.category)
+
+    const statsCategories = Object.fromEntries(VALID_CATEGORIES.map(category => [category, 0]))
+    for (const row of statsRows) {
+      if (row.category in statsCategories) statsCategories[row.category] = row.count
+    }
+    const statsTotalRecords = Object.values(statsCategories).reduce((sum, value) => sum + value, 0)
+
     const ids = userRows.map(row => row.id)
     const emptyCounts = Object.fromEntries(VALID_CATEGORIES.map(category => [category, 0]))
     const countsByUser = new Map()
@@ -173,6 +194,10 @@ export default async function publicRoutes(app) {
         }
       }),
       total: totalRow?.count ?? 0,
+      stats: {
+        totalRecords: statsTotalRecords,
+        categories: statsCategories,
+      },
       limit,
       offset,
     })
