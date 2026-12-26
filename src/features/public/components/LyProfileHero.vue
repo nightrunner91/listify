@@ -238,9 +238,11 @@ const memberSince = computed(() => {
   &__inner {
     position: relative;
     z-index: 2;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: 24px;
+    width: 100%;
     padding-top: 36px;
     padding-bottom: 36px;
   }
