@@ -30,6 +30,7 @@ import {
   records,
   userSettings,
   users,
+  VALID_CATEGORIES,
 } from '../src/db/schema.js'
 import { personas } from './seed/personas.js'
 
@@ -109,10 +110,22 @@ function seedFromString(value) {
 
 const hoursAgo = hours => new Date(now - hours * HOUR)
 
+/** Shift a persona's recent-activity window so its newest event lands in the last 2-30 hours. */
+function recentForSeed(persona) {
+  const newest = Math.min(...persona.recent.map(item => item.hoursAgo))
+  const targetNewest = 2 + (seedFromString(`${persona.handle}:last-seen`) % 29)
+  const shift = newest - targetNewest
+  return persona.recent.map(item => ({
+    ...item,
+    hoursAgo: Math.max(0.25, item.hoursAgo - shift),
+  }))
+}
+
 /** Build records, custom lists and activities for a persona at the current time. */
 function preparePersona(persona) {
   const random = mulberry32(seedFromString(persona.handle))
   const joinedAt = new Date(now - persona.joinedDaysAgo * DAY)
+  const effectiveRecent = recentForSeed(persona)
 
   const recordRows = Object.values(persona.records).flat().map(record => {
     const span = Math.max(DAY, now - joinedAt.getTime() - DAY)
@@ -125,7 +138,7 @@ function preparePersona(persona) {
   })
 
   const byKey = new Map(recordRows.map(record => [`${record.category}::${record.title}`, record]))
-  const recent = [...persona.recent]
+  const recent = [...effectiveRecent]
     .map((item, index) => ({
       ...item,
       at: new Date(hoursAgo(item.hoursAgo).getTime() - Math.floor(random() * 3_000_000) - index * 60_000),
@@ -150,7 +163,7 @@ function preparePersona(persona) {
     if (record.updatedAt < record.createdAt) record.updatedAt = record.createdAt
   }
 
-  const lastActiveHoursAgo = Math.min(...persona.recent.map(item => item.hoursAgo))
+  const lastActiveHoursAgo = Math.min(...effectiveRecent.map(item => item.hoursAgo))
 
   return { joinedAt, recordRows, recent, lastActiveHoursAgo }
 }
@@ -171,6 +184,9 @@ function activityMetadata(item) {
 
 async function insertPersona(persona, passwordHash) {
   const { joinedAt, recordRows, recent } = preparePersona(persona)
+  const publicCategories = VALID_CATEGORIES.filter(
+    category => (persona.records[category]?.length ?? 0) > 0,
+  )
 
   return db.transaction(async tx => {
     const [user] = await tx.insert(users).values({
@@ -183,6 +199,7 @@ async function insertPersona(persona, passwordHash) {
       avatarOptions: persona.avatarOptions ?? {},
       backgroundColor: persona.backgroundColor,
       isPublic: true,
+      publicCategories,
       createdAt: joinedAt,
       updatedAt: nowDate,
     }).returning({ id: users.id })
@@ -288,7 +305,7 @@ async function refreshDemoUsers() {
     if (!row?.newest) continue
 
     const newestMs = new Date(row.newest).getTime()
-    const lastActiveHoursAgo = Math.min(...persona.recent.map(item => item.hoursAgo))
+    const lastActiveHoursAgo = Math.min(...recentForSeed(persona).map(item => item.hoursAgo))
     const targetNewest = now - lastActiveHoursAgo * HOUR
     const deltaMs = Math.round(targetNewest - newestMs)
     if (!Number.isFinite(deltaMs)) {
@@ -329,7 +346,8 @@ async function main() {
   if (dryRun) {
     for (const persona of personas) {
       const { recordRows, lastActiveHoursAgo } = preparePersona(persona)
-      console.log(`[seed] ${persona.handle.padEnd(18)} ${String(recordRows.length).padStart(3)} records, last active ${lastActiveHoursAgo}h ago`)
+      const categories = VALID_CATEGORIES.filter(category => (persona.records[category]?.length ?? 0) > 0)
+      console.log(`[seed] ${persona.handle.padEnd(18)} ${String(recordRows.length).padStart(3)} records, ${categories.length} public categories, last active ${lastActiveHoursAgo.toFixed(1)}h ago`)
     }
     return
   }

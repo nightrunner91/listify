@@ -10,9 +10,9 @@
 
 export const rowRight = [
   {
-    handle: 'savepoint_ivy',
+    handle: 'ivy_mochi',
     name: 'Ivy',
-    colour: 'var(--u-savepoint-ivy)',
+    colour: 'var(--u-ivy-mochi)',
     total: 37,
     top: [
       {
@@ -31,9 +31,9 @@ export const rowRight = [
     titles: 'Stardew Valley · Spiritfarer · Outer Wilds',
   },
   {
-    handle: 'vhs_marat',
+    handle: 'maratkzn',
     name: 'Marat',
-    colour: 'var(--u-vhs-marat)',
+    colour: 'var(--u-maratkzn)',
     total: 49,
     top: [
       {
@@ -52,9 +52,9 @@ export const rowRight = [
     titles: 'Videodrome · Possession · Cure',
   },
   {
-    handle: 'fern_and_folio',
+    handle: 'fernbramble',
     name: 'Fern',
-    colour: 'var(--u-fern-and-folio)',
+    colour: 'var(--u-fernbramble)',
     total: 41,
     top: [
       {
@@ -73,9 +73,9 @@ export const rowRight = [
     titles: 'Stoner · Gilead · Braiding Sweetgrass',
   },
   {
-    handle: 'frame_by_frame',
-    name: 'K',
-    colour: 'var(--u-frame-by-frame)',
+    handle: 'kira_rewind',
+    name: 'Kira',
+    colour: 'var(--u-kira-rewind)',
     total: 44,
     top: [
       {
@@ -94,9 +94,9 @@ export const rowRight = [
     titles: 'Ping Pong · Millennium Actress · Perfect Blue',
   },
   {
-    handle: 'rack_unit',
+    handle: 'dima_mp3',
     name: 'Dima',
-    colour: 'var(--u-rack-unit)',
+    colour: 'var(--u-dima-mp3)',
     total: 37,
     top: [
       {
@@ -118,9 +118,9 @@ export const rowRight = [
 
 export const rowLeft = [
   {
-    handle: 'sooah_rain',
+    handle: 'sooahlee',
     name: 'Soo-ah',
-    colour: 'var(--u-sooah-rain)',
+    colour: 'var(--u-sooahlee)',
     total: 47,
     top: [
       {
@@ -139,9 +139,9 @@ export const rowLeft = [
     titles: 'My Mister · Reply 1988 · Hospital Playlist',
   },
   {
-    handle: 'shelf_of_shame',
+    handle: 'alex_plays_too',
     name: 'Alex',
-    colour: 'var(--u-shelf-of-shame)',
+    colour: 'var(--u-alex-plays-too)',
     total: 60,
     top: [
       {
@@ -160,9 +160,9 @@ export const rowLeft = [
     titles: 'Elden Ring · Disco Elysium · Severance',
   },
   {
-    handle: 'ink_and_iron',
+    handle: 'nadia_ink',
     name: 'Nadia',
-    colour: 'var(--u-ink-and-iron)',
+    colour: 'var(--u-nadia-ink)',
     total: 52,
     top: [
       {
@@ -181,9 +181,9 @@ export const rowLeft = [
     titles: 'Berserk · Vagabond · Bloodborne',
   },
   {
-    handle: 'nocturne_radio',
+    handle: 'jonasn8',
     name: 'Jonas',
-    colour: 'var(--u-nocturne-radio)',
+    colour: 'var(--u-jonasn8)',
     total: 52,
     top: [
       {
@@ -202,9 +202,9 @@ export const rowLeft = [
     titles: 'The Wailing · Pulse · Silent Hill 2',
   },
   {
-    handle: 'atlas_of_quiet',
+    handle: 'tomasreads',
     name: 'Tomas',
-    colour: 'var(--u-atlas-of-quiet)',
+    colour: 'var(--u-tomasreads)',
     total: 52,
     top: [
       {

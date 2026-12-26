@@ -30,13 +30,13 @@ const mu = (title, score, extra) => rec('music', title, score, extra?.label ?? '
 export const personas = [
   // ─── Cozy games and gentle animation ───────────────────────────────────────
   {
-    handle: 'savepoint_ivy',
+    handle: 'ivy_mochi',
     username: 'Ivy',
-    email: 'demo+savepoint_ivy@listify.local',
-    avatarStyle: 'lorelei-neutral',
-    avatarSeed: 'ivy-tea-9271',
+    email: 'demo+ivy_mochi@listify.local',
+    avatarStyle: 'lorelei',
+    avatarSeed: 'q7f2mka9',
     avatarOptions: { flip: false, rotate: 0, scale: 100 },
-    backgroundColor: '#7BC4A4',
+    backgroundColor: '#5FA88C',
     theme: 'light',
     joinedDaysAgo: 322,
     records: {
@@ -115,13 +115,13 @@ export const personas = [
 
   // ─── 80s and 90s genre cinema, industrial on the side ──────────────────────
   {
-    handle: 'vhs_marat',
+    handle: 'maratkzn',
     username: 'Marat',
-    email: 'demo+vhs_marat@listify.local',
-    avatarStyle: 'pixel-art-neutral',
-    avatarSeed: 'marat-vhs-8514',
-    avatarOptions: { flip: false, rotate: 0, scale: 100 },
-    backgroundColor: '#2E2A3B',
+    email: 'demo+maratkzn@listify.local',
+    avatarStyle: 'pixel-art',
+    avatarSeed: 'x91vtr4',
+    avatarOptions: { flip: true, rotate: 0, scale: 100 },
+    backgroundColor: '#3A3440',
     theme: 'dark',
     joinedDaysAgo: 418,
     records: {
@@ -212,13 +212,13 @@ export const personas = [
 
   // ─── Literary fiction, nature writing, quiet films ─────────────────────────
   {
-    handle: 'fern_and_folio',
+    handle: 'fernbramble',
     username: 'Fern',
-    email: 'demo+fern_and_folio@listify.local',
-    avatarStyle: 'avataaars-neutral',
-    avatarSeed: 'fern-folio-3186',
+    email: 'demo+fernbramble@listify.local',
+    avatarStyle: 'notionists',
+    avatarSeed: 'z44nbqe',
     avatarOptions: { flip: false, rotate: 0, scale: 100 },
-    backgroundColor: '#A8BFA0',
+    backgroundColor: '#8FAF88',
     theme: 'system',
     joinedDaysAgo: 274,
     records: {
@@ -298,13 +298,13 @@ export const personas = [
 
   // ─── Animation, sakuga and manga ───────────────────────────────────────────
   {
-    handle: 'frame_by_frame',
-    username: 'K',
-    email: 'demo+frame_by_frame@listify.local',
-    avatarStyle: 'big-ears-neutral',
-    avatarSeed: 'frame-by-frame-2417',
+    handle: 'kira_rewind',
+    username: 'Kira',
+    email: 'demo+kira_rewind@listify.local',
+    avatarStyle: 'big-ears',
+    avatarSeed: 'p8wry2c',
     avatarOptions: { flip: false, rotate: 0, scale: 100 },
-    backgroundColor: '#F2A6C0',
+    backgroundColor: '#E58FB3',
     theme: 'dark',
     joinedDaysAgo: 233,
     records: {
@@ -389,12 +389,12 @@ export const personas = [
 
   // ─── Jazz, soul and vinyl ──────────────────────────────────────────────────
   {
-    handle: 'rack_unit',
+    handle: 'dima_mp3',
     username: 'Dima',
-    email: 'demo+rack_unit@listify.local',
-    avatarStyle: 'adventurer-neutral',
-    avatarSeed: 'rack-unit-3825',
-    avatarOptions: { flip: false, rotate: 0, scale: 100 },
+    email: 'demo+dima_mp3@listify.local',
+    avatarStyle: 'micah',
+    avatarSeed: 'v2mpx6d',
+    avatarOptions: { flip: true, rotate: 0, scale: 100 },
     backgroundColor: '#D9A441',
     theme: 'dark',
     joinedDaysAgo: 511,
@@ -473,13 +473,13 @@ export const personas = [
 
   // ─── K-drama and manhwa ────────────────────────────────────────────────────
   {
-    handle: 'sooah_rain',
+    handle: 'sooahlee',
     username: 'Soo-ah',
-    email: 'demo+sooah_rain@listify.local',
-    avatarStyle: 'lorelei-neutral',
-    avatarSeed: 'sooah-rain-2943',
+    email: 'demo+sooahlee@listify.local',
+    avatarStyle: 'open-peeps',
+    avatarSeed: 'k7dqs3a',
     avatarOptions: { flip: true, rotate: 0, scale: 100 },
-    backgroundColor: '#8FB8DE',
+    backgroundColor: '#7FAAD6',
     theme: 'light',
     joinedDaysAgo: 198,
     records: {
@@ -569,13 +569,13 @@ export const personas = [
 
   // ─── AAA backlog and prestige TV ───────────────────────────────────────────
   {
-    handle: 'shelf_of_shame',
+    handle: 'alex_plays_too',
     username: 'Alex',
-    email: 'demo+shelf_of_shame@listify.local',
-    avatarStyle: 'adventurer-neutral',
-    avatarSeed: 'shelf-shame-2611',
+    email: 'demo+alex_plays_too@listify.local',
+    avatarStyle: 'adventurer',
+    avatarSeed: 'c93lmn7',
     avatarOptions: { flip: false, rotate: 0, scale: 100 },
-    backgroundColor: '#5B6C8F',
+    backgroundColor: '#52648A',
     theme: 'dark',
     joinedDaysAgo: 356,
     records: {
@@ -677,11 +677,11 @@ export const personas = [
 
   // ─── Dark fantasy, manga and soulslike ─────────────────────────────────────
   {
-    handle: 'ink_and_iron',
+    handle: 'nadia_ink',
     username: 'Nadia',
-    email: 'demo+ink_and_iron@listify.local',
-    avatarStyle: 'avataaars-neutral',
-    avatarSeed: 'ink-iron-3358',
+    email: 'demo+nadia_ink@listify.local',
+    avatarStyle: 'avataaars',
+    avatarSeed: 'm51jkpa',
     avatarOptions: { flip: false, rotate: 0, scale: 100 },
     backgroundColor: '#7A3B3B',
     theme: 'dark',
@@ -777,11 +777,11 @@ export const personas = [
 
   // ─── Horror, ambient and slow dread ────────────────────────────────────────
   {
-    handle: 'nocturne_radio',
+    handle: 'jonasn8',
     username: 'Jonas',
-    email: 'demo+nocturne_radio@listify.local',
-    avatarStyle: 'identicon',
-    avatarSeed: 'nocturne-radio-3690',
+    email: 'demo+jonasn8@listify.local',
+    avatarStyle: 'personas',
+    avatarSeed: 't4n8hzb',
     avatarOptions: { flip: false, rotate: 0, scale: 100 },
     backgroundColor: '#3A3F44',
     theme: 'dark',
@@ -876,13 +876,13 @@ export const personas = [
 
   // ─── Nonfiction and slow cinema ────────────────────────────────────────────
   {
-    handle: 'atlas_of_quiet',
+    handle: 'tomasreads',
     username: 'Tomas',
-    email: 'demo+atlas_of_quiet@listify.local',
-    avatarStyle: 'initials',
-    avatarSeed: 'atlas-quiet-4102',
-    avatarOptions: { flip: false, rotate: 0, scale: 100 },
-    backgroundColor: '#C9C2B6',
+    email: 'demo+tomasreads@listify.local',
+    avatarStyle: 'thumbs',
+    avatarSeed: 'w68rcue',
+    avatarOptions: { flip: true, rotate: 0, scale: 100 },
+    backgroundColor: '#B8B0A0',
     theme: 'light',
     joinedDaysAgo: 604,
     records: {
