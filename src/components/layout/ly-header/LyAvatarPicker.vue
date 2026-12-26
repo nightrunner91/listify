@@ -201,13 +201,10 @@ function handleSave() {
       <n-space
         vertical
         :size="0"
-        class="avatar-picker-preview pb-3 rounded-base"
+        class="avatar-picker-preview rounded-base"
         :style="previewStyle"
       >
-        <n-space
-          justify="center"
-          class="py-2"
-        >
+        <n-space justify="center">
           <n-avatar
             round
             :size="140"
@@ -223,6 +220,7 @@ function handleSave() {
           <n-button
             size="small"
             quaternary
+            class="avatar-picker-preview__action"
             :render-icon="renderIcon(RandomIcon)"
             @click="randomizeSeed"
           >
@@ -231,6 +229,7 @@ function handleSave() {
           <n-button
             size="small"
             quaternary
+            class="avatar-picker-preview__action"
             :render-icon="renderIcon(ResetIcon)"
             @click="resetOptions"
           >
@@ -351,12 +350,27 @@ function handleSave() {
 
 <style scoped lang="scss">
 .avatar-picker-preview {
+  padding: 1rem 1rem 0.75rem;
+
   &__avatar {
     flex: 0 0 auto;
     background-color: rgba(255, 255, 255, 0.92);
     box-shadow:
       0 0 0 4px color-mix(in srgb, currentColor 24%, transparent),
       0 12px 28px rgba(0, 0, 0, 0.18);
+  }
+
+  &__action {
+    color: inherit !important;
+    background-color: color-mix(in srgb, currentColor 14%, transparent) !important;
+
+    &:hover {
+      background-color: color-mix(in srgb, currentColor 24%, transparent) !important;
+    }
+
+    &:active {
+      background-color: color-mix(in srgb, currentColor 32%, transparent) !important;
+    }
   }
 }
 </style>
