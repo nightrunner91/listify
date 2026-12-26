@@ -494,6 +494,20 @@
       "primary": "Importă colecția",
       "status": "{source}: {added} înregistrări de adăugat, {skipped} deja în lista ta."
     },
+    "mcp": {
+      "title": "Un server MCP pentru listele tale.",
+      "titleMuted": "Claude, Cursor și ceilalți agenți ai tăi.",
+      "lead": "Conectează o dată serverul MCP public Listify, iar agenții tăi citesc și actualizează aceeași colecție. Opt instrumente, OAuth 2.1 și acces de citire sau scriere aprobat în contul tău.",
+      "sourcesLabel": "Serviciile tale",
+      "clientsLabel": "Agenții tăi",
+      "flowLabel": "Serviciile tale se unesc în Listify, iar agenții tăi citesc și actualizează colecția prin serverul MCP",
+      "gatewayTitle": "Listify MCP",
+      "gatewayEndpoint": "POST /mcp",
+      "gatewayAuth": "OAuth 2.1",
+      "gatewayRead": "citire",
+      "gatewayWrite": "scriere",
+      "primary": "Conectează agentul"
+    },
     "people": {
       "title": "Colecții pe care le-au publicat alții.",
       "lead": "Colecția ta rămâne privată până când activezi profilul public.",

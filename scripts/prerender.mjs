@@ -71,6 +71,7 @@ const required = [
   'id="categories-h"',
   'id="features-h"',
   'id="imports-h"',
+  'id="mcp-h"',
   'id="people-h"',
   'id="privacy-h"',
   'id="source-h"',

@@ -17,6 +17,7 @@
 @import "./13-people.css";
 @import "./14-imports.css";
 @import "./15-profile.css";
+@import "./16-mcp.css";
 
 /* Controls and disclosure headings are not prose: clicking them never leaves their labels selected. */
 a,

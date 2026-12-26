@@ -5,6 +5,7 @@
     <Showcase />
     <CategoriesSection />
     <ImportsSection />
+    <McpSection />
     <FeatureBento />
     <PeopleSection />
     <PrivacyStatement />
@@ -21,6 +22,7 @@ import Showcase from './components/Showcase.vue'
 import CategoriesSection from './components/CategoriesSection.vue'
 import FeatureBento from './components/FeatureBento.vue'
 import ImportsSection from './components/ImportsSection.vue'
+import McpSection from './components/McpSection.vue'
 import PeopleSection from './components/PeopleSection.vue'
 import PrivacyStatement from './components/PrivacyStatement.vue'
 import SourceSection from './components/SourceSection.vue'

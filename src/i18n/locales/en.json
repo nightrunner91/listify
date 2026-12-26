@@ -494,6 +494,20 @@
       "primary": "Import your collection",
       "status": "{source}: {added} records to add, {skipped} already in your collection."
     },
+    "mcp": {
+      "title": "One MCP server for your lists.",
+      "titleMuted": "Claude, Cursor and your other agents.",
+      "lead": "Connect the public Listify MCP server once, and your agents read and update the same collection. Eight tools, OAuth 2.1, and read or write access approved in your account.",
+      "sourcesLabel": "Your services",
+      "clientsLabel": "Your agents",
+      "flowLabel": "Your services merge into Listify; your agents read and update the collection through the MCP server",
+      "gatewayTitle": "Listify MCP",
+      "gatewayEndpoint": "POST /mcp",
+      "gatewayAuth": "OAuth 2.1",
+      "gatewayRead": "read",
+      "gatewayWrite": "write",
+      "primary": "Connect your agent"
+    },
     "people": {
       "title": "Collections other people have published.",
       "lead": "Your collection stays private until you enable your public profile.",

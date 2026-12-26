@@ -494,6 +494,20 @@
       "primary": "Importar tu colección",
       "status": "{source}: {added} registros por añadir, {skipped} ya están en tu lista."
     },
+    "mcp": {
+      "title": "Un servidor MCP para tus listas.",
+      "titleMuted": "Claude, Cursor y tus otros agentes.",
+      "lead": "Conecta una vez el servidor MCP público de Listify y tus agentes leerán y actualizarán la misma colección. Ocho herramientas, OAuth 2.1 y acceso de lectura o escritura aprobado en tu cuenta.",
+      "sourcesLabel": "Tus servicios",
+      "clientsLabel": "Tus agentes",
+      "flowLabel": "Tus servicios se unen en Listify y tus agentes leen y actualizan la colección a través del servidor MCP",
+      "gatewayTitle": "Listify MCP",
+      "gatewayEndpoint": "POST /mcp",
+      "gatewayAuth": "OAuth 2.1",
+      "gatewayRead": "lectura",
+      "gatewayWrite": "escritura",
+      "primary": "Conectar tu agente"
+    },
     "people": {
       "title": "Colecciones que otras personas han publicado.",
       "lead": "Tu colección sigue privada hasta que actives tu perfil público.",
