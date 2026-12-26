@@ -428,7 +428,8 @@
         "collection": "Головна",
         "shows": "Колекція",
         "lists": "Список",
-        "profile": "Профіль"
+        "profile": "Профіль",
+        "activity": "Активність"
       }
     },
     "categories": {
@@ -638,7 +639,8 @@
           "yesterday": "Учора",
           "threeDays": "3 дні тому",
           "fourDays": "4 дні тому",
-          "lastWeek": "Минулого тижня"
+          "lastWeek": "Минулого тижня",
+          "twoWeeks": "2 тижні тому"
         }
       },
       "notes": {

@@ -428,7 +428,8 @@
         "collection": "Dashboard",
         "shows": "Collection",
         "lists": "List",
-        "profile": "Profile"
+        "profile": "Profile",
+        "activity": "Activity"
       }
     },
     "categories": {
@@ -638,7 +639,8 @@
           "yesterday": "Yesterday",
           "threeDays": "3 days ago",
           "fourDays": "4 days ago",
-          "lastWeek": "Last week"
+          "lastWeek": "Last week",
+          "twoWeeks": "2 weeks ago"
         }
       },
       "notes": {

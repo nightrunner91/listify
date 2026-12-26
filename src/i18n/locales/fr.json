@@ -428,7 +428,8 @@
         "collection": "Tableau de bord",
         "shows": "Collection",
         "lists": "Liste",
-        "profile": "Profil"
+        "profile": "Profil",
+        "activity": "Activité"
       }
     },
     "categories": {
@@ -638,7 +639,8 @@
           "yesterday": "Hier",
           "threeDays": "il y a 3 jours",
           "fourDays": "il y a 4 jours",
-          "lastWeek": "La semaine dernière"
+          "lastWeek": "La semaine dernière",
+          "twoWeeks": "il y a 2 semaines"
         }
       },
       "notes": {

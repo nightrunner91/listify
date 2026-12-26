@@ -428,7 +428,8 @@
         "collection": "Главная",
         "shows": "Коллекция",
         "lists": "Список",
-        "profile": "Профиль"
+        "profile": "Профиль",
+        "activity": "Активность"
       }
     },
     "categories": {
@@ -638,7 +639,8 @@
           "yesterday": "Вчера",
           "threeDays": "3 дня назад",
           "fourDays": "4 дня назад",
-          "lastWeek": "На прошлой неделе"
+          "lastWeek": "На прошлой неделе",
+          "twoWeeks": "2 недели назад"
         }
       },
       "notes": {

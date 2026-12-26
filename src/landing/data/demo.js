@@ -58,15 +58,21 @@ export const screens = [
     panelId: 'panel-profile',
     labelKey: 'landing.showcase.tabs.profile' 
   },
+  {
+    id: 'activity',
+    tabId: 'tab-activity',
+    panelId: 'panel-activity',
+    labelKey: 'landing.showcase.tabs.activity'
+  },
 ]
 
-/* The public profile example on the fourth screen: Nightrunner's page as the cabinet draws it, at
-   the landing's app scale. The counts and the Games shelf are fixed, like the rest of the demo. */
+/* The public profile example on the fourth screen: Mira's page as the cabinet draws it, at the
+   landing's app scale. The counts and the Games shelf are fixed, like the rest of the demo. */
 export const profile = {
-  username: 'Nightrunner',
-  handle: 'nightrunner',
-  avatar: '/assets/avatars/nightrunner.svg',
-  colour: 'var(--u-nightrunner)',
+  username: 'Mira',
+  handle: 'mira_afterhours',
+  avatar: '/assets/avatars/mira.svg',
+  colour: 'var(--u-mira)',
   activeSlug: 'games',
   activeCount: 214,
   totals: {
@@ -86,7 +92,59 @@ export const extraProfileTabs = [
   {
     key: 'activity',
     labelKey: 'publicProfile.activityTitle',
-    icon: 'i-hourglass',
+    icon: 'i-history',
+  },
+]
+
+/* The public profile's activity feed: recent actions from the account, as the cabinet's timeline
+   draws them. Each event names an app timeline action; the template supplies the entity, category,
+   status and score that action expects, and the row borrows the category's own hue for its circle. */
+export const profileActivity = [
+  {
+    id: 'episode',
+    action: 'record_episode_incremented',
+    entity: 'Severance',
+    season: '02',
+    episode: '07',
+    category: 'tvshows',
+    timeKey: 'landing.demo.activity.time.twoHours',
+  },
+  {
+    id: 'liked',
+    action: 'record_liked',
+    entity: 'Blue Eye Samurai',
+    category: 'anime',
+    timeKey: 'landing.demo.activity.time.yesterday',
+  },
+  {
+    id: 'added',
+    action: 'record_created',
+    entity: 'Piranesi',
+    categoryKey: 'categories.books',
+    category: 'books',
+    timeKey: 'landing.demo.activity.time.threeDays',
+  },
+  {
+    id: 'rated',
+    action: 'record_score_updated',
+    entity: 'Arcane',
+    stars: 5,
+    category: 'tvshows',
+    timeKey: 'landing.demo.activity.time.fourDays',
+  },
+  {
+    id: 'completed',
+    action: 'record_status_updated',
+    entity: 'Subnautica',
+    statusKey: 'timeline.sentences.completed',
+    category: 'games',
+    timeKey: 'landing.demo.activity.time.lastWeek',
+  },
+  {
+    id: 'list',
+    action: 'custom_list_created',
+    entityKey: 'landing.demo.lists.pcTitle',
+    timeKey: 'landing.demo.activity.time.twoWeeks',
   },
 ]
 
@@ -110,7 +168,7 @@ export const profileStatuses = {
   },
 }
 
-/* The first rows of Nightrunner's Games shelf, as a public visitor sees them. */
+/* The first rows of Mira's Games shelf, as a public visitor sees them. */
 export const profileRows = [
   {
     title: 'ANANTA',

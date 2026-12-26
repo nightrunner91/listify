@@ -694,14 +694,18 @@ html[data-motion="off"] .hero-stage .lf-page[aria-hidden="true"] {
   }
 
   .hero-stage__tabs {
+    gap: 2px;
     width: 100%;
     justify-content: center;
   }
 
   .hero-tab {
     flex: 1 1 0;
-    padding: 0 8px;
-    font-size: 13px;
+    min-width: 0;
+    padding: 0 3px;
+    font-size: clamp(10px, 2.9vw, 13px);
+    letter-spacing: -0.015em;
+    white-space: nowrap;
   }
 
   .lf-app--stage .lf-page {

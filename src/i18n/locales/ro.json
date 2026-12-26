@@ -428,7 +428,8 @@
         "collection": "Panou",
         "shows": "Colecție",
         "lists": "Listă",
-        "profile": "Profil"
+        "profile": "Profil",
+        "activity": "Activitate"
       }
     },
     "categories": {
@@ -638,7 +639,8 @@
           "yesterday": "Ieri",
           "threeDays": "acum 3 zile",
           "fourDays": "acum 4 zile",
-          "lastWeek": "Săptămâna trecută"
+          "lastWeek": "Săptămâna trecută",
+          "twoWeeks": "acum 2 săptămâni"
         }
       },
       "notes": {

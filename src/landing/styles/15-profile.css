@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------- the public profile screen
-   The fourth tab's screen: the cabinet's /u/nightrunner page carried into the landing's app
+   The fourth tab's screen: the cabinet's /u/mira_afterhours page carried into the landing's app
    window. The hero band takes the profile's own colour (constant across themes, like the profile
    cards in the people rows); the bar, pane head and record rows use the app's --lf-* palette, so
    the screen follows the light and dark themes with the rest of the window. */
@@ -364,6 +364,121 @@
   color: var(--lf-icon-2);
 }
 
+/* the activity pane: the public profile's timeline as the cabinet draws it: one bordered card with
+   a hollow category-coloured circle on a continuous rail, the action beside it, and the score or
+   heart and time stacked under the action. */
+.lf-profile__body--activity {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.lf-feed {
+  margin: 0;
+  padding: 16px 18px 2px;
+  list-style: none;
+  border: 1px solid var(--lf-line-3);
+  border-radius: 8px;
+  background: var(--lf-bg);
+}
+
+.lf-feed__item {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 10px;
+}
+
+.lf-feed__mark {
+  position: relative;
+  align-self: stretch;
+}
+
+.lf-feed__mark::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 9px;
+  bottom: -9px;
+  width: 1px;
+  background: var(--lf-line-2);
+  transform: translateX(-50%);
+}
+
+.lf-feed__item:last-child .lf-feed__mark::before {
+  display: none;
+}
+
+.lf-feed__dot {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: 4px auto 0;
+  border: 2px solid var(--c);
+  border-radius: 50%;
+  background: var(--lf-bg);
+}
+
+.lf-feed__main {
+  min-width: 0;
+  padding-bottom: 15px;
+}
+
+.lf-feed__item:last-child .lf-feed__main {
+  padding-bottom: 13px;
+}
+
+.lf-feed__text {
+  margin: 0;
+  color: var(--lf-soft);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.lf-feed__text b {
+  color: var(--lf-strong);
+  font-weight: 500;
+}
+
+.lf-feed__stars {
+  display: flex;
+  gap: 2px;
+  margin-top: 4px;
+}
+
+.lf-feed__stars .lf-star {
+  width: 13px;
+  height: 13px;
+}
+
+.lf-feed__like {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--lf-pink) 12%, transparent);
+  color: var(--lf-pink);
+}
+
+.lf-feed__like svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+
+.lf-feed__time {
+  display: block;
+  margin-top: 4px;
+  color: var(--lf-faint);
+  font-size: 11.5px;
+  line-height: 1.2;
+}
+
 @media (max-width: 1279px) {
   .lf-profile__hero {
     padding: 15px 22px;
@@ -471,6 +586,19 @@
   .lf-profile__sort {
     flex: none;
     width: 100px;
+  }
+
+  .lf-feed {
+    padding: 14px 14px 2px;
+  }
+
+  .lf-feed__item {
+    grid-template-columns: 18px minmax(0, 1fr);
+    column-gap: 8px;
+  }
+
+  .lf-feed__text {
+    font-size: 12.5px;
   }
 
   .lf-prow {

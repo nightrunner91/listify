@@ -7,7 +7,8 @@
         <CollectionScreen id="panel-collection" />
         <ShowsScreen />
         <ListScreen />
-        <ProfileScreen />
+        <ProfileScreen id="panel-profile" pane="games" />
+        <ProfileScreen id="panel-activity" pane="activity" />
       </div>
     </div>
   </div>
@@ -24,6 +25,6 @@ import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 
-/* The full app window in the hero: one top bar, the sidebar, and the four screens the tabs
-   switch between. All four stay in the DOM; the tabs move aria-hidden and the current class. */
+/* The full app window in the hero: one top bar, the sidebar, and the five screens the tabs
+   switch between. All five stay in the DOM; the tabs move aria-hidden and the current class. */
 </script>

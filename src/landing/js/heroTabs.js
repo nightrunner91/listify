@@ -1,8 +1,8 @@
 import { requestFrame } from './scrollFrame.js'
 
-/* the hero's four screens: one thumb slides under the pressed word so the pick's fill travels instead
-   of jumping between boxes, and the tabs switch the window between Dashboard, Collection and List by
-   hand. The section stays in normal flow: the wheel only scrolls the page. */
+/* the hero's five screens: one thumb slides under the pressed word so the pick's fill travels instead
+   of jumping between boxes, and the tabs switch the window between Dashboard, Collection, List,
+   Profile and Activity by hand. The section stays in normal flow: the wheel only scrolls the page. */
 const heroTabsWrap = document.querySelector('.hero-stage__tabs')
 const heroThumb = heroTabsWrap?.querySelector('.hero-tabs__thumb')
 const heroTabs = [...document.querySelectorAll('.hero-tab')]
@@ -51,7 +51,7 @@ function selectHeroTab(index) {
   })
   const screen = heroTabs[index].dataset.screen
   heroNav.forEach(item => item.classList.toggle('is-on', item.dataset.screen === screen))
-  heroShell?.classList.toggle('is-profile', screen === 'profile')
+  heroShell?.classList.toggle('is-profile', screen === 'profile' || screen === 'activity')
   placeHeroThumb()
 }
 

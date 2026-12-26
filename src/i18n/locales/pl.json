@@ -428,7 +428,8 @@
         "collection": "Pulpit",
         "shows": "Kolekcja",
         "lists": "Lista",
-        "profile": "Profil"
+        "profile": "Profil",
+        "activity": "Aktywność"
       }
     },
     "categories": {
@@ -638,7 +639,8 @@
           "yesterday": "Wczoraj",
           "threeDays": "3 dni temu",
           "fourDays": "4 dni temu",
-          "lastWeek": "W zeszłym tygodniu"
+          "lastWeek": "W zeszłym tygodniu",
+          "twoWeeks": "2 tygodnie temu"
         }
       },
       "notes": {

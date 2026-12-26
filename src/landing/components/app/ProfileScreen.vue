@@ -1,5 +1,5 @@
 <template>
-  <div id="panel-profile" class="lf-page lf-page--profile" aria-hidden="true">
+  <div :id="id" class="lf-page lf-page--profile" aria-hidden="true">
     <header class="lf-profile__hero" :style="{ '--u': profile.colour }">
       <img
         class="lf-profile__avatar"
@@ -31,7 +31,7 @@
           v-for="category in categoryTabs"
           :key="category.slug"
           class="lf-profile__tab"
-          :class="{ 'is-on': category.slug === profile.activeSlug }"
+          :class="{ 'is-on': pane === 'games' && category.slug === profile.activeSlug }"
           :style="{ '--c': category.colour }"
         >
           <svg viewBox="0 0 256 256" aria-hidden="true"><use :href="'#' + category.icon" /></svg>
@@ -41,6 +41,7 @@
           v-for="tab in extraProfileTabs"
           :key="tab.key"
           class="lf-profile__tab"
+          :class="{ 'is-on': pane === tab.key }"
         >
           <svg viewBox="0 0 256 256" aria-hidden="true"><use :href="'#' + tab.icon" /></svg>
           {{ t(tab.labelKey) }}
@@ -48,7 +49,56 @@
       </div>
     </div>
 
-    <div class="lf-profile__body">
+    <div v-if="pane === 'activity'" class="lf-profile__body lf-profile__body--activity">
+      <div class="lf-profile__head">
+        <span class="lf-profile__paneicon" :style="{ '--c': 'var(--lf-teal)' }">
+          <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#i-history" /></svg>
+        </span>
+        <div class="lf-profile__heading">
+          <span class="lf-profile__title">{{ t('publicProfile.activityTitle') }}</span>
+        </div>
+      </div>
+
+      <ol class="lf-feed">
+        <li
+          v-for="event in profileFeed"
+          :key="event.id"
+          class="lf-feed__item"
+          :style="{ '--c': event.colour }"
+        >
+          <span class="lf-feed__mark" aria-hidden="true">
+            <span class="lf-feed__dot" />
+          </span>
+          <div class="lf-feed__main">
+            <i18n-t
+              :keypath="`timeline.actions.${event.action}`"
+              tag="p"
+              class="lf-feed__text"
+            >
+              <template #entity>
+                <b>{{ event.entityKey ? t(event.entityKey) : event.entity }}</b>
+              </template>
+              <template #season>{{ event.season ?? '' }}</template>
+              <template #episode>{{ event.episode ?? '' }}</template>
+              <template #category>{{ event.categoryKey ? t(event.categoryKey) : '' }}</template>
+              <template #status>{{ event.statusKey ? t(event.statusKey) : '' }}</template>
+              <template #count>{{ event.count ?? '' }}</template>
+            </i18n-t>
+            <StarsCell
+              v-if="event.stars"
+              class="lf-feed__stars"
+              :stars="event.stars"
+            />
+            <span v-else-if="event.action === 'record_liked'" class="lf-feed__like" aria-hidden="true">
+              <svg viewBox="0 0 256 256"><use href="#i-heart" /></svg>
+            </span>
+            <time class="lf-feed__time">{{ t(event.timeKey) }}</time>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div v-else class="lf-profile__body">
       <div class="lf-profile__head">
         <span class="lf-profile__paneicon" :style="{ '--c': activeCategory.colour }">
           <svg viewBox="0 0 256 256" aria-hidden="true"><use :href="'#' + activeCategory.icon" /></svg>
@@ -105,14 +155,37 @@ import { categories } from '../../data/categories.js'
 import {
   extraProfileTabs,
   profile,
+  profileActivity,
   profileRows,
   profileStatuses,
 } from '../../data/demo.js'
 
-/* The public profile example: the cabinet's /u/nightrunner page at the landing's app scale. A hero
-   band, the category tabs a visitor sees, and the Games shelf with its scores and statuses. It is
-   a fixed demo like the other screens, so none of the controls need to do anything. */
+/* The public profile example: the cabinet's /u/mira_afterhours page at the landing's app scale. A hero
+   band, the category tabs a visitor sees, then either the Games shelf with its scores and statuses
+   or the profile's activity feed. Both are fixed demos like the other screens, so none of the
+   controls need to do anything. */
+defineProps({
+  id: {
+    type: String,
+    default: 'panel-profile',
+  },
+  pane: {
+    type: String,
+    default: 'games',
+  },
+})
+
 const { t } = useI18n()
+
+const profileFeed = profileActivity.map(event => {
+  const category = event.category
+    ? categories.find(item => item.slug === event.category)
+    : null
+  return {
+    ...event,
+    colour: category?.colour ?? 'var(--lf-muted)',
+  }
+})
 
 const categoryTabs = profile.categorySlugs
   .map(slug => categories.find(category => category.slug === slug))
