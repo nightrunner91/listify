@@ -9,7 +9,7 @@ const { t } = useI18n()
 <template>
   <n-card
     :title="t('export.modalTitle')"
-    size="small"
+    size="medium"
   >
     <ly-export variant="embedded" />
   </n-card>

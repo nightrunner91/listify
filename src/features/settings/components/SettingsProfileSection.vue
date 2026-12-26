@@ -299,7 +299,7 @@ onBeforeUnmount(() => {
 <template>
   <n-card
     :title="t('settings.profile.title')"
-    size="small"
+    size="medium"
   >
     <n-space
       vertical

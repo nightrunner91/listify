@@ -26,13 +26,19 @@ const globalOverrides = {
     padding: '10px 14px',
     borderRadius: '6px',
   },
-  Card: { borderRadius: '6px', },
+  Card: {
+    borderRadius: '6px',
+    paddingSmall: '10px 16px 12px',
+    paddingMedium: '19px 24px 24px',
+    paddingLarge: '23px 32px 32px',
+    paddingHuge: '27px 40px 40px',
+  },
   Upload: { borderRadius: '6px', },
   Menu: {
     borderRadius: '6px',
     itemHeight: '48px'
   },
-  List: {borderRadius: '6px'},
+  List: { borderRadius: '6px' },
   Button: {
     borderRadiusSmall: '4px',
     borderRadiusMedium: '5px',

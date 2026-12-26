@@ -14,7 +14,7 @@ const { t } = useI18n()
 <template>
   <n-card
     :title="t('settings.privacy.title')"
-    size="small"
+    size="medium"
   >
     <n-space
       vertical

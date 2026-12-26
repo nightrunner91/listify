@@ -17,7 +17,7 @@ const activeTab = ref('external')
 <template>
   <n-card
     :title="t('import.modalTitle')"
-    size="small"
+    size="medium"
   >
     <n-space
       vertical
