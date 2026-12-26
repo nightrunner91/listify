@@ -458,14 +458,14 @@
           "label": "Four TV show rows with season and episode controls and different statuses"
         },
         "export": {
-          "title": "Take your media with you.",
+          "title": "Take your collection with you.",
           "text": "Export as JSON or CSV. Importing merges a file into the collection you already have.",
           "label": "The Export Collection dialog with all seven categories and two custom lists selected, and JSON or CSV as the format"
         },
         "lists": {
           "title": "Anything else gets its own list.",
           "text": "A shelf, a PC build, a trip: add rows by hand or from search.",
-          "label": "The My PC Setup 2025 custom list with five rows and an add-a-record row"
+          "label": "The My PC Setup 2026 custom list with five rows and an add-a-record row"
         },
         "share": {
           "title": "Share a profile, or keep it private.",
@@ -496,7 +496,7 @@
     },
     "people": {
       "title": "Collections other people have published.",
-      "lead": "Yours stays private until you switch it on.",
+      "lead": "Your collection stays private until you enable your public profile.",
       "browse": "Browse open collections",
       "pause": "Pause the profile rows",
       "play": "Play the profile rows",
@@ -560,7 +560,7 @@
           "answer": "The hosted version is free to use. Create an account and add your first title."
         },
         "export": {
-          "question": "Can I export my media?",
+          "question": "Can I export my collection?",
           "answer": "Export as JSON or CSV at any time. Importing merges a file into your collection."
         },
         "selfHost": {
@@ -611,7 +611,7 @@
       "windowAria": "The Listify app, drawn in the page: its sidebar and the screen picked above",
       "shareProfile": "Share Profile",
       "lists": {
-        "pcTitle": "My PC Setup 2025",
+        "pcTitle": "My PC Setup 2026",
         "subsTitle": "My Subscriptions",
         "meta": "{count} items · Updated {time}",
         "time": {

@@ -458,14 +458,14 @@
           "label": "Cuatro filas de series con controles de temporada y episodio y distintos estados"
         },
         "export": {
-          "title": "Llévate tus medios contigo.",
+          "title": "Llévate tu colección contigo.",
           "text": "Exporta como JSON o CSV. Al importar, un archivo se fusiona con la colección que ya tienes.",
           "label": "El diálogo Exportar colección con las siete categorías y dos listas personalizadas seleccionadas, y JSON o CSV como formato"
         },
         "lists": {
           "title": "Todo lo demás tiene su propia lista.",
           "text": "Una estantería, un montaje de PC, un viaje: añade filas a mano o desde la búsqueda.",
-          "label": "La lista personalizada Mi equipo de PC 2025 con cinco filas y una fila para añadir un registro"
+          "label": "La lista personalizada Mi equipo de PC 2026 con cinco filas y una fila para añadir un registro"
         },
         "share": {
           "title": "Comparte un perfil o mantenlo privado.",
@@ -496,7 +496,7 @@
     },
     "people": {
       "title": "Colecciones que otras personas han publicado.",
-      "lead": "La tuya sigue privada hasta que la actives.",
+      "lead": "Tu colección sigue privada hasta que actives tu perfil público.",
       "browse": "Explorar colecciones abiertas",
       "pause": "Pausar las filas de perfiles",
       "play": "Reproducir las filas de perfiles",
@@ -560,7 +560,7 @@
           "answer": "La versión alojada es gratis. Crea una cuenta y añade tu primer título."
         },
         "export": {
-          "question": "¿Puedo exportar mis medios?",
+          "question": "¿Puedo exportar mi colección?",
           "answer": "Exporta como JSON o CSV en cualquier momento. Al importar, un archivo se fusiona con tu colección."
         },
         "selfHost": {
@@ -611,7 +611,7 @@
       "windowAria": "La app de Listify dibujada en la página: su barra lateral y la pantalla elegida arriba",
       "shareProfile": "Compartir perfil",
       "lists": {
-        "pcTitle": "Mi equipo de PC 2025",
+        "pcTitle": "Mi equipo de PC 2026",
         "subsTitle": "Mis suscripciones",
         "meta": "{count} elementos · Actualizado {time}",
         "time": {

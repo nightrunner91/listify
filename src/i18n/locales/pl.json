@@ -458,14 +458,14 @@
           "label": "Cztery wiersze seriali z kontrolkami sezonu i odcinka oraz różnymi statusami"
         },
         "export": {
-          "title": "Zabierz swoje media ze sobą.",
+          "title": "Zabierz swoją kolekcję ze sobą.",
           "text": "Eksportuj do JSON lub CSV. Import łączy plik z kolekcją, którą już masz.",
           "label": "Okno eksportu kolekcji ze wszystkimi siedmioma kategoriami i dwiema własnymi listami, format JSON lub CSV"
         },
         "lists": {
           "title": "Wszystko inne dostaje własną listę.",
           "text": "Półka, zestaw PC, podróż: dodawaj wiersze ręcznie lub z wyszukiwania.",
-          "label": "Własna lista Mój zestaw PC 2025 z pięcioma wierszami i wierszem dodawania rekordu"
+          "label": "Własna lista Mój zestaw PC 2026 z pięcioma wierszami i wierszem dodawania rekordu"
         },
         "share": {
           "title": "Udostępnij profil albo zachowaj go prywatnie.",
@@ -496,7 +496,7 @@
     },
     "people": {
       "title": "Kolekcje, które opublikowali inni.",
-      "lead": "Twoja pozostaje prywatna, dopóki jej nie włączysz.",
+      "lead": "Twoja kolekcja pozostaje prywatna, dopóki nie włączysz publicznego profilu.",
       "browse": "Przeglądaj otwarte kolekcje",
       "pause": "Zatrzymaj wiersze profili",
       "play": "Uruchom wiersze profili",
@@ -560,7 +560,7 @@
           "answer": "Hostowana wersja jest darmowa. Załóż konto i dodaj pierwszy tytuł."
         },
         "export": {
-          "question": "Czy mogę wyeksportować swoje media?",
+          "question": "Czy mogę wyeksportować swoją kolekcję?",
           "answer": "Eksportuj do JSON lub CSV w każdej chwili. Import łączy plik z Twoją kolekcją."
         },
         "selfHost": {
@@ -611,7 +611,7 @@
       "windowAria": "Aplikacja Listify narysowana na stronie: pasek boczny i wybrany ekran",
       "shareProfile": "Udostępnij profil",
       "lists": {
-        "pcTitle": "Mój zestaw PC 2025",
+        "pcTitle": "Mój zestaw PC 2026",
         "subsTitle": "Moje subskrypcje",
         "meta": "{count} elementów · Zaktualizowano {time}",
         "time": {

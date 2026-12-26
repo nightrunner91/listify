@@ -458,14 +458,14 @@
           "label": "Vier Serienzeilen mit Staffel- und Episodensteuerung und verschiedenen Status"
         },
         "export": {
-          "title": "Nimm deine Medien mit.",
+          "title": "Nimm deine Sammlung mit.",
           "text": "Export als JSON oder CSV. Beim Import wird eine Datei mit deiner bestehenden Sammlung zusammengeführt.",
           "label": "Der Dialog Sammlung exportieren mit allen sieben Kategorien und zwei eigenen Listen sowie JSON oder CSV als Format"
         },
         "lists": {
           "title": "Alles andere bekommt seine eigene Liste.",
           "text": "Ein Regal, ein PC-Build, eine Reise: Füge Zeilen von Hand oder über die Suche hinzu.",
-          "label": "Die eigene Liste Mein PC-Setup 2025 mit fünf Zeilen und einer Zeile zum Hinzufügen eines Eintrags"
+          "label": "Die eigene Liste Mein PC-Setup 2026 mit fünf Zeilen und einer Zeile zum Hinzufügen eines Eintrags"
         },
         "share": {
           "title": "Teile ein Profil oder halte es privat.",
@@ -496,7 +496,7 @@
     },
     "people": {
       "title": "Sammlungen, die andere veröffentlicht haben.",
-      "lead": "Deine bleibt privat, bis du sie einschaltest.",
+      "lead": "Deine Sammlung bleibt privat, bis du dein öffentliches Profil einschaltest.",
       "browse": "Offene Sammlungen ansehen",
       "pause": "Profilzeilen pausieren",
       "play": "Profilzeilen abspielen",
@@ -560,7 +560,7 @@
           "answer": "Die gehostete Version ist kostenlos. Erstelle ein Konto und füge deinen ersten Titel hinzu."
         },
         "export": {
-          "question": "Kann ich meine Medien exportieren?",
+          "question": "Kann ich meine Sammlung exportieren?",
           "answer": "Jederzeit als JSON oder CSV exportieren. Beim Import wird eine Datei mit deiner Sammlung zusammengeführt."
         },
         "selfHost": {
@@ -611,7 +611,7 @@
       "windowAria": "Die Listify-App, auf der Seite gezeichnet: ihre Seitenleiste und der oben gewählte Bildschirm",
       "shareProfile": "Profil teilen",
       "lists": {
-        "pcTitle": "Mein PC-Setup 2025",
+        "pcTitle": "Mein PC-Setup 2026",
         "subsTitle": "Meine Abonnements",
         "meta": "{count} Elemente · Aktualisiert {time}",
         "time": {

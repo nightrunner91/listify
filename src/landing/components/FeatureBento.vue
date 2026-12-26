@@ -17,7 +17,7 @@
           <AppTopBar />
           <div class="lf-frag__body">
             <div class="lf-minirow">
-              <span class="lf-minirow__idx">117</span>
+              <span class="lf-minirow__idx">{{ nextTvShowIndex }}</span>
               <div class="lf-minirow__main">
                 <div class="lf-input is-focused">
                   <span class="lf-typed"><span v-for="search in searches" :key="search.title">{{ search.title }}</span></span><span class="lf-caret" />
@@ -36,7 +36,7 @@
                 </div>
               </div>
               <div class="lf-minirow__right">
-                <span class="lf-se"><span class="lf-se__l">S</span><span class="lf-se__v">0</span><span class="lf-se__l">E</span><span class="lf-se__v">0</span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus" /></svg></span></span><span class="lf-status is-live"><svg viewBox="0 0 256 256"><use href="#i-tv" /></svg>{{ t('store.labels.watching_ongoing') }}</span>
+                <span class="lf-status is-live"><svg viewBox="0 0 256 256"><use href="#i-tv" /></svg>{{ t('store.labels.watching_ongoing') }}</span>
               </div>
             </div>
             <RecordRow
@@ -153,6 +153,7 @@
 import {
   cardShows, foundShows, listRows, searches, statusShows
 } from '../data/demo.js'
+import { countOf } from '../data/categories.js'
 import { useI18n } from 'vue-i18n'
 import FeatureCard from './FeatureCard.vue'
 import AppTopBar from './app/AppTopBar.vue'
@@ -163,6 +164,7 @@ import StarsCell from './app/StarsCell.vue'
 import StatusMenu from './app/StatusMenu.vue'
 
 const setupRows = listRows.slice(0, 5)
+const nextTvShowIndex = countOf('tvshows') + 1
 const { t } = useI18n()
 
 /* Six tiles in one bento, each a screen of the app. The tiles' grounds and edge colours are bound in

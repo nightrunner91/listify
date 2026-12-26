@@ -458,14 +458,14 @@
           "label": "Patru rânduri de seriale cu controale de sezon și episod și statuturi diferite"
         },
         "export": {
-          "title": "Ia-ți media cu tine.",
+          "title": "Ia-ți colecția cu tine.",
           "text": "Exportă în JSON sau CSV. Importul îmbină un fișier cu colecția pe care o ai deja.",
           "label": "Dialogul Exportă colecția cu toate cele șapte categorii și două liste personalizate selectate, format JSON sau CSV"
         },
         "lists": {
           "title": "Orice altceva primește propria listă.",
           "text": "Un raft, o configurație de PC, o călătorie: adaugă rânduri manual sau din căutare.",
-          "label": "Lista personalizată Configurația PC-ului meu 2025 cu cinci rânduri și un rând de adăugare"
+          "label": "Lista personalizată Configurația PC-ului meu 2026 cu cinci rânduri și un rând de adăugare"
         },
         "share": {
           "title": "Partajează un profil sau păstrează-l privat.",
@@ -496,7 +496,7 @@
     },
     "people": {
       "title": "Colecții pe care le-au publicat alții.",
-      "lead": "A ta rămâne privată până o activezi.",
+      "lead": "Colecția ta rămâne privată până când activezi profilul public.",
       "browse": "Răsfoiește colecțiile deschise",
       "pause": "Oprește rândurile de profiluri",
       "play": "Pornește rândurile de profiluri",
@@ -560,7 +560,7 @@
           "answer": "Versiunea găzduită este gratuită. Creează un cont și adaugă primul titlu."
         },
         "export": {
-          "question": "Pot exporta media mea?",
+          "question": "Pot exporta colecția mea?",
           "answer": "Exportă în JSON sau CSV oricând. Importul îmbină un fișier cu colecția ta."
         },
         "selfHost": {
@@ -611,7 +611,7 @@
       "windowAria": "Aplicația Listify, desenată în pagină: bara laterală și ecranul ales mai sus",
       "shareProfile": "Partajează profilul",
       "lists": {
-        "pcTitle": "Configurația PC-ului meu 2025",
+        "pcTitle": "Configurația PC-ului meu 2026",
         "subsTitle": "Abonamentele mele",
         "meta": "{count} elemente · Actualizat {time}",
         "time": {

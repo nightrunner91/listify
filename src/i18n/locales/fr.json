@@ -458,14 +458,14 @@
           "label": "Quatre lignes de séries avec des contrôles de saison et d'épisode et différents statuts"
         },
         "export": {
-          "title": "Emportez vos médias avec vous.",
+          "title": "Emportez votre collection avec vous.",
           "text": "Export en JSON ou CSV. L'import fusionne un fichier avec la collection que vous avez déjà.",
           "label": "La boîte de dialogue Exporter la collection avec les sept catégories et deux listes personnalisées sélectionnées, et JSON ou CSV comme format"
         },
         "lists": {
           "title": "Tout le reste a sa propre liste.",
           "text": "Une étagère, un montage PC, un voyage : ajoutez des lignes à la main ou depuis la recherche.",
-          "label": "La liste personnalisée Mon setup PC 2025 avec cinq lignes et une ligne pour ajouter un enregistrement"
+          "label": "La liste personnalisée Mon setup PC 2026 avec cinq lignes et une ligne pour ajouter un enregistrement"
         },
         "share": {
           "title": "Partagez un profil ou gardez-le privé.",
@@ -496,7 +496,7 @@
     },
     "people": {
       "title": "Des collections que d'autres ont publiées.",
-      "lead": "La vôtre reste privée jusqu'à ce que vous l'activiez.",
+      "lead": "Votre collection reste privée jusqu'à ce que vous activiez votre profil public.",
       "browse": "Parcourir les collections ouvertes",
       "pause": "Mettre en pause les lignes de profils",
       "play": "Lire les lignes de profils",
@@ -560,7 +560,7 @@
           "answer": "La version hébergée est gratuite. Créez un compte et ajoutez votre premier titre."
         },
         "export": {
-          "question": "Puis-je exporter mes médias ?",
+          "question": "Puis-je exporter ma collection ?",
           "answer": "Exportez en JSON ou CSV à tout moment. L'import fusionne un fichier avec votre collection."
         },
         "selfHost": {
@@ -611,7 +611,7 @@
       "windowAria": "L'app Listify dessinée dans la page : sa barre latérale et l'écran choisi ci-dessus",
       "shareProfile": "Partager le profil",
       "lists": {
-        "pcTitle": "Mon setup PC 2025",
+        "pcTitle": "Mon setup PC 2026",
         "subsTitle": "Mes abonnements",
         "meta": "{count} éléments · Mis à jour {time}",
         "time": {

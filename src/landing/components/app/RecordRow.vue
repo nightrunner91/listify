@@ -7,7 +7,7 @@
           {{ record.title }}
         </div>
       </div>
-      <span class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">{{ record.season }}</span><span class="lf-se__l">E</span><span class="lf-se__v"><template v-if="step"><span class="lf-se__num"><span>{{ record.episode }}</span><span>{{ record.episode + 1 }}</span></span></template><template v-else>{{ record.episode }}</template></span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus" /></svg></span></span>
+      <span v-if="record.season || record.episode" class="lf-se lf-row__se"><span class="lf-se__l">S</span><span class="lf-se__v">{{ record.season }}</span><span class="lf-se__l">E</span><span class="lf-se__v"><template v-if="step"><span class="lf-se__num"><span>{{ record.episode }}</span><span>{{ record.episode + 1 }}</span></span></template><template v-else>{{ record.episode }}</template></span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus" /></svg></span></span>
     </div>
     <div class="lf-row__right">
       <span class="lf-row__metrics"><StarsCell :stars="record.stars" /><svg v-if="record.heart" class="lf-heart is-on" viewBox="0 0 256 256"><use href="#i-heart" /></svg></span><StatusCycle v-if="cycle" /><span v-else class="lf-status lf-row__status" :class="{ 'is-live': record.live }"><svg viewBox="0 0 256 256"><use :href="'#' + statuses[record.status].icon" /></svg>{{ t(statuses[record.status].labelKey) }}</span>
@@ -23,7 +23,7 @@
       </div>
     </div>
     <div class="lf-row__right">
-      <span class="lf-se"><span class="lf-se__l">S</span><span class="lf-se__v">{{ record.season }}</span><span class="lf-se__l">E</span><span class="lf-se__v"><template v-if="step"><span class="lf-se__num"><span>{{ record.episode }}</span><span>{{ record.episode + 1 }}</span></span></template><template v-else>{{ record.episode }}</template></span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus" /></svg></span></span><StatusCycle v-if="cycle" /><span v-else class="lf-status" :class="{ 'is-live': record.live }"><svg viewBox="0 0 256 256"><use :href="'#' + statuses[record.status].icon" /></svg>{{ t(statuses[record.status].labelKey) }}</span>
+      <span v-if="record.season || record.episode" class="lf-se"><span class="lf-se__l">S</span><span class="lf-se__v">{{ record.season }}</span><span class="lf-se__l">E</span><span class="lf-se__v"><template v-if="step"><span class="lf-se__num"><span>{{ record.episode }}</span><span>{{ record.episode + 1 }}</span></span></template><template v-else>{{ record.episode }}</template></span><span class="lf-se__plus"><svg viewBox="0 0 256 256"><use href="#i-plus" /></svg></span></span><StatusCycle v-if="cycle" /><span v-else class="lf-status" :class="{ 'is-live': record.live }"><svg viewBox="0 0 256 256"><use :href="'#' + statuses[record.status].icon" /></svg>{{ t(statuses[record.status].labelKey) }}</span>
     </div>
   </div>
 </template>
