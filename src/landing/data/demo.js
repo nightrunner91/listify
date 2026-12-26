@@ -52,6 +52,114 @@ export const screens = [
     panelId: 'panel-lists',
     labelKey: 'landing.showcase.tabs.lists' 
   },
+  {
+    id: 'profile',
+    tabId: 'tab-profile',
+    panelId: 'panel-profile',
+    labelKey: 'landing.showcase.tabs.profile' 
+  },
+]
+
+/* The public profile example on the fourth screen: Nightrunner's page as the cabinet draws it, at
+   the landing's app scale. The counts and the Games shelf are fixed, like the rest of the demo. */
+export const profile = {
+  username: 'Nightrunner',
+  handle: 'nightrunner',
+  avatar: '/assets/avatars/nightrunner.svg',
+  colour: 'var(--u-nightrunner)',
+  activeSlug: 'games',
+  activeCount: 214,
+  totals: {
+    records: 3014,
+    categories: 5,
+    lists: 2,
+  },
+  categorySlugs: ['games', 'tvshows', 'films', 'anime', 'manga'],
+}
+
+export const extraProfileTabs = [
+  {
+    key: 'lists',
+    labelKey: 'publicProfile.listsTitle',
+    icon: 'i-list',
+  },
+  {
+    key: 'activity',
+    labelKey: 'publicProfile.activityTitle',
+    icon: 'i-hourglass',
+  },
+]
+
+/* The Games shelf's statuses: label and icon, per category status. */
+export const profileStatuses = {
+  completed: {
+    labelKey: 'store.labels.completed',
+    icon: 'i-checks',
+  },
+  plan: {
+    labelKey: 'store.labels.plan_to_play',
+    icon: 'i-bookmark',
+  },
+  playing: {
+    labelKey: 'store.labels.playing_now',
+    icon: 'i-eye',
+  },
+  dropped: {
+    labelKey: 'store.labels.dropped',
+    icon: 'i-prohibit',
+  },
+}
+
+/* The first rows of Nightrunner's Games shelf, as a public visitor sees them. */
+export const profileRows = [
+  {
+    title: 'ANANTA',
+    status: 'plan',
+    stars: 4,
+    heart: false,
+  },
+  {
+    title: 'Hitman 2',
+    status: 'completed',
+    stars: 5,
+    heart: true,
+  },
+  {
+    title: 'Fallout 3',
+    status: 'dropped',
+    stars: 1,
+    heart: false,
+  },
+  {
+    title: 'Subnautica',
+    status: 'completed',
+    stars: 5,
+    heart: true,
+  },
+  {
+    title: 'Dishonored',
+    status: 'completed',
+    stars: 5,
+    heart: true,
+  },
+  {
+    title: 'Frostpunk',
+    status: 'completed',
+    stars: 4,
+    heart: true,
+  },
+  {
+    title: 'The Alters',
+    status: 'completed',
+    stars: 4,
+    heart: true,
+  },
+  {
+    title: 'Left 4 Dead 2',
+    status: 'completed',
+    stars: 5,
+    heart: true,
+  },
 ]
 
 export const shows = [

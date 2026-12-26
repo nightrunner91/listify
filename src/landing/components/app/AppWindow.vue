@@ -7,6 +7,7 @@
         <CollectionScreen id="panel-collection" />
         <ShowsScreen />
         <ListScreen />
+        <ProfileScreen />
       </div>
     </div>
   </div>
@@ -18,10 +19,11 @@ import AppSider from './AppSider.vue'
 import CollectionScreen from './CollectionScreen.vue'
 import ShowsScreen from './ShowsScreen.vue'
 import ListScreen from './ListScreen.vue'
+import ProfileScreen from './ProfileScreen.vue'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 
-/* The full app window in the hero: one top bar, the sidebar, and the three screens the tabs
-   switch between. All three stay in the DOM; the tabs move aria-hidden and the current class. */
+/* The full app window in the hero: one top bar, the sidebar, and the four screens the tabs
+   switch between. All four stay in the DOM; the tabs move aria-hidden and the current class. */
 </script>

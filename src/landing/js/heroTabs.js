@@ -1,6 +1,6 @@
 import { requestFrame } from './scrollFrame.js'
 
-/* the hero's three screens: one thumb slides under the pressed word so the pick's fill travels instead
+/* the hero's four screens: one thumb slides under the pressed word so the pick's fill travels instead
    of jumping between boxes, and the tabs switch the window between Dashboard, Collection and List by
    hand. The section stays in normal flow: the wheel only scrolls the page. */
 const heroTabsWrap = document.querySelector('.hero-stage__tabs')
@@ -8,6 +8,7 @@ const heroThumb = heroTabsWrap?.querySelector('.hero-tabs__thumb')
 const heroTabs = [...document.querySelectorAll('.hero-tab')]
 const heroPages = heroTabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')))
 const heroNav = [...document.querySelectorAll('.hero-stage .lf-nav[data-screen]')]
+const heroShell = document.querySelector('.hero-stage .lf-shell--wide')
 let heroIndex = 0
 
 let thumbX = 0
@@ -50,6 +51,7 @@ function selectHeroTab(index) {
   })
   const screen = heroTabs[index].dataset.screen
   heroNav.forEach(item => item.classList.toggle('is-on', item.dataset.screen === screen))
+  heroShell?.classList.toggle('is-profile', screen === 'profile')
   placeHeroThumb()
 }
 

@@ -427,7 +427,8 @@
       "tabs": {
         "collection": "Übersicht",
         "shows": "Sammlung",
-        "lists": "Liste"
+        "lists": "Liste",
+        "profile": "Profil"
       }
     },
     "categories": {
@@ -437,8 +438,8 @@
       "customLink": "Eigene Listen ansehen"
     },
     "features": {
-      "title": "Alles an einem Ort.",
-      "lead": "Vier Kataloge durchsuchen, Status setzen, Staffel verfolgen, die Liste mitnehmen.",
+      "title": "Werkzeuge direkt in der Liste.",
+      "lead": "Vier Kataloge durchsuchen, Status und Folgenfortschritt direkt in der Zeile ändern, als JSON oder CSV exportieren, eigene Listen führen und ein Profil teilen.",
       "items": {
         "search": {
           "title": "Finde jeden Titel in vier Katalogen.",
@@ -490,7 +491,6 @@
         "skipped": "stehen schon auf deiner Liste"
       },
       "primary": "Sammlung importieren",
-      "secondary": "Anmelden und importieren",
       "status": "{source}: {added} Einträge kommen dazu, {skipped} stehen schon auf deiner Liste."
     },
     "people": {
@@ -653,6 +653,9 @@
         "mouse": "Maus",
         "desk": "Schreibtisch",
         "cooler": "Kühlung"
+      },
+      "profile": {
+        "joined": "Dezember 2026"
       }
     }
   },

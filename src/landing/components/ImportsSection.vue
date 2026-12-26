@@ -53,11 +53,6 @@
 
           <div class="imports__actions">
             <a class="btn btn--primary" :href="primaryHref">{{ t('landing.imports.primary') }}</a>
-            <a
-              v-if="!user"
-              class="link"
-              href="/cabinet/#/login"
-            >{{ t('landing.imports.secondary') }}</a>
           </div>
         </div>
 

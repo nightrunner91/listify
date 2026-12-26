@@ -427,7 +427,8 @@
       "tabs": {
         "collection": "Pulpit",
         "shows": "Kolekcja",
-        "lists": "Lista"
+        "lists": "Lista",
+        "profile": "Profil"
       }
     },
     "categories": {
@@ -437,8 +438,8 @@
       "customLink": "Zobacz własne listy"
     },
     "features": {
-      "title": "Wszystko w jednym miejscu.",
-      "lead": "Szukaj w czterech katalogach, ustaw status, śledź sezon, zabierz listę ze sobą.",
+      "title": "Narzędzia wbudowane w listę.",
+      "lead": "Szukaj w czterech katalogach, zmieniaj statusy i postęp odcinków w wierszu, eksportuj do JSON lub CSV, twórz własne listy i udostępniaj profil.",
       "items": {
         "search": {
           "title": "Znajdź każdy tytuł w czterech katalogach.",
@@ -490,7 +491,6 @@
         "skipped": "już na Twojej liście"
       },
       "primary": "Zaimportuj kolekcję",
-      "secondary": "Zaloguj się i zaimportuj",
       "status": "{source}: do dodania {added}, już na liście {skipped}."
     },
     "people": {
@@ -653,6 +653,9 @@
         "mouse": "Mysz",
         "desk": "Biurko",
         "cooler": "Chłodzenie"
+      },
+      "profile": {
+        "joined": "grudnia 2026"
       }
     }
   },

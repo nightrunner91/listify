@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------- the opening, then the window
    The first screen is the words alone — eyebrow, headline, lead, calls to action — held in the middle
    of the lit paper, so the page opens with air and nothing else. The section after it is the window:
-   three tabs over one full-width app screen that ends at the fold and fades into the paper. The
+   four tabs over one full-width app screen that ends at the fold and fades into the paper. The
    window sits in normal flow — no pinning, no travel tied to the wheel — and the tabs switch the
    app's screens by hand (see js/heroTabs.js); the stage is the page's lit halftone ground and a fine
    grain sits over the window. */

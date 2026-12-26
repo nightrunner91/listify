@@ -4,8 +4,8 @@
     <HeroIntro />
     <Showcase />
     <CategoriesSection />
-    <FeatureBento />
     <ImportsSection />
+    <FeatureBento />
     <PeopleSection />
     <PrivacyStatement />
     <SourceSection />

@@ -427,7 +427,8 @@
       "tabs": {
         "collection": "Dashboard",
         "shows": "Collection",
-        "lists": "List"
+        "lists": "List",
+        "profile": "Profile"
       }
     },
     "categories": {
@@ -437,8 +438,8 @@
       "customLink": "See custom lists"
     },
     "features": {
-      "title": "Everything in one place.",
-      "lead": "Search four catalogs, set the status, track the season, take the list with you.",
+      "title": "Tools built into the list itself.",
+      "lead": "Search four catalogs, update statuses and episode progress in place, export to JSON or CSV, keep custom lists and share a profile.",
       "items": {
         "search": {
           "title": "Find any title in four catalogs.",
@@ -490,7 +491,6 @@
         "skipped": "already in your list"
       },
       "primary": "Import your collection",
-      "secondary": "Sign in to import",
       "status": "{source}: {added} records to add, {skipped} already in your collection."
     },
     "people": {
@@ -653,6 +653,9 @@
         "mouse": "Mouse",
         "desk": "Desk",
         "cooler": "Cooler"
+      },
+      "profile": {
+        "joined": "December 2026"
       }
     }
   },

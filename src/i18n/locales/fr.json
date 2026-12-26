@@ -427,7 +427,8 @@
       "tabs": {
         "collection": "Tableau de bord",
         "shows": "Collection",
-        "lists": "Liste"
+        "lists": "Liste",
+        "profile": "Profil"
       }
     },
     "categories": {
@@ -437,8 +438,8 @@
       "customLink": "Voir les listes personnalisées"
     },
     "features": {
-      "title": "Tout au même endroit.",
-      "lead": "Cherchez dans quatre catalogues, choisissez le statut, suivez la saison, emportez la liste avec vous.",
+      "title": "Des outils intégrés à la liste.",
+      "lead": "Cherchez dans quatre catalogues, modifiez statuts et progression des épisodes dans la ligne, exportez en JSON ou CSV, créez des listes personnalisées et partagez un profil.",
       "items": {
         "search": {
           "title": "Trouvez n'importe quel titre dans quatre catalogues.",
@@ -490,7 +491,6 @@
         "skipped": "déjà dans votre liste"
       },
       "primary": "Importer votre collection",
-      "secondary": "Se connecter pour importer",
       "status": "{source} : {added} entrées à ajouter, {skipped} déjà dans votre liste."
     },
     "people": {
@@ -653,6 +653,9 @@
         "mouse": "Souris",
         "desk": "Bureau",
         "cooler": "Refroidissement"
+      },
+      "profile": {
+        "joined": "décembre 2026"
       }
     }
   },

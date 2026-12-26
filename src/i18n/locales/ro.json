@@ -427,7 +427,8 @@
       "tabs": {
         "collection": "Panou",
         "shows": "Colecție",
-        "lists": "Listă"
+        "lists": "Listă",
+        "profile": "Profil"
       }
     },
     "categories": {
@@ -437,8 +438,8 @@
       "customLink": "Vezi listele personalizate"
     },
     "features": {
-      "title": "Totul într-un singur loc.",
-      "lead": "Caută în patru cataloage, setează statutul, urmărește sezonul, ia lista cu tine.",
+      "title": "Instrumente integrate în listă.",
+      "lead": "Caută în patru cataloage, schimbă statusurile și progresul episoadelor direct în rând, exportă în JSON sau CSV, creează liste proprii și partajează profilul.",
       "items": {
         "search": {
           "title": "Găsește orice titlu în patru cataloage.",
@@ -490,7 +491,6 @@
         "skipped": "deja în lista ta"
       },
       "primary": "Importă colecția",
-      "secondary": "Autentifică-te pentru a importa",
       "status": "{source}: {added} înregistrări de adăugat, {skipped} deja în lista ta."
     },
     "people": {
@@ -653,6 +653,9 @@
         "mouse": "Mouse",
         "desk": "Birou",
         "cooler": "Cooler"
+      },
+      "profile": {
+        "joined": "decembrie 2026"
       }
     }
   },

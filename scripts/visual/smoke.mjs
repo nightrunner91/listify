@@ -99,9 +99,9 @@ try {
       hidden: [...document.querySelectorAll('[id^="panel-"]')].map(panel => panel.getAttribute('aria-hidden')).join(','),
     }
   })
-  check('one tab pressed', tabState.pressed === 'false,true,false', tabState.pressed)
+  check('one tab pressed', tabState.pressed === 'false,true,false,false', tabState.pressed)
   check('thumb lands flush', tabState.dx < 1 && tabState.dw < 1, `dx=${tabState.dx.toFixed(2)} dw=${tabState.dw.toFixed(2)}`)
-  check('panels swap', tabState.hidden === 'true,false,true', tabState.hidden)
+  check('panels swap', tabState.hidden === 'true,false,true,true', tabState.hidden)
 
   await scrollToY(1400)
   check('nav tucks on scroll down', await page.evaluate(() =>
