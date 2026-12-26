@@ -159,7 +159,13 @@
     "sectionCategories": "KATEGORIE",
     "sectionCustomLists": "WŁASNE LISTY",
     "sectionFormat": "FORMAT",
-    "footerInfo": "Wyeksportuj swoją kolekcję do kopii zapasowej, migracji lub przenośności. Twoje dane są bezpiecznie przechowywane na serwerze, ale lokalna kopia nigdy nie zaszkodzi."
+    "footerInfo": "Wyeksportuj swoją kolekcję do kopii zapasowej, migracji lub przenośności. Twoje dane są bezpiecznie przechowywane na serwerze, ale lokalna kopia nigdy nie zaszkodzi.",
+    "formats": {
+      "json": "Plik tekstowy z kategoriami, statusami i listami. Otwiera się w każdym edytorze.",
+      "csv": "Płaska tabela ze wszystkimi wybranymi pozycjami. Otwiera się w Excelu, Google Sheets lub Numbers."
+    },
+    "download": "Eksportuj {format}",
+    "nothingSelected": "Wybierz co najmniej jedną kategorię lub listę do eksportu."
   },
   "import": {
     "modalTitle": "Importuj kolekcję",

@@ -159,7 +159,13 @@
     "sectionCategories": "CATEGORII",
     "sectionCustomLists": "LISTE PERSONALIZATE",
     "sectionFormat": "FORMAT",
-    "footerInfo": "Exportă colecția pentru backup, migrare sau portabilitate. Datele tale sunt stocate în siguranță pe server, dar o copie locală nu strică niciodată."
+    "footerInfo": "Exportă colecția pentru backup, migrare sau portabilitate. Datele tale sunt stocate în siguranță pe server, dar o copie locală nu strică niciodată.",
+    "formats": {
+      "json": "Fișier text cu categorii, statusuri și liste. Se deschide în orice editor.",
+      "csv": "Un tabel simplu cu toate elementele selectate. Se deschide în Excel, Google Sheets sau Numbers."
+    },
+    "download": "Exportă {format}",
+    "nothingSelected": "Selectează cel puțin o categorie sau o listă pentru export."
   },
   "import": {
     "modalTitle": "Importă colecția",

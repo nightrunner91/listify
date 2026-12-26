@@ -159,7 +159,13 @@
     "sectionCategories": "CATÉGORIES",
     "sectionCustomLists": "LISTES PERSONNALISÉES",
     "sectionFormat": "FORMAT",
-    "footerInfo": "Exportez votre collection pour la sauvegarde, la migration ou la portabilité. Vos données sont stockées en toute sécurité sur le serveur, mais une copie locale ne fait jamais de mal."
+    "footerInfo": "Exportez votre collection pour la sauvegarde, la migration ou la portabilité. Vos données sont stockées en toute sécurité sur le serveur, mais une copie locale ne fait jamais de mal.",
+    "formats": {
+      "json": "Fichier texte structuré avec catégories, statuts et listes. S'ouvre dans tout éditeur.",
+      "csv": "Un tableau à plat de tous les éléments sélectionnés. S'ouvre dans Excel, Google Sheets ou Numbers."
+    },
+    "download": "Exporter {format}",
+    "nothingSelected": "Sélectionnez au moins une catégorie ou une liste à exporter."
   },
   "import": {
     "modalTitle": "Importer la collection",
