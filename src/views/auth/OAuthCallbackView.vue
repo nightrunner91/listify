@@ -6,7 +6,6 @@ import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import {
   useMessage,
-  NLayout,
   NSpace,
   NSpin,
   NText
@@ -14,6 +13,7 @@ import {
 import { useAuthStore } from '@/stores/auth.store'
 import { useRecordsStore } from '@/stores/records.store'
 import { useThemeStore } from '@/stores/theme.store'
+import LyAuthShell from '@/features/auth/components/ly-auth-shell/LyAuthShell.vue'
 import {
   consumeRedirect,
   peekRedirect,
@@ -66,12 +66,12 @@ onMounted(async () => {
 </script>
 
 <template>
-  <n-layout position="absolute">
+  <ly-auth-shell>
     <n-space
       vertical
       justify="center"
       align="center"
-      class="h-100 p-4"
+      :size="16"
     >
       <n-spin
         v-if="!failed"
@@ -81,5 +81,5 @@ onMounted(async () => {
         {{ $t('auth.login.oauthProcessing') }}
       </n-text>
     </n-space>
-  </n-layout>
+  </ly-auth-shell>
 </template>

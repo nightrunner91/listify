@@ -18,14 +18,12 @@ import {
   NButton,
   NSpace,
   NH3,
-  NText,
-  NLayout,
-  NGrid,
-  NGi
+  NText
 } from 'naive-ui'
 import { useAuthStore } from '@/stores/auth.store'
 import { useRecordsStore } from '@/stores/records.store'
 import { useThemeStore } from '@/stores/theme.store'
+import LyAuthShell from '@/features/auth/components/ly-auth-shell/LyAuthShell.vue'
 import {
   consumeRedirect,
   peekRedirect,
@@ -125,132 +123,113 @@ async function handleLogin() {
 </script>
 
 <template>
-  <n-layout position="absolute">
-    <n-space
-      vertical
-      justify="center"
-      align="center"
-      class="h-100 p-4"
+  <ly-auth-shell>
+    <n-card
+      size="huge"
+      class="auth-card"
     >
-      <n-grid :cols="24">
-        <n-gi
-          :span="24"
-          :m="16"
-          :l="10"
-          :offset="0"
-          :m-offset="4"
-          :l-offset="7"
+      <n-space
+        vertical
+        :size="40"
+      >
+        <n-space
+          vertical
+          align="center"
+          :size="4"
         >
-          <n-card
-            size="huge"
-            class="min-w-500"
-            content-class="p-14"
+          <n-h3 class="mb-0">
+            {{ $t('auth.login.title') }}
+          </n-h3>
+          <n-text depth="3">
+            {{ $t('auth.login.subtitle') }}
+          </n-text>
+        </n-space>
+
+        <n-space
+          vertical
+          :size="20"
+          class="login-form-stack"
+        >
+          <n-form
+            ref="formRef"
+            :model="formModel"
+            :rules="rules"
+            size="large"
+            @keyup.enter="handleLogin"
           >
-            <n-space
-              vertical
-              :size="32"
+            <n-form-item
+              path="email"
+              :label="$t('auth.login.emailLabel')"
             >
-              <n-space
-                vertical
-                align="center"
-                :size="2"
+              <n-input
+                v-model:value="formModel.email"
+                :placeholder="$t('auth.login.emailPlaceholder')"
+              />
+            </n-form-item>
+
+            <n-form-item
+              path="password"
+              :label="$t('auth.login.passwordLabel')"
+            >
+              <n-input
+                v-model:value="formModel.password"
+                type="password"
+                show-password-on="click"
+                :placeholder="$t('auth.login.passwordPlaceholder')"
+              />
+            </n-form-item>
+
+            <n-form-item :show-label="false">
+              <n-button
+                type="primary"
+                size="large"
+                block
+                :loading="loading"
+                @click="handleLogin"
               >
-                <n-h3 class="mb-0">
-                  {{ $t('auth.login.title') }}
-                </n-h3>
-                <n-text depth="3">
-                  {{ $t('auth.login.subtitle') }}
-                </n-text>
-              </n-space>
+                {{ $t('auth.login.loginButton') }}
+              </n-button>
+            </n-form-item>
+          </n-form>
 
-              <n-space
-                vertical
-                :size="16"
-                class="login-form-stack"
-              >
-                <n-form
-                  ref="formRef"
-                  :model="formModel"
-                  :rules="rules"
-                  size="large"
-                  @keyup.enter="handleLogin"
-                >
-                  <n-form-item
-                    path="email"
-                    :label="$t('auth.login.emailLabel')"
-                  >
-                    <n-input
-                      v-model:value="formModel.email"
-                      :placeholder="$t('auth.login.emailPlaceholder')"
-                    />
-                  </n-form-item>
-                  
-                  <n-form-item
-                    path="password"
-                    :label="$t('auth.login.passwordLabel')"
-                  >
-                    <n-input
-                      v-model:value="formModel.password"
-                      type="password"
-                      show-password-on="click"
-                      :placeholder="$t('auth.login.passwordPlaceholder')"
-                    />
-                  </n-form-item>
+          <template v-if="googleEnabled">
+            <n-divider class="login-divider">
+              {{ $t('auth.login.orDivider') }}
+            </n-divider>
+            <n-button
+              size="large"
+              block
+              :disabled="loading"
+              @click="handleGoogleLogin"
+            >
+              <template #icon>
+                <ph-google-logo />
+              </template>
+              {{ $t('auth.login.continueWithGoogle') }}
+            </n-button>
+          </template>
+        </n-space>
 
-                  <n-form-item :show-label="false">
-                    <n-button
-                      type="primary"
-                      size="large"
-                      block
-                      :loading="loading"
-                      @click="handleLogin"
-                    >
-                      {{ $t('auth.login.loginButton') }}
-                    </n-button>
-                  </n-form-item>
-                </n-form>
-
-                <template v-if="googleEnabled">
-                  <n-divider class="login-divider">
-                    {{ $t('auth.login.orDivider') }}
-                  </n-divider>
-                  <n-button
-                    size="large"
-                    block
-                    :disabled="loading"
-                    @click="handleGoogleLogin"
-                  >
-                    <template #icon>
-                      <ph-google-logo />
-                    </template>
-                    {{ $t('auth.login.continueWithGoogle') }}
-                  </n-button>
-                </template>
-              </n-space>
-
-              <n-space
-                vertical
-                justify="center"
-                align="center"
-                :size="2"
-              >
-                <n-text depth="3">
-                  {{ $t('auth.login.noAccount') }}
-                </n-text>
-                <n-button
-                  text
-                  type="primary"
-                  @click="goToRegister"
-                >
-                  {{ $t('auth.login.registerLink') }}
-                </n-button>
-              </n-space>
-            </n-space>
-          </n-card>
-        </n-gi>
-      </n-grid>
-    </n-space>
-  </n-layout>
+        <n-space
+          vertical
+          justify="center"
+          align="center"
+          :size="4"
+        >
+          <n-text depth="3">
+            {{ $t('auth.login.noAccount') }}
+          </n-text>
+          <n-button
+            text
+            type="primary"
+            @click="goToRegister"
+          >
+            {{ $t('auth.login.registerLink') }}
+          </n-button>
+        </n-space>
+      </n-space>
+    </n-card>
+  </ly-auth-shell>
 </template>
 
 <style scoped>

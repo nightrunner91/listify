@@ -105,6 +105,30 @@ export const darkThemeOverrides = {
   Drawer: { headerBorderBottom: 'rgba(255, 255, 255, 0.09)', },
 }
 
+/** @description Auth pages sit on a halftone paper ground that follows the active theme. */
+export const authBackdrop = {
+  light: {
+    paper: '#f8f7f3',
+    dot: 'rgba(20, 20, 18, 0.16)',
+    brand: '#0f766e',
+    teal: '#0f766e',
+    air: '#20b5f0',
+    warm: '#e2a33e',
+    cardBorder: 'rgba(20, 20, 18, 0.08)',
+    cardShadow: '0 1px 2px rgba(20, 20, 18, 0.04), 0 30px 70px -36px rgba(20, 20, 18, 0.32)',
+  },
+  dark: {
+    paper: '#0e1013',
+    dot: 'rgba(232, 236, 241, 0.13)',
+    brand: '#2dd4bf',
+    teal: '#2dd4bf',
+    air: '#79e2ff',
+    warm: '#ffb672',
+    cardBorder: 'rgba(255, 255, 255, 0.09)',
+    cardShadow: '0 2px 4px rgba(0, 0, 0, 0.45), 0 34px 80px -34px rgba(0, 0, 0, 0.85)',
+  },
+}
+
 export const breakpoints = {
   xs: 0,
   s: 640,

@@ -1,6 +1,6 @@
 <script setup>
 import {
-  nextTick, onMounted, ref
+  computed, nextTick, onMounted, ref
 } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
@@ -17,9 +17,7 @@ import {
   NSpace,
   NH3,
   NText,
-  NLayout,
-  NGrid,
-  NGi
+  useThemeVars
 } from 'naive-ui'
 import 'altcha'
 import 'altcha/i18n/en'
@@ -34,6 +32,8 @@ import { getApiBaseUrl } from '@/api/client'
 import { useAuthStore } from '@/stores/auth.store'
 import { useRecordsStore } from '@/stores/records.store'
 import { useThemeStore } from '@/stores/theme.store'
+import { getContrastTextColor } from '@/utils/color'
+import LyAuthShell from '@/features/auth/components/ly-auth-shell/LyAuthShell.vue'
 import {
   consumeRedirect,
   peekRedirect,
@@ -46,6 +46,7 @@ const message = useMessage()
 const authStore = useAuthStore()
 const recordsStore = useRecordsStore()
 const themeStore = useThemeStore()
+const themeVars = useThemeVars()
 const {
   t, locale
 } = useI18n()
@@ -56,6 +57,24 @@ const captchaEnabled = ref(false)
 const captchaPayload = ref('')
 const captchaRef = ref(null)
 const captchaChallengeUrl = `${getApiBaseUrl()}/auth/captcha/challenge`
+
+const captchaThemeStyle = computed(() => {
+  const vars = themeVars.value
+  const primaryInk = getContrastTextColor(vars.primaryColor)
+  return {
+    colorScheme: themeStore.currentTheme ? 'dark' : 'light',
+    '--altcha-color-base': vars.inputColor,
+    '--altcha-color-base-content': vars.textColor2,
+    '--altcha-color-primary': vars.primaryColor,
+    '--altcha-color-primary-content': primaryInk,
+    '--altcha-color-success': vars.primaryColor,
+    '--altcha-color-success-content': primaryInk,
+    '--altcha-color-neutral': vars.borderColor,
+    '--altcha-color-neutral-content': vars.textColor3,
+    '--altcha-border-color': vars.borderColor,
+    '--altcha-checkbox-border-color': vars.borderColor,
+  }
+})
 
 const formModel = ref({
   email: '',
@@ -166,154 +185,143 @@ async function handleRegister() {
 </script>
 
 <template>
-  <n-layout position="absolute">
-    <n-space
-      vertical
-      justify="center"
-      align="center"
-      class="h-100 p-4"
+  <ly-auth-shell>
+    <n-card
+      size="huge"
+      class="auth-card"
     >
-      <n-grid :cols="24">
-        <n-gi
-          :span="24"
-          :m="16"
-          :l="10"
-          :offset="0"
-          :m-offset="4"
-          :l-offset="7"
+      <n-space
+        vertical
+        :size="40"
+      >
+        <n-space
+          vertical
+          align="center"
+          :size="4"
         >
-          <n-card
-            size="huge"
-            content-class="p-14"
-            class="min-w-500"
+          <n-h3 class="mb-0">
+            {{ $t('auth.register.title') }}
+          </n-h3>
+          <n-text depth="3">
+            {{ $t('auth.register.subtitle') }}
+          </n-text>
+        </n-space>
+
+        <n-form
+          ref="formRef"
+          :model="formModel"
+          :rules="rules"
+          size="large"
+          @keyup.enter="handleRegister"
+        >
+          <div
+            class="honeypot"
+            aria-hidden="true"
           >
-            <n-space
-              vertical
-              :size="32"
+            <label>
+              Website
+              <input
+                v-model="formModel.website"
+                type="text"
+                name="website"
+                tabindex="-1"
+                autocomplete="off"
+              >
+            </label>
+          </div>
+
+          <n-form-item
+            path="email"
+            :label="$t('auth.login.emailLabel')"
+          >
+            <n-input
+              v-model:value="formModel.email"
+              :placeholder="$t('auth.login.emailPlaceholder')"
+            />
+          </n-form-item>
+
+          <n-form-item
+            path="password"
+            :label="$t('auth.login.passwordLabel')"
+          >
+            <n-input
+              v-model:value="formModel.password"
+              type="password"
+              show-password-on="click"
+              :placeholder="$t('auth.register.passwordPlaceholder')"
+            />
+          </n-form-item>
+
+          <n-form-item
+            path="confirmPassword"
+            :label="$t('auth.register.confirmPasswordLabel')"
+          >
+            <n-input
+              v-model:value="formModel.confirmPassword"
+              type="password"
+              show-password-on="click"
+              :placeholder="$t('auth.register.confirmPasswordPlaceholder')"
+            />
+          </n-form-item>
+
+          <n-form-item
+            v-if="captchaEnabled"
+            :show-label="false"
+          >
+            <altcha-widget
+              ref="captchaRef"
+              class="captcha-widget"
+              :style="captchaThemeStyle"
+              :challenge="captchaChallengeUrl"
+              :language="locale"
+              auto="onload"
+              display="standard"
+              @statechange="handleCaptchaStateChange"
+            />
+          </n-form-item>
+
+          <n-form-item :show-label="false">
+            <n-button
+              type="primary"
+              size="large"
+              block
+              :loading="loading"
+              @click="handleRegister"
             >
-              <n-space
-                vertical
-                align="center"
-                :size="2"
-              >
-                <n-h3 class="mb-0">
-                  {{ $t('auth.register.title') }}
-                </n-h3>
-                <n-text depth="3">
-                  {{ $t('auth.register.subtitle') }}
-                </n-text>
-              </n-space>
+              {{ $t('auth.register.registerButton') }}
+            </n-button>
+          </n-form-item>
+        </n-form>
 
-              <n-form
-                ref="formRef"
-                :model="formModel"
-                :rules="rules"
-                size="large"
-                @keyup.enter="handleRegister"
-              >
-                <div
-                  class="honeypot"
-                  aria-hidden="true"
-                >
-                  <label>
-                    Website
-                    <input
-                      v-model="formModel.website"
-                      type="text"
-                      name="website"
-                      tabindex="-1"
-                      autocomplete="off"
-                    >
-                  </label>
-                </div>
-
-                <n-form-item
-                  path="email"
-                  :label="$t('auth.login.emailLabel')"
-                >
-                  <n-input
-                    v-model:value="formModel.email"
-                    :placeholder="$t('auth.login.emailPlaceholder')"
-                  />
-                </n-form-item>
-                
-                <n-form-item
-                  path="password"
-                  :label="$t('auth.login.passwordLabel')"
-                >
-                  <n-input
-                    v-model:value="formModel.password"
-                    type="password"
-                    show-password-on="click"
-                    :placeholder="$t('auth.register.passwordPlaceholder')"
-                  />
-                </n-form-item>
-
-                <n-form-item
-                  path="confirmPassword"
-                  :label="$t('auth.register.confirmPasswordLabel')"
-                >
-                  <n-input
-                    v-model:value="formModel.confirmPassword"
-                    type="password"
-                    show-password-on="click"
-                    :placeholder="$t('auth.register.confirmPasswordPlaceholder')"
-                  />
-                </n-form-item>
-
-                <n-form-item
-                  v-if="captchaEnabled"
-                  :show-label="false"
-                >
-                  <altcha-widget
-                    ref="captchaRef"
-                    :challenge="captchaChallengeUrl"
-                    :language="locale"
-                    auto="onload"
-                    display="standard"
-                    @statechange="handleCaptchaStateChange"
-                  />
-                </n-form-item>
-
-                <n-form-item :show-label="false">
-                  <n-button
-                    type="primary"
-                    size="large"
-                    block
-                    :loading="loading"
-                    @click="handleRegister"
-                  >
-                    {{ $t('auth.register.registerButton') }}
-                  </n-button>
-                </n-form-item>
-              </n-form>
-
-              <n-space
-                justify="center"
-                align="center"
-                :size="2"
-                vertical
-              >
-                <n-text depth="3">
-                  {{ $t('auth.register.haveAccount') }}
-                </n-text>
-                <n-button
-                  text
-                  type="primary"
-                  @click="goToLogin"
-                >
-                  {{ $t('auth.register.loginLink') }}
-                </n-button>
-              </n-space>
-            </n-space>
-          </n-card>
-        </n-gi>
-      </n-grid>
-    </n-space>
-  </n-layout>
+        <n-space
+          justify="center"
+          align="center"
+          :size="4"
+          vertical
+        >
+          <n-text depth="3">
+            {{ $t('auth.register.haveAccount') }}
+          </n-text>
+          <n-button
+            text
+            type="primary"
+            @click="goToLogin"
+          >
+            {{ $t('auth.register.loginLink') }}
+          </n-button>
+        </n-space>
+      </n-space>
+    </n-card>
+  </ly-auth-shell>
 </template>
 
 <style scoped>
+.captcha-widget {
+  display: block;
+  width: 100%;
+  --altcha-max-width: 100%;
+}
+
 .honeypot {
   position: absolute;
   left: -10000px;
