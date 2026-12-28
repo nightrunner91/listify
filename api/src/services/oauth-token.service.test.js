@@ -53,10 +53,10 @@ describe('oauth token helpers', () => {
   })
 
   test('normalizeScopes enforces read and write rules', () => {
-    assert.strictEqual(normalizeScopes(undefined), 'read')
-    assert.strictEqual(normalizeScopes(null), 'read')
-    assert.strictEqual(normalizeScopes(''), 'read')
-    assert.strictEqual(normalizeScopes('   '), 'read')
+    assert.strictEqual(normalizeScopes(undefined), 'read write')
+    assert.strictEqual(normalizeScopes(null), 'read write')
+    assert.strictEqual(normalizeScopes(''), 'read write')
+    assert.strictEqual(normalizeScopes('   '), 'read write')
     assert.strictEqual(normalizeScopes('read'), 'read')
     assert.strictEqual(normalizeScopes('read read'), 'read')
     assert.strictEqual(normalizeScopes('read write'), 'read write')

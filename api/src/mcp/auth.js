@@ -34,7 +34,7 @@ export async function authenticateMcpRequest(request) {
   } catch (error) {
     const response = bearerAuthChallengeResponse(error, {
       resourceMetadataUrl: getProtectedResourceMetadataUrl(),
-      requiredScopes: ['read'],
+      requiredScopes: ['read', 'write'],
     })
     return { response }
   }

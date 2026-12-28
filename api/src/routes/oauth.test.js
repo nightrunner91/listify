@@ -571,7 +571,7 @@ describe('OAuth token flow and MCP endpoint', () => {
     }, { origin: 'https://claude.ai' })
     assert.strictEqual(unauthorized.status, 401)
     assert.match(unauthorized.headers.get('www-authenticate'), /resource_metadata="https:\/\/api\.test\/\.well-known\/oauth-protected-resource"/)
-    assert.match(unauthorized.headers.get('www-authenticate'), /scope="read"/)
+    assert.match(unauthorized.headers.get('www-authenticate'), /scope="read write"/)
     assert.strictEqual(unauthorized.headers.get('access-control-allow-origin'), '*')
     assert.match(unauthorized.headers.get('access-control-expose-headers'), /WWW-Authenticate/)
   })
@@ -675,7 +675,7 @@ describe('OAuth token flow and MCP endpoint', () => {
     const clientRead = await registerClient('Read Client')
     const flow = await issueTokenFlow({
       clientId: clientRead.client_id,
-      scope: null,
+      scope: 'read',
       state: 'read-state',
     })
     assert.strictEqual(flow.tokens.scope, 'read')

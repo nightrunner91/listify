@@ -241,7 +241,7 @@ Listify exposes a remote MCP server over Streamable HTTP at `https://<api-host>/
 
 Clients such as Claude, Cursor, VS Code and OpenCode discover the OAuth server automatically, open the Listify sign-in and consent screen, and receive a token bound to that endpoint and your account.
 
-- **Scopes:** `read` and `write` (write also allows deleting records). Consent must include `read`; select both for an agent that can change records.
+- **Scopes:** `read` and `write` (write also allows deleting records). New connections request both scopes, and consent lists both; tokens limited to `read` can be issued only when a client explicitly asks for `read`.
 - **Tools:** `list_records`, `get_record`, `search_records`, `get_collection_stats`, `search_external` (read); `create_record`, `update_record`, `delete_record` (write).
 - **Revocation:** **Settings → MCP → Connected agents → Revoke** cancels access immediately; refresh tokens rotate on use and reuse revokes the whole grant.
 

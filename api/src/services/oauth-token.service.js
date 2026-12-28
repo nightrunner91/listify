@@ -90,18 +90,18 @@ export function verifyPkce(verifier, challenge) {
 
 /**
  * Normalizes an OAuth `scope` parameter:
- * - absent/empty => "read"
+ * - absent/empty => "read write"
  * - only "read" / "write" allowed
  * - "write" requires "read"
  * - duplicates removed
  * Returns null when the scope set is invalid.
  */
 export function normalizeScopes(raw) {
-  if (raw === undefined || raw === null) return 'read'
+  if (raw === undefined || raw === null) return 'read write'
   if (typeof raw !== 'string') return null
 
   const parts = raw.trim().split(/\s+/).filter(Boolean)
-  if (parts.length === 0) return 'read'
+  if (parts.length === 0) return 'read write'
 
   const unique = [...new Set(parts)]
   if (unique.some(scope => !VALID_SCOPES.includes(scope))) return null
