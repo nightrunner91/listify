@@ -622,6 +622,39 @@ html[data-motion="off"] .mcp-wire__pulse {
   align-self: flex-end;
 }
 
+/* each card rises 18px from below and fades in the first time it enters the screen
+   (js/promptCards.js), then the classes come off and only the hover move is left */
+.mcp-prompt.is-reveal:not(.is-in) {
+  opacity: 0;
+  translate: 0 18px;
+}
+
+.mcp-prompt.is-reveal.is-in {
+  animation: mcp-prompt-in 480ms var(--m-ease-enter);
+}
+
+@keyframes mcp-prompt-in {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcp-prompt.is-reveal:not(.is-in) {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .mcp-prompt.is-reveal.is-in {
+    animation: none;
+  }
+}
+
 .mcp-prompt__avatar {
   display: grid;
   place-items: center;
