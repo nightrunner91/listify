@@ -38,6 +38,9 @@
 - [How It Works](#how-it-works)
 - [API Reference](#api-reference)
 - [AI agents / MCP](#ai-agents--mcp)
+  - [Connecting an agent](#connecting-an-agent)
+  - [Tools and scopes](#tools-and-scopes)
+  - [Security and revocation](#security-and-revocation)
 - [Deployment](#deployment)
 - [Development](#development)
   - [Running Tests](#running-tests)
@@ -56,6 +59,7 @@
 - **Collection migration** — one-time import from 12 external services plus native JSON/CSV import and export.
 - **Metadata search** — autocompletion powered by RAWG, TMDB, Jikan and the iTunes Search API.
 - **Privacy and accounts** — email/password login, optional Google sign-in, optional self-hosted ALTCHA captcha on registration, no ads or trackers.
+- **AI agents via MCP** — connect Claude, Cursor, VS Code, OpenCode and other MCP clients over Streamable HTTP with OAuth 2.1 to read and manage your collection.
 - **Interface** — eight languages (EN, DE, ES, FR, PL, RO, RU, UK), light/dark/system theme and reduced-motion preference synced to the account.
 - **Open source** — AGPL-3.0, self-hosted with Docker or plain Node.js.
 
@@ -68,6 +72,7 @@
 | **Backend** | [Fastify](https://fastify.dev/) | REST API, JWT auth and OpenAPI docs |
 | **Database** | [PostgreSQL](https://www.postgresql.org/) | Relational storage via [Drizzle ORM](https://orm.drizzle.team/) |
 | **UI** | [Naive UI](https://www.naiveui.com/) | Component library and theming |
+| **AI agents** | [MCP](https://modelcontextprotocol.io/) | Remote Streamable HTTP server with OAuth 2.1 via `@modelcontextprotocol/server` |
 | **Runtime** | Node.js >= 20 | Backend, build scripts and static server |
 
 ## Project Structure
@@ -78,18 +83,20 @@ listify/
 │   ├── drizzle/              # SQL migrations
 │   ├── scripts/              # Migration wrapper and demo seeding
 │   └── src/
+│       ├── config/           # Environment and OAuth/MCP configuration
 │       ├── db/               # Database client, schema and migrate script
+│       ├── mcp/              # MCP endpoint, auth and tools
 │       ├── middleware/       # Auth and request hooks
-│       ├── plugins/          # Fastify plugins (i18n)
-│       ├── routes/           # REST endpoints
-│       └── services/         # Business logic, external search and imports
+│       ├── plugins/          # Fastify plugins (i18n, public CORS)
+│       ├── routes/           # REST and OAuth endpoints
+│       └── services/         # Business logic, OAuth, external search and imports
 ├── cabinet/                  # Application HTML entry (/cabinet/)
 ├── public/                   # Static assets for the landing page
 ├── scripts/                  # Prerender, CSS optimisation and checks
 ├── src/                      # Vue 3 frontend
 │   ├── api/                  # API client
 │   ├── components/           # Shared UI components
-│   ├── features/             # Feature modules (auth, records, settings, public)
+│   ├── features/             # Feature modules (auth, records, settings, public, agent, oauth)
 │   ├── i18n/                 # Eight locale catalogs
 │   ├── landing/              # Prerendered landing page
 │   ├── router/               # Vue Router routes
@@ -224,6 +231,8 @@ The frontend is a Vue 3 single-page application built by Vite; the landing page 
 
 External metadata search is proxied through the API: RAWG for games, TMDB for films and TV, Jikan for anime and manga, and the iTunes Search API for books and music. External imports follow the same preview-then-commit flow: the server parses a file or reads a public profile in memory, returns normalized preview entries with duplicates marked, and only inserts records after confirmation in a transaction.
 
+The same Fastify process serves the remote MCP endpoint at `/mcp`; OAuth clients, grants, authorization codes and hashed access and refresh tokens are stored in PostgreSQL through Drizzle ORM.
+
 ## API Reference
 
 Interactive OpenAPI documentation is served by the API when `NODE_ENV` is not `production` or when `SWAGGER_ENABLED=true`:
@@ -237,17 +246,64 @@ To call protected endpoints, log in with `POST /api/auth/login` (or register), c
 
 ## AI agents / MCP
 
-Listify exposes a remote MCP server over Streamable HTTP at `https://<api-host>/mcp` with OAuth 2.1 (PKCE S256, public clients, CIMD and dynamic client registration). Open **Settings → MCP** (`/settings/mcp`) in the cabinet to copy the endpoint URL, follow the client instructions and manage connected agents.
+Listify ships a remote [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server over Streamable HTTP at `https://<api-host>/mcp`. Agents such as Claude, Cursor, VS Code, Codex, OpenCode, Gemini CLI and ChatGPT can read and manage your collection after you approve access through OAuth 2.1. The API is both the MCP resource server and its authorization server; no separate service or static API token is needed.
 
-Clients such as Claude, Cursor, VS Code and OpenCode discover the OAuth server automatically, open the Listify sign-in and consent screen, and receive a token bound to that endpoint and your account.
+### Connecting an agent
 
-- **Scopes:** `read` and `write` (write also allows deleting records). New connections request both scopes, and consent lists both; tokens limited to `read` can be issued only when a client explicitly asks for `read`.
-- **Tools:** `list_records`, `get_record`, `search_records`, `get_collection_stats`, `search_external` (read); `create_record`, `update_record`, `delete_record` (write).
-- **Revocation:** **Settings → MCP → Connected agents → Revoke** cancels access immediately; refresh tokens rotate on use and reuse revokes the whole grant.
+1. Sign in to the cabinet and open **Settings → MCP** (`/cabinet/#/settings/mcp`). The page shows the MCP endpoint URL (`http://localhost:3001/mcp` in local development or `https://<api-host>/mcp` in production) and copyable setup instructions for each supported client.
+2. Add a remote MCP server named `listify` using the Streamable HTTP transport. For clients that accept a generic JSON config:
+
+```json
+{
+  "mcpServers": {
+    "listify": {
+      "type": "http",
+      "url": "https://<api-host>/mcp"
+    }
+  }
+}
+```
+
+3. Complete sign-in and consent in the browser. The client discovers the OAuth server from `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server`, redirects to Listify, and asks you to approve the requested scopes. If you are not signed in, Listify returns you to the consent screen after login.
+4. Return to **Settings → MCP** to review connected agents, their permissions and last activity, or revoke access.
+
+> [!NOTE]
+> ChatGPT custom MCP connectors require a public HTTPS endpoint and a Business, Enterprise or Edu workspace. In production `API_PUBLIC_URL` must be the public HTTPS origin of the API; it is validated on startup.
+
+### Tools and scopes
+
+| Scope | Access |
+| :--- | :--- |
+| `read` | Read records, collection statistics and external catalog search. |
+| `write` | Create, update and delete records. Always paired with `read`. |
+
+New connections request both `read` and `write`, and the consent screen lists both. A `read`-only token is issued only when a client explicitly requests `scope=read`; a request for `write` without `read` is rejected.
+
+| Tool | Scope | Description |
+| :--- | :--- | :--- |
+| `list_records` | `read` | List records, optionally filtered by category (default 50, maximum 200). |
+| `get_record` | `read` | Get one record by UUID. |
+| `search_records` | `read` | Search record titles by case-insensitive substring, optionally within one category (up to 50 matches). |
+| `get_collection_stats` | `read` | Return total record count and per-category count, average score and liked count. |
+| `search_external` | `read` | Search RAWG, TMDB, Jikan or iTunes for a title in a category. |
+| `create_record` | `write` | Create a record with category, title, label and optional score, liked flag, season and episode. |
+| `update_record` | `write` | Update fields of an existing record by UUID; at least one field is required. |
+| `delete_record` | `write` | Permanently delete a record by exact UUID and return the deleted record. |
+
+MCP tools cover records, collection statistics and external metadata search only. Custom lists, activities, account settings and import/export are not exposed through MCP.
+
+### Security and revocation
+
+OAuth 2.1 uses public clients with PKCE S256 and opaque tokens stored as SHA-256 hashes. Access tokens live for 1 hour, refresh tokens for 30 days, and authorization codes for 5 minutes. Refresh tokens rotate on every use; reusing an old refresh token revokes the whole grant. Clients register through Client ID Metadata Documents (CIMD) or dynamic client registration (RFC 7591).
+
+- **Consent:** every connection opens the Listify consent screen, which shows the client name, requested scopes and redirect host. Denying returns `access_denied` to the client.
+- **Revocation:** **Settings → MCP → Connected agents → Revoke** revokes the grant and all of its access and refresh tokens immediately. Reconnecting with a changed scope set also invalidates tokens issued under the previous scopes.
+- **Browser origins:** `/mcp` and the public OAuth endpoints use CORS without cookies and accept `Authorization: Bearer` only. `MCP_ALLOWED_ORIGINS` limits browser origins when set to an allowlist; requests without an `Origin` header (server-to-server clients) are always allowed.
+- **Discovery and endpoints:** `GET /.well-known/oauth-protected-resource`, `GET /.well-known/oauth-protected-resource/mcp` and `GET /.well-known/oauth-authorization-server` publish metadata; `/api/oauth/authorize`, `/api/oauth/token`, `/api/oauth/revoke`, `/api/oauth/register`, `/api/oauth/consent/:requestId` and `/api/oauth/grants` implement the flow. `GET /api/oauth/grants` and `DELETE /api/oauth/grants/:id` require cabinet JWT authentication.
 
 ## Deployment
 
-The repository ships a development Compose stack; for production run the API and the built frontend as two Node.js services (or put them behind one reverse proxy) with a managed PostgreSQL instance. Set environment variables in your hosting panel — production processes read them from the environment, not from `api/.env`.
+The repository ships a development Compose stack; for production run the API and the built frontend as two Node.js services (or put them behind one reverse proxy) with a managed PostgreSQL instance. Set environment variables in your hosting panel — production processes read them from the environment, not from `api/.env`. If the API sits behind a reverse proxy, route `/mcp`, `/.well-known/*` and `/api/oauth/*` to the API on the same `API_PUBLIC_URL` origin.
 
 1. Provision PostgreSQL and set `DATABASE_URL`, `NODE_ENV=production`, `PORT`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `COOKIE_SECRET`, `FRONTEND_ORIGINS`, `FRONTEND_URL` and the HTTPS `API_PUBLIC_URL` for the API.
 2. Install API dependencies, apply migrations and start the server:
