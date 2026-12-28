@@ -14,6 +14,7 @@ import { apiOriginFromUrl } from '../csp.mjs'
 import {
   LANDING_LOCALES, landingLocaleCodes
 } from '../src/landing/locales.mjs'
+import { CRAWLER_USER_AGENT_SOURCE } from '../locale-routing.mjs'
 
 /* Renders the landing once per locale, at build time, into dist/index.html and dist/<lang>/index.html,
    and writes the files that have to agree with them: the JSON-LD schema, robots.txt and sitemap.xml.
@@ -184,18 +185,24 @@ const schemaFor = messages => {
   return `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
 }
 
-/* A first visit to the English root lands on the visitor's language, unless the choice is already
-   stored or the visitor is a crawler (which must keep reading the English x-default page). The
-   redirect does not store the detected language: an English system later still opens English. */
+/* Server-side redirect is the primary path; this head script remains the fallback for static
+   hosting and keeps the stored choice in the server-visible cookie. A first visit to the English
+   root lands on the visitor's language unless the choice is stored or the visitor is a crawler. */
 const redirect = `<script>
 (function () {
   try {
     if (location.pathname !== '/') return;
-    if (/bot|crawl|spider|slurp|bingpreview|facebookexternalhit/i.test(navigator.userAgent)) return;
+    if (new RegExp(${JSON.stringify(CRAWLER_USER_AGENT_SOURCE)}, 'i').test(navigator.userAgent)) return;
     var supported = ${JSON.stringify(landingLocaleCodes)};
     var stored = null;
     try { stored = localStorage.getItem('ly_i18n_locale'); } catch (e) {}
-    var lang = supported.indexOf(stored) !== -1 ? stored : null;
+    var chosen = supported.indexOf(stored) !== -1 ? stored : null;
+    if (chosen) {
+      try {
+        document.cookie = 'ly_i18n_locale=' + encodeURIComponent(chosen) + '; Path=/; Max-Age=31536000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+      } catch (e) {}
+    }
+    var lang = chosen;
     if (!lang) {
       var list = navigator.languages || [navigator.language];
       for (var i = 0; i < list.length; i++) {

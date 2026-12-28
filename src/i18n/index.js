@@ -1,5 +1,6 @@
 import { createI18n } from 'vue-i18n'
 import en from './locales/en.json'
+import { writeLocaleCookie } from '@/utils/locale-cookie.js'
 
 export const LOCALE_KEY = 'ly_i18n_locale'
 export const SUPPORTED_LOCALES = ['en', 'ru', 'ro', 'uk', 'pl', 'fr', 'es', 'de']
@@ -87,7 +88,9 @@ const applyLocale = (locale) => {
 
 /** Loads the starting catalog before the app mounts, so the first render never flashes English. */
 export const initI18n = async () => {
+  const saved = getSavedLocale()
   const locale = getStartingLocale()
+  if (saved && isSupportedLocale(saved)) writeLocaleCookie(saved)
   try {
     await loadLocale(locale)
   } catch (e) {
@@ -117,6 +120,7 @@ export const setI18nLanguage = async (locale) => {
   } catch (e) {
     console.error('Error saving locale to localStorage', e)
   }
+  writeLocaleCookie(locale)
   return true
 }
 

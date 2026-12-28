@@ -23,6 +23,7 @@ import {
   resolvePublicAvatarBase,
   resolvePublicPage,
 } from './public-pages.mjs'
+import { resolveRootLocaleRedirect } from './locale-routing.mjs'
 import { SITE_URL } from './site.config.mjs'
 
 /* Fills __SITE_URL__ in the HTML inputs at serve and build time, so index.html can carry absolute
@@ -142,6 +143,22 @@ const publicPagesPlugin = () => {
       return
     }
     const search = url.search
+
+    const localeRedirect = resolveRootLocaleRedirect({
+      pathname,
+      search,
+      acceptLanguage: req.headers['accept-language'] || '',
+      cookie: req.headers.cookie || '',
+      userAgent: req.headers['user-agent'] || '',
+    })
+    if (localeRedirect) {
+      res.statusCode = 302
+      res.setHeader('Location', localeRedirect)
+      res.setHeader('Cache-Control', 'no-store')
+      res.setHeader('Vary', 'Accept-Language, Cookie')
+      res.end()
+      return
+    }
 
     if (pathname === '/community' || pathname === '/community/') {
       res.statusCode = 301

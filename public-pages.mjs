@@ -5,8 +5,10 @@ import {
   SITE_URL, absoluteUrl
 } from './site.config.mjs'
 import { readBuildApiOrigin } from './csp.mjs'
-import { LANDING_LOCALES } from './src/landing/locales.mjs'
+import { resolveLocale } from './locale-routing.mjs'
 import { buildAvatarUrl } from './src/utils/avatar-url.mjs'
+
+export { resolveLocale }
 
 /* Server-side metadata for the clean public URLs /u/:handle and /collections.
 
@@ -21,7 +23,6 @@ import { buildAvatarUrl } from './src/utils/avatar-url.mjs'
 
 const PROJECT_ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)))
 const CATEGORIES = ['games', 'tvshows', 'films', 'anime', 'manga', 'books', 'music']
-const SUPPORTED_LOCALES = LANDING_LOCALES.map(locale => locale.code)
 const PUBLIC_HEAD_MARKER = /<!-- public-meta -->[\s\S]*?<!-- \/public-meta -->/
 const catalogCache = new Map()
 
@@ -61,51 +62,6 @@ async function loadCatalog(locale) {
     })())
   }
   return catalogCache.get(locale)
-}
-
-function parseCookie(header, name) {
-  if (!header) return null
-  for (const part of String(header).split(';')) {
-    const [rawKey, ...rest] = part.trim().split('=')
-    if (rawKey !== name) continue
-    try {
-      return decodeURIComponent(rest.join('='))
-    } catch {
-      return rest.join('=')
-    }
-  }
-  return null
-}
-
-/** Pick a catalog language from the cookie or Accept-Language, defaulting to English. */
-export function resolveLocale({
-  acceptLanguage = '', cookie = '' 
-} = {}) {
-  const stored = parseCookie(cookie, 'ly_i18n_locale')
-  if (stored && SUPPORTED_LOCALES.includes(stored)) return stored
-
-  const tags = String(acceptLanguage || '')
-    .split(',')
-    .map(part => {
-      const [tag, ...params] = part.trim().split(';')
-      let q = 1
-      for (const param of params) {
-        const match = param.trim().match(/^q=([0-9.]+)$/i)
-        if (match) q = Number(match[1])
-      }
-      return {
-        tag,
-        q: Number.isFinite(q) ? q : 0,
-      }
-    })
-    .filter(item => item.tag && item.q > 0)
-    .sort((a, b) => b.q - a.q)
-
-  for (const { tag } of tags) {
-    const code = tag.trim().toLowerCase().split(/[-_]/)[0]
-    if (SUPPORTED_LOCALES.includes(code)) return code
-  }
-  return 'en'
 }
 
 /** Turn a configured API URL/origin into a base ending in /api. */

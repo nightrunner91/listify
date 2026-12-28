@@ -51,6 +51,7 @@ import {
 import { useI18n } from 'vue-i18n'
 import { LANDING_LOCALES } from '../locales.mjs'
 import { setAccountLocale } from '@/utils/theme-sync.js'
+import { writeLocaleCookie } from '@/utils/locale-cookie.js'
 
 /* The language control, right of the name. Each item is a link to that language's static page:
    the build prerenders one page per locale, so a switch is a normal navigation and the copy,
@@ -87,6 +88,7 @@ const choose = async (option, event) => {
   const same = option.code === current.value.code
   event.preventDefault()
   close()
+  writeLocaleCookie(option.code)
   try {
     localStorage.setItem('ly_i18n_locale', option.code)
     if (!same) sessionStorage.setItem('listify_locale_pending', option.code)

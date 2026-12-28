@@ -20,6 +20,7 @@ import {
   resolvePublicAvatarBase,
   resolvePublicPage,
 } from './public-pages.mjs'
+import { resolveRootLocaleRedirect } from './locale-routing.mjs'
 
 /* The production server for the built site.
 
@@ -268,6 +269,24 @@ const server = createServer(async (req, res) => {
     search = url.search
   } catch {
     send(res, 400, { 'Content-Type': 'text/plain; charset=utf-8' }, 'Bad request\n')
+    return
+  }
+
+  /* Pick the visitor's landing language on the server so the English root never paints before the
+     language page is requested. Crawlers and stored English choices stay on `/`. */
+  const localeRedirect = resolveRootLocaleRedirect({
+    pathname: path,
+    search,
+    acceptLanguage: req.headers['accept-language'] || '',
+    cookie: req.headers.cookie || '',
+    userAgent: req.headers['user-agent'] || '',
+  })
+  if (localeRedirect) {
+    send(res, 302, {
+      Location: localeRedirect,
+      'Cache-Control': 'no-store',
+      Vary: 'Accept-Language, Cookie',
+    })
     return
   }
 

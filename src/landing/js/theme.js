@@ -27,6 +27,7 @@ import {
   getAccountSettings,
   setAccountSettings
 } from '@/utils/theme-sync.js'
+import { writeLocaleCookie } from '@/utils/locale-cookie.js'
 
 const LOCALE_KEY = 'ly_i18n_locale'
 const PENDING_LOCALE_KEY = 'listify_locale_pending'
@@ -44,7 +45,13 @@ const writeStoredLocale = code => {
   try {
     localStorage.setItem(LOCALE_KEY, code)
   } catch { /* private mode: the navigation still lands on the chosen language */ }
+  writeLocaleCookie(code)
 }
+
+/* Keep the server-visible copy of an already stored choice in step: a visitor who saved a
+   language before the cookie existed still needs the root request to redirect on the server. */
+const storedAtStart = readStoredLocale()
+if (storedAtStart) writeStoredLocale(storedAtStart)
 
 const readPendingLocale = () => {
   try {
