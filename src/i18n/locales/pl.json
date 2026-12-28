@@ -982,8 +982,8 @@
     }
   },
   "agent": {
-    "title": "MCP",
-    "description": "Połącz agentów AI, takich jak Claude Code, Codex, ChatGPT, Gemini CLI, OpenCode, Cursor lub VS Code, z kolekcją Listify. Agenci logują się przez OAuth i mają dostęp do Twoich wpisów tylko w zakresie zatwierdzonych uprawnień.",
+    "title": "Model Context Protocol (MCP)",
+    "description": "Połącz agentów AI z kolekcją Listify. Agenci logują się przez OAuth i mają dostęp do Twoich wpisów tylko w zakresie zatwierdzonych uprawnień.",
     "copy": "Kopiuj",
     "copied": "Skopiowano",
     "copyError": "Nie udało się skopiować adresu URL",
@@ -1040,7 +1040,9 @@
     "clientLastUsed": "Ostatnia aktywność {date}",
     "scopes": {
       "read": "Odczyt Twojej kolekcji",
-      "write": "Tworzenie, edycja i usuwanie wpisów"
+      "writeCreate": "Tworzenie wpisów",
+      "writeEdit": "Edycja wpisów",
+      "writeDelete": "Usuwanie wpisów"
     },
     "revoke": "Odwołaj",
     "revokeConfirmTitle": "Odwołać dostęp?",
@@ -1056,7 +1058,9 @@
     "scopesTitle": "Żądane uprawnienia",
     "scopes": {
       "read": "Odczyt Twojej kolekcji",
-      "write": "Tworzenie, edycja i usuwanie wpisów"
+      "writeCreate": "Tworzenie wpisów",
+      "writeEdit": "Edycja wpisów",
+      "writeDelete": "Usuwanie wpisów"
     },
     "writeWarning": "Ten agent będzie mógł tworzyć, edytować i usuwać wpisy w Twojej kolekcji.",
     "redirectUri": "Zostaniesz przekierowany do {uri}",

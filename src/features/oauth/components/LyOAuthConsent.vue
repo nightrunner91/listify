@@ -20,9 +20,10 @@ import {
   useMessage,
 } from 'naive-ui'
 import {
-  PhCheck, PhX 
+  PhCheck, PhX
 } from 'phosphor-vue'
 import { api } from '@/api/client'
+import { scopeItems } from '@/utils/oauth-scopes'
 
 const route = useRoute()
 const router = useRouter()
@@ -47,16 +48,15 @@ const scopes = computed(() => {
 
 const hasWriteScope = computed(() => scopes.value.includes('write'))
 
+const permissionItems = computed(() => (
+  scopeItems(scopes.value, t, 'oauthConsent.scopes')
+))
+
 const errorMessage = computed(() => {
   const key = `oauthConsent.errors.${errorCode.value}`
   if (errorCode.value && t(key) !== key) return t(key)
   return t('oauthConsent.error')
 })
-
-function scopeLabel(scope) {
-  const key = `oauthConsent.scopes.${scope}`
-  return t(key) !== key ? t(key) : scope
-}
 
 async function loadConsent() {
   if (!requestId.value) {
@@ -168,10 +168,10 @@ onMounted(loadConsent)
           </n-text>
           <ul>
             <li
-              v-for="scope in scopes"
-              :key="scope"
+              v-for="permission in permissionItems"
+              :key="permission.key"
             >
-              {{ scopeLabel(scope) }}
+              {{ permission.label }}
             </li>
           </ul>
         </div>

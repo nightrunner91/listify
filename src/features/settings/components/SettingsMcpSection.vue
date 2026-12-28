@@ -1,7 +1,6 @@
 <script setup>
 import {
   NCard,
-  NDivider,
   NSpace,
 } from 'naive-ui'
 import LyAgentConnect from '@/features/agent/components/LyAgentConnect.vue'
@@ -12,23 +11,21 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <n-card
-    :title="t('agent.title')"
-    size="medium"
+  <n-space
+    vertical
+    :size="20"
   >
-    <n-space
-      vertical
-      :size="20"
+    <n-card
+      :title="t('agent.title')"
+      size="medium"
     >
       <ly-agent-connect />
-      <n-divider class="settings-mcp__divider" />
+    </n-card>
+    <n-card
+      :title="t('agent.clientsTitle')"
+      size="medium"
+    >
       <ly-agent-clients />
-    </n-space>
-  </n-card>
+    </n-card>
+  </n-space>
 </template>
-
-<style scoped>
-.settings-mcp__divider {
-  margin: 0;
-}
-</style>

@@ -18,6 +18,7 @@ import {
   PhRobot,
 } from 'phosphor-vue'
 import { api } from '@/api/client'
+import { scopeItems } from '@/utils/oauth-scopes'
 
 const {
   t, locale
@@ -61,14 +62,8 @@ function clientIcon(grant) {
   return CLIENT_ICONS.find(entry => entry.pattern.test(haystack))?.icon || null
 }
 
-function scopesList(scopes) {
-  if (Array.isArray(scopes)) return scopes
-  return String(scopes || '').split(/\s+/).filter(Boolean)
-}
-
-function scopeLabel(scope) {
-  const key = `agent.scopes.${scope}`
-  return t(key) !== key ? t(key) : scope
+function grantScopes(grant) {
+  return scopeItems(grant.scopes, t, 'agent.scopes')
 }
 
 function formatDate(value) {
@@ -123,10 +118,6 @@ onMounted(loadGrants)
 
 <template>
   <section class="agent-clients">
-    <h4 class="agent-clients__heading">
-      {{ t('agent.clientsTitle') }}
-    </h4>
-
     <n-spin
       v-if="loading"
       size="small"
@@ -180,12 +171,19 @@ onMounted(loadGrants)
                 {{ grant.clientName }}
               </n-text>
               <div class="agent-clients__meta">
-                <span>
+                <n-text
+                  depth="3"
+                  class="fz-12"
+                >
                   {{ t('agent.clientConnected', { date: formatDate(grant.createdAt) }) }}
-                </span>
-                <span v-if="grant.lastUsedAt">
+                </n-text>
+                <n-text
+                  v-if="grant.lastUsedAt"
+                  depth="3"
+                  class="fz-12"
+                >
                   {{ t('agent.clientLastUsed', { date: formatDate(grant.lastUsedAt) }) }}
-                </span>
+                </n-text>
               </div>
             </div>
           </div>
@@ -211,8 +209,8 @@ onMounted(loadGrants)
           </header>
           <ul class="agent-clients__scopes">
             <li
-              v-for="scope in scopesList(grant.scopes)"
-              :key="scope"
+              v-for="permission in grantScopes(grant)"
+              :key="permission.key"
               class="agent-clients__scope"
             >
               <n-icon
@@ -220,7 +218,7 @@ onMounted(loadGrants)
                 :size="16"
                 class="agent-clients__check"
               />
-              <n-text>{{ scopeLabel(scope) }}</n-text>
+              <n-text>{{ permission.label }}</n-text>
             </li>
           </ul>
         </div>
@@ -234,12 +232,6 @@ onMounted(loadGrants)
   display: flex;
   flex-direction: column;
   gap: 12px;
-
-  &__heading {
-    margin: 0;
-    font-size: 1rem;
-    font-weight: 600;
-  }
 
   &__list {
     display: flex;
@@ -309,9 +301,6 @@ onMounted(loadGrants)
     display: flex;
     flex-wrap: wrap;
     gap: 2px 12px;
-    font-size: 12px;
-    line-height: 1.4;
-    color: var(--n-text-color-3);
   }
 
   &__permissions {

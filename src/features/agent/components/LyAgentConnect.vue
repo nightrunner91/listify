@@ -17,6 +17,7 @@ import {
 import {
   PhCheck,
   PhCopy,
+  PhSparkle,
 } from 'phosphor-vue'
 import { getMcpUrl } from '@/features/agent/mcpUrl'
 
@@ -348,6 +349,13 @@ onBeforeUnmount(() => {
               >
                 {{ t('agent.optionLabel', { n: index + 1, label: option.label }) }}
               </n-text>
+              <n-icon
+                v-if="option.id === 'prompt'"
+                :component="PhSparkle"
+                :size="14"
+                class="agent-connect__option-ai"
+                aria-hidden="true"
+              />
             </header>
 
             <ol
@@ -427,8 +435,17 @@ onBeforeUnmount(() => {
     text-transform: uppercase;
   }
 
+  &__option-ai {
+    flex: none;
+    color: var(--n-text-color-3);
+  }
+
   &__code-box {
     position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px;
     overflow: hidden;
     border: 1px solid rgba(128, 128, 128, 0.22);
     border-radius: 8px;
@@ -436,8 +453,10 @@ onBeforeUnmount(() => {
   }
 
   &__code {
+    flex: 1;
+    min-width: 0;
     margin: 0;
-    padding: 14px 92px 14px 14px;
+    padding: 6px;
     overflow-x: auto;
     font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
     font-size: 13px;
@@ -447,9 +466,7 @@ onBeforeUnmount(() => {
   }
 
   &__copy {
-    position: absolute;
-    top: 8px;
-    right: 8px;
+    flex: none;
   }
 
   &__steps {

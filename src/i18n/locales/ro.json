@@ -982,8 +982,8 @@
     }
   },
   "agent": {
-    "title": "MCP",
-    "description": "Conectează agenți AI precum Claude Code, Codex, ChatGPT, Gemini CLI, OpenCode, Cursor sau VS Code la colecția ta Listify. Agenții se autentifică prin OAuth și accesează înregistrările tale doar în limitele permisiunilor aprobate.",
+    "title": "Model Context Protocol (MCP)",
+    "description": "Conectează agenți AI la colecția ta Listify. Agenții se autentifică prin OAuth și accesează înregistrările tale doar în limitele permisiunilor aprobate.",
     "copy": "Copiază",
     "copied": "Copiat",
     "copyError": "Nu s-a putut copia URL-ul",
@@ -1040,7 +1040,9 @@
     "clientLastUsed": "Ultima activitate {date}",
     "scopes": {
       "read": "Citește colecția ta",
-      "write": "Creează, modifică și șterge înregistrări"
+      "writeCreate": "Creează înregistrări",
+      "writeEdit": "Modifică înregistrări",
+      "writeDelete": "Șterge înregistrări"
     },
     "revoke": "Revocă",
     "revokeConfirmTitle": "Revoci accesul?",
@@ -1056,7 +1058,9 @@
     "scopesTitle": "Permisiuni solicitate",
     "scopes": {
       "read": "Citește colecția ta",
-      "write": "Creează, modifică și șterge înregistrări"
+      "writeCreate": "Creează înregistrări",
+      "writeEdit": "Modifică înregistrări",
+      "writeDelete": "Șterge înregistrări"
     },
     "writeWarning": "Acest agent va putea crea, modifica și șterge înregistrări din colecția ta.",
     "redirectUri": "Vei fi redirecționat către {uri}",
