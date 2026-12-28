@@ -496,7 +496,7 @@
     },
     "mcp": {
       "title": "Jeden serwer MCP do twoich list.",
-      "titleMuted": "Claude, Cursor i twoi inni agenci.",
+      "titleMuted": "Claude, ChatGPT i twoi inni agenci.",
       "lead": "Podłącz publiczny serwer MCP Listify raz, a twoi agenci będą czytać i aktualizować tę samą kolekcję. Osiem narzędzi, OAuth 2.1 oraz dostęp do odczytu lub zapisu zatwierdzany na twoim koncie.",
       "sourcesLabel": "Twoje serwisy",
       "clientsLabel": "Twoi agenci",
@@ -506,7 +506,21 @@
       "gatewayAuth": "OAuth 2.1",
       "gatewayRead": "odczyt",
       "gatewayWrite": "zapis",
-      "primary": "Podłącz agenta"
+      "primary": "Podłącz agenta",
+      "ask": {
+        "title": "Po prostu zapytaj swojego agenta.",
+        "lead": "Podłączony agent rozumie takie zapytania i samodzielnie odczytuje lub aktualizuje twoją kolekcję.",
+        "items": {
+          "topSeries": "Przejrzyj moją kolekcję i zwróć dziesięć moich najwyżej ocenianych seriali.",
+          "recommendAnime": "Poleć mi anime z 2026 roku na podstawie moich preferencji.",
+          "gameStatus": "Zmień status gry Hollow Knight z „Planuję zagrać” na „Gram”.",
+          "addBook": "Dodaj Mistrza i Małgorzatę do moich książek i oceń ją na 5.",
+          "musicPlaylist": "Ułóż playlistę z moich najwyżej ocenianych utworów z tego roku.",
+          "addFilm": "Obejrzałem trzecią część Diuny, dodaj ją, oceń na 5 i zapisz w ulubionych.",
+          "watchlistFilm": "Co obejrzeć dziś wieczorem z moich filmów odłożonych na później?",
+          "plannedGames": "Które gry z mojej listy życzeń wychodzą w przyszłym roku?"
+        }
+      }
     },
     "people": {
       "title": "Kolekcje, które opublikowali inni.",

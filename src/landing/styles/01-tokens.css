@@ -56,6 +56,21 @@
   --band-glow-b: color-mix(in oklab, #20b5f0 16%, transparent);
   --footer-glow: color-mix(in oklab, #0f766e 24%, transparent);
 
+  /* the MCP band: an always-dark sheet with its own night-teal ground, so the flow and the
+     example messages stand apart from the paper above and below */
+  --mcp-band-bg: #0a1413;
+  --mcp-band-surface: #101d1b;
+  --mcp-band-card: #152421;
+  --mcp-band-ink: #eef5f2;
+  --mcp-band-muted: #91a7a0;
+  --mcp-band-line: #253833;
+  --mcp-band-line-strong: #35504a;
+  --mcp-band-accent: #2fc7b5;
+  --mcp-band-accent-ink: #05201d;
+  --mcp-band-glow-a: color-mix(in oklab, #0f766e 72%, transparent);
+  --mcp-band-glow-b: color-mix(in oklab, #20b5f0 28%, transparent);
+  --shadow-float: 0 2px 4px rgb(0 0 0 / .26), 0 30px 54px -26px rgb(0 0 0 / .68);
+
   /* the six feature grounds, one hue per column */
   --bento-1-bg: #dcefeb; --bento-1-surface: #edf8f4; --bento-1-accent: #0f766e;
   --bento-2-bg: #efe5cf; --bento-2-surface: #f9f3e4; --bento-2-accent: #e2a33e;
@@ -209,6 +224,19 @@ html[data-theme="dark"] {
   --band-glow-a: color-mix(in oklab, #2dd4bf 8%, transparent);
   --band-glow-b: color-mix(in oklab, #79e2ff 6%, transparent);
   --footer-glow: color-mix(in oklab, #2dd4bf 12%, transparent);
+
+  --mcp-band-bg: #081211;
+  --mcp-band-surface: #0d1a18;
+  --mcp-band-card: #11201e;
+  --mcp-band-ink: #eaf2ef;
+  --mcp-band-muted: #8da29c;
+  --mcp-band-line: #20332f;
+  --mcp-band-line-strong: #2d443f;
+  --mcp-band-accent: #2dd4bf;
+  --mcp-band-accent-ink: #04211e;
+  --mcp-band-glow-a: color-mix(in oklab, #2dd4bf 34%, transparent);
+  --mcp-band-glow-b: color-mix(in oklab, #6fd8f5 18%, transparent);
+  --shadow-float: 0 2px 4px rgb(0 0 0 / .5), 0 30px 54px -26px rgb(0 0 0 / .86);
 
   --bento-1-bg: #0e1a1b; --bento-1-surface: #122223; --bento-1-accent: #2dd4bf;
   --bento-2-bg: #1d180f; --bento-2-surface: #262014; --bento-2-accent: #ffb672;

@@ -1,21 +1,51 @@
 /* ---------------------------------------------------------------- MCP flow
-   One screen showing where a list comes from and where it goes: scattered services on the left
-   merge into the Listify card, one thick wire carries the collection into the dark MCP gateway,
-   and a fan of thinner wires leaves it for the agents on the right. Below 1280px the same chain
-   reads top to bottom.
+   The MCP story lives on its own full-bleed night band, a rounded dark sheet between the paper
+   sections. The first screen shows where a list comes from and where it goes: scattered services
+   on the left merge into the Listify card, one thick wire carries the collection into the gateway,
+   and a fan of thinner wires leaves it for the agents on the right (below 1280px the chain reads
+   top to bottom). Below that, the example prompts float as messages on the same open ground.
 
-   The SVG wires are drawn by McpFlow from the measured DOM nodes, so they land on the card edges
-   at every width and in every language. Pulses are short dashes travelling along a normalised
-   path (pathLength="1"); only the opacity, the dash offset and the card borders move. */
+   The band remaps the page tokens to its own night-teal palette, so every chip, card and heading
+   inside it follows one set of values in both themes. The SVG wires are drawn by McpFlow from the
+   measured DOM nodes, so they land on the card edges at every width and in every language. Pulses
+   are short dashes travelling along a normalised path (pathLength="1"); only the opacity, the dash
+   offset and the card borders move. */
 
 #mcp {
+  --bg: var(--mcp-band-bg);
+  --surface: var(--mcp-band-surface);
+  --card: var(--mcp-band-card);
+  --ink: var(--mcp-band-ink);
+  --muted: var(--mcp-band-muted);
+  --line: var(--mcp-band-line);
+  --line-strong: var(--mcp-band-line-strong);
+  --accent: var(--mcp-band-accent);
+  --accent-ink: var(--mcp-band-accent-ink);
+  --action: var(--mcp-band-accent);
+  --action-ink: var(--mcp-band-accent-ink);
+  position: relative;
   height: auto;
   min-height: 100svh;
+  border-radius: 48px;
+  background-color: var(--mcp-band-bg);
+  background-image:
+    radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--mcp-band-ink) 9%, transparent) 1px, transparent 1.35px),
+    radial-gradient(62% 54% at 88% 2%, var(--mcp-band-glow-b), transparent 64%),
+    radial-gradient(50% 54% at 2% 26%, var(--mcp-band-glow-a), transparent 66%),
+    radial-gradient(56% 46% at 76% 96%, var(--mcp-band-glow-a), transparent 72%);
+  background-size: 24px 24px, auto, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  color: var(--ink);
 }
 
 #mcp > .wrap {
   height: auto;
   min-height: calc(100svh - var(--padt) - var(--padb) - var(--bar));
+}
+
+.mcp-first {
+  display: flex;
+  flex-direction: column;
 }
 
 .mcp__head {
@@ -39,26 +69,30 @@
 }
 
 #mcp .mcp__actions .btn--primary {
-  background: var(--p-solid);
-  color: var(--p-on-solid);
+  background: var(--mcp-band-ink);
+  color: var(--mcp-band-bg);
 }
 
 #mcp .mcp__actions .btn--primary:hover {
-  background: color-mix(in oklab, var(--p-solid) 84%, var(--p-bg));
-  color: var(--p-on-solid);
+  background: color-mix(in oklab, var(--mcp-band-ink) 84%, var(--mcp-band-bg));
+  color: var(--mcp-band-bg);
 }
 
 /* ---------------------------------------------------------------- the board */
 .mcp-stage {
-  --stage-a: color-mix(in oklab, var(--accent) 20%, transparent);
-  --stage-b: color-mix(in oklab, var(--air) 16%, transparent);
-  --stage-base: var(--p-surface);
-  --mcp-read: var(--accent);
-  --mcp-write: color-mix(in oklab, var(--c-films) 72%, var(--muted));
+  --stage-a: color-mix(in oklab, var(--mcp-band-accent) 22%, transparent);
+  --stage-b: color-mix(in oklab, var(--air) 14%, transparent);
+  --stage-base: var(--mcp-band-surface);
+  --mcp-read: var(--mcp-band-accent);
+  --mcp-write: color-mix(in oklab, var(--c-films) 82%, var(--mcp-band-ink));
   display: flex;
   flex: 1 1 auto;
   min-height: 0;
   padding: clamp(16px, 2.2vw, 30px);
+  border-color: color-mix(in oklab, var(--mcp-band-ink) 9%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--mcp-band-ink) 7%, transparent),
+    var(--shadow-float);
 }
 
 .mcp-flow {
@@ -285,7 +319,7 @@ html[data-motion="off"] .mcp-wire__pulse {
   align-items: center;
   padding: 11px 14px 10px;
   border-bottom: 1px solid var(--line);
-  background: color-mix(in oklab, var(--p-inv-bg) 4%, var(--card));
+  background: color-mix(in oklab, var(--mcp-band-ink) 4%, var(--card));
 }
 
 .mcp-hub__logo {
@@ -351,13 +385,13 @@ html[data-motion="off"] .mcp-wire__pulse {
   align-items: flex-start;
   gap: 9px;
   padding: 15px 16px 14px;
-  border: 1px solid color-mix(in oklab, var(--p-inv-ink) 10%, transparent);
+  border: 1px solid color-mix(in oklab, var(--mcp-band-ink) 12%, transparent);
   border-radius: 16px;
   background:
-    radial-gradient(130% 110% at 100% 0%, color-mix(in oklab, var(--term-prompt) 20%, transparent), transparent 62%),
-    var(--p-inv-bg);
-  color: var(--p-inv-ink);
-  box-shadow: var(--shadow-stage-app);
+    radial-gradient(130% 110% at 100% 0%, color-mix(in oklab, var(--term-prompt) 22%, transparent), transparent 62%),
+    color-mix(in oklab, var(--term-bg) 74%, var(--mcp-band-bg));
+  color: var(--mcp-band-ink);
+  box-shadow: var(--shadow-float);
 }
 
 .mcp-gateway__title {
@@ -365,7 +399,7 @@ html[data-motion="off"] .mcp-wire__pulse {
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  color: var(--p-inv-ink);
+  color: var(--mcp-band-ink);
 }
 
 .mcp-gateway__endpoint {
@@ -393,9 +427,9 @@ html[data-motion="off"] .mcp-wire__pulse {
   align-items: center;
   height: 22px;
   padding: 0 8px;
-  border: 1px solid color-mix(in oklab, var(--p-inv-ink) 15%, transparent);
+  border: 1px solid color-mix(in oklab, var(--mcp-band-ink) 15%, transparent);
   border-radius: 999px;
-  color: color-mix(in oklab, var(--p-inv-ink) 84%, transparent);
+  color: color-mix(in oklab, var(--mcp-band-ink) 84%, transparent);
   font-size: 11px;
   font-weight: 500;
   white-space: nowrap;
@@ -511,5 +545,348 @@ html[data-motion="off"] .mcp-wire__pulse {
   .mcp-hub,
   .mcp-gateway {
     max-width: 300px;
+  }
+}
+
+/* ---------------------------------------------------------------- the ask field
+   The example prompts sit on the band's open ground under the flow, not in a stage of their own:
+   the heading is a short line of type on the left and the eight messages are scattered around it
+   like notes left in the air. Each bubble is led by its category's line icon in that category's
+   hue and keeps the read or write tag from the gateway's legend. On a desktop they take fixed
+   spots of their own and tilt a degree or two; on a narrower screen they settle into a loose
+   cascade, alternating sides instead of forming a grid. */
+
+.mcp-ask {
+  margin-top: clamp(56px, 9vw, 104px);
+}
+
+.mcp-ask__stage {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.mcp-ask__intro {
+  max-width: 520px;
+}
+
+.mcp-ask__intro h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(24px, 2.4vw, 36px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.mcp-ask__intro p {
+  margin: 0;
+  max-width: 40ch;
+  font-size: var(--t-body);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.mcp-float {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 34px 0 0;
+  padding: 0 2px;
+  list-style: none;
+}
+
+.mcp-prompt {
+  position: relative;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 12px;
+  width: 100%;
+  max-width: 460px;
+  min-width: 0;
+  rotate: var(--tilt, 0deg);
+  translate: 0 0;
+  transition: translate 240ms var(--ease), rotate 240ms var(--ease);
+}
+
+.mcp-prompt:nth-child(odd) {
+  --tilt: -1.1deg;
+  align-self: flex-start;
+}
+
+.mcp-prompt:nth-child(even) {
+  --tilt: 1.1deg;
+  align-self: flex-end;
+}
+
+.mcp-prompt__avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid color-mix(in oklab, var(--c) 48%, transparent);
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--c) 20%, var(--mcp-band-card));
+  color: color-mix(in oklab, var(--c) 62%, var(--mcp-band-ink));
+  box-shadow: 0 0 22px -6px color-mix(in oklab, var(--c) 55%, transparent);
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+.mcp-prompt__avatar svg {
+  width: 19px;
+  height: 19px;
+}
+
+.mcp-prompt__bubble {
+  --mcard-x: -300px;
+  --mcard-y: -300px;
+  --mcard-c: var(--c);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 13px 16px 16px;
+  border: 1px solid color-mix(in oklab, var(--mcp-band-ink) 12%, transparent);
+  border-radius: 4px 18px 18px 18px;
+  background-color: color-mix(in oklab, var(--mcp-band-card) 94%, var(--mcp-band-bg));
+  background-image: radial-gradient(140% 150% at 0% 0%, color-mix(in oklab, var(--c) 13%, transparent), transparent 56%);
+  box-shadow: var(--shadow-float);
+}
+
+/* the bubble's edge catches a category-coloured light that follows the pointer, the same way the
+   open tool cards above light their own edge; the card's flat border never changes colour */
+.mcp-prompt__bubble::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  padding: 1px;
+  border-radius: inherit;
+  background:
+    radial-gradient(240px circle at var(--mcard-x) var(--mcard-y),
+      var(--mcard-c) 0%,
+      color-mix(in oklab, var(--mcard-c) 58%, transparent) 55%,
+      transparent 100%),
+    radial-gradient(520px circle at var(--mcard-x) var(--mcard-y),
+      color-mix(in oklab, var(--mcard-c) 52%, transparent) 0%,
+      color-mix(in oklab, var(--mcard-c) 34%, transparent) 55%,
+      color-mix(in oklab, var(--mcard-c) 20%, transparent) 100%);
+  -webkit-mask: linear-gradient(var(--mask) 0 0) content-box, linear-gradient(var(--mask) 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(var(--mask) 0 0) content-box, linear-gradient(var(--mask) 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--m-out) var(--m-ease);
+  pointer-events: none;
+}
+
+.mcp-prompt__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mcp-prompt__cat {
+  overflow: hidden;
+  min-width: 0;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--mcp-band-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mcp-prompt__mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid color-mix(in oklab, var(--mcp-band-ink) 14%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--mcp-band-ink) 4%, transparent);
+  color: var(--mcp-band-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.mcp-prompt__mode i {
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--mcp-band-accent);
+}
+
+.mcp-prompt__mode--write i {
+  background: var(--c-films);
+}
+
+.mcp-prompt__text {
+  margin: 0;
+  font-size: clamp(17px, 1.35vw, 20px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--mcp-band-ink);
+  text-wrap: pretty;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mcp-prompt:hover .mcp-prompt__bubble::after {
+    opacity: 1;
+    transition-duration: var(--m-in);
+  }
+
+  .mcp-prompt:hover .mcp-prompt__avatar {
+    border-color: color-mix(in oklab, var(--c) 76%, transparent);
+    background: color-mix(in oklab, var(--c) 26%, var(--mcp-band-card));
+  }
+
+  html:not([data-motion="off"]) .mcp-prompt:hover {
+    translate: 0 -6px;
+    rotate: 0deg;
+    z-index: 2;
+  }
+}
+
+html[data-motion="off"] .mcp-prompt,
+html[data-motion="off"] .mcp-prompt__bubble,
+html[data-motion="off"] .mcp-prompt__avatar {
+  transition: none;
+}
+
+html[data-motion="off"] .mcp-prompt:hover {
+  translate: none;
+  rotate: var(--tilt);
+}
+
+html[data-motion="off"] .mcp-prompt__bubble::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcp-prompt,
+  .mcp-prompt__avatar {
+    transition: none;
+  }
+
+  .mcp-prompt__bubble::after {
+    display: none;
+  }
+
+  .mcp-prompt:hover {
+    translate: none;
+    rotate: var(--tilt);
+  }
+}
+
+/* the free field: eight spots that never line up, sized to their words, on the wide desktop.
+   The rows fill the stage around the intro on the left and split the palette: the watchlist film
+   opens the top row far from the amber film at the bottom left, the two red game cards are kept
+   apart by the green books and blue series, and the bottom row runs amber, pink, lime. */
+@media (min-width: 1024px) {
+  .mcp-ask {
+    margin-top: clamp(64px, 8vw, 96px);
+  }
+
+  .mcp-ask__stage {
+    height: 740px;
+  }
+
+  .mcp-ask__intro {
+    position: absolute;
+    top: 30px;
+    left: 0;
+    width: 27%;
+    max-width: none;
+  }
+
+  .mcp-float {
+    position: absolute;
+    inset: 0;
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mcp-prompt {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: var(--w);
+    max-width: none;
+  }
+
+  .mcp-prompt:nth-child(1) { --x: 66%; --y: 245px; --w: 31%; --tilt: -1.4deg; }
+  .mcp-prompt:nth-child(2) { --x: 36%; --y: 490px; --w: 27%; --tilt: 1.8deg; }
+  .mcp-prompt:nth-child(3) { --x: 72%; --y: 34px; --w: 27%; --tilt: 2.2deg; }
+  .mcp-prompt:nth-child(4) { --x: 1%; --y: 238px; --w: 27%; --tilt: 1.6deg; }
+  .mcp-prompt:nth-child(5) { --x: 68%; --y: 505px; --w: 31%; --tilt: -1.2deg; }
+  .mcp-prompt:nth-child(6) { --x: 1%; --y: 505px; --w: 32%; --tilt: 1.5deg; }
+  .mcp-prompt:nth-child(7) { --x: 31%; --y: 0px; --w: 32%; --tilt: -2deg; }
+  .mcp-prompt:nth-child(8) { --x: 34%; --y: 222px; --w: 29%; --tilt: -1.5deg; }
+}
+
+/* on a wide desktop the band is two screens: the flow on the first, the messages on the second */
+@media (min-width: 1280px) {
+  #mcp {
+    min-height: 200svh;
+  }
+
+  #mcp > .wrap {
+    min-height: calc(200svh - var(--padt) - var(--padb) - var(--bar));
+  }
+
+  .mcp-first {
+    min-height: calc(100svh - var(--padt) - var(--padb) - var(--bar));
+  }
+
+  .mcp-ask {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: calc(var(--padt) + var(--padb) + var(--bar));
+  }
+
+  .mcp-ask__stage {
+    height: 700px;
+  }
+}
+
+@media (max-width: 1023px) {
+  #mcp {
+    border-radius: 36px;
+  }
+}
+
+@media (max-width: 639px) {
+  #mcp {
+    border-radius: 28px;
+  }
+
+  .mcp-prompt:nth-child(odd) {
+    --tilt: -0.8deg;
+  }
+
+  .mcp-prompt:nth-child(even) {
+    --tilt: 0.8deg;
+  }
+
+  .mcp-ask__intro h3 {
+    font-size: clamp(26px, 7.4vw, 32px);
   }
 }

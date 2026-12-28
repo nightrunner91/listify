@@ -496,7 +496,7 @@
     },
     "mcp": {
       "title": "Un server MCP pentru listele tale.",
-      "titleMuted": "Claude, Cursor și ceilalți agenți ai tăi.",
+      "titleMuted": "Claude, ChatGPT și ceilalți agenți ai tăi.",
       "lead": "Conectează o dată serverul MCP public Listify, iar agenții tăi citesc și actualizează aceeași colecție. Opt instrumente, OAuth 2.1 și acces de citire sau scriere aprobat în contul tău.",
       "sourcesLabel": "Serviciile tale",
       "clientsLabel": "Agenții tăi",
@@ -506,7 +506,21 @@
       "gatewayAuth": "OAuth 2.1",
       "gatewayRead": "citire",
       "gatewayWrite": "scriere",
-      "primary": "Conectează agentul"
+      "primary": "Conectează agentul",
+      "ask": {
+        "title": "Întreabă-ți pur și simplu agentul.",
+        "lead": "Un agent conectat înțelege astfel de solicitări și citește sau actualizează singur colecția ta.",
+        "items": {
+          "topSeries": "Răsfoiește-mi colecția și returnează zece dintre serialele mele cel mai bine cotate.",
+          "recommendAnime": "Recomandă-mi anime din 2026 pe baza preferințelor mele.",
+          "gameStatus": "Schimbă statutul jocului Hollow Knight din „În plan” în „Mă joc”.",
+          "addBook": "Adaugă Maestrul și Margareta la cărțile mele și dă-i nota 5.",
+          "musicPlaylist": "Creează un playlist din piesele mele cel mai bine evaluate ale anului.",
+          "addFilm": "Am văzut al treilea Dune, adaugă-l, dă-i nota 5 și salvează-l la favorite.",
+          "watchlistFilm": "Ce să văd în seara asta din filmele mele puse deoparte?",
+          "plannedGames": "Ce jocuri de pe lista mea de dorințe apar anul viitor?"
+        }
+      }
     },
     "people": {
       "title": "Colecții pe care le-au publicat alții.",

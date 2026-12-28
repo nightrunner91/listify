@@ -496,7 +496,7 @@
     },
     "mcp": {
       "title": "Un serveur MCP pour vos listes.",
-      "titleMuted": "Claude, Cursor et vos autres agents.",
+      "titleMuted": "Claude, ChatGPT et vos autres agents.",
       "lead": "Connectez une fois le serveur MCP public de Listify et vos agents lisent et mettent à jour la même collection. Huit outils, OAuth 2.1 et un accès en lecture ou en écriture approuvé dans votre compte.",
       "sourcesLabel": "Vos services",
       "clientsLabel": "Vos agents",
@@ -506,7 +506,21 @@
       "gatewayAuth": "OAuth 2.1",
       "gatewayRead": "lecture",
       "gatewayWrite": "écriture",
-      "primary": "Connecter votre agent"
+      "primary": "Connecter votre agent",
+      "ask": {
+        "title": "Demandez simplement à votre agent.",
+        "lead": "Un agent connecté comprend des requêtes comme celles-ci et lit ou met à jour votre collection de lui-même.",
+        "items": {
+          "topSeries": "Parcours ma collection et renvoie-moi dix de mes séries les mieux notées.",
+          "recommendAnime": "Recommande-moi des animes de 2026 selon mes préférences.",
+          "gameStatus": "Change le statut de Hollow Knight de « Prévu » à « Joue ».",
+          "addBook": "Ajoute Le Maître et Marguerite à mes livres et note-le 5.",
+          "musicPlaylist": "Compose une playlist avec mes morceaux les mieux notés de l'année.",
+          "addFilm": "J'ai vu le troisième Dune, ajoute-le, note-le 5 et enregistre-le dans les favoris.",
+          "watchlistFilm": "Que regarder ce soir parmi les films de ma liste à voir ?",
+          "plannedGames": "Quels jeux de ma liste de souhaits sortent l'année prochaine ?"
+        }
+      }
     },
     "people": {
       "title": "Des collections que d'autres ont publiées.",
