@@ -5,6 +5,7 @@ import {
 import RecordsPage from '@/views/RecordsPage.vue'
 import StartingPage from '@/views/StartingPage.vue'
 import PublicProfilePage from '@/views/PublicProfilePage.vue'
+import { sanitizeRedirect } from '@/features/auth/redirect.js'
 
 /** @description Tab switches inside one public profile keep their own scroll alignment */
 function isProfileTabChange(to, from) {
@@ -52,6 +53,16 @@ const router = createRouter({
       meta: {
         requiresAuth: false,
         title: 'auth.login.tabTitle'
+      }
+    },
+    {
+      path: '/oauth/consent',
+      name: 'OAuthConsent',
+      component: () => import('@/views/OAuthConsentView.vue'),
+      meta: {
+        requiresAuth: true,
+        layout: 'blank',
+        title: 'oauthConsent.title'
       }
     },
     {
@@ -233,6 +244,11 @@ const router = createRouter({
               name: 'SettingsExport',
               component: () => import('@/features/settings/components/SettingsExportSection.vue'),
             },
+            {
+              path: 'mcp',
+              name: 'SettingsMcp',
+              component: () => import('@/features/settings/components/SettingsMcpSection.vue'),
+            },
           ],
         },
         {
@@ -273,9 +289,12 @@ router.beforeEach(async (to, from, next) => {
   }
 
   if (to.meta.requiresAuth !== false && !authStore.user) {
-    next('/login')
+    next({
+      name: 'Login',
+      query: { redirect: to.fullPath },
+    })
   } else if ((to.path === '/login' || to.path === '/register') && authStore.user) {
-    next('/')
+    next(sanitizeRedirect(to.query.redirect, '/'))
   } else {
     next()
   }

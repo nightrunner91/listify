@@ -10,13 +10,16 @@ let token
 let previousNodeEnv
 let previousSwaggerEnabled
 let previousSteamKey
+let previousApiPublicUrl
 
 before(async () => {
   previousNodeEnv = process.env.NODE_ENV
   previousSwaggerEnabled = process.env.SWAGGER_ENABLED
   previousSteamKey = process.env.STEAM_API_KEY
+  previousApiPublicUrl = process.env.API_PUBLIC_URL
   process.env.NODE_ENV = 'production'
   process.env.SWAGGER_ENABLED = 'false'
+  process.env.API_PUBLIC_URL = 'https://api.example.com'
   delete process.env.STEAM_API_KEY
   app = await buildApp()
   token = await signAccessToken('00000000-0000-0000-0000-000000000000')
@@ -30,6 +33,8 @@ after(async () => {
   else process.env.SWAGGER_ENABLED = previousSwaggerEnabled
   if (previousSteamKey === undefined) delete process.env.STEAM_API_KEY
   else process.env.STEAM_API_KEY = previousSteamKey
+  if (previousApiPublicUrl === undefined) delete process.env.API_PUBLIC_URL
+  else process.env.API_PUBLIC_URL = previousApiPublicUrl
 })
 
 describe('external import routes', () => {

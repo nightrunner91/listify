@@ -17,6 +17,7 @@ let app
 let previousSecret
 let previousNodeEnv
 let previousSwaggerEnabled
+let previousApiPublicUrl
 
 function solvePayload(challenge) {
   return solveChallenge({ challenge, deriveKey }).then(solution => {
@@ -29,9 +30,11 @@ before(async () => {
   previousSecret = process.env.ALTCHA_HMAC_SECRET
   previousNodeEnv = process.env.NODE_ENV
   previousSwaggerEnabled = process.env.SWAGGER_ENABLED
+  previousApiPublicUrl = process.env.API_PUBLIC_URL
   process.env.ALTCHA_HMAC_SECRET = TEST_SECRET
   process.env.NODE_ENV = 'production'
   process.env.SWAGGER_ENABLED = 'false'
+  process.env.API_PUBLIC_URL = 'https://api.example.com'
   app = await buildApp()
 })
 
@@ -43,6 +46,8 @@ after(async () => {
   else process.env.NODE_ENV = previousNodeEnv
   if (previousSwaggerEnabled === undefined) delete process.env.SWAGGER_ENABLED
   else process.env.SWAGGER_ENABLED = previousSwaggerEnabled
+  if (previousApiPublicUrl === undefined) delete process.env.API_PUBLIC_URL
+  else process.env.API_PUBLIC_URL = previousApiPublicUrl
 })
 
 describe('registration captcha', () => {

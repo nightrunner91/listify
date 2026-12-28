@@ -37,6 +37,7 @@
   - [Environment Variables](#environment-variables)
 - [How It Works](#how-it-works)
 - [API Reference](#api-reference)
+- [AI agents / MCP](#ai-agents--mcp)
 - [Deployment](#deployment)
 - [Development](#development)
   - [Running Tests](#running-tests)
@@ -200,7 +201,9 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"  # cook
 | `JWT_REFRESH_EXPIRES_IN` | no | Refresh token lifetime, default `30d` (the example uses `1y`). |
 | `COOKIE_SECRET` | yes | Random 32-byte hex secret used to sign cookies. |
 | `FRONTEND_ORIGINS` | production | Comma-separated allowed frontend origins for CORS. |
-| `FRONTEND_URL` | no | Public cabinet origin used after Google sign-in. Falls back to the first `FRONTEND_ORIGINS` entry. |
+| `FRONTEND_URL` | no | Public cabinet origin used after Google sign-in and for the OAuth consent screen redirect. |
+| `API_PUBLIC_URL` | production | Public HTTPS origin of the API. Required in production; the MCP endpoint is `${API_PUBLIC_URL}/mcp` and the OAuth issuer is `${API_PUBLIC_URL}`. Dev default `http://localhost:3001`. |
+| `MCP_ALLOWED_ORIGINS` | no | Comma-separated browser origins allowed to call `/mcp` and public OAuth endpoints, or `*` (default) to allow any origin. Requests without an `Origin` header are always allowed. |
 | `RAWG_API_KEY` | no | Games search via RAWG. Without it games autocompletion returns no results. |
 | `TMDB_API_KEY` | no | Films and TV search via TMDB. |
 | `STEAM_API_KEY` | no | Enables Steam library import. Requires public Steam profile and Game details. |
@@ -232,11 +235,21 @@ Interactive OpenAPI documentation is served by the API when `NODE_ENV` is not `p
 
 To call protected endpoints, log in with `POST /api/auth/login` (or register), copy `accessToken` from the response, click **Authorize** in Swagger UI and paste the token. Protected routes expect `Authorization: Bearer <token>`. The refresh endpoint `POST /api/auth/refresh` uses the refresh cookie when called from the same origin, or accepts `refreshToken` in the request body.
 
+## AI agents / MCP
+
+Listify exposes a remote MCP server over Streamable HTTP at `https://<api-host>/mcp` with OAuth 2.1 (PKCE S256, public clients, CIMD and dynamic client registration). Open **Settings → MCP** (`/settings/mcp`) in the cabinet to copy the endpoint URL, follow the client instructions and manage connected agents.
+
+Clients such as Claude, Cursor, VS Code and OpenCode discover the OAuth server automatically, open the Listify sign-in and consent screen, and receive a token bound to that endpoint and your account.
+
+- **Scopes:** `read` and `write` (write also allows deleting records). Consent must include `read`; select both for an agent that can change records.
+- **Tools:** `list_records`, `get_record`, `search_records`, `get_collection_stats`, `search_external` (read); `create_record`, `update_record`, `delete_record` (write).
+- **Revocation:** **Settings → MCP → Connected agents → Revoke** cancels access immediately; refresh tokens rotate on use and reuse revokes the whole grant.
+
 ## Deployment
 
 The repository ships a development Compose stack; for production run the API and the built frontend as two Node.js services (or put them behind one reverse proxy) with a managed PostgreSQL instance. Set environment variables in your hosting panel — production processes read them from the environment, not from `api/.env`.
 
-1. Provision PostgreSQL and set `DATABASE_URL`, `NODE_ENV=production`, `PORT`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `COOKIE_SECRET`, `FRONTEND_ORIGINS` and `FRONTEND_URL` for the API.
+1. Provision PostgreSQL and set `DATABASE_URL`, `NODE_ENV=production`, `PORT`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `COOKIE_SECRET`, `FRONTEND_ORIGINS`, `FRONTEND_URL` and the HTTPS `API_PUBLIC_URL` for the API.
 2. Install API dependencies, apply migrations and start the server:
 
 ```bash

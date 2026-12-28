@@ -41,9 +41,14 @@ export const mcpClients = [
     logo: '/assets/icons/claude.svg' 
   },
   {
-    id: 'opencode',
-    name: 'OpenCode',
-    logo: '/assets/icons/opencode-icon.svg'
+    id: 'codex',
+    name: 'Codex',
+    logo: '/assets/icons/openai-icon.svg'
+  },
+  {
+    id: 'chatgpt',
+    name: 'ChatGPT',
+    logo: '/assets/icons/openai-icon.svg'
   },
   {
     id: 'gemini',
@@ -51,14 +56,14 @@ export const mcpClients = [
     logo: '/assets/icons/google-gemini-icon.svg'
   },
   {
+    id: 'opencode',
+    name: 'OpenCode',
+    logo: '/assets/icons/opencode-icon.svg'
+  },
+  {
     id: 'cursor',
     name: 'Cursor',
     logo: '/assets/icons/cursor.svg'
-  },
-  {
-    id: 'chatgpt',
-    name: 'ChatGPT',
-    logo: '/assets/icons/openai-icon.svg'
   },
   {
     id: 'vscode',

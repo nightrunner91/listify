@@ -14,6 +14,11 @@ import {
 import { useAuthStore } from '@/stores/auth.store'
 import { useRecordsStore } from '@/stores/records.store'
 import { useThemeStore } from '@/stores/theme.store'
+import {
+  consumeRedirect,
+  peekRedirect,
+  sanitizeRedirect
+} from '@/features/auth/redirect.js'
 
 const router = useRouter()
 const message = useMessage()
@@ -26,9 +31,21 @@ const failed = ref(false)
 
 onMounted(async () => {
   const code = router.currentRoute.value.query.code
+  const redirectToLogin = () => {
+    const stored = sanitizeRedirect(peekRedirect('/'), '')
+    if (stored && stored !== '/') {
+      router.replace({
+        path: '/login',
+        query: { redirect: stored } 
+      })
+    } else {
+      router.replace('/login')
+    }
+  }
+
   if (typeof code !== 'string' || !code) {
     message.error(t('auth.login.errorMessage'))
-    router.replace('/login')
+    redirectToLogin()
     return
   }
 
@@ -39,11 +56,11 @@ onMounted(async () => {
       themeStore.restoreTheme(),
     ])
     message.success(t('auth.login.successMessage'))
-    router.replace('/')
+    router.replace(consumeRedirect('/'))
   } catch (error) {
     failed.value = true
     message.error(error.message || t('auth.login.errorMessage'))
-    router.replace('/login')
+    redirectToLogin()
   }
 })
 </script>

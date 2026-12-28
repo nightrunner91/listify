@@ -37,6 +37,7 @@
   - [Переменные окружения](#переменные-окружения)
 - [Как это работает](#как-это-работает)
 - [Справочник API](#справочник-api)
+- [AI-агенты / MCP](#ai-агенты--mcp)
 - [Развёртывание](#развёртывание)
 - [Разработка](#разработка)
   - [Запуск тестов](#запуск-тестов)
@@ -200,7 +201,9 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"  # се
 | `JWT_REFRESH_EXPIRES_IN` | нет | Время жизни refresh-токена, по умолчанию `30d` (в примере указано `1y`). |
 | `COOKIE_SECRET` | да | Случайный hex-секрет из 32 байт для подписи cookie. |
 | `FRONTEND_ORIGINS` | production | Разрешённые origin фронтенда через запятую для CORS. |
-| `FRONTEND_URL` | нет | Публичный origin кабинета для редиректа после входа через Google. По умолчанию берётся первый origin из `FRONTEND_ORIGINS`. |
+| `FRONTEND_URL` | нет | Публичный origin кабинета для редиректа после входа через Google и для перехода на экран согласия OAuth. |
+| `API_PUBLIC_URL` | production | Публичный HTTPS-origin API. Обязателен в production; MCP-эндпоинт — `${API_PUBLIC_URL}/mcp`, issuer OAuth — `${API_PUBLIC_URL}`. В dev по умолчанию `http://localhost:3001`. |
+| `MCP_ALLOWED_ORIGINS` | нет | Разрешённые браузерные origin для `/mcp` и публичных OAuth-эндпоинтов через запятую или `*` (по умолчанию) для любых origin. Запросы без заголовка `Origin` разрешены всегда. |
 | `RAWG_API_KEY` | нет | Поиск игр через RAWG. Без ключа автодополнение игр возвращает пустой список. |
 | `TMDB_API_KEY` | нет | Поиск фильмов и сериалов через TMDB. |
 | `STEAM_API_KEY` | нет | Включает импорт библиотеки Steam. Профиль и Game details в Steam должны быть публичными. |
@@ -232,11 +235,21 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"  # се
 
 Чтобы вызывать защищённые эндпоинты, войдите через `POST /api/auth/login` (или зарегистрируйтесь), скопируйте `accessToken` из ответа, нажмите **Authorize** в Swagger UI и вставьте токен. Защищённые маршруты ожидают `Authorization: Bearer <token>`. Эндпоинт обновления `POST /api/auth/refresh` использует refresh-cookie при вызове с того же origin или принимает `refreshToken` в теле запроса.
 
+## AI-агенты / MCP
+
+Listify предоставляет удалённый MCP-сервер по Streamable HTTP на `https://<api-host>/mcp` с OAuth 2.1 (PKCE S256, публичные клиенты, CIMD и динамическая регистрация клиентов). Откройте **Настройки → MCP** (`/settings/mcp`) в кабинете, чтобы скопировать URL эндпоинта, посмотреть инструкцию для клиента и управлять подключёнными агентами.
+
+Клиенты вроде Claude, Cursor, VS Code и OpenCode сами находят OAuth-сервер, открывают вход и экран согласия Listify и получают токен, привязанный к этому эндпоинту и вашему аккаунту.
+
+- **Scopes:** `read` и `write` (запись также включает удаление записей). В согласии всегда должен быть `read`; выбирайте оба права для агента, которому разрешено изменять записи.
+- **Инструменты:** `list_records`, `get_record`, `search_records`, `get_collection_stats`, `search_external` (чтение); `create_record`, `update_record`, `delete_record` (запись).
+- **Отзыв:** **Настройки → MCP → Подключённые агенты → Отозвать** закрывает доступ сразу; refresh-токены ротируются при использовании, а повторное использование отзывает весь grant.
+
 ## Развёртывание
 
 В репозитории есть Compose-стек для разработки; в production запускайте API и собранный фронтенд как два Node.js-сервиса (или за одним reverse proxy) с управляемой базой PostgreSQL. Переменные окружения задавайте в панели хостинга — production-процессы читают их из окружения, а не из `api/.env`.
 
-1. Подготовьте PostgreSQL и задайте для API `DATABASE_URL`, `NODE_ENV=production`, `PORT`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `COOKIE_SECRET`, `FRONTEND_ORIGINS` и `FRONTEND_URL`.
+1. Подготовьте PostgreSQL и задайте для API `DATABASE_URL`, `NODE_ENV=production`, `PORT`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `COOKIE_SECRET`, `FRONTEND_ORIGINS`, `FRONTEND_URL` и HTTPS-адрес `API_PUBLIC_URL`.
 2. Установите зависимости API, примените миграции и запустите сервер:
 
 ```bash

@@ -1,5 +1,6 @@
 <script setup>
 import {
+  computed,
   onBeforeMount,
   ref,
   watch
@@ -29,6 +30,7 @@ const {
 } = useI18n()
 
 const isReady = ref(false)
+const isBlankLayout = computed(() => route.meta.layout === 'blank')
 
 onBeforeMount(async () => {
   themeStore.restoreTheme()
@@ -64,9 +66,13 @@ watch(
 
 <template>
   <app-provider v-if="isReady">
+    <!-- begin::Blank Layout -->
+    <router-view v-if="isBlankLayout" />
+    <!-- end::Blank Layout -->
+
     <!-- begin::Authenticated Layout -->
     <n-layout
-      v-if="route.meta.requiresAuth !== false"
+      v-else-if="route.meta.requiresAuth !== false"
       position="absolute"
     >
       <ly-header />

@@ -680,7 +680,8 @@
       "privacy": "Privacy",
       "import": "Import",
       "export": "Export",
-      "appearance": "Appearance"
+      "appearance": "Appearance",
+      "mcp": "MCP"
     },
     "profile": {
       "title": "Profile",
@@ -978,6 +979,98 @@
         "disable": "Disable animations"
       },
       "autoSaved": "Changes are saved automatically."
+    }
+  },
+  "agent": {
+    "title": "MCP",
+    "description": "Connect AI agents such as Claude Code, Codex, ChatGPT, Gemini CLI, OpenCode, Cursor or VS Code to your Listify collection. Agents sign in through OAuth and can only access your records within the permissions you approve.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyError": "Could not copy the URL",
+    "optionLabel": "Option {n} — {label}",
+    "options": {
+      "cli": "Add via CLI",
+      "config": "Add to {file}",
+      "prompt": "Install with an agent prompt",
+      "ui": "Configure via UI",
+      "endpoint": "MCP endpoint URL",
+      "genericConfig": "Generic client config (JSON)",
+      "serverUrl": "Server URL (Connection → Server URL)"
+    },
+    "prompt": "Install the Listify MCP server in {agent}: add a remote Streamable HTTP server named \"listify\" with URL {url}. Use OAuth to sign in.",
+    "tabs": {
+      "claude": "Claude Code",
+      "cursor": "Cursor",
+      "vscode": "VS Code",
+      "codex": "Codex",
+      "opencode": "OpenCode",
+      "chatgpt": "ChatGPT",
+      "other": "Other agents",
+      "gemini": "Gemini CLI"
+    },
+    "notes": {
+      "claude": "Restart Claude Code if needed, approve the project server if prompted, then run /mcp and complete the browser sign-in.",
+      "cursor": "Use .cursor/mcp.json in a project or ~/.cursor/mcp.json globally, then complete OAuth sign-in in the browser when Cursor prompts.",
+      "vscode": "Use workspace-root .mcp.json to share the server with your team or ~/.copilot/mcp-config.json for personal use across workspaces. Approve the server trust prompt and finish OAuth in the browser when VS Code asks.",
+      "codex": "codex mcp login listify opens the browser to authorize Listify. You can also use /mcp in the Codex TUI to check the server.",
+      "opencode": "OpenCode enables OAuth for remote servers by default. Use --global with opencode mcp add to configure Listify for every project.",
+      "chatgpt": "Custom MCP servers in ChatGPT work on the web and require a public HTTPS endpoint plus a Business, Enterprise or Edu workspace. For a local server, use a Secure MCP Tunnel.",
+      "other": "In your client choose Add remote server or Streamable HTTP, name it listify, paste the MCP endpoint URL and enable OAuth. If your client uses another config format (servers, TOML, YAML), adapt the keys; the endpoint and transport stay the same.",
+      "gemini": "Run /mcp auth listify in Gemini CLI to sign in through OAuth, then use /mcp to check the server."
+    },
+    "steps": {
+      "vscode": {
+        "step1": "Open the Command Palette and run MCP: Add Server.",
+        "step2": "Choose HTTP (HTTP or Server-Sent Events) and enter the MCP endpoint URL.",
+        "step3": "Enter listify as the server ID.",
+        "step4": "Select Global → Copilot Global or workspace-root .mcp.json, approve the server and finish OAuth sign-in in the browser when prompted."
+      },
+      "chatgpt": {
+        "step1": "Open ChatGPT on the web and go to chatgpt.com/plugins.",
+        "step2": "Select the plus button and choose Add custom MCP server.",
+        "step3": "Enter Listify as the name. Under Connection, keep Server URL selected and paste the endpoint URL from Option 2.",
+        "step4": "Set Authentication to OAuth, confirm the risk warning and select Create as a plugin.",
+        "step5": "Install the plugin, start a new chat, type {'@'} and select Listify, then sign in to Listify when prompted."
+      }
+    },
+    "clientsTitle": "Connected agents",
+    "clientsEmpty": "No agents are connected yet.",
+    "permissionsTitle": "Permissions",
+    "clientConnected": "Connected {date}",
+    "clientLastUsed": "Last active {date}",
+    "scopes": {
+      "read": "Read your collection",
+      "write": "Create, edit and delete records"
+    },
+    "revoke": "Revoke",
+    "revokeConfirmTitle": "Revoke access?",
+    "revokeConfirmContent": "{name} will lose access to your collection immediately.",
+    "revoked": "Access revoked",
+    "revokeError": "Could not revoke access",
+    "loadError": "Could not load connected agents",
+    "promptOther": "Connect this client to the Listify MCP server: add a remote server named \"listify\" using Streamable HTTP at {url} and sign in through OAuth. If the client keeps MCP servers in a config file, update that file and tell me how to finish the sign-in."
+  },
+  "oauthConsent": {
+    "title": "Authorize access",
+    "subtitle": "{client} wants to access your Listify collection.",
+    "scopesTitle": "Requested permissions",
+    "scopes": {
+      "read": "Read your collection",
+      "write": "Create, edit and delete records"
+    },
+    "writeWarning": "This agent will be able to create, edit and delete records in your collection.",
+    "redirectUri": "You will be sent back to {uri}",
+    "allow": "Allow",
+    "deny": "Deny",
+    "loading": "Loading authorization request...",
+    "back": "Back to Listify",
+    "error": "Could not complete authorization.",
+    "errors": {
+      "MISSING_REQUEST": "The authorization request is missing or invalid.",
+      "UNKNOWN": "Something went wrong while loading the authorization request.",
+      "CONSENT_NOT_FOUND": "This authorization request was not found.",
+      "CONSENT_EXPIRED": "This authorization request has expired or was already handled.",
+      "CONSENT_ALREADY_PROCESSED": "This authorization request has already been handled."
     }
   }
 }

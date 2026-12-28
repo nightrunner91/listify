@@ -1,19 +1,13 @@
-import { db } from '../db/index.js'
-import {
-  records,
-  VALID_CATEGORIES
-} from '../db/schema.js'
-import {
-  eq,
-  and,
-  inArray
-} from 'drizzle-orm'
+import { VALID_CATEGORIES } from '../db/schema.js'
 import { authenticate } from '../middleware/authenticate.js'
 import {
-  logActivity,
-  logBatchActivities,
-  checkEpisodeProgress
-} from '../services/activity.service.js'
+  listRecords,
+  listAllGrouped,
+  createRecord,
+  updateRecord,
+  deleteRecord,
+  bulkDeleteRecords,
+} from '../services/records.service.js'
 
 const CATEGORY_ENUM = { enum: VALID_CATEGORIES }
 
@@ -22,28 +16,28 @@ const RECORD_BODY_SCHEMA = {
   properties: {
     title: {
       type: 'string',
-      maxLength: 500 
+      maxLength: 500,
     },
     score: {
       type: 'number',
       minimum: 0,
       maximum: 5,
-      multipleOf: 0.5
+      multipleOf: 0.5,
     },
     liked: { type: 'boolean' },
     label: {
       type: 'string',
-      maxLength: 100 
+      maxLength: 100,
     },
     season: {
       type: ['integer', 'null'],
       minimum: 0,
-      maximum: 9999
+      maximum: 9999,
     },
     episode: {
       type: ['integer', 'null'],
       minimum: 0,
-      maximum: 99999
+      maximum: 99999,
     },
   },
   additionalProperties: false,
@@ -63,18 +57,7 @@ export default async function recordsRoutes(app) {
       description: 'Returns an object keyed by category, each value an array of the user\'s records.',
     },
   }, async (request) => {
-    const userId = request.user.id
-    const rows = await db
-      .select()
-      .from(records)
-      .where(eq(records.userId, userId))
-
-    // Group by category
-    const grouped = Object.fromEntries(VALID_CATEGORIES.map(c => [c, []]))
-    for (const row of rows) {
-      if (grouped[row.category]) grouped[row.category].push(row)
-    }
-    return grouped
+    return listAllGrouped(request.user.id)
   })
 
   // ─── GET /api/records/:category ──────────────────────────────────────────
@@ -90,13 +73,7 @@ export default async function recordsRoutes(app) {
       },
     },
   }, async (request) => {
-    const { category } = request.params
-    const userId = request.user.id
-
-    return db
-      .select()
-      .from(records)
-      .where(and(eq(records.userId, userId), eq(records.category, category)))
+    return listRecords(request.user.id, request.params.category)
   })
 
   // ─── POST /api/records/:category ─────────────────────────────────────────
@@ -116,33 +93,11 @@ export default async function recordsRoutes(app) {
       },
     },
   }, async (request, reply) => {
-    const { category } = request.params
-    const {
-      title, score = 0, liked = false, label, season = null, episode = null
-    } = request.body
-    const userId = request.user.id
-
-    const [record] = await db
-      .insert(records)
-      .values({
-        userId,
-        category,
-        title,
-        score,
-        liked,
-        label,
-        season,
-        episode
-      })
-      .returning()
-
-    await logActivity(userId, {
-      action: 'record_created',
-      category,
-      entityId: record.id,
-      entityName: title,
-    })
-
+    const record = await createRecord(
+      request.user.id,
+      request.params.category,
+      request.body,
+    )
     return reply.status(201).send(record)
   })
 
@@ -158,96 +113,14 @@ export default async function recordsRoutes(app) {
         properties: {
           id: {
             type: 'string',
-            format: 'uuid' 
-          } 
+            format: 'uuid',
+          },
         },
       },
       body: RECORD_BODY_SCHEMA,
     },
   }, async (request, reply) => {
-    const { id } = request.params
-    const userId = request.user.id
-    const updates = request.body
-
-    if (Object.keys(updates).length === 0) {
-      return reply.status(400).send({
-        error: 'VALIDATION_ERROR',
-        message: 'No fields to update' 
-      })
-    }
-
-    // Fetch old record for activity comparison
-    const [old] = await db
-      .select()
-      .from(records)
-      .where(and(eq(records.id, id), eq(records.userId, userId)))
-      .limit(1)
-
-    if (!old) {
-      return reply.status(404).send({
-        error: 'NOT_FOUND',
-        message: 'Record not found' 
-      })
-    }
-
-    // Add updatedAt
-    updates.updatedAt = new Date()
-
-    const [updated] = await db
-      .update(records)
-      .set(updates)
-      .where(and(eq(records.id, id), eq(records.userId, userId)))
-      .returning()
-
-    // Log episode progress updates for tvshows and anime
-    const progressActivity = checkEpisodeProgress(old, updates)
-    if (progressActivity) {
-      await logActivity(userId, {
-        action: progressActivity.action,
-        category: progressActivity.category,
-        entityId: progressActivity.entityId,
-        entityName: updated.title,
-        metadata: progressActivity.metadata
-      })
-    }
-
-    // Only log 'record_created' if the record didn't have a title before and now it does
-    if (updates.title && (!old.title || old.title.trim() === '')) {
-      await logActivity(userId, {
-        action: 'record_created',
-        category: old.category,
-        entityId: id,
-        entityName: updates.title,
-      })
-    }
-
-    if (updates.score !== undefined && updates.score !== old.score) {
-      await logActivity(userId, {
-        action: 'record_score_updated',
-        category: old.category,
-        entityId: id,
-        entityName: updated.title,
-        metadata: { score: updates.score }
-      })
-    }
-    if (updates.liked !== undefined && updates.liked !== old.liked) {
-      await logActivity(userId, {
-        action: updates.liked ? 'record_liked' : 'record_unliked',
-        category: old.category,
-        entityId: id,
-        entityName: updated.title,
-      })
-    }
-    if (updates.label !== undefined && updates.label !== old.label) {
-      await logActivity(userId, {
-        action: 'record_status_updated',
-        category: old.category,
-        entityId: id,
-        entityName: updated.title,
-        metadata: { label: updates.label }
-      })
-    }
-
+    const updated = await updateRecord(request.user.id, request.params.id, request.body)
     return reply.send(updated)
   })
 
@@ -263,33 +136,19 @@ export default async function recordsRoutes(app) {
         properties: {
           id: {
             type: 'string',
-            format: 'uuid' 
-          } 
+            format: 'uuid',
+          },
         },
       },
     },
   }, async (request, reply) => {
-    const { id } = request.params
-    const userId = request.user.id
-
-    const [deleted] = await db
-      .delete(records)
-      .where(and(eq(records.id, id), eq(records.userId, userId)))
-      .returning()
-
+    const deleted = await deleteRecord(request.user.id, request.params.id)
     if (!deleted) {
       return reply.status(404).send({
         error: 'NOT_FOUND',
-        message: 'Record not found' 
+        message: 'Record not found',
       })
     }
-
-    await logActivity(userId, {
-      action: 'record_deleted',
-      category: deleted.category,
-      entityName: deleted.title,
-    })
-
     return reply.status(204).send()
   })
 
@@ -307,33 +166,16 @@ export default async function recordsRoutes(app) {
             type: 'array',
             items: {
               type: 'string',
-              format: 'uuid' 
+              format: 'uuid',
             },
-            minItems: 1 
+            minItems: 1,
           },
         },
         additionalProperties: false,
       },
     },
   }, async (request, reply) => {
-    const { ids } = request.body
-    const userId = request.user.id
-
-    const deletedRows = await db
-      .delete(records)
-      .where(and(eq(records.userId, userId), inArray(records.id, ids)))
-      .returning()
-
-    // Log activities for each deleted item in a single batch
-    if (deletedRows.length > 0) {
-      const activitiesToLog = deletedRows.map(row => ({
-        action: 'record_deleted',
-        category: row.category,
-        entityName: row.title,
-      }))
-      await logBatchActivities(userId, activitiesToLog)
-    }
-
+    await bulkDeleteRecords(request.user.id, request.body.ids)
     return reply.status(204).send()
   })
 }

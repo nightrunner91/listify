@@ -680,7 +680,8 @@
       "privacy": "Prywatność",
       "import": "Import",
       "export": "Eksport",
-      "appearance": "Wygląd"
+      "appearance": "Wygląd",
+      "mcp": "MCP"
     },
     "profile": {
       "title": "Profil",
@@ -978,6 +979,98 @@
         "disable": "Wyłącz animacje"
       },
       "autoSaved": "Zmiany zapisują się automatycznie."
+    }
+  },
+  "agent": {
+    "title": "MCP",
+    "description": "Połącz agentów AI, takich jak Claude Code, Codex, ChatGPT, Gemini CLI, OpenCode, Cursor lub VS Code, z kolekcją Listify. Agenci logują się przez OAuth i mają dostęp do Twoich wpisów tylko w zakresie zatwierdzonych uprawnień.",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano",
+    "copyError": "Nie udało się skopiować adresu URL",
+    "optionLabel": "Opcja {n} — {label}",
+    "options": {
+      "cli": "Dodaj przez CLI",
+      "config": "Dodaj do {file}",
+      "prompt": "Zainstaluj za pomocą promptu dla agenta",
+      "ui": "Skonfiguruj przez interfejs",
+      "endpoint": "URL endpointu MCP",
+      "genericConfig": "Ogólna konfiguracja klienta (JSON)",
+      "serverUrl": "URL serwera (Connection → Server URL)"
+    },
+    "prompt": "Zainstaluj serwer MCP Listify w {agent}: dodaj zdalny serwer Streamable HTTP o nazwie \"listify\" z adresem URL {url}. Zaloguj się przez OAuth.",
+    "tabs": {
+      "claude": "Claude Code",
+      "cursor": "Cursor",
+      "vscode": "VS Code",
+      "codex": "Codex",
+      "opencode": "OpenCode",
+      "chatgpt": "ChatGPT",
+      "other": "Inni agenci",
+      "gemini": "Gemini CLI"
+    },
+    "notes": {
+      "claude": "W razie potrzeby uruchom ponownie Claude Code, zatwierdź serwer projektu, jeśli zostaniesz o to poproszony, a następnie uruchom /mcp i dokończ logowanie w przeglądarce.",
+      "cursor": "Użyj .cursor/mcp.json w projekcie lub ~/.cursor/mcp.json globalnie, a potem dokończ logowanie OAuth w przeglądarce, gdy Cursor o to poprosi.",
+      "vscode": "Użyj .mcp.json w katalogu głównym workspace'u, aby udostępnić serwer zespołowi, lub ~/.copilot/mcp-config.json do użytku osobistego we wszystkich workspace'ach. Zaakceptuj monit o zaufanie do serwera i dokończ OAuth w przeglądarce, gdy VS Code o to poprosi.",
+      "codex": "codex mcp login listify otwiera przeglądarkę, aby autoryzować Listify. Możesz też użyć /mcp w TUI Codex, aby sprawdzić serwer.",
+      "opencode": "OpenCode domyślnie włącza OAuth dla zdalnych serwerów. Dodaj --global do opencode mcp add, aby skonfigurować Listify we wszystkich projektach.",
+      "chatgpt": "Niestandardowe serwery MCP w ChatGPT działają w wersji web i wymagają publicznego adresu HTTPS oraz workspace'u Business, Enterprise lub Edu. Dla serwera lokalnego użyj Secure MCP Tunnel.",
+      "other": "W kliencie wybierz Dodaj zdalny serwer lub Streamable HTTP, nadaj nazwę listify, wklej URL endpointu MCP i włącz OAuth. Jeśli klient używa innego formatu konfiguracji (servers, TOML, YAML), dostosuj klucze — endpoint i transport pozostają bez zmian.",
+      "gemini": "Uruchom /mcp auth listify w Gemini CLI, aby zalogować się przez OAuth, a potem sprawdź serwer komendą /mcp."
+    },
+    "steps": {
+      "vscode": {
+        "step1": "Otwórz paletę poleceń i uruchom MCP: Add Server.",
+        "step2": "Wybierz HTTP (HTTP or Server-Sent Events) i podaj adres URL endpointu MCP.",
+        "step3": "Wpisz listify jako identyfikator serwera.",
+        "step4": "Wybierz Global → Copilot Global lub .mcp.json w katalogu głównym workspace'u, zatwierdź serwer i dokończ logowanie OAuth w przeglądarce, gdy zostaniesz o to poproszony."
+      },
+      "chatgpt": {
+        "step1": "Otwórz ChatGPT w przeglądarce i przejdź do chatgpt.com/plugins.",
+        "step2": "Kliknij przycisk plusa i wybierz Add custom MCP server.",
+        "step3": "Wpisz Listify jako nazwę. W sekcji Connection zostaw wybrane Server URL i wklej adres endpointu z opcji 2.",
+        "step4": "W polu Authentication wybierz OAuth, zaakceptuj ostrzeżenie o ryzyku i wybierz Create as a plugin.",
+        "step5": "Zainstaluj plugin, rozpocznij nowy czat, wpisz {'@'} i wybierz Listify, a potem zaloguj się do Listify na żądanie."
+      }
+    },
+    "clientsTitle": "Połączeni agenci",
+    "clientsEmpty": "Brak połączonych agentów.",
+    "permissionsTitle": "Uprawnienia",
+    "clientConnected": "Połączono {date}",
+    "clientLastUsed": "Ostatnia aktywność {date}",
+    "scopes": {
+      "read": "Odczyt Twojej kolekcji",
+      "write": "Tworzenie, edycja i usuwanie wpisów"
+    },
+    "revoke": "Odwołaj",
+    "revokeConfirmTitle": "Odwołać dostęp?",
+    "revokeConfirmContent": "{name} natychmiast straci dostęp do Twojej kolekcji.",
+    "revoked": "Dostęp odwołany",
+    "revokeError": "Nie udało się odwołać dostępu",
+    "loadError": "Nie udało się wczytać połączonych agentów",
+    "promptOther": "Połącz tego klienta z serwerem MCP Listify: dodaj zdalny serwer o nazwie \"listify\" przez Streamable HTTP pod adresem {url} i zaloguj się przez OAuth. Jeśli klient przechowuje serwery MCP w pliku konfiguracji, zaktualizuj ten plik i powiedz, jak dokończyć logowanie."
+  },
+  "oauthConsent": {
+    "title": "Autoryzuj dostęp",
+    "subtitle": "{client} chce uzyskać dostęp do Twojej kolekcji Listify.",
+    "scopesTitle": "Żądane uprawnienia",
+    "scopes": {
+      "read": "Odczyt Twojej kolekcji",
+      "write": "Tworzenie, edycja i usuwanie wpisów"
+    },
+    "writeWarning": "Ten agent będzie mógł tworzyć, edytować i usuwać wpisy w Twojej kolekcji.",
+    "redirectUri": "Zostaniesz przekierowany do {uri}",
+    "allow": "Zezwól",
+    "deny": "Odmów",
+    "loading": "Wczytywanie prośby o autoryzację...",
+    "back": "Wróć do Listify",
+    "error": "Nie udało się zakończyć autoryzacji.",
+    "errors": {
+      "MISSING_REQUEST": "Brak prośby o autoryzację lub jest ona nieprawidłowa.",
+      "UNKNOWN": "Coś poszło nie tak podczas wczytywania prośby o autoryzację.",
+      "CONSENT_NOT_FOUND": "Nie znaleziono tej prośby o autoryzację.",
+      "CONSENT_EXPIRED": "Ta prośba o autoryzację wygasła lub została już obsłużona.",
+      "CONSENT_ALREADY_PROCESSED": "Ta prośba o autoryzację została już obsłużona."
     }
   }
 }

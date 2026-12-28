@@ -1,5 +1,6 @@
 import cookie from '@fastify/cookie'
 import cors from '@fastify/cors'
+import formbody from '@fastify/formbody'
 import helmet from '@fastify/helmet'
 import multipart from '@fastify/multipart'
 import rateLimit from '@fastify/rate-limit'
@@ -7,19 +8,25 @@ import swagger from '@fastify/swagger'
 import swaggerUi from '@fastify/swagger-ui'
 import Fastify from 'fastify'
 
+import { validateOAuthConfig } from './config/oauth.js'
 import { checkDbConnection } from './db/index.js'
+import publicCorsPlugin from './plugins/public-cors.js'
 import i18nPlugin from './plugins/i18n.js'
+import mcpRoutes from './mcp/server.js'
 import activitiesRoutes from './routes/activities.js'
 import authRoutes from './routes/auth.js'
 import customListsRoutes from './routes/custom-lists.js'
 import externalRoutes from './routes/external.js'
 import importRoutes from './routes/import.js'
+import oauthRoutes from './routes/oauth.js'
 import publicRoutes from './routes/public.js'
 import recordsRoutes from './routes/records.js'
 import settingsRoutes from './routes/settings.js'
 import userRoutes from './routes/users.js'
 
 export async function buildApp() {
+  validateOAuthConfig()
+
   const app = Fastify({
     logger: {
       level: process.env.NODE_ENV === 'production' ? 'info' : 'debug',
@@ -46,6 +53,12 @@ export async function buildApp() {
     secret: process.env.COOKIE_SECRET,
     hook: 'onRequest',
   })
+
+  await app.register(formbody)
+
+  // Public MCP/OAuth CORS is scoped to its own paths and must run before the
+  // cabinet CORS hook so preflight for /mcp never gets cabinet credentials.
+  await app.register(publicCorsPlugin)
 
   const allowedOrigins = process.env.FRONTEND_ORIGINS
     ? process.env.FRONTEND_ORIGINS.split(',').map(o => o.trim())
@@ -161,6 +174,10 @@ export async function buildApp() {
             description: 'Public directory and public profiles — no auth required' 
           },
           {
+            name: 'OAuth',
+            description: 'OAuth 2.1 authorization server and MCP resource server'
+          },
+          {
             name: 'System',
             description: 'Health and service metadata' 
           },
@@ -245,6 +262,8 @@ export async function buildApp() {
   // ─── Routes ────────────────────────────────────────────────────────────────
 
   await app.register(authRoutes, { prefix: '/api/auth' })
+  await app.register(oauthRoutes)
+  await app.register(mcpRoutes)
   await app.register(recordsRoutes, { prefix: '/api/records' })
   await app.register(customListsRoutes, { prefix: '/api/custom-lists' })
   await app.register(settingsRoutes, { prefix: '/api/settings' })

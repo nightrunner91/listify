@@ -17,7 +17,8 @@ import {
   PhPalette as AppearanceIcon,
   PhShieldCheck as PrivacyIcon,
   PhDownloadSimple as ImportIcon,
-  PhExport as ExportIcon
+  PhExport as ExportIcon,
+  PhRobot as McpIcon
 } from 'phosphor-vue'
 import { useGridStore } from '@/stores/grid.store'
 
@@ -51,6 +52,11 @@ const sections = computed(() => [
     name: 'SettingsExport',
     label: t('settings.navigation.export'),
     icon: ExportIcon,
+  },
+  {
+    name: 'SettingsMcp',
+    label: t('settings.navigation.mcp'),
+    icon: McpIcon,
   },
 ])
 

@@ -680,7 +680,8 @@
       "privacy": "Confidentialité",
       "import": "Import",
       "export": "Export",
-      "appearance": "Apparence"
+      "appearance": "Apparence",
+      "mcp": "MCP"
     },
     "profile": {
       "title": "Profil",
@@ -978,6 +979,98 @@
         "disable": "Désactiver les animations"
       },
       "autoSaved": "Les modifications sont enregistrées automatiquement."
+    }
+  },
+  "agent": {
+    "title": "MCP",
+    "description": "Connectez des agents IA comme Claude Code, Codex, ChatGPT, Gemini CLI, OpenCode, Cursor ou VS Code à votre collection Listify. Les agents se connectent via OAuth et n’accèdent à vos données que dans les limites des autorisations que vous approuvez.",
+    "copy": "Copier",
+    "copied": "Copié",
+    "copyError": "Impossible de copier l'URL",
+    "optionLabel": "Option {n} — {label}",
+    "options": {
+      "cli": "Ajouter via CLI",
+      "config": "Ajouter à {file}",
+      "prompt": "Installer avec un prompt pour l’agent",
+      "ui": "Configurer via l’interface",
+      "endpoint": "URL du point d’accès MCP",
+      "genericConfig": "Configuration générique du client (JSON)",
+      "serverUrl": "URL du serveur (Connection → Server URL)"
+    },
+    "prompt": "Installe le serveur MCP Listify dans {agent} : ajoute un serveur Streamable HTTP distant nommé \"listify\" avec l’URL {url}. Connecte-toi via OAuth.",
+    "tabs": {
+      "claude": "Claude Code",
+      "cursor": "Cursor",
+      "vscode": "VS Code",
+      "codex": "Codex",
+      "opencode": "OpenCode",
+      "chatgpt": "ChatGPT",
+      "other": "Autres agents",
+      "gemini": "Gemini CLI"
+    },
+    "notes": {
+      "claude": "Redémarre Claude Code si nécessaire, approuve le serveur du projet si demandé, puis exécute /mcp et termine la connexion dans le navigateur.",
+      "cursor": "Utilise .cursor/mcp.json dans un projet ou ~/.cursor/mcp.json globalement, puis termine la connexion OAuth dans le navigateur quand Cursor le demande.",
+      "vscode": "Utilise .mcp.json à la racine du workspace pour partager le serveur avec ton équipe, ou ~/.copilot/mcp-config.json pour un usage personnel dans tous les workspaces. Accepte la demande de confiance du serveur et termine OAuth dans le navigateur quand VS Code le demande.",
+      "codex": "codex mcp login listify ouvre le navigateur pour autoriser Listify. Tu peux aussi utiliser /mcp dans la TUI Codex pour vérifier le serveur.",
+      "opencode": "OpenCode active OAuth par défaut pour les serveurs distants. Utilise --global avec opencode mcp add pour configurer Listify dans tous les projets.",
+      "chatgpt": "Les serveurs MCP personnalisés dans ChatGPT fonctionnent sur le web et nécessitent un point d’accès HTTPS public ainsi qu’un espace de travail Business, Enterprise ou Edu. Pour un serveur local, utilise un Secure MCP Tunnel.",
+      "other": "Dans ton client, choisis Ajouter un serveur distant ou Streamable HTTP, nomme-le listify, colle l’URL du point d’accès MCP et active OAuth. Si ton client utilise un autre format de configuration (servers, TOML, YAML), adapte les clés ; le point d’accès et le transport restent les mêmes.",
+      "gemini": "Exécute /mcp auth listify dans Gemini CLI pour te connecter via OAuth, puis utilise /mcp pour vérifier le serveur."
+    },
+    "steps": {
+      "vscode": {
+        "step1": "Ouvre la palette de commandes et exécute MCP: Add Server.",
+        "step2": "Choisis HTTP (HTTP or Server-Sent Events) et saisis l’URL du point d’accès MCP.",
+        "step3": "Saisis listify comme identifiant du serveur.",
+        "step4": "Sélectionne Global → Copilot Global ou .mcp.json à la racine du workspace, approuve le serveur et termine la connexion OAuth dans le navigateur quand demandé."
+      },
+      "chatgpt": {
+        "step1": "Ouvre ChatGPT sur le web et va sur chatgpt.com/plugins.",
+        "step2": "Sélectionne le bouton plus puis choisis Add custom MCP server.",
+        "step3": "Saisis Listify comme nom. Sous Connection, laisse Server URL sélectionné et colle l’URL du point d’accès de l’option 2.",
+        "step4": "Dans Authentication, choisis OAuth, confirme l’avertissement de risque et sélectionne Create as a plugin.",
+        "step5": "Installe le plugin, démarre une nouvelle discussion, tape {'@'} et choisis Listify, puis connecte-toi à Listify quand demandé."
+      }
+    },
+    "clientsTitle": "Agents connectés",
+    "clientsEmpty": "Aucun agent connecté pour le moment.",
+    "permissionsTitle": "Autorisations",
+    "clientConnected": "Connecté le {date}",
+    "clientLastUsed": "Dernière activité {date}",
+    "scopes": {
+      "read": "Lire votre collection",
+      "write": "Créer, modifier et supprimer des fiches"
+    },
+    "revoke": "Révoquer",
+    "revokeConfirmTitle": "Révoquer l'accès ?",
+    "revokeConfirmContent": "{name} perdra immédiatement l'accès à votre collection.",
+    "revoked": "Accès révoqué",
+    "revokeError": "Impossible de révoquer l'accès",
+    "loadError": "Impossible de charger les agents connectés",
+    "promptOther": "Connecte ce client au serveur MCP Listify : ajoute un serveur distant nommé \"listify\" en Streamable HTTP à l’adresse {url} et connecte-toi via OAuth. Si le client stocke les serveurs MCP dans un fichier de configuration, mets ce fichier à jour et indique-moi comment terminer la connexion."
+  },
+  "oauthConsent": {
+    "title": "Autoriser l'accès",
+    "subtitle": "{client} souhaite accéder à votre collection Listify.",
+    "scopesTitle": "Autorisations demandées",
+    "scopes": {
+      "read": "Lire votre collection",
+      "write": "Créer, modifier et supprimer des fiches"
+    },
+    "writeWarning": "Cet agent pourra créer, modifier et supprimer des fiches de votre collection.",
+    "redirectUri": "Vous serez redirigé vers {uri}",
+    "allow": "Autoriser",
+    "deny": "Refuser",
+    "loading": "Chargement de la demande d'autorisation...",
+    "back": "Retour à Listify",
+    "error": "Impossible de terminer l'autorisation.",
+    "errors": {
+      "MISSING_REQUEST": "La demande d'autorisation est absente ou invalide.",
+      "UNKNOWN": "Une erreur est survenue lors du chargement de la demande d'autorisation.",
+      "CONSENT_NOT_FOUND": "Cette demande d'autorisation est introuvable.",
+      "CONSENT_EXPIRED": "Cette demande d'autorisation a expiré ou a déjà été traitée.",
+      "CONSENT_ALREADY_PROCESSED": "Cette demande d'autorisation a déjà été traitée."
     }
   }
 }

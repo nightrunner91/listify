@@ -3,7 +3,10 @@ import {
   onMounted, ref 
 } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
+import {
+  useRoute,
+  useRouter
+} from 'vue-router'
 import { PhGoogleLogo } from 'phosphor-vue'
 import {
   useMessage,
@@ -23,8 +26,15 @@ import {
 import { useAuthStore } from '@/stores/auth.store'
 import { useRecordsStore } from '@/stores/records.store'
 import { useThemeStore } from '@/stores/theme.store'
+import {
+  consumeRedirect,
+  peekRedirect,
+  rememberRedirect,
+  sanitizeRedirect
+} from '@/features/auth/redirect.js'
 
 const router = useRouter()
+const route = useRoute()
 const message = useMessage()
 const authStore = useAuthStore()
 const recordsStore = useRecordsStore()
@@ -40,11 +50,32 @@ const formModel = ref({
   password: ''
 })
 
+function currentRedirectTarget() {
+  const queryTarget = sanitizeRedirect(route.query.redirect, '')
+  return queryTarget || peekRedirect('/')
+}
+
+function goToRegister() {
+  const target = currentRedirectTarget()
+  if (target && target !== '/') {
+    router.push({
+      path: '/register',
+      query: { redirect: target } 
+    })
+  } else {
+    router.push('/register')
+  }
+}
+
 onMounted(async () => {
   const query = router.currentRoute.value.query
   if (query.oauthError) {
     message.error(t('auth.login.errorMessage'))
-    router.replace({ path: '/login' })
+    const redirect = sanitizeRedirect(query.redirect, '')
+    router.replace({
+      path: '/login',
+      query: redirect ? { redirect } : {},
+    })
   }
   const providers = await authStore.fetchAuthProviders()
   googleEnabled.value = Boolean(providers?.google)
@@ -52,6 +83,7 @@ onMounted(async () => {
 
 function handleGoogleLogin() {
   loading.value = true
+  rememberRedirect(currentRedirectTarget())
   authStore.loginWithGoogle()
 }
 
@@ -73,13 +105,15 @@ async function handleLogin() {
     if (!errors) {
       loading.value = true
       try {
+        const queryTarget = sanitizeRedirect(route.query.redirect, '')
         await authStore.login(formModel.value.email, formModel.value.password)
         await Promise.all([
           recordsStore.restoreRecords(),
           themeStore.restoreTheme(),
         ])
         message.success(t('auth.login.successMessage'))
-        router.push('/')
+        const storedTarget = consumeRedirect('/')
+        router.replace(queryTarget || storedTarget)
       } catch (error) {
         message.error(error.message || t('auth.login.errorMessage'))
       } finally {
@@ -206,7 +240,7 @@ async function handleLogin() {
                 <n-button
                   text
                   type="primary"
-                  @click="router.push('/register')"
+                  @click="goToRegister"
                 >
                   {{ $t('auth.login.registerLink') }}
                 </n-button>

@@ -680,7 +680,8 @@
       "privacy": "Confidențialitate",
       "import": "Import",
       "export": "Export",
-      "appearance": "Aspect"
+      "appearance": "Aspect",
+      "mcp": "MCP"
     },
     "profile": {
       "title": "Profil",
@@ -978,6 +979,98 @@
         "disable": "Dezactivează animațiile"
       },
       "autoSaved": "Modificările se salvează automat."
+    }
+  },
+  "agent": {
+    "title": "MCP",
+    "description": "Conectează agenți AI precum Claude Code, Codex, ChatGPT, Gemini CLI, OpenCode, Cursor sau VS Code la colecția ta Listify. Agenții se autentifică prin OAuth și accesează înregistrările tale doar în limitele permisiunilor aprobate.",
+    "copy": "Copiază",
+    "copied": "Copiat",
+    "copyError": "Nu s-a putut copia URL-ul",
+    "optionLabel": "Opțiunea {n} — {label}",
+    "options": {
+      "cli": "Adaugă prin CLI",
+      "config": "Adaugă în {file}",
+      "prompt": "Instalează cu un prompt pentru agent",
+      "ui": "Configurează din interfață",
+      "endpoint": "URL-ul endpointului MCP",
+      "genericConfig": "Configurație generică a clientului (JSON)",
+      "serverUrl": "URL server (Connection → Server URL)"
+    },
+    "prompt": "Instalează serverul MCP Listify în {agent}: adaugă un server Streamable HTTP la distanță numit \"listify\" cu URL-ul {url}. Autentifică-te prin OAuth.",
+    "tabs": {
+      "claude": "Claude Code",
+      "cursor": "Cursor",
+      "vscode": "VS Code",
+      "codex": "Codex",
+      "opencode": "OpenCode",
+      "chatgpt": "ChatGPT",
+      "other": "Alți agenți",
+      "gemini": "Gemini CLI"
+    },
+    "notes": {
+      "claude": "Repornește Claude Code dacă este necesar, aprobă serverul proiectului dacă ți se cere, apoi rulează /mcp și finalizează autentificarea în browser.",
+      "cursor": "Folosește .cursor/mcp.json într-un proiect sau ~/.cursor/mcp.json global, apoi finalizează autentificarea OAuth în browser când Cursor îl cere.",
+      "vscode": "Folosește .mcp.json în rădăcina workspace-ului pentru a partaja serverul cu echipa sau ~/.copilot/mcp-config.json pentru uz personal în toate workspace-urile. Acceptă solicitarea de încredere pentru server și finalizează OAuth în browser când VS Code îl cere.",
+      "codex": "codex mcp login listify deschide browserul pentru a autoriza Listify. Poți folosi și /mcp în TUI-ul Codex pentru a verifica serverul.",
+      "opencode": "OpenCode activează OAuth implicit pentru serverele la distanță. Folosește --global cu opencode mcp add pentru a configura Listify în toate proiectele.",
+      "chatgpt": "Servereile MCP personalizate din ChatGPT funcționează în versiunea web și necesită un endpoint HTTPS public plus un workspace Business, Enterprise sau Edu. Pentru un server local, folosește Secure MCP Tunnel.",
+      "other": "În client alege Adaugă server la distanță sau Streamable HTTP, numește-l listify, lipește URL-ul endpointului MCP și activează OAuth. Dacă clientul folosește alt format de configurare (servers, TOML, YAML), adaptează cheile; endpointul și transportul rămân aceleași.",
+      "gemini": "Rulează /mcp auth listify în Gemini CLI pentru a te autentifica prin OAuth, apoi verifică serverul cu /mcp."
+    },
+    "steps": {
+      "vscode": {
+        "step1": "Deschide paleta de comenzi și rulează MCP: Add Server.",
+        "step2": "Alege HTTP (HTTP or Server-Sent Events) și introdu URL-ul endpointului MCP.",
+        "step3": "Introdu listify ca ID al serverului.",
+        "step4": "Selectează Global → Copilot Global sau .mcp.json din rădăcina workspace-ului, aprobă serverul și finalizează autentificarea OAuth în browser când ți se cere."
+      },
+      "chatgpt": {
+        "step1": "Deschide ChatGPT în browser și intră pe chatgpt.com/plugins.",
+        "step2": "Apasă butonul plus și alege Add custom MCP server.",
+        "step3": "Introdu Listify ca nume. La Connection lasă Server URL selectat și lipește URL-ul endpointului din opțiunea 2.",
+        "step4": "La Authentication alege OAuth, confirmă avertismentul de risc și selectează Create as a plugin.",
+        "step5": "Instalează pluginul, pornește un chat nou, scrie {'@'} și alege Listify, apoi autentifică-te în Listify când ți se cere."
+      }
+    },
+    "clientsTitle": "Agenți conectați",
+    "clientsEmpty": "Încă nu există agenți conectați.",
+    "permissionsTitle": "Permisiuni",
+    "clientConnected": "Conectat pe {date}",
+    "clientLastUsed": "Ultima activitate {date}",
+    "scopes": {
+      "read": "Citește colecția ta",
+      "write": "Creează, modifică și șterge înregistrări"
+    },
+    "revoke": "Revocă",
+    "revokeConfirmTitle": "Revoci accesul?",
+    "revokeConfirmContent": "{name} va pierde imediat accesul la colecția ta.",
+    "revoked": "Acces revocat",
+    "revokeError": "Nu s-a putut revoca accesul",
+    "loadError": "Nu s-au putut încărca agenții conectați",
+    "promptOther": "Conectează acest client la serverul MCP Listify: adaugă un server la distanță numit \"listify\" prin Streamable HTTP la {url} și autentifică-te prin OAuth. Dacă clientul păstrează serverele MCP într-un fișier de configurare, actualizează acel fișier și spune-mi cum să finalizez autentificarea."
+  },
+  "oauthConsent": {
+    "title": "Autorizează accesul",
+    "subtitle": "{client} dorește să acceseze colecția ta Listify.",
+    "scopesTitle": "Permisiuni solicitate",
+    "scopes": {
+      "read": "Citește colecția ta",
+      "write": "Creează, modifică și șterge înregistrări"
+    },
+    "writeWarning": "Acest agent va putea crea, modifica și șterge înregistrări din colecția ta.",
+    "redirectUri": "Vei fi redirecționat către {uri}",
+    "allow": "Permite",
+    "deny": "Respinge",
+    "loading": "Se încarcă cererea de autorizare...",
+    "back": "Înapoi la Listify",
+    "error": "Nu s-a putut finaliza autorizarea.",
+    "errors": {
+      "MISSING_REQUEST": "Cererea de autorizare lipsește sau este invalidă.",
+      "UNKNOWN": "Ceva a mers greșit la încărcarea cererii de autorizare.",
+      "CONSENT_NOT_FOUND": "Cererea de autorizare nu a fost găsită.",
+      "CONSENT_EXPIRED": "Cererea de autorizare a expirat sau a fost deja procesată.",
+      "CONSENT_ALREADY_PROCESSED": "Cererea de autorizare a fost deja procesată."
     }
   }
 }

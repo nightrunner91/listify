@@ -3,7 +3,10 @@ import {
   nextTick, onMounted, ref
 } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
+import {
+  useRoute,
+  useRouter
+} from 'vue-router'
 import {
   useMessage,
   NCard,
@@ -31,8 +34,14 @@ import { getApiBaseUrl } from '@/api/client'
 import { useAuthStore } from '@/stores/auth.store'
 import { useRecordsStore } from '@/stores/records.store'
 import { useThemeStore } from '@/stores/theme.store'
+import {
+  consumeRedirect,
+  peekRedirect,
+  sanitizeRedirect
+} from '@/features/auth/redirect.js'
 
 const router = useRouter()
+const route = useRoute()
 const message = useMessage()
 const authStore = useAuthStore()
 const recordsStore = useRecordsStore()
@@ -68,6 +77,23 @@ function handleCaptchaStateChange(event) {
     captchaPayload.value = typeof payload === 'string' ? payload : JSON.stringify(payload)
   } else {
     captchaPayload.value = ''
+  }
+}
+
+function currentRedirectTarget() {
+  const queryTarget = sanitizeRedirect(route.query.redirect, '')
+  return queryTarget || peekRedirect('/')
+}
+
+function goToLogin() {
+  const target = currentRedirectTarget()
+  if (target && target !== '/') {
+    router.push({
+      path: '/login',
+      query: { redirect: target } 
+    })
+  } else {
+    router.push('/login')
   }
 }
 
@@ -117,6 +143,7 @@ async function handleRegister() {
       }
       loading.value = true
       try {
+        const queryTarget = sanitizeRedirect(route.query.redirect, '')
         const extra = { website: formModel.value.website }
         if (captchaEnabled.value) extra.altcha = captchaPayload.value
         await authStore.register(formModel.value.email, formModel.value.password, extra)
@@ -125,7 +152,8 @@ async function handleRegister() {
           themeStore.restoreTheme(),
         ])
         message.success(t('auth.register.successMessage'))
-        router.push('/')
+        const storedTarget = consumeRedirect('/')
+        router.replace(queryTarget || storedTarget)
       } catch (error) {
         message.error(error.message || t('auth.register.errorMessage'))
         if (captchaEnabled.value) resetCaptcha()
@@ -272,7 +300,7 @@ async function handleRegister() {
                 <n-button
                   text
                   type="primary"
-                  @click="router.push('/login')"
+                  @click="goToLogin"
                 >
                   {{ $t('auth.register.loginLink') }}
                 </n-button>

@@ -680,7 +680,8 @@
       "privacy": "Приватность",
       "import": "Импорт",
       "export": "Экспорт",
-      "appearance": "Внешний вид"
+      "appearance": "Внешний вид",
+      "mcp": "MCP"
     },
     "profile": {
       "title": "Профиль",
@@ -978,6 +979,98 @@
         "disable": "Отключить анимации"
       },
       "autoSaved": "Изменения сохраняются автоматически."
+    }
+  },
+  "agent": {
+    "title": "MCP",
+    "description": "Подключите AI-агентов — Claude Code, Codex, ChatGPT, Gemini CLI, OpenCode, Cursor или VS Code — к своей коллекции Listify. Агенты входят через OAuth и получают доступ к записям только в пределах одобренных вами прав.",
+    "copy": "Копировать",
+    "copied": "Скопировано",
+    "copyError": "Не удалось скопировать URL",
+    "optionLabel": "Вариант {n} — {label}",
+    "options": {
+      "cli": "Добавить через CLI",
+      "config": "Добавить в {file}",
+      "prompt": "Установить промтом для агента",
+      "ui": "Настроить через UI",
+      "endpoint": "URL MCP-эндпоинта",
+      "genericConfig": "Универсальный конфиг клиента (JSON)",
+      "serverUrl": "URL сервера (поле Connection → Server URL)"
+    },
+    "prompt": "Установи MCP-сервер Listify в {agent}: добавь удалённый Streamable HTTP сервер с именем \"listify\" и URL {url}. Авторизация через OAuth.",
+    "tabs": {
+      "claude": "Claude Code",
+      "cursor": "Cursor",
+      "vscode": "VS Code",
+      "codex": "Codex",
+      "opencode": "OpenCode",
+      "chatgpt": "ChatGPT",
+      "other": "Другие агенты",
+      "gemini": "Gemini CLI"
+    },
+    "notes": {
+      "claude": "При необходимости перезапустите Claude Code, подтвердите сервер проекта, если появится запрос, затем выполните /mcp и завершите вход в браузере.",
+      "cursor": "Используйте .cursor/mcp.json в проекте или ~/.cursor/mcp.json глобально, затем завершите вход через OAuth в браузере, когда Cursor предложит.",
+      "vscode": "Используйте .mcp.json в корне проекта, чтобы поделиться сервером с командой, или ~/.copilot/mcp-config.json для личного использования во всех проектах. Подтвердите доверие к серверу и завершите OAuth в браузере, когда VS Code предложит.",
+      "codex": "Команда codex mcp login listify откроет браузер для авторизации Listify. Проверить сервер можно командой /mcp в TUI Codex.",
+      "opencode": "OpenCode включает OAuth для удалённых серверов по умолчанию. Добавьте --global к opencode mcp add, чтобы настроить Listify для всех проектов.",
+      "chatgpt": "Пользовательские MCP-серверы в ChatGPT работают в веб-версии и требуют публичный HTTPS-адрес и рабочее пространство Business, Enterprise или Edu. Для локального сервера используйте Secure MCP Tunnel.",
+      "other": "В клиенте выберите «Добавить удалённый сервер» или Streamable HTTP, укажите имя listify, вставьте URL MCP-эндпоинта и включите OAuth. Если клиент использует другой формат конфига (servers, TOML, YAML), адаптируйте ключи — адрес и транспорт остаются теми же.",
+      "gemini": "Выполните /mcp auth listify в Gemini CLI, чтобы войти через OAuth, затем проверьте сервер командой /mcp."
+    },
+    "steps": {
+      "vscode": {
+        "step1": "Откройте палитру команд и выполните MCP: Add Server.",
+        "step2": "Выберите HTTP (HTTP or Server-Sent Events) и укажите URL MCP-эндпоинта.",
+        "step3": "Укажите listify в качестве ID сервера.",
+        "step4": "Выберите Global → Copilot Global или .mcp.json в корне проекта, подтвердите сервер и завершите вход через OAuth в браузере по запросу."
+      },
+      "chatgpt": {
+        "step1": "Откройте ChatGPT в браузере и перейдите на chatgpt.com/plugins.",
+        "step2": "Нажмите кнопку с плюсом и выберите Add custom MCP server.",
+        "step3": "Укажите Listify как имя. В разделе Connection оставьте Server URL и вставьте URL эндпоинта из варианта 2.",
+        "step4": "В Authentication выберите OAuth, подтвердите предупреждение о рисках и нажмите Create as a plugin.",
+        "step5": "Установите плагин, начните новый чат, введите {'@'} и выберите Listify, затем войдите в Listify по запросу."
+      }
+    },
+    "clientsTitle": "Подключённые агенты",
+    "clientsEmpty": "Пока нет подключённых агентов.",
+    "permissionsTitle": "Права доступа",
+    "clientConnected": "Подключён {date}",
+    "clientLastUsed": "Последняя активность {date}",
+    "scopes": {
+      "read": "Читать вашу коллекцию",
+      "write": "Создавать, изменять и удалять записи"
+    },
+    "revoke": "Отозвать",
+    "revokeConfirmTitle": "Отозвать доступ?",
+    "revokeConfirmContent": "Доступ {name} к вашей коллекции пропадёт сразу.",
+    "revoked": "Доступ отозван",
+    "revokeError": "Не удалось отозвать доступ",
+    "loadError": "Не удалось загрузить подключённых агентов",
+    "promptOther": "Подключи этот клиент к MCP-серверу Listify: добавь удалённый сервер с именем \"listify\", транспорт Streamable HTTP, URL {url} и вход через OAuth. Если клиент хранит MCP-серверы в файле конфигурации, обнови этот файл и подскажи, как завершить вход."
+  },
+  "oauthConsent": {
+    "title": "Разрешить доступ",
+    "subtitle": "{client} запрашивает доступ к вашей коллекции Listify.",
+    "scopesTitle": "Запрашиваемые права",
+    "scopes": {
+      "read": "Читать вашу коллекцию",
+      "write": "Создавать, изменять и удалять записи"
+    },
+    "writeWarning": "Этот агент сможет создавать, изменять и удалять записи в вашей коллекции.",
+    "redirectUri": "Вы вернётесь на {uri}",
+    "allow": "Разрешить",
+    "deny": "Отклонить",
+    "loading": "Загрузка запроса авторизации...",
+    "back": "Назад в Listify",
+    "error": "Не удалось завершить авторизацию.",
+    "errors": {
+      "MISSING_REQUEST": "Запрос авторизации отсутствует или некорректен.",
+      "UNKNOWN": "Не удалось загрузить запрос авторизации.",
+      "CONSENT_NOT_FOUND": "Запрос авторизации не найден.",
+      "CONSENT_EXPIRED": "Срок запроса авторизации истёк или он уже обработан.",
+      "CONSENT_ALREADY_PROCESSED": "Запрос авторизации уже обработан."
     }
   }
 }
