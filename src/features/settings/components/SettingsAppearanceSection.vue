@@ -8,12 +8,10 @@ import {
   NSwitch,
   NDivider
 } from 'naive-ui'
-import {
-  PhSun as LightIcon,
-  PhMoon as DarkIcon,
-  PhMonitor as SystemIcon,
-  PhCheck as CheckIcon
-} from 'phosphor-vue'
+import LightIcon from 'phosphor-vue/dist/esm/components/PhSun.vue.js'
+import DarkIcon from 'phosphor-vue/dist/esm/components/PhMoon.vue.js'
+import SystemIcon from 'phosphor-vue/dist/esm/components/PhMonitor.vue.js'
+import CheckIcon from 'phosphor-vue/dist/esm/components/PhCheck.vue.js'
 import { useI18n } from 'vue-i18n'
 import { useThemeStore } from '@/stores/theme.store'
 

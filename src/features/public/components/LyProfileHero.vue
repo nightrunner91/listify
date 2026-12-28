@@ -4,10 +4,8 @@ import {
   NAvatar,
   NTag
 } from 'naive-ui'
-import {
-  PhPalette as CoverIcon,
-  PhPencilSimple as EditIcon
-} from 'phosphor-vue'
+import CoverIcon from 'phosphor-vue/dist/esm/components/PhPalette.vue.js'
+import EditIcon from 'phosphor-vue/dist/esm/components/PhPencilSimple.vue.js'
 import { useI18n } from 'vue-i18n'
 import {
   avatarInitials as buildAvatarInitials,

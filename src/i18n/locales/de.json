@@ -14,7 +14,12 @@
     "light": "Hell",
     "dark": "Dunkel",
     "system": "System",
-    "confirmAction": "Aktion bestätigen"
+    "confirmAction": "Aktion bestätigen",
+    "menu": "Menü",
+    "scrollToTop": "Nach oben scrollen",
+    "scrollToBottom": "Nach unten scrollen",
+    "like": "Gefällt mir",
+    "restore": "Wiederherstellen"
   },
   "home": {
     "categories": "KATEGORIEN"

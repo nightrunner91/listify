@@ -71,7 +71,7 @@ export const useThemeStore = defineStore('theme', () => {
     /* same rule as the landing: 'system' follows the OS, an unknown value falls back to light */
     const prefersDark = window.matchMedia
       ? window.matchMedia('(prefers-color-scheme: dark)').matches
-      : true
+      : false
     const resolved = resolveTheme(mode, prefersDark)
     currentTheme.value = resolved === 'dark' ? darkTheme : null
     document.documentElement.dataset.theme = resolved
@@ -108,9 +108,10 @@ export const useThemeStore = defineStore('theme', () => {
    * @description Applies and persists the interface language in localStorage and the account settings
    * @param {string} locale
    */
-  function setLocale(locale) {
+  async function setLocale(locale) {
     if (!isSupportedLocale(locale)) return false
-    setI18nLanguage(locale)
+    const applied = await setI18nLanguage(locale)
+    if (!applied) return false
 
     const authStore = useAuthStore()
     if (authStore.user) {
@@ -149,6 +150,11 @@ export const useThemeStore = defineStore('theme', () => {
     }
   }
 
+  /* Paint the stored/system theme synchronously during store creation, before the first Vue render.
+     The account settings request below can take a while; waiting for it would flash the light theme
+     even though the preloader already painted the dark one. */
+  applyThemeMode(readThemeMode() || 'system')
+
   /**
    * @function restoreTheme
    * @async
@@ -159,15 +165,16 @@ export const useThemeStore = defineStore('theme', () => {
 
     // If authenticated, try to fetch from API
     const authStore = useAuthStore()
-    if (authStore.user) {
+    if (authStore.user && authStore.accessToken) {
       try {
         const settings = await api.get('/settings')
         if (isThemeMode(settings.theme)) {
           savedTheme = settings.theme
           writeThemeMode(savedTheme)
+          if (savedTheme !== themeMode.value) applyThemeMode(savedTheme)
         }
         if (isSupportedLocale(settings.locale)) {
-          setI18nLanguage(settings.locale)
+          await setI18nLanguage(settings.locale)
         }
         if (typeof settings.reduceMotion === 'boolean') {
           reduceMotion.value = settings.reduceMotion
@@ -177,9 +184,9 @@ export const useThemeStore = defineStore('theme', () => {
       } catch (e) {
         // use local fallback
       }
+    } else if (savedTheme !== themeMode.value) {
+      applyThemeMode(savedTheme)
     }
-
-    applyThemeMode(savedTheme)
   }
 
   // Side effects (Watchers / Event listeners)

@@ -1,25 +1,22 @@
 import { createI18n } from 'vue-i18n'
-import moment from 'moment'
-import 'moment/dist/locale/ru'
-import 'moment/dist/locale/ro'
-import 'moment/dist/locale/uk'
-import 'moment/dist/locale/pl'
-import 'moment/dist/locale/fr'
-import 'moment/dist/locale/es'
-import 'moment/dist/locale/de'
 import en from './locales/en.json'
-import ru from './locales/ru.json'
-import ro from './locales/ro.json'
-import uk from './locales/uk.json'
-import pl from './locales/pl.json'
-import fr from './locales/fr.json'
-import es from './locales/es.json'
-import de from './locales/de.json'
 
 export const LOCALE_KEY = 'ly_i18n_locale'
 export const SUPPORTED_LOCALES = ['en', 'ru', 'ro', 'uk', 'pl', 'fr', 'es', 'de']
 
 export const isSupportedLocale = value => SUPPORTED_LOCALES.includes(value)
+
+/* English is the fallback for every locale, so it ships in the main chunk; the other catalogs are
+   split into their own chunks and fetched on demand when the interface language changes. */
+const localeLoaders = {
+  ru: () => import('./locales/ru.json'),
+  ro: () => import('./locales/ro.json'),
+  uk: () => import('./locales/uk.json'),
+  pl: () => import('./locales/pl.json'),
+  fr: () => import('./locales/fr.json'),
+  es: () => import('./locales/es.json'),
+  de: () => import('./locales/de.json')
+}
 
 // Try to get saved language from localStorage
 const getSavedLocale = () => {
@@ -52,46 +49,68 @@ const getStartingLocale = () => {
   return 'en'
 }
 
-const startingLocale = getStartingLocale()
-
-// Initialize moment locale
-moment.locale(startingLocale)
-
 const i18n = createI18n({
   legacy: false, // use Composition API
-  locale: startingLocale,
+  locale: 'en',
   fallbackLocale: 'en',
-  messages: {
-    en,
-    ru,
-    ro,
-    uk,
-    pl,
-    fr,
-    es,
-    de
-  }
+  messages: { en }
 })
 
-if (typeof document !== 'undefined') {
-  document.documentElement.lang = startingLocale
+const loadedLocales = new Set(['en'])
+const localePromises = new Map()
+
+const loadLocale = (locale) => {
+  if (locale === 'en' || loadedLocales.has(locale)) return Promise.resolve()
+
+  let promise = localePromises.get(locale)
+  if (!promise) {
+    promise = localeLoaders[locale]()
+      .then((module) => {
+        i18n.global.setLocaleMessage(locale, module.default ?? module)
+        loadedLocales.add(locale)
+      })
+      .catch((error) => {
+        localePromises.delete(locale)
+        throw error
+      })
+    localePromises.set(locale, promise)
+  }
+  return promise
 }
 
-// Add a hook to save locale changes
-export const setI18nLanguage = (locale) => {
-  if (!isSupportedLocale(locale)) return false
-
-  if (i18n.mode === 'legacy') {
-    i18n.global.locale = locale
-  } else {
-    i18n.global.locale.value = locale
-  }
-
-  // Update moment locale
-  moment.locale(locale)
+const applyLocale = (locale) => {
+  i18n.global.locale.value = locale
   if (typeof document !== 'undefined') {
     document.documentElement.lang = locale
   }
+}
+
+/** Loads the starting catalog before the app mounts, so the first render never flashes English. */
+export const initI18n = async () => {
+  const locale = getStartingLocale()
+  try {
+    await loadLocale(locale)
+  } catch (e) {
+    console.error('Error loading locale', locale, e)
+    applyLocale('en')
+    return 'en'
+  }
+  applyLocale(locale)
+  return locale
+}
+
+// Add a hook to save locale changes
+export const setI18nLanguage = async (locale) => {
+  if (!isSupportedLocale(locale)) return false
+
+  try {
+    await loadLocale(locale)
+  } catch (e) {
+    console.error('Error loading locale', locale, e)
+    return false
+  }
+
+  applyLocale(locale)
 
   try {
     localStorage.setItem(LOCALE_KEY, locale)
@@ -104,4 +123,3 @@ export const setI18nLanguage = (locale) => {
 export { getSavedLocale }
 
 export default i18n
-

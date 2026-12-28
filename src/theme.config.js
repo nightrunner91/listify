@@ -62,6 +62,11 @@ const globalOverrides = {
 
 export const lightThemeOverrides = {
   ...globalOverrides,
+  common: {
+    ...globalOverrides.common,
+    /* Naive's default #767c82 is just under AA (4.22 on white); a slightly deeper gray clears 4.5. */
+    textColor3: '#6C737A',
+  },
   Categories: {
     startColor: '#0AC0C0',
     gamesColor: '#DB574E',
@@ -103,6 +108,12 @@ export const darkThemeOverrides = {
   Layout: { siderColorInverted: 'rgb(28, 28, 32)', },
   Badge: { color: 'rgb(215, 69, 98)', },
   Drawer: { headerBorderBottom: 'rgba(255, 255, 255, 0.09)', },
+}
+
+/** @description The public profile's brand mark needs more contrast on light paper than the bright category teal. */
+export const publicBrandColor = {
+  light: '#0B7D7D',
+  dark: '#0AC0C0',
 }
 
 /** @description Auth pages sit on a halftone paper ground that follows the active theme. */

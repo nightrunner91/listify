@@ -30,12 +30,10 @@ import {
   NText,
   useThemeVars
 } from 'naive-ui'
-import {
-  PhArrowRight as ArrowIcon,
-  PhClockCounterClockwise as ActivityIcon,
-  PhListBullets as ListsIcon,
-  PhMagnifyingGlass as SearchIcon
-} from 'phosphor-vue'
+import ArrowIcon from 'phosphor-vue/dist/esm/components/PhArrowRight.vue.js'
+import ActivityIcon from 'phosphor-vue/dist/esm/components/PhClockCounterClockwise.vue.js'
+import ListsIcon from 'phosphor-vue/dist/esm/components/PhListBullets.vue.js'
+import SearchIcon from 'phosphor-vue/dist/esm/components/PhMagnifyingGlass.vue.js'
 import LyRecord from '@/features/records/components/ly-record/LyRecord.vue'
 import LyGithub from '@/components/base/ly-github/LyGithub.vue'
 import LyVersion from '@/components/base/ly-version/LyVersion.vue'
@@ -44,7 +42,11 @@ import LyLanguageSwitcher from '@/components/base/ly-language-switcher/LyLanguag
 import LyScroller from '@/components/base/ly-scroller/LyScroller.vue'
 import LyPublicActivity from '@/components/base/ly-public-activity/LyPublicActivity.vue'
 import LyProfileHero from '@/features/public/components/LyProfileHero.vue'
-import { darkThemeOverrides } from '@/theme.config.js'
+import {
+  darkThemeOverrides,
+  publicBrandColor
+} from '@/theme.config.js'
+import { useThemeStore } from '@/stores/theme.store'
 import { prefersReducedMotion as motionReduced } from '@/utils/motion'
 import {
   CATEGORIES, CATEGORY_ICONS, sortRecords
@@ -58,11 +60,14 @@ const {
 const route = useRoute()
 const router = useRouter()
 const themeVars = useThemeVars()
+const themeStore = useThemeStore()
 
 /** @description Back to the public landing page, outside the app's hash router */
 const goHome = () => { window.location.assign('/') }
 
-const logoColor = darkThemeOverrides.Categories.startColor
+const logoColor = computed(() => (
+  themeStore.currentTheme ? publicBrandColor.dark : publicBrandColor.light
+))
 
 const profileData = ref(null)
 const loading = ref(true)
@@ -166,7 +171,7 @@ async function fetchPublicProfile() {
   error.value = null
   try {
     let apiBase = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:3001/api' : '/api')
-    if (apiBase && !apiBase.startsWith('http')) apiBase = `https://${apiBase}`
+    if (apiBase && !apiBase.startsWith('http') && !apiBase.startsWith('/')) apiBase = `https://${apiBase}`
     if (apiBase.endsWith('/')) apiBase = apiBase.slice(0, -1)
     if (apiBase && !apiBase.endsWith('/api')) apiBase = `${apiBase}/api`
 

@@ -14,7 +14,12 @@
     "light": "Светлая",
     "dark": "Тёмная",
     "system": "Системная",
-    "confirmAction": "Подтвердите действие"
+    "confirmAction": "Подтвердите действие",
+    "menu": "Меню",
+    "scrollToTop": "Прокрутить вверх",
+    "scrollToBottom": "Прокрутить вниз",
+    "like": "Нравится",
+    "restore": "Восстановить"
   },
   "home": {
     "categories": "КАТЕГОРИИ"

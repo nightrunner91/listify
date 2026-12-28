@@ -103,14 +103,18 @@ export const useAuthStore = defineStore('auth', () => {
 
   async function fetchMe() {
     try {
+      /* The access token lives only in memory, so after a reload restore the session through the
+         httpOnly refresh cookie first. This also avoids a guaranteed 401 on every anonymous visit. */
+      if (!accessToken.value) {
+        const refreshed = await refresh()
+        if (!refreshed) return false
+      }
       const userData = await api.get('/auth/me')
       user.value = userData
       saveUserToStorage(userData)
       return true
     } catch (error) {
       if (isAuthError(error)) {
-        // The apiClient interceptor already tried to refresh via the cookie.
-        // If we're here, the refresh also failed — session is truly invalid.
         logoutLocally()
         return false
       }

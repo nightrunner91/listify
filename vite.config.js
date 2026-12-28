@@ -10,6 +10,7 @@ import {
 
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import { visualizer } from 'rollup-plugin-visualizer'
 import {
   inlineScriptHashes,
   readBuildApiOrigin,
@@ -284,7 +285,7 @@ const publicPagesPlugin = () => {
 }
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   // The landing's templates point at public assets by their served path (/assets/icons/...).
   // The asset-URL transform would rewrite those into module imports, which cannot resolve a
   // public path. Nothing in the app uses a static asset URL in a template, so it stays off.
@@ -293,7 +294,15 @@ export default defineConfig({
       transformAssetUrls: false,
       compilerOptions: { isCustomElement: tag => tag === 'altcha-widget' },
     },
-  }), siteUrl(), securityHeadersPlugin(), publicPagesPlugin()],
+  }), siteUrl(), securityHeadersPlugin(), publicPagesPlugin(),
+  ...(mode === 'analyze'
+    ? [visualizer({
+      filename: 'scratch/bundle-stats.html',
+      template: 'treemap',
+      gzipSize: true,
+      brotliSize: true,
+    })]
+    : [])],
   base: '/',
   build: {
     rollupOptions: {
@@ -304,6 +313,9 @@ export default defineConfig({
     },
   },
   server: {port: 5173,},
+  /* A production-style same-origin deploy publishes the API under /api, so let the local preview
+     proxy to the dev API instead of failing cabinet requests (and Lighthouse runs). */
+  preview: { proxy: { '/api': process.env.PREVIEW_API_PROXY || 'http://127.0.0.1:3001' } },
   css: {
     preprocessorOptions: {
       scss: {
@@ -322,4 +334,4 @@ export default defineConfig({
     },
   },
   resolve: {alias: {'@': fileURLToPath(new URL('./src', import.meta.url))}}
-})
+}))

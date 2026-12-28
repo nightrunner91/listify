@@ -4,7 +4,10 @@ import {
 import 'flag-icons/css/flag-icons.min.css'
 import LandingPage from './LandingPage.vue'
 import {
-  getClientLandingI18n, resolveDocumentLocale, syncDocumentLocale
+  getClientLandingI18n,
+  loadLandingMessages,
+  resolveDocumentLocale,
+  syncDocumentLocale
 } from './i18n.js'
 
 /* The browser entry. The build prerenders the page into #landing (scripts/prerender.mjs), so the
@@ -12,15 +15,21 @@ import {
    hydration has nothing to reuse: mount fresh instead, so the console stays quiet. */
 const container = document.querySelector('#landing')
 const locale = resolveDocumentLocale()
-const app = createAppOrHydrate()
 
 /* The page's language comes from its URL, not from storage: the prerendered markup and the client
    must agree on the first render, and the head script has already redirected a first visit to the
    visitor's language. The switcher stores the choice and navigates. */
-app.use(getClientLandingI18n(locale))
-app.mount(container)
-syncDocumentLocale(locale)
-import('./effects.js')
+async function boot() {
+  const messages = await loadLandingMessages(locale)
+  const app = createAppOrHydrate()
+  app.use(getClientLandingI18n(locale, messages))
+  app.mount(container)
+  syncDocumentLocale(locale)
+  import('./effects.js')
+  playHeroEntrance()
+}
+
+boot()
 
 function createAppOrHydrate() {
   return container.childElementCount ? createSSRApp(LandingPage) : createApp(LandingPage)
@@ -48,5 +57,3 @@ function playHeroEntrance() {
   }
   requestAnimationFrame(wait)
 }
-
-playHeroEntrance()

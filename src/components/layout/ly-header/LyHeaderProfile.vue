@@ -12,10 +12,8 @@ import {
   NPopover,
   NDivider
 } from 'naive-ui'
-import {
-  PhSignOut as LogoutIcon,
-  PhGearSix as SettingsIcon
-} from 'phosphor-vue'
+import LogoutIcon from 'phosphor-vue/dist/esm/components/PhSignOut.vue.js'
+import SettingsIcon from 'phosphor-vue/dist/esm/components/PhGearSix.vue.js'
 import { useAuthStore } from '@/stores/auth.store'
 import {
   avatarInitials,
@@ -67,6 +65,7 @@ async function handleLogout() {
           round
           :size="32"
           :src="avatarUrl"
+          :img-props="{ alt: user.username || '' }"
           class="cursor-pointer"
         >
           <template #fallback>
@@ -89,6 +88,7 @@ async function handleLogout() {
             round
             :size="48"
             :src="avatarUrl"
+            :img-props="{ alt: user.username || '' }"
           >
             <template #fallback>
               <span class="d-flex align-items-center justify-content-center w-100 h-100">

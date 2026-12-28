@@ -1,10 +1,9 @@
-import {
-  PhFilmSlate,
-  PhGameController,
-  PhSparkle,
-  PhBooks,
-  PhMusicNotes
-} from 'phosphor-vue'
+import { defineAsyncComponent } from 'vue'
+import PhFilmSlate from 'phosphor-vue/dist/esm/components/PhFilmSlate.vue.js'
+import PhGameController from 'phosphor-vue/dist/esm/components/PhGameController.vue.js'
+import PhSparkle from 'phosphor-vue/dist/esm/components/PhSparkle.vue.js'
+import PhBooks from 'phosphor-vue/dist/esm/components/PhBooks.vue.js'
+import PhMusicNotes from 'phosphor-vue/dist/esm/components/PhMusicNotes.vue.js'
 import steamLogo from '@/assets/services/steam.png'
 import letterboxdLogo from '@/assets/services/letterboxd.png'
 import spotifyLogo from '@/assets/services/spotify.png'
@@ -17,18 +16,26 @@ import mvglLogo from '@/assets/services/mvgl.png'
 import goodreadsLogo from '@/assets/services/goodreads.png'
 import storygraphLogo from '@/assets/services/storygraph.png'
 import myshowsLogo from '@/assets/services/myshows.png'
-import SteamImportFlow from '@/features/settings/components/SteamImportFlow.vue'
-import LetterboxdImportFlow from '@/features/settings/components/LetterboxdImportFlow.vue'
-import SpotifyImportFlow from '@/features/settings/components/SpotifyImportFlow.vue'
-import AppleMusicImportFlow from '@/features/settings/components/AppleMusicImportFlow.vue'
-import MalImportFlow from '@/features/settings/components/MalImportFlow.vue'
-import ImdbImportFlow from '@/features/settings/components/ImdbImportFlow.vue'
-import ShikimoriImportFlow from '@/features/settings/components/ShikimoriImportFlow.vue'
-import HltbImportFlow from '@/features/settings/components/HltbImportFlow.vue'
-import MvglImportFlow from '@/features/settings/components/MvglImportFlow.vue'
-import GoodreadsImportFlow from '@/features/settings/components/GoodreadsImportFlow.vue'
-import StorygraphImportFlow from '@/features/settings/components/StorygraphImportFlow.vue'
-import MyshowsImportFlow from '@/features/settings/components/MyshowsImportFlow.vue'
+
+// Flow screens only open after a source card is chosen, so each one is its own chunk.
+const FLOW_LOADERS = {
+  imdb: () => import('@/features/settings/components/ImdbImportFlow.vue'),
+  letterboxd: () => import('@/features/settings/components/LetterboxdImportFlow.vue'),
+  spotify: () => import('@/features/settings/components/SpotifyImportFlow.vue'),
+  apple_music: () => import('@/features/settings/components/AppleMusicImportFlow.vue'),
+  myshows: () => import('@/features/settings/components/MyshowsImportFlow.vue'),
+  steam: () => import('@/features/settings/components/SteamImportFlow.vue'),
+  hltb: () => import('@/features/settings/components/HltbImportFlow.vue'),
+  mvgl: () => import('@/features/settings/components/MvglImportFlow.vue'),
+  mal: () => import('@/features/settings/components/MalImportFlow.vue'),
+  shikimori: () => import('@/features/settings/components/ShikimoriImportFlow.vue'),
+  goodreads: () => import('@/features/settings/components/GoodreadsImportFlow.vue'),
+  storygraph: () => import('@/features/settings/components/StorygraphImportFlow.vue'),
+}
+
+export function preloadImportFlow(id) {
+  FLOW_LOADERS[id]?.().catch(() => {})
+}
 
 // Display order of category sections on the import page.
 export const IMPORT_CATEGORIES = ['games', 'films', 'anime', 'books', 'music']
@@ -47,72 +54,72 @@ export const IMPORT_SOURCES = [
     id: 'imdb',
     category: 'films',
     logo: imdbLogo,
-    flow: ImdbImportFlow
+    flow: defineAsyncComponent(FLOW_LOADERS.imdb)
   },
   {
     id: 'letterboxd',
     category: 'films',
     logo: letterboxdLogo,
-    flow: LetterboxdImportFlow
+    flow: defineAsyncComponent(FLOW_LOADERS.letterboxd)
   },
   {
     id: 'spotify',
     category: 'music',
     logo: spotifyLogo,
-    flow: SpotifyImportFlow
+    flow: defineAsyncComponent(FLOW_LOADERS.spotify)
   },
   {
     id: 'apple_music',
     category: 'music',
     logo: appleMusicLogo,
-    flow: AppleMusicImportFlow
+    flow: defineAsyncComponent(FLOW_LOADERS.apple_music)
   },
   {
     id: 'myshows',
     category: 'films',
     logo: myshowsLogo,
-    flow: MyshowsImportFlow
+    flow: defineAsyncComponent(FLOW_LOADERS.myshows)
   },
   {
     id: 'steam',
     category: 'games',
     logo: steamLogo,
-    flow: SteamImportFlow
+    flow: defineAsyncComponent(FLOW_LOADERS.steam)
   },
   {
     id: 'hltb',
     category: 'games',
     logo: hltbLogo,
-    flow: HltbImportFlow
+    flow: defineAsyncComponent(FLOW_LOADERS.hltb)
   },
   {
     id: 'mvgl',
     category: 'games',
     logo: mvglLogo,
-    flow: MvglImportFlow
+    flow: defineAsyncComponent(FLOW_LOADERS.mvgl)
   },
   {
     id: 'mal',
     category: 'anime',
     logo: malLogo,
-    flow: MalImportFlow
+    flow: defineAsyncComponent(FLOW_LOADERS.mal)
   },
   {
     id: 'shikimori',
     category: 'anime',
     logo: shikimoriLogo,
-    flow: ShikimoriImportFlow
+    flow: defineAsyncComponent(FLOW_LOADERS.shikimori)
   },
   {
     id: 'goodreads',
     category: 'books',
     logo: goodreadsLogo,
-    flow: GoodreadsImportFlow
+    flow: defineAsyncComponent(FLOW_LOADERS.goodreads)
   },
   {
     id: 'storygraph',
     category: 'books',
     logo: storygraphLogo,
-    flow: StorygraphImportFlow
+    flow: defineAsyncComponent(FLOW_LOADERS.storygraph)
   }
 ]

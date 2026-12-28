@@ -14,7 +14,12 @@
     "light": "Luminos",
     "dark": "Întunecat",
     "system": "Sistem",
-    "confirmAction": "Confirmă acțiunea"
+    "confirmAction": "Confirmă acțiunea",
+    "menu": "Meniu",
+    "scrollToTop": "Derulează sus",
+    "scrollToBottom": "Derulează jos",
+    "like": "Îmi place",
+    "restore": "Restaurează"
   },
   "home": {
     "categories": "CATEGORII"

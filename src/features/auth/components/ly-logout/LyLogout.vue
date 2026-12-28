@@ -3,7 +3,7 @@ import {
   NButton,
   NIcon
 } from 'naive-ui'
-import {PhSignOut as LogoutIcon} from 'phosphor-vue'
+import LogoutIcon from 'phosphor-vue/dist/esm/components/PhSignOut.vue.js'
 import { useAuthStore } from '@/stores/auth.store'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'

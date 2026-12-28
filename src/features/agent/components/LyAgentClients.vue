@@ -13,10 +13,8 @@ import {
   useDialog,
   useMessage,
 } from 'naive-ui'
-import {
-  PhCheck,
-  PhRobot,
-} from 'phosphor-vue'
+import PhCheck from 'phosphor-vue/dist/esm/components/PhCheck.vue.js'
+import PhRobot from 'phosphor-vue/dist/esm/components/PhRobot.vue.js'
 import { api } from '@/api/client'
 import { errorMessage } from '@/utils/error-message'
 import { scopeItems } from '@/utils/oauth-scopes'

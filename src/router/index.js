@@ -3,10 +3,76 @@ import {
   createWebHashHistory,
   createWebHistory
 } from 'vue-router'
-import RecordsPage from '@/views/RecordsPage.vue'
-import StartingPage from '@/views/StartingPage.vue'
-import PublicProfilePage from '@/views/PublicProfilePage.vue'
 import { sanitizeRedirect } from '@/features/auth/redirect.js'
+import { loadCabinetLayout } from '@/components/layout/ly-cabinet-layout/load'
+
+const LoginView = () => import('@/views/auth/LoginView.vue')
+const RegisterView = () => import('@/views/auth/RegisterView.vue')
+const OAuthCallbackView = () => import('@/views/auth/OAuthCallbackView.vue')
+const OAuthConsentView = () => import('@/views/OAuthConsentView.vue')
+const PublicDirectoryPage = () => import('@/views/PublicDirectoryPage.vue')
+const PublicProfilePage = () => import('@/views/PublicProfilePage.vue')
+const RecordsPage = () => import('@/views/RecordsPage.vue')
+const StartingPage = () => import('@/views/StartingPage.vue')
+const CustomListPage = () => import('@/views/CustomListPage.vue')
+const SettingsPage = () => import('@/views/SettingsPage.vue')
+const SettingsProfileSection = () => import('@/features/settings/components/SettingsProfileSection.vue')
+const SettingsAppearanceSection = () => import('@/features/settings/components/SettingsAppearanceSection.vue')
+const SettingsPrivacySection = () => import('@/features/settings/components/SettingsPrivacySection.vue')
+const SettingsImportSection = () => import('@/features/settings/components/SettingsImportSection.vue')
+const SettingsExportSection = () => import('@/features/settings/components/SettingsExportSection.vue')
+const SettingsMcpSection = () => import('@/features/settings/components/SettingsMcpSection.vue')
+const AboutPage = () => import('@/views/AboutPage.vue')
+const NotFoundPage = () => import('@/views/NotFoundPage.vue')
+
+const cabinetRouteLoaders = [
+  StartingPage,
+  RecordsPage,
+  CustomListPage,
+  SettingsPage,
+  SettingsProfileSection,
+  SettingsAppearanceSection,
+  SettingsPrivacySection,
+  SettingsImportSection,
+  SettingsExportSection,
+  SettingsMcpSection,
+  AboutPage,
+  NotFoundPage,
+]
+
+const routePreloaders = {
+  Start: StartingPage,
+  Games: RecordsPage,
+  TVShows: RecordsPage,
+  Films: RecordsPage,
+  Anime: RecordsPage,
+  Manga: RecordsPage,
+  Books: RecordsPage,
+  Music: RecordsPage,
+  CustomList: CustomListPage,
+  SettingsProfile: SettingsProfileSection,
+  SettingsAppearance: SettingsAppearanceSection,
+  SettingsPrivacy: SettingsPrivacySection,
+  SettingsImport: SettingsImportSection,
+  SettingsExport: SettingsExportSection,
+  SettingsMcp: SettingsMcpSection,
+  About: AboutPage,
+}
+
+/* Menu hover/focus warms the chunk before the click lands; the full cabinet set is warmed once the
+   current page is idle so a first visit to a settings section or About does not wait on the network. */
+export function preloadRouteByName(name) {
+  if (name === 'Settings' || name === 'SettingsProfile') SettingsPage().catch(() => {})
+  routePreloaders[name]?.().catch(() => {})
+}
+
+let cabinetRoutesPreloaded = false
+
+export function preloadCabinetRoutes() {
+  if (cabinetRoutesPreloaded) return
+  cabinetRoutesPreloaded = true
+  cabinetRouteLoaders.forEach(load => load().catch(() => {}))
+}
 
 /** @description Tab switches inside one public profile keep their own scroll alignment */
 function isProfileTabChange(to, from) {
@@ -47,7 +113,7 @@ const router = createRouter({
     {
       path: '/login',
       name: 'Login',
-      component: () => import('@/views/auth/LoginView.vue'),
+      component: LoginView,
       meta: {
         requiresAuth: false,
         title: 'auth.login.tabTitle' 
@@ -56,7 +122,7 @@ const router = createRouter({
     {
       path: '/register',
       name: 'Register',
-      component: () => import('@/views/auth/RegisterView.vue'),
+      component: RegisterView,
       meta: {
         requiresAuth: false,
         title: 'auth.register.tabTitle' 
@@ -65,7 +131,7 @@ const router = createRouter({
     {
       path: '/auth/google/callback',
       name: 'GoogleOAuthCallback',
-      component: () => import('@/views/auth/OAuthCallbackView.vue'),
+      component: OAuthCallbackView,
       meta: {
         requiresAuth: false,
         title: 'auth.login.tabTitle'
@@ -74,9 +140,10 @@ const router = createRouter({
     {
       path: '/oauth/consent',
       name: 'OAuthConsent',
-      component: () => import('@/views/OAuthConsentView.vue'),
+      component: OAuthConsentView,
       meta: {
         requiresAuth: true,
+        needsRecords: false,
         layout: 'blank',
         title: 'oauthConsent.title'
       }
@@ -84,7 +151,7 @@ const router = createRouter({
     {
       path: '/collections',
       name: 'Collections',
-      component: () => import('@/views/PublicDirectoryPage.vue'),
+      component: PublicDirectoryPage,
       meta: {
         requiresAuth: false,
         isPublic: true,
@@ -127,6 +194,7 @@ const router = createRouter({
           component: StartingPage,
           meta: {
             requiresAuth: true,
+            needsRecords: true,
             tag: 'start',
             title: 'categories.start',
           }
@@ -137,6 +205,7 @@ const router = createRouter({
           component: RecordsPage,
           meta: {
             requiresAuth: true,
+            needsRecords: true,
             tag: 'games',
             title: 'categories.games',
             thing: 'Game',
@@ -148,6 +217,7 @@ const router = createRouter({
           component: RecordsPage,
           meta: {
             requiresAuth: true,
+            needsRecords: true,
             tag: 'tvshows',
             title: 'categories.tvshows',
             thing: 'TV Show'
@@ -159,6 +229,7 @@ const router = createRouter({
           component: RecordsPage,
           meta: {
             requiresAuth: true,
+            needsRecords: true,
             tag: 'films',
             title: 'categories.films',
             thing: 'Film',
@@ -170,6 +241,7 @@ const router = createRouter({
           component: RecordsPage,
           meta: {
             requiresAuth: true,
+            needsRecords: true,
             tag: 'anime',
             title: 'categories.anime',
             thing: 'Anime'
@@ -181,6 +253,7 @@ const router = createRouter({
           component: RecordsPage,
           meta: {
             requiresAuth: true,
+            needsRecords: true,
             tag: 'manga',
             title: 'categories.manga',
             thing: 'Manga'
@@ -192,6 +265,7 @@ const router = createRouter({
           component: RecordsPage,
           meta: {
             requiresAuth: true,
+            needsRecords: true,
             tag: 'books',
             title: 'categories.books',
             thing: 'Book',
@@ -203,6 +277,7 @@ const router = createRouter({
           component: RecordsPage,
           meta: {
             requiresAuth: true,
+            needsRecords: true,
             tag: 'music',
             title: 'categories.music',
             thing: 'Music',
@@ -211,9 +286,10 @@ const router = createRouter({
         {
           path: '/custom/:id',
           name: 'CustomList',
-          component: () => import('@/views/CustomListPage.vue'),
+          component: CustomListPage,
           meta: {
             requiresAuth: true,
+            needsRecords: true,
             tag: 'custom',
             title: 'store.customListName',
             thing: 'Item',
@@ -223,7 +299,7 @@ const router = createRouter({
         {
           path: '/settings',
           name: 'Settings',
-          component: () => import('@/views/SettingsPage.vue'),
+          component: SettingsPage,
           redirect: '/settings/profile',
           meta: {
             requiresAuth: true,
@@ -234,17 +310,20 @@ const router = createRouter({
             {
               path: 'profile',
               name: 'SettingsProfile',
-              component: () => import('@/features/settings/components/SettingsProfileSection.vue'),
+              component: SettingsProfileSection,
+              meta: { needsRecords: true },
             },
             {
               path: 'appearance',
               name: 'SettingsAppearance',
-              component: () => import('@/features/settings/components/SettingsAppearanceSection.vue'),
+              component: SettingsAppearanceSection,
+              meta: { needsRecords: false },
             },
             {
               path: 'privacy',
               name: 'SettingsPrivacy',
-              component: () => import('@/features/settings/components/SettingsPrivacySection.vue'),
+              component: SettingsPrivacySection,
+              meta: { needsRecords: true },
             },
             {
               path: 'import-export',
@@ -253,26 +332,30 @@ const router = createRouter({
             {
               path: 'import',
               name: 'SettingsImport',
-              component: () => import('@/features/settings/components/SettingsImportSection.vue'),
+              component: SettingsImportSection,
+              meta: { needsRecords: false },
             },
             {
               path: 'export',
               name: 'SettingsExport',
-              component: () => import('@/features/settings/components/SettingsExportSection.vue'),
+              component: SettingsExportSection,
+              meta: { needsRecords: true },
             },
             {
               path: 'mcp',
               name: 'SettingsMcp',
-              component: () => import('@/features/settings/components/SettingsMcpSection.vue'),
+              component: SettingsMcpSection,
+              meta: { needsRecords: false },
             },
           ],
         },
         {
           path: '/about',
           name: 'About',
-          component: () => import('@/views/AboutPage.vue'),
+          component: AboutPage,
           meta: {
             requiresAuth: true,
+            needsRecords: false,
             tag: 'about',
             title: 'categories.about',
           }
@@ -282,9 +365,10 @@ const router = createRouter({
     {
       path: '/:pathMatch(.*)*',
       name: 'NotFound',
-      component: () => import('@/views/NotFoundPage.vue'),
+      component: NotFoundPage,
       meta: {
         requiresAuth: true,
+        needsRecords: false,
         hideHeader: true,
         title: 'notFound.title'
       }
@@ -300,33 +384,51 @@ export function setScrollContentToTop(fn) {
   scrollContentToTopFn = fn
 }
 
-router.beforeEach(async (to, from, next) => {
+router.beforeEach((to, from, next) => {
   const authStore = useAuthStore()
 
+  /* Until the session check finishes the route can resolve and paint its shell; App and main
+     gate protected content on authStore.isInitialized and redirect once the answer is known. */
   if (!authStore.isInitialized) {
-    await new Promise(resolve => {
-      const unwatch = authStore.$subscribe((_, state) => {
-        if (state.isInitialized) {
-          unwatch()
-          resolve()
-        }
-      })
-    })
+    next()
+    return
   }
 
-  if (to.meta.requiresAuth !== false && !authStore.user) {
+  const requiresAuth = to.meta.requiresAuth !== false
+  if (requiresAuth && !authStore.user) {
     next({
       name: 'Login',
       query: { redirect: to.fullPath },
     })
   } else if ((to.path === '/login' || to.path === '/register') && authStore.user) {
     next(sanitizeRedirect(to.query.redirect, '/'))
+  } else if (to.meta.requiresAuth === true && to.meta.layout !== 'blank') {
+    /* Keep the old page on screen until the cabinet frame is ready, then swap everything at once. */
+    loadCabinetLayout().then(() => next(), () => next())
   } else {
     next()
   }
 })
 
+let cabinetPrefetchScheduled = false
+
+function scheduleCabinetPrefetch() {
+  if (cabinetPrefetchScheduled || typeof window === 'undefined') return
+  cabinetPrefetchScheduled = true
+  /* Give the current page its first seconds of loading and interaction first: the menu and settings
+     nav also warm the target chunk on hover/focus/pointerdown, so only a cold tap needs this. */
+  window.setTimeout(() => {
+    if (document.visibilityState === 'hidden') return
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(() => preloadCabinetRoutes(), { timeout: 2000 })
+    } else {
+      preloadCabinetRoutes()
+    }
+  }, 5000)
+}
+
 router.afterEach((to, from) => {
+  if (to.meta.requiresAuth === true) scheduleCabinetPrefetch()
   if (isProfileTabChange(to, from)) return
   window.scrollTo(0, 0)
   scrollContentToTopFn?.()

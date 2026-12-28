@@ -14,17 +14,15 @@ import {
   NSpace,
   NText
 } from 'naive-ui'
-import {
-  PhFileVue as VueIcon,
-  PhLayout as NaiveIcon,
-  PhDatabase as PostgresIcon,
-  PhHardDrive as FastifyIcon,
-  PhListPlus as SyncIcon,
-  PhUserCircle as AccountIcon,
-  PhDesktop as DevicesIcon,
-  PhShieldCheck as PrivacyIcon,
-  PhGitBranch as OpenSourceIcon
-} from 'phosphor-vue'
+import VueIcon from 'phosphor-vue/dist/esm/components/PhFileVue.vue.js'
+import NaiveIcon from 'phosphor-vue/dist/esm/components/PhLayout.vue.js'
+import PostgresIcon from 'phosphor-vue/dist/esm/components/PhDatabase.vue.js'
+import FastifyIcon from 'phosphor-vue/dist/esm/components/PhHardDrive.vue.js'
+import SyncIcon from 'phosphor-vue/dist/esm/components/PhListPlus.vue.js'
+import AccountIcon from 'phosphor-vue/dist/esm/components/PhUserCircle.vue.js'
+import DevicesIcon from 'phosphor-vue/dist/esm/components/PhDesktop.vue.js'
+import PrivacyIcon from 'phosphor-vue/dist/esm/components/PhShieldCheck.vue.js'
+import OpenSourceIcon from 'phosphor-vue/dist/esm/components/PhGitBranch.vue.js'
 
 const { t } = useI18n()
 const usedStuff = ref([

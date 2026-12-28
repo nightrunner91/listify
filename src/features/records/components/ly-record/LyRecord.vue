@@ -20,7 +20,7 @@ import {
   NTag,
   NText
 } from 'naive-ui'
-import { PhHeart as LikeIcon } from 'phosphor-vue'
+import LikeIcon from 'phosphor-vue/dist/esm/components/PhHeart.vue.js'
 import {
   computed,
   h,
@@ -612,6 +612,8 @@ onBeforeUnmount(() => {
             type="error"
             size="small"
             class="ml-3 ml-s-6 ml-xl-12"
+            :aria-label="t('common.like')"
+            :aria-pressed="record.liked"
             @click="record.liked = !record.liked"
           >
             <template #icon>
@@ -630,6 +632,7 @@ onBeforeUnmount(() => {
             type="error"
             size="small"
             class="ml-3 ml-s-6 ml-xl-12 no-events cursor-default"
+            :aria-label="t('common.like')"
           >
             <template #icon>
               <like-icon

@@ -1,12 +1,5 @@
 import { createI18n } from 'vue-i18n'
 import en from '@/i18n/locales/en.json'
-import de from '@/i18n/locales/de.json'
-import es from '@/i18n/locales/es.json'
-import fr from '@/i18n/locales/fr.json'
-import pl from '@/i18n/locales/pl.json'
-import ro from '@/i18n/locales/ro.json'
-import ru from '@/i18n/locales/ru.json'
-import uk from '@/i18n/locales/uk.json'
 import {
   LANDING_LOCALES, landingLocaleCodes
 } from './locales.mjs'
@@ -15,25 +8,34 @@ import {
    status or dialog label is never translated twice, and it writes the same storage key, so the
    language picked here opens the app in the same one.
 
-   Only the catalogs the landing actually ships are imported. The cabinet keeps importing all eight;
-   the landing grows one import and one src/landing/locales.mjs entry per language. */
+   English is the fallback shipped in the main chunk; every other catalog is a separate chunk
+   loaded for the page's language before hydration, so a visitor downloads one translation. */
 
-const messages = {
-  en,
-  de,
-  es,
-  fr,
-  pl,
-  ro,
-  ru,
-  uk
+const localeLoaders = {
+  de: () => import('@/i18n/locales/de.json'),
+  es: () => import('@/i18n/locales/es.json'),
+  fr: () => import('@/i18n/locales/fr.json'),
+  pl: () => import('@/i18n/locales/pl.json'),
+  ro: () => import('@/i18n/locales/ro.json'),
+  ru: () => import('@/i18n/locales/ru.json'),
+  uk: () => import('@/i18n/locales/uk.json')
 }
 
 const codes = new Set(landingLocaleCodes)
 
 export const isLandingLocale = code => codes.has(code)
 
-export const createLandingI18n = (locale = 'en') => createI18n({
+export const loadLandingMessages = async (locale = 'en') => {
+  const code = codes.has(locale) ? locale : 'en'
+  if (code === 'en') return { en }
+  const module = await localeLoaders[code]()
+  return {
+    en,
+    [code]: module.default ?? module
+  }
+}
+
+export const createLandingI18n = (locale = 'en', messages = { en }) => createI18n({
   legacy: false,
   locale: codes.has(locale) ? locale : 'en',
   fallbackLocale: 'en',
@@ -43,8 +45,8 @@ export const createLandingI18n = (locale = 'en') => createI18n({
 /* One instance for the browser. The build creates its own per page, so a render never shares state. */
 let clientInstance = null
 
-export const getClientLandingI18n = (locale = 'en') => {
-  if (!clientInstance) clientInstance = createLandingI18n(locale)
+export const getClientLandingI18n = (locale = 'en', messages) => {
+  if (!clientInstance) clientInstance = createLandingI18n(locale, messages ?? { en })
   return clientInstance
 }
 

@@ -14,7 +14,7 @@ import {
   NA,
   NP
 } from 'naive-ui'
-import {PhUploadSimple as UploadIcon} from 'phosphor-vue'
+import UploadIcon from 'phosphor-vue/dist/esm/components/PhUploadSimple.vue.js'
 import { useI18n } from 'vue-i18n'
 import { useImportStore } from '@/stores/import.store'
 import { importErrorMessage } from '@/features/settings/importErrors'

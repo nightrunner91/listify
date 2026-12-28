@@ -17,12 +17,10 @@ import {
   NButton
 } from 'naive-ui'
 import { api } from '@/api/client'
-import moment from 'moment'
-import 'moment/locale/ru'
-import 'moment/locale/ro'
-import {
-  PhHeart as LikeIcon, PhTrash as DeleteIcon, PhArrowCounterClockwise as RestoreIcon 
-} from 'phosphor-vue'
+import LikeIcon from 'phosphor-vue/dist/esm/components/PhHeart.vue.js'
+import DeleteIcon from 'phosphor-vue/dist/esm/components/PhTrash.vue.js'
+import RestoreIcon from 'phosphor-vue/dist/esm/components/PhArrowCounterClockwise.vue.js'
+import { formatRelativeTime } from '@/utils/relative-time'
 import { darkThemeOverrides } from '@/theme.config.js'
 import { useI18n } from 'vue-i18n'
 
@@ -230,13 +228,12 @@ const formatActivity = (activity) => {
 
 const formattedActivities = computed(() => {
   const currentLocale = locale.value
-  moment.locale(currentLocale)
 
   return activities.value.map(activity => {
     const isDeleted = deletedIds.value.has(activity.id)
     return {
       ...activity,
-      timeAgo: moment(activity.createdAt).fromNow(),
+      timeAgo: formatRelativeTime(activity.createdAt, currentLocale),
       formatted: formatActivity(activity),
       isDeleted
     }
@@ -343,6 +340,7 @@ const formattedActivities = computed(() => {
                     size="tiny"
                     :type="activity.isDeleted ? 'warning' : 'error'"
                     class="flex-shrink-0"
+                    :aria-label="activity.isDeleted ? t('common.restore') : t('common.delete')"
                     @click="activity.isDeleted ? handleRestore(activity.id) : handleDelete(activity.id)"
                   >
                     <template #icon>
@@ -375,6 +373,7 @@ const formattedActivities = computed(() => {
                   size="small"
                   :class="{ 'opacity-5': activity.isDeleted }"
                   class="no-events cursor-default max-w-16 max-h-16"
+                  :aria-label="t('common.like')"
                 >
                   <template #icon>
                     <like-icon

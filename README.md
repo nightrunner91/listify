@@ -335,6 +335,7 @@ PORT=8080 npm start
 ```bash
 npm run dev          # Vite dev server with hot reload
 npm run build        # checks, client build, prerender and CSS optimisation
+npm run analyze      # bundle treemap at scratch/bundle-stats.html
 npm run lint         # ESLint with autofix
 npm run preview      # serve the production build locally
 ```

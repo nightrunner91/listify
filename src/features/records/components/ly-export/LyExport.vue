@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import {PhExport as ExportIcon} from 'phosphor-vue'
+import ExportIcon from 'phosphor-vue/dist/esm/components/PhExport.vue.js'
 import {
   NButton,
   NIcon,

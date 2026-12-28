@@ -19,9 +19,8 @@ import {
   NText,
   useMessage,
 } from 'naive-ui'
-import {
-  PhCheck, PhX
-} from 'phosphor-vue'
+import PhCheck from 'phosphor-vue/dist/esm/components/PhCheck.vue.js'
+import PhX from 'phosphor-vue/dist/esm/components/PhX.vue.js'
 import { api } from '@/api/client'
 import { errorMessage as resolveErrorMessage } from '@/utils/error-message'
 import { scopeItems } from '@/utils/oauth-scopes'

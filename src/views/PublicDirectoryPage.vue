@@ -24,10 +24,8 @@ import {
   useMessage,
   useThemeVars
 } from 'naive-ui'
-import {
-  PhMagnifyingGlass as SearchIcon,
-  PhUsersThree as UsersIcon
-} from 'phosphor-vue'
+import SearchIcon from 'phosphor-vue/dist/esm/components/PhMagnifyingGlass.vue.js'
+import UsersIcon from 'phosphor-vue/dist/esm/components/PhUsersThree.vue.js'
 import LyGithub from '@/components/base/ly-github/LyGithub.vue'
 import LyThemeSwitcher from '@/components/base/ly-theme-switcher/LyThemeSwitcher.vue'
 import LyLanguageSwitcher from '@/components/base/ly-language-switcher/LyLanguageSwitcher.vue'

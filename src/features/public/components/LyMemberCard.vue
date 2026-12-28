@@ -8,8 +8,8 @@ import {
   NIcon,
   useThemeVars
 } from 'naive-ui'
-import { PhClock as ClockIcon } from 'phosphor-vue'
-import moment from 'moment'
+import ClockIcon from 'phosphor-vue/dist/esm/components/PhClock.vue.js'
+import { formatRelativeTime } from '@/utils/relative-time'
 import {
   CATEGORIES,
   CATEGORY_ICONS
@@ -74,7 +74,7 @@ const hiddenCategoriesTitle = computed(() => hiddenCategories.value
 
 const activityLabel = computed(() => {
   if (!props.user.lastActivityAt) return t('directory.noActivity')
-  return t('directory.active', { time: moment(props.user.lastActivityAt).fromNow() })
+  return t('directory.active', { time: formatRelativeTime(props.user.lastActivityAt, locale.value) })
 })
 </script>
 

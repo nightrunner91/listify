@@ -14,7 +14,12 @@
     "light": "Світла",
     "dark": "Темна",
     "system": "Системна",
-    "confirmAction": "Підтвердіть дію"
+    "confirmAction": "Підтвердіть дію",
+    "menu": "Меню",
+    "scrollToTop": "Прокрутити вгору",
+    "scrollToBottom": "Прокрутити вниз",
+    "like": "Подобається",
+    "restore": "Відновити"
   },
   "home": {
     "categories": "КАТЕГОРІЇ"

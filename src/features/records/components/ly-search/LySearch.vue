@@ -5,10 +5,8 @@ import {
   computed
 } from 'vue'
 import { NInput } from 'naive-ui'
-import {
-  PhMagnifyingGlass as SearchIcon,
-  PhX as ClearIcon
-} from 'phosphor-vue'
+import SearchIcon from 'phosphor-vue/dist/esm/components/PhMagnifyingGlass.vue.js'
+import ClearIcon from 'phosphor-vue/dist/esm/components/PhX.vue.js'
 import { useRoute } from 'vue-router'
 import { useRecordsStore } from '@/stores/records.store'
 import { useI18n } from 'vue-i18n'

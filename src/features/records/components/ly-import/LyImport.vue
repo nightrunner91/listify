@@ -3,7 +3,7 @@ import {
   ref,
   toRefs
 } from 'vue'
-import {PhDownloadSimple as ImportIcon} from 'phosphor-vue'
+import ImportIcon from 'phosphor-vue/dist/esm/components/PhDownloadSimple.vue.js'
 import {
   NButton,
   NIcon,

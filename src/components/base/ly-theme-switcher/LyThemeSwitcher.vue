@@ -3,11 +3,9 @@ import {
   computed,
   h
 } from 'vue'
-import {
-  PhSun as LightIcon,
-  PhMoon as DarkIcon,
-  PhMonitor as SystemIcon
-} from 'phosphor-vue'
+import LightIcon from 'phosphor-vue/dist/esm/components/PhSun.vue.js'
+import DarkIcon from 'phosphor-vue/dist/esm/components/PhMoon.vue.js'
+import SystemIcon from 'phosphor-vue/dist/esm/components/PhMonitor.vue.js'
 import { useThemeStore } from '@/stores/theme.store'
 import {
   NButton,
@@ -64,6 +62,7 @@ const currentThemeIcon = computed(() => {
     <n-button
       quaternary
       circle
+      :aria-label="t('settings.appearance.theme.title')"
     >
       <template #icon>
         <n-icon

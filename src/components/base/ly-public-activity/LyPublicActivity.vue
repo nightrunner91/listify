@@ -8,10 +8,8 @@ import {
   NRate,
   NButton
 } from 'naive-ui'
-import moment from 'moment'
-import 'moment/locale/ru'
-import 'moment/locale/ro'
-import {PhHeart as LikeIcon} from 'phosphor-vue'
+import LikeIcon from 'phosphor-vue/dist/esm/components/PhHeart.vue.js'
+import { formatRelativeTime } from '@/utils/relative-time'
 import { darkThemeOverrides } from '@/theme.config.js'
 import { useI18n } from 'vue-i18n'
 
@@ -126,11 +124,10 @@ const formatActivity = (activity) => {
 
 const formattedActivities = computed(() => {
   const currentLocale = locale.value
-  moment.locale(currentLocale)
 
   return props.activities.map(activity => ({
     ...activity,
-    timeAgo: moment(activity.createdAt).fromNow(),
+    timeAgo: formatRelativeTime(activity.createdAt, currentLocale),
     formatted: formatActivity(activity)
   }))
 })
@@ -219,6 +216,7 @@ const formattedActivities = computed(() => {
               type="error"
               size="small"
               class="no-events cursor-default max-w-16 max-h-16"
+              :aria-label="t('common.like')"
             >
               <template #icon>
                 <like-icon

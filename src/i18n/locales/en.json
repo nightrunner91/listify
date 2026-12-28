@@ -14,7 +14,12 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System",
-    "confirmAction": "Confirm action"
+    "confirmAction": "Confirm action",
+    "menu": "Menu",
+    "scrollToTop": "Scroll to top",
+    "scrollToBottom": "Scroll to bottom",
+    "like": "Like",
+    "restore": "Restore"
   },
   "home": {
     "categories": "CATEGORIES"

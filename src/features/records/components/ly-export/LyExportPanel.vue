@@ -3,12 +3,10 @@ import {
   computed,
   ref
 } from 'vue'
-import {
-  PhDownloadSimple as DownloadIcon,
-  PhFileCode as JsonIcon,
-  PhListBullets as ListIcon,
-  PhTable as CsvIcon
-} from 'phosphor-vue'
+import DownloadIcon from 'phosphor-vue/dist/esm/components/PhDownloadSimple.vue.js'
+import JsonIcon from 'phosphor-vue/dist/esm/components/PhFileCode.vue.js'
+import ListIcon from 'phosphor-vue/dist/esm/components/PhListBullets.vue.js'
+import CsvIcon from 'phosphor-vue/dist/esm/components/PhTable.vue.js'
 import {
   NButton,
   NCheckbox,

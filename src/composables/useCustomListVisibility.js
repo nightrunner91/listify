@@ -8,10 +8,8 @@ import {
   useDialog,
   useMessage
 } from 'naive-ui'
-import {
-  PhGlobeSimple,
-  PhLockSimple
-} from 'phosphor-vue'
+import PhGlobeSimple from 'phosphor-vue/dist/esm/components/PhGlobeSimple.vue.js'
+import PhLockSimple from 'phosphor-vue/dist/esm/components/PhLockSimple.vue.js'
 import { useRecordsStore } from '@/stores/records.store'
 import { useAuthStore } from '@/stores/auth.store'
 import { errorMessage } from '@/utils/error-message'

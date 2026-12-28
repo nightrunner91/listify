@@ -1,1 +1,15 @@
-see mobile.json and desktop.json
+landing mobile           perf 78 a11y 100 bp 100 seo 100 | FCP 1.5 s LCP 3.8 s TBT 400 ms CLS 0
+landing desktop          perf 99 a11y 100 bp 100 seo 100 | FCP 0.4 s LCP 0.9 s TBT 60 ms CLS 0
+cabinet-login mobile     perf 86 a11y 100 bp 96 seo 54 | FCP 1.4 s LCP 4.1 s TBT 60 ms CLS 0
+cabinet-register mobile  perf 82 a11y 100 bp 96 seo 54 | FCP 1.4 s LCP 4.8 s TBT 60 ms CLS 0
+cabinet-start mobile     perf 80 a11y 95 bp 100 seo 58 | FCP 1.4 s LCP 4.9 s TBT 130 ms CLS 0.064
+public-profile mobile    perf 88 a11y 100 bp 96 seo 100 | FCP 1.4 s LCP 3.4 s TBT 150 ms CLS 0.092
+
+targets:
+ok   landing mobile accessibility >= 95 (100)
+ok   cabinet-login mobile performance >= 75 (86)
+ok   cabinet-login mobile accessibility >= 95 (100)
+ok   cabinet-register mobile accessibility >= 95 (100)
+ok   cabinet-start mobile performance >= 75 (80)
+ok   cabinet-start mobile accessibility >= 95 (95)
+ok   public-profile mobile accessibility >= 95 (100)

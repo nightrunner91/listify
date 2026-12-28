@@ -335,6 +335,7 @@ PORT=8080 npm start
 ```bash
 npm run dev          # dev-сервер Vite с горячей перезагрузкой
 npm run build        # проверки, сборка клиента, пререндер и оптимизация CSS
+npm run analyze      # карта бандла в scratch/bundle-stats.html
 npm run lint         # ESLint с автоисправлением
 npm run preview      # локальный просмотр production-сборки
 ```

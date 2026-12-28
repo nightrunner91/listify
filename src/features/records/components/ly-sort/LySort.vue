@@ -11,7 +11,7 @@ import {
   NButton,
   NIcon
 } from 'naive-ui'
-import { PhFunnel as SortIcon } from 'phosphor-vue'
+import SortIcon from 'phosphor-vue/dist/esm/components/PhFunnel.vue.js'
 import { useRecordsStore } from '@/stores/records.store'
 
 const route = useRoute()

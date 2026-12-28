@@ -14,11 +14,9 @@ import {
   NText,
   useMessage,
 } from 'naive-ui'
-import {
-  PhCheck,
-  PhCopy,
-  PhSparkle,
-} from 'phosphor-vue'
+import PhCheck from 'phosphor-vue/dist/esm/components/PhCheck.vue.js'
+import PhCopy from 'phosphor-vue/dist/esm/components/PhCopy.vue.js'
+import PhSparkle from 'phosphor-vue/dist/esm/components/PhSparkle.vue.js'
 import { getMcpUrl } from '@/features/agent/mcpUrl'
 
 const { t } = useI18n()

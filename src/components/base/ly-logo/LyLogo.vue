@@ -4,15 +4,15 @@ import {
   NH3,
   NText
 } from 'naive-ui'
-import {
-  PhList as OpenIcon,
-  PhCaretLeft as CloseIcon
-} from 'phosphor-vue'
+import OpenIcon from 'phosphor-vue/dist/esm/components/PhList.vue.js'
+import CloseIcon from 'phosphor-vue/dist/esm/components/PhCaretLeft.vue.js'
 import { useRoute } from 'vue-router'
 import { useMenuStore } from '@/stores/menu.store'
 import { useGridStore } from '@/stores/grid.store'
 import { useThemeStore } from '@/stores/theme.store'
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 const route = useRoute()
 const menuStore = useMenuStore()
 const gridStore = useGridStore()
@@ -47,6 +47,7 @@ const themeStore = useThemeStore()
     circle
     size="large"
     class="mr-auto"
+    :aria-label="t('common.menu')"
     @click="menuStore.toggleMenu"
   >
     <template #icon>

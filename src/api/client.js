@@ -1,7 +1,7 @@
 import { useAuthStore } from '@/stores/auth.store'
 
 let API_BASE = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:3001/api' : '/api')
-if (API_BASE && !API_BASE.startsWith('http')) {
+if (API_BASE && !API_BASE.startsWith('http') && !API_BASE.startsWith('/')) {
   API_BASE = `https://${API_BASE}`
 }
 if (API_BASE.endsWith('/')) {

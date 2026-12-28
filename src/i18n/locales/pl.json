@@ -14,7 +14,12 @@
     "light": "Jasny",
     "dark": "Ciemny",
     "system": "Systemowy",
-    "confirmAction": "Potwierdź działanie"
+    "confirmAction": "Potwierdź działanie",
+    "menu": "Menu",
+    "scrollToTop": "Przewiń do góry",
+    "scrollToBottom": "Przewiń na dół",
+    "like": "Lubię",
+    "restore": "Przywróć"
   },
   "home": {
     "categories": "KATEGORIE"

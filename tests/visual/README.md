@@ -9,7 +9,7 @@ which is already installed with the repository.
 | `npm run visual:capture -- <dir>` | The same capture into another directory (default `tests/visual/current`) |
 | `npm run visual:diff -- <a> <b>` | Pixel diff of two capture directories; writes red overlays to `<b>/diff/` and exits 1 on any difference |
 | `npm run visual:smoke` | 25 behaviour checks on the built page: tabs, thumb, nav tuck, footer corners, terminal typing, FAQ, privacy reveal, category tint, light/dark contrast, the theme cycle, system/account theme sync and its stored key, hydration warnings, console |
-| `npm run visual:lighthouse` | Lighthouse 13 mobile and desktop JSON reports (downloads lighthouse through npx on first use) |
+| `npm run visual:lighthouse` | Lighthouse 13 reports for landing (mobile + desktop), cabinet login/register/start (mobile) and `/u/ivy_mochi` (mobile); writes `summary.txt` and exits 1 when a target misses |
 
 `tests/visual/baseline/` is the reference for plans 013 phases 3+: 12 images, both themes, three
 widths, two motion modes. Light files keep their phase-1 names, dark files end in `-dark`. The theme
@@ -25,3 +25,27 @@ starting light) instead of a light/dark/system cycle. The light shots did not mo
 The capture scrolls the page once before taking the shot so the reveal-once effects (privacy
 statement, terminal typing, category dots) have fired, then returns to the top. Two runs on the same
 build are byte-identical, which is what makes pixel diffing a valid gate.
+
+## Lighthouse baseline
+
+`npm run visual:lighthouse` (or `node scripts/visual/lighthouse.mjs <outDir>`) starts `vite preview`
+on port 4318; preview proxies `/api` to `http://127.0.0.1:3001` (override with `PREVIEW_API_PROXY`),
+so the cabinet runs against the local API on the same origin. Pass `LIGHTHOUSE_URL` to measure
+another server instead.
+
+The `/cabinet/#/start` target is authenticated. Provide either a ready cookie or test credentials:
+
+```bash
+LIGHTHOUSE_COOKIE="listify_refresh=..." npm run visual:lighthouse
+LIGHTHOUSE_EMAIL=you@example.com LIGHTHOUSE_PASSWORD=... npm run visual:lighthouse
+```
+
+Credential login also logs the session out after the run so repeated baselines stay clean. Without
+auth the start target is skipped and the other pages still run. The committed reference lives in
+`tests/visual/baseline/lighthouse/`: `mobile.json` and `desktop.json` for the landing, one
+`<target>-mobile.json` per cabinet/public page, and `summary.txt`.
+
+Targets enforced by the script: mobile performance ≥ 75 and accessibility ≥ 95 on cabinet login and
+start, accessibility ≥ 95 on register, the public profile and the landing mobile report. The cabinet
+is `noindex` on purpose, so its SEO score is informational. Anonymous cabinet loads log one expected
+401 from the `/auth/refresh` cookie probe, which keeps best-practices at 96 rather than 100.

@@ -1,5 +1,5 @@
 <script setup>
-import {PhArchiveBox as UploadIcon} from 'phosphor-vue'
+import UploadIcon from 'phosphor-vue/dist/esm/components/PhArchiveBox.vue.js'
 import {
   NUpload,
   NUploadDragger,

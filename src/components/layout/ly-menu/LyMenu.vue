@@ -15,24 +15,23 @@ import {
   useRouter
 } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import {
-  PhGameController as GamesIcon,
-  PhTelevision as TvShowsIcon,
-  PhFilmStrip as FilmsIcon,
-  PhSmileyWink as AnimeIcon,
-  PhImageSquare as MangaIcon,
-  PhBooks as BooksIcon,
-  PhMusicNotes as MusicIcon,
-  PhPlus as NewIcon,
-  PhHouse as StartIcon,
-  PhList as CustomIcon,
-  PhInfo as AboutIcon,
-  PhGearSix as SettingsIcon
-} from 'phosphor-vue'
+import GamesIcon from 'phosphor-vue/dist/esm/components/PhGameController.vue.js'
+import TvShowsIcon from 'phosphor-vue/dist/esm/components/PhTelevision.vue.js'
+import FilmsIcon from 'phosphor-vue/dist/esm/components/PhFilmStrip.vue.js'
+import AnimeIcon from 'phosphor-vue/dist/esm/components/PhSmileyWink.vue.js'
+import MangaIcon from 'phosphor-vue/dist/esm/components/PhImageSquare.vue.js'
+import BooksIcon from 'phosphor-vue/dist/esm/components/PhBooks.vue.js'
+import MusicIcon from 'phosphor-vue/dist/esm/components/PhMusicNotes.vue.js'
+import NewIcon from 'phosphor-vue/dist/esm/components/PhPlus.vue.js'
+import StartIcon from 'phosphor-vue/dist/esm/components/PhHouse.vue.js'
+import CustomIcon from 'phosphor-vue/dist/esm/components/PhList.vue.js'
+import AboutIcon from 'phosphor-vue/dist/esm/components/PhInfo.vue.js'
+import SettingsIcon from 'phosphor-vue/dist/esm/components/PhGearSix.vue.js'
 import { useGridStore } from '@/stores/grid.store'
 import { useMenuStore } from '@/stores/menu.store'
 import { useRecordsStore } from '@/stores/records.store'
 import { renderIcon } from '@/utils/render-icon'
+import { preloadRouteByName } from '@/router'
 
 const { t } = useI18n()
 const gridStore = useGridStore()
@@ -177,7 +176,12 @@ const menuOptions = computed(() => {
     label: () =>
       h(
         RouterLink,
-        { to: { name: 'About' } },
+        {
+          to: { name: 'About' },
+          onMouseenter: () => preloadRouteByName('About'),
+          onPointerdown: () => preloadRouteByName('About'),
+          onFocus: () => preloadRouteByName('About'),
+        },
         { default: () => t('categories.about') }
       ),
     key: 'about',
@@ -188,7 +192,12 @@ const menuOptions = computed(() => {
     label: () =>
       h(
         RouterLink,
-        { to: { name: 'SettingsProfile' } },
+        {
+          to: { name: 'SettingsProfile' },
+          onMouseenter: () => preloadRouteByName('SettingsProfile'),
+          onPointerdown: () => preloadRouteByName('SettingsProfile'),
+          onFocus: () => preloadRouteByName('SettingsProfile'),
+        },
         { default: () => t('settings.title') }
       ),
     key: 'settings',

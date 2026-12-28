@@ -15,9 +15,10 @@ import {
   NGrid,
   NGridItem,
   NButton,
+  NSpin,
   useDialog
 } from 'naive-ui'
-import { PhTrashSimple as DeleteIcon } from 'phosphor-vue'
+import DeleteIcon from 'phosphor-vue/dist/esm/components/PhTrashSimple.vue.js'
 import { renderIcon } from '@/utils/render-icon'
 import LyTitle from '@/components/base/ly-title/LyTitle.vue'
 import LySort from '@/features/records/components/ly-sort/LySort.vue'
@@ -33,6 +34,7 @@ import {
 } from '@/stores/records.store'
 import { useI18n } from 'vue-i18n'
 import { setScrollContentToTop } from '@/router'
+import { useAuthStore } from '@/stores/auth.store'
 import { prefersReducedMotion } from '@/utils/motion'
 
 const { t } = useI18n()
@@ -42,10 +44,19 @@ const recordsStore = useRecordsStore()
 const route = useRoute()
 const router = useRouter()
 const dialog = useDialog()
+const authStore = useAuthStore()
 
 const contentRef = ref(null)
 
 const isCategoryPage = computed(() => CATEGORIES.includes(route.meta.tag))
+
+/* Only pages that read the collection wait for it; settings tabs like Appearance, Import, MCP and
+   About paint as soon as the session is known while the collection keeps loading in the background. */
+const contentReady = computed(() => (
+  authStore.isInitialized &&
+  Boolean(authStore.user) &&
+  (route.meta.needsRecords !== true || recordsStore.hasLoaded)
+))
 
 function goToProfileSettings() {
   router.push({ name: 'SettingsProfile' })
@@ -165,7 +176,12 @@ function confirmDeleteList() {
         <!-- end::Top Header -->
 
         <!-- begin::Main View -->
-        <router-view />
+        <n-spin
+          v-if="!contentReady"
+          size="large"
+          class="mx-auto my-16"
+        />
+        <router-view v-else />
         <!-- end::Main View -->
 
         <ly-footer />

@@ -11,7 +11,9 @@ import {
 import { useI18n } from 'vue-i18n'
 import { useThemeStore } from '@/stores/theme.store'
 
-const { locale } = useI18n()
+const {
+  locale, t
+} = useI18n()
 const themeStore = useThemeStore()
 
 const flagMap = {
@@ -91,6 +93,7 @@ const handleSelect = (key) => {
     <n-button
       quaternary
       circle
+      :aria-label="t('settings.appearance.language.title')"
     >
       <template #icon>
         <n-icon>

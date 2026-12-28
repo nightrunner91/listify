@@ -9,7 +9,7 @@ import {
   NButton,
   NTooltip
 } from 'naive-ui'
-import {PhPlus as PlusIcon,} from 'phosphor-vue'
+import PlusIcon from 'phosphor-vue/dist/esm/components/PhPlus.vue.js'
 import { useRoute } from 'vue-router'
 import { useRecordsStore } from '@/stores/records.store'
 import { renderIcon } from '@/utils/render-icon'

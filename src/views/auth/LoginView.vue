@@ -7,7 +7,7 @@ import {
   useRoute,
   useRouter
 } from 'vue-router'
-import { PhGoogleLogo } from 'phosphor-vue'
+import PhGoogleLogo from 'phosphor-vue/dist/esm/components/PhGoogleLogo.vue.js'
 import {
   useMessage,
   NCard,
@@ -44,6 +44,7 @@ const { t } = useI18n()
 const loading = ref(false)
 const formRef = ref(null)
 const googleEnabled = ref(false)
+const providersLoading = ref(true)
 
 const formModel = ref({
   email: '',
@@ -79,6 +80,7 @@ onMounted(async () => {
   }
   const providers = await authStore.fetchAuthProviders()
   googleEnabled.value = Boolean(providers?.google)
+  providersLoading.value = false
 })
 
 function handleGoogleLogin() {
@@ -203,14 +205,14 @@ async function handleLogin() {
             </n-form-item>
           </n-form>
 
-          <template v-if="googleEnabled">
+          <template v-if="googleEnabled || providersLoading">
             <n-divider class="login-divider">
               {{ $t('auth.login.orDivider') }}
             </n-divider>
             <n-button
               size="large"
               block
-              :disabled="loading"
+              :disabled="loading || providersLoading"
               @click="handleGoogleLogin"
             >
               <template #icon>

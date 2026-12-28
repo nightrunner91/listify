@@ -15,15 +15,13 @@ import {
   NNumberAnimation,
   NText
 } from 'naive-ui'
-import {
-  PhGameController as GamesIcon,
-  PhTelevision as TvShowsIcon,
-  PhFilmStrip as FilmsIcon,
-  PhSmileyWink as AnimeIcon,
-  PhImageSquare as MangaIcon,
-  PhBooks as BooksIcon,
-  PhMusicNotes as MusicIcon
-} from 'phosphor-vue'
+import GamesIcon from 'phosphor-vue/dist/esm/components/PhGameController.vue.js'
+import TvShowsIcon from 'phosphor-vue/dist/esm/components/PhTelevision.vue.js'
+import FilmsIcon from 'phosphor-vue/dist/esm/components/PhFilmStrip.vue.js'
+import AnimeIcon from 'phosphor-vue/dist/esm/components/PhSmileyWink.vue.js'
+import MangaIcon from 'phosphor-vue/dist/esm/components/PhImageSquare.vue.js'
+import BooksIcon from 'phosphor-vue/dist/esm/components/PhBooks.vue.js'
+import MusicIcon from 'phosphor-vue/dist/esm/components/PhMusicNotes.vue.js'
 import { useRouter } from 'vue-router'
 import { useRecordsStore } from '@/stores/records.store'
 import { useGridStore } from '@/stores/grid.store'

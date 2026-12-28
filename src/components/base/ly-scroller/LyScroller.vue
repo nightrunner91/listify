@@ -5,11 +5,11 @@ import {
   NIcon,
   NSpace
 } from 'naive-ui'
-import {
-  PhArrowLineDown as ToBottomIcon,
-  PhArrowLineUp as ToTopIcon
-} from 'phosphor-vue'
+import ToBottomIcon from 'phosphor-vue/dist/esm/components/PhArrowLineDown.vue.js'
+import ToTopIcon from 'phosphor-vue/dist/esm/components/PhArrowLineUp.vue.js'
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 const gridStore = useGridStore()
 
 defineEmits(['scrollTop', 'scrollBottom'])
@@ -28,6 +28,7 @@ defineEmits(['scrollTop', 'scrollBottom'])
       <n-button
         secondary
         circle
+        :aria-label="t('common.scrollToTop')"
         @click.prevent="$emit('scrollTop')"
       >
         <template #icon>
@@ -37,6 +38,7 @@ defineEmits(['scrollTop', 'scrollBottom'])
       <n-button
         secondary
         circle
+        :aria-label="t('common.scrollToBottom')"
         @click.prevent="$emit('scrollBottom')"
       >
         <template #icon>

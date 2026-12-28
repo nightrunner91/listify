@@ -12,11 +12,9 @@ import {
   NPopconfirm,
   NText
 } from 'naive-ui'
-import {
-  PhTrashSimple as DeleteIcon,
-  PhChecks as SelectAllIcon,
-  PhXSquare as DeselectAllIcon
-} from 'phosphor-vue'
+import DeleteIcon from 'phosphor-vue/dist/esm/components/PhTrashSimple.vue.js'
+import SelectAllIcon from 'phosphor-vue/dist/esm/components/PhChecks.vue.js'
+import DeselectAllIcon from 'phosphor-vue/dist/esm/components/PhXSquare.vue.js'
 import { renderIcon } from '@/utils/render-icon'
 import { useRecordsStore } from '@/stores/records.store'
 import { useRoute } from 'vue-router'

@@ -13,7 +13,7 @@ import {
   NIcon,
   NText
 } from 'naive-ui'
-import { PhX as DeleteIcon } from 'phosphor-vue'
+import DeleteIcon from 'phosphor-vue/dist/esm/components/PhX.vue.js'
 import { useRecordsStore } from '@/stores/records.store'
 import { useGridStore } from '@/stores/grid.store'
 

@@ -1,6 +1,6 @@
 <script setup>
 import { useRecordsStore } from '@/stores/records.store'
-import moment from 'moment'
+import { formatRelativeTime as formatTimeAgo } from '@/utils/relative-time'
 import {
   NButton,
   NCard,
@@ -13,15 +13,15 @@ import {
   NThing,
   NTooltip
 } from 'naive-ui'
-import {
-  PhPlus,
-  PhQuestion
-} from 'phosphor-vue'
+import PhPlus from 'phosphor-vue/dist/esm/components/PhPlus.vue.js'
+import PhQuestion from 'phosphor-vue/dist/esm/components/PhQuestion.vue.js'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
-const { t } = useI18n()
+const {
+  t, locale
+} = useI18n()
 
 const router = useRouter()
 const recordsStore = useRecordsStore()
@@ -64,8 +64,7 @@ function handleListClick(listId) {
  * @returns {string}
  */
 function formatRelativeTime(dateString) {
-  if (!dateString) return ''
-  return moment(dateString).fromNow()
+  return formatTimeAgo(dateString, locale.value)
 }
 </script>
 
@@ -103,6 +102,7 @@ function formatRelativeTime(dateString) {
         tertiary
         circle
         class="fz-18"
+        :aria-label="t('customLists.createList')"
         @click="handleCreateList"
       >
         <template #icon>

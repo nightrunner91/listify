@@ -2,11 +2,9 @@
   --preloader-bg: #ffffff;
   --preloader-color: #121212;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --preloader-bg: #121212;
-    --preloader-color: #ffffff;
-  }
+:root[data-theme="dark"] {
+  --preloader-bg: #121212;
+  --preloader-color: #ffffff;
 }
 body {
   margin: 0;
@@ -48,10 +46,8 @@ body {
   color: var(--preloader-color);
   opacity: 0.82;
 }
-@media (prefers-color-scheme: dark) {
-  .preloader-circle {
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
-  }
+:root[data-theme="dark"] .preloader-circle {
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
 }
 @keyframes pulse {
   0% { transform: scale(0.85); opacity: 0.4; }

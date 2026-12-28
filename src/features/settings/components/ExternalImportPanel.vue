@@ -15,7 +15,8 @@ import { useImportStore } from '@/stores/import.store'
 import {
   IMPORT_CATEGORIES,
   IMPORT_CATEGORY_ICONS,
-  IMPORT_SOURCES
+  IMPORT_SOURCES,
+  preloadImportFlow
 } from '@/features/settings/importSources'
 
 const { t } = useI18n()
@@ -78,6 +79,9 @@ onUnmounted(() => {
                 size="small"
                 tabindex="0"
                 role="button"
+                @mouseenter="preloadImportFlow(source.id)"
+                @focus="preloadImportFlow(source.id)"
+                @pointerdown="preloadImportFlow(source.id)"
                 @click="importStore.openSource(source.id)"
                 @keyup.enter="importStore.openSource(source.id)"
                 @keyup.space.prevent="importStore.openSource(source.id)"

@@ -12,15 +12,14 @@ import {
   NTabs,
   NTab
 } from 'naive-ui'
-import {
-  PhUserCircle as ProfileIcon,
-  PhPalette as AppearanceIcon,
-  PhShieldCheck as PrivacyIcon,
-  PhDownloadSimple as ImportIcon,
-  PhExport as ExportIcon,
-  PhRobot as McpIcon
-} from 'phosphor-vue'
+import ProfileIcon from 'phosphor-vue/dist/esm/components/PhUserCircle.vue.js'
+import AppearanceIcon from 'phosphor-vue/dist/esm/components/PhPalette.vue.js'
+import PrivacyIcon from 'phosphor-vue/dist/esm/components/PhShieldCheck.vue.js'
+import ImportIcon from 'phosphor-vue/dist/esm/components/PhDownloadSimple.vue.js'
+import ExportIcon from 'phosphor-vue/dist/esm/components/PhExport.vue.js'
+import McpIcon from 'phosphor-vue/dist/esm/components/PhRobot.vue.js'
 import { useGridStore } from '@/stores/grid.store'
+import { preloadRouteByName } from '@/router'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -88,6 +87,9 @@ function goTo(name) {
           class="settings-nav__item"
           :secondary="activeName === section.name"
           :quaternary="activeName !== section.name"
+          @mouseenter="preloadRouteByName(section.name)"
+          @pointerdown="preloadRouteByName(section.name)"
+          @focus="preloadRouteByName(section.name)"
           @click="goTo(section.name)"
         >
           <template #icon>

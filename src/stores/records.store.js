@@ -13,34 +13,30 @@ import { defineStore } from 'pinia'
 import { useNotificationsStore } from '@/stores/notifications.store'
 import { generateUniqueId } from '@/utils/random-number'
 import { api } from '@/api/client'
-import {
-  PhPlay as InProgressIcon,
-  PhHourglass as OnHoldIcon,
-  PhBookmark as PlanIcon,
-  PhChecks as CompletedIcon,
-  PhProhibit as DroppedIcon,
-  PhTelevision as WatchingIcon,
-  PhEye as WatchingNowIcon,
-  PhBookOpen as ReadingIcon,
-  PhBook as ReadIcon,
-  PhMusicNote as ListeningIcon,
-  PhHeadphones as MusicIcon,
-  PhTextAa as AlphabeticalIcon,
-  PhStar as RatingIcon,
-  PhHeart as FavouriteIcon,
-  PhList as StatusIcon,
-  PhGameController as GamesIcon,
-  PhTelevision as TvShowsIcon,
-  PhFilmStrip as FilmsIcon,
-  PhSmileyWink as AnimeIcon,
-  PhImageSquare as MangaIcon,
-  PhBooks as BooksIcon,
-  PhMusicNotes as MusicCategoryIcon
-} from 'phosphor-vue'
-import jsesc from 'jsesc'
-import moment from 'moment'
-import Papa from 'papaparse'
+import InProgressIcon from 'phosphor-vue/dist/esm/components/PhPlay.vue.js'
+import OnHoldIcon from 'phosphor-vue/dist/esm/components/PhHourglass.vue.js'
+import PlanIcon from 'phosphor-vue/dist/esm/components/PhBookmark.vue.js'
+import CompletedIcon from 'phosphor-vue/dist/esm/components/PhChecks.vue.js'
+import DroppedIcon from 'phosphor-vue/dist/esm/components/PhProhibit.vue.js'
+import WatchingIcon from 'phosphor-vue/dist/esm/components/PhTelevision.vue.js'
+import WatchingNowIcon from 'phosphor-vue/dist/esm/components/PhEye.vue.js'
+import ReadingIcon from 'phosphor-vue/dist/esm/components/PhBookOpen.vue.js'
+import ReadIcon from 'phosphor-vue/dist/esm/components/PhBook.vue.js'
+import ListeningIcon from 'phosphor-vue/dist/esm/components/PhMusicNote.vue.js'
+import MusicIcon from 'phosphor-vue/dist/esm/components/PhHeadphones.vue.js'
+import AlphabeticalIcon from 'phosphor-vue/dist/esm/components/PhTextAa.vue.js'
+import RatingIcon from 'phosphor-vue/dist/esm/components/PhStar.vue.js'
+import FavouriteIcon from 'phosphor-vue/dist/esm/components/PhHeart.vue.js'
+import StatusIcon from 'phosphor-vue/dist/esm/components/PhList.vue.js'
+import GamesIcon from 'phosphor-vue/dist/esm/components/PhGameController.vue.js'
+import TvShowsIcon from 'phosphor-vue/dist/esm/components/PhTelevision.vue.js'
+import FilmsIcon from 'phosphor-vue/dist/esm/components/PhFilmStrip.vue.js'
+import AnimeIcon from 'phosphor-vue/dist/esm/components/PhSmileyWink.vue.js'
+import MangaIcon from 'phosphor-vue/dist/esm/components/PhImageSquare.vue.js'
+import BooksIcon from 'phosphor-vue/dist/esm/components/PhBooks.vue.js'
+import MusicCategoryIcon from 'phosphor-vue/dist/esm/components/PhMusicNotes.vue.js'
 import i18n from '@/i18n'
+import { formatFileTimestamp } from '@/utils/relative-time'
 
 const RECORDS_KEY = 'rec_'
 
@@ -331,6 +327,11 @@ export const useRecordsStore = defineStore('records', () => {
     books: false,
     music: false,
   })
+
+  /** @description True while the authenticated collection is being restored from the API */
+  const isRestoring = ref(false)
+  /** @description True once the authenticated collection has been fetched for this session */
+  const hasLoaded = ref(false)
 
   /** @type {import('vue').Ref<Array>} */
   const customLists = ref([])
@@ -701,32 +702,48 @@ export const useRecordsStore = defineStore('records', () => {
    * @async
    * @description Fetches and restores all records and custom lists from the API
    */
-  async function restoreRecords() {
-    try {
-      const data = await api.get('/records')
+  let restorePromise = null
 
-      // Merge with default shape and add selected property
-      const newRecords = {}
-      CATEGORIES.forEach(cat => {
-        newRecords[cat] = (data[cat] || []).map(r => ({
-          ...r,
-          selected: false
-        }))
-      })
-      records.value = newRecords
+  function restoreRecords() {
+    /* LoginView/OAuth and the App watcher both restore after sign-in; share the same request
+       instead of fetching the collection twice. */
+    if (restorePromise) return restorePromise
+    isRestoring.value = true
+    restorePromise = (async () => {
+      try {
+        const [data, lists] = await Promise.all([
+          api.get('/records'),
+          api.get('/custom-lists'),
+        ])
 
-      selectedSort.value = 'label'
-      Object.keys(records.value).forEach(category => {
-        if (records.value[category].length > 0) {
-          initializeDisplayOrder(category)
-        }
-      })
+        // Merge with default shape and add selected property
+        const newRecords = {}
+        CATEGORIES.forEach(cat => {
+          newRecords[cat] = (data[cat] || []).map(r => ({
+            ...r,
+            selected: false
+          }))
+        })
+        records.value = newRecords
 
-      customLists.value = await api.get('/custom-lists')
-      selectedCustomLists.value = customLists.value.map(l => l.id)
-    } catch (err) {
-      console.error('Failed to restore records:', err)
-    }
+        selectedSort.value = 'label'
+        Object.keys(records.value).forEach(category => {
+          if (records.value[category].length > 0) {
+            initializeDisplayOrder(category)
+          }
+        })
+
+        customLists.value = lists
+        selectedCustomLists.value = customLists.value.map(l => l.id)
+      } catch (err) {
+        console.error('Failed to restore records:', err)
+      } finally {
+        isRestoring.value = false
+        hasLoaded.value = true
+        restorePromise = null
+      }
+    })()
+    return restorePromise
   }
 
   /**
@@ -1099,7 +1116,7 @@ export const useRecordsStore = defineStore('records', () => {
    * @description Generates and downloads a JSON or CSV export of the current collection
    * @param {string} [format='json'] - 'json' or 'csv'
    */
-  function exportCollection(format = 'json') {
+  async function exportCollection(format = 'json') {
     // Filter records based on selected categories
     const filteredRecords = Object.entries(records.value)
       .reduce((acc, [category, records]) => {
@@ -1166,6 +1183,7 @@ export const useRecordsStore = defineStore('records', () => {
         })
       })
 
+      const { default: Papa } = await import('papaparse')
       content = Papa.unparse(csvRows)
       mimeType = 'text/csv'
       extension = 'csv'
@@ -1174,6 +1192,7 @@ export const useRecordsStore = defineStore('records', () => {
        * Sanitize resulting object with jsesc
        * @see {@link https://github.com/mathiasbynens/jsesc}
        */
+      const { default: jsesc } = await import('jsesc')
       content = jsesc(filteredRecords, { json: true })
       mimeType = 'application/json'
       extension = 'json'
@@ -1184,7 +1203,7 @@ export const useRecordsStore = defineStore('records', () => {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `listify-collection-${moment().format('DD-MM-YYYY-HH-mm')}.${extension}`
+    a.download = `listify-collection-${formatFileTimestamp()}.${extension}`
     document.body.appendChild(a)
     a.click()
 
@@ -1249,6 +1268,7 @@ export const useRecordsStore = defineStore('records', () => {
    * @returns {Promise<Object>}
    */
   async function parseCSVToCollection(csvText) {
+    const { default: Papa } = await import('papaparse')
     const { data } = Papa.parse(csvText, {
       header: true,
       skipEmptyLines: true
@@ -1455,6 +1475,8 @@ export const useRecordsStore = defineStore('records', () => {
     records,
     recordsMap,
     pending,
+    isRestoring,
+    hasLoaded,
     recordsLength,
     allRecordsLength,
     someRecordsSelected,

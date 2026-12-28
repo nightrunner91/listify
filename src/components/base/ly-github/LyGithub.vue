@@ -4,7 +4,7 @@ import {
   NIcon,
   NTooltip
 } from 'naive-ui'
-import { PhGithubLogo as GithubIcon } from 'phosphor-vue'
+import GithubIcon from 'phosphor-vue/dist/esm/components/PhGithubLogo.vue.js'
 import { useGridStore } from '@/stores/grid.store'
 import { useI18n } from 'vue-i18n'
 
@@ -22,6 +22,7 @@ function openGithub() {
       <n-button
         quaternary
         size="small"
+        :aria-label="t('github.openRepo')"
         @click="openGithub"
       >
         <template #icon>

@@ -14,7 +14,12 @@
     "light": "Claro",
     "dark": "Oscuro",
     "system": "Sistema",
-    "confirmAction": "Confirmar acción"
+    "confirmAction": "Confirmar acción",
+    "menu": "Menú",
+    "scrollToTop": "Desplazarse arriba",
+    "scrollToBottom": "Desplazarse abajo",
+    "like": "Me gusta",
+    "restore": "Restaurar"
   },
   "home": {
     "categories": "CATEGORÍAS"

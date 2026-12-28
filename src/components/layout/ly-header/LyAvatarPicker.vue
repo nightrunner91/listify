@@ -19,10 +19,8 @@ import {
   NGridItem,
   NScrollbar
 } from 'naive-ui'
-import {
-  PhDiceFive as RandomIcon,
-  PhArrowClockwise as ResetIcon
-} from 'phosphor-vue'
+import RandomIcon from 'phosphor-vue/dist/esm/components/PhDiceFive.vue.js'
+import ResetIcon from 'phosphor-vue/dist/esm/components/PhArrowClockwise.vue.js'
 import { renderIcon } from '@/utils/render-icon'
 import { getContrastTextColor } from '@/utils/color'
 import { getApiBaseUrl } from '@/api/client'

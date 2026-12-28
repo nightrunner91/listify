@@ -10,6 +10,7 @@
     "prebuild": "npm run check:tokens && npm run check:locales",
     "start": "node server.mjs",
     "preview": "vite preview",
+    "analyze": "vite build --mode analyze",
     "build-only": "vite build && npm run prerender",
     "prerender": "node scripts/prerender.mjs",
     "optimize:css": "node scripts/optimize-css.mjs",
@@ -24,24 +25,18 @@
     "visual:smoke": "node scripts/visual/smoke.mjs"
   },
   "dependencies": {
-    "@iconify/vue": "^5.0.0",
     "altcha": "^3.9.2",
     "flag-icons": "^7.5.0",
     "jsesc": "^3.0.2",
     "lenis": "^1.3.30",
-    "moment": "^2.29.4",
     "papaparse": "^5.5.3",
     "phosphor-vue": "^4.4.1",
     "pinia": "^2.0.32",
     "sass": "^1.32.8",
-    "sass-loader": "^13.2.0",
-    "smoothscroll-polyfill": "^0.4.4",
-    "type-fest": "^3.6.1",
     "vue": "^3.2.47",
     "vue-i18n": "^11.4.0",
     "vue-router": "^4.1.6",
-    "vue-virtual-scroller": "^3.0.4",
-    "vue3-storage": "^0.1.11"
+    "vue-virtual-scroller": "^3.0.4"
   },
   "devDependencies": {
     "@playwright/mcp": "^0.0.75",
@@ -56,6 +51,7 @@
     "naive-ui": "2.36.0",
     "npm-run-all": "^4.1.5",
     "playwright": "^1.61.0-alpha-1778188671000",
+    "rollup-plugin-visualizer": "^5.14.0",
     "vite": "^4.1.4",
     "vue-tsc": "^1.2.0"
   }

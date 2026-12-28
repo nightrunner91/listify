@@ -19,7 +19,7 @@
 | R09 | Удалить legacy-ветку refresh-токенов | P1 | DONE (код и тесты) |
 | R10 | Лимит логина по IP + история входов в настройках | P1 | DONE (код, миграция 0017, тесты, UI проверен) |
 | R11 | 404-маршрут в кабинете | P2 | DONE (код и 8 локалей) |
-| R12 | Вес кабинета, tree-shaking Naive UI, Lighthouse кабинета | P2 | TODO |
+| R12 | Вес кабинета, tree-shaking Naive UI, Lighthouse кабинета | P2 | DONE (кабинет 5.6 МБ → 373 КБ raw / 95 КБ gzip; локали и роуты сплитом; иконки Phosphor точечно; moment и vue3-storage убраны; Lighthouse baseline + цели в `tests/visual`) |
 | R13 | Уборка репозитория перед публикацией | P2 | TODO |
 | R14 | Release gate: прогон перед рассылкой | P0 | TODO |
 
