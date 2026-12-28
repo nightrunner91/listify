@@ -8,16 +8,6 @@
       ".agents/skills"
     ]
   },
-  "mcp": {
-    "playwright": {
-      "type": "local",
-      "command": ["npx", "-y", "@playwright/mcp"],
-      "enabled": true,
-      "env": {
-        "BROWSER": "chromium"
-      }
-    }
-  },
   "permission": "allow",
   "compaction": {
     "auto": true,
