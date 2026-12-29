@@ -8,16 +8,25 @@ import { useI18n } from 'vue-i18n'
 import {
   NAlert,
   NButton,
+  NCode,
   NIcon,
   NTabs,
   NTabPane,
   NText,
   useMessage,
 } from 'naive-ui'
+import hljs from 'highlight.js/lib/core'
+import bashLanguage from 'highlight.js/lib/languages/bash'
+import iniLanguage from 'highlight.js/lib/languages/ini'
+import jsonLanguage from 'highlight.js/lib/languages/json'
 import PhCheck from 'phosphor-vue/dist/esm/components/PhCheck.vue.js'
 import PhCopy from 'phosphor-vue/dist/esm/components/PhCopy.vue.js'
-import PhSparkle from 'phosphor-vue/dist/esm/components/PhSparkle.vue.js'
+import PhStarFour from 'phosphor-vue/dist/esm/components/PhStarFour.vue.js'
 import { getMcpUrl } from '@/features/agent/mcpUrl'
+
+hljs.registerLanguage('bash', bashLanguage)
+hljs.registerLanguage('ini', iniLanguage)
+hljs.registerLanguage('json', jsonLanguage)
 
 const { t } = useI18n()
 const message = useMessage()
@@ -93,11 +102,13 @@ const agents = computed(() => {
           id: 'cli',
           label: t('agent.options.cli'),
           code: `claude mcp add --transport http listify ${url}`,
+          language: 'bash',
         },
         {
           id: 'config',
           label: t('agent.options.config', { file: '.mcp.json' }),
           code: claudeConfig,
+          language: 'json',
         },
         {
           id: 'prompt',
@@ -115,11 +126,13 @@ const agents = computed(() => {
           id: 'cli',
           label: t('agent.options.cli'),
           code: `codex mcp add listify --url ${url}\ncodex mcp login listify`,
+          language: 'bash',
         },
         {
           id: 'config',
           label: t('agent.options.config', { file: '~/.codex/config.toml' }),
           code: codexConfig,
+          language: 'ini',
         },
         {
           id: 'prompt',
@@ -160,11 +173,13 @@ const agents = computed(() => {
           id: 'cli',
           label: t('agent.options.cli'),
           code: `gemini mcp add --transport http --scope user listify ${url}`,
+          language: 'bash',
         },
         {
           id: 'config',
           label: t('agent.options.config', { file: '~/.gemini/settings.json' }),
           code: geminiConfig,
+          language: 'json',
         },
         {
           id: 'prompt',
@@ -182,11 +197,13 @@ const agents = computed(() => {
           id: 'cli',
           label: t('agent.options.cli'),
           code: `opencode mcp add listify --url ${url}\nopencode mcp auth listify`,
+          language: 'bash',
         },
         {
           id: 'config',
           label: t('agent.options.config', { file: 'opencode.json' }),
           code: opencodeConfig,
+          language: 'json',
         },
         {
           id: 'prompt',
@@ -204,6 +221,7 @@ const agents = computed(() => {
           id: 'config',
           label: t('agent.options.config', { file: '.cursor/mcp.json' }),
           code: cursorConfig,
+          language: 'json',
         },
         {
           id: 'prompt',
@@ -231,6 +249,7 @@ const agents = computed(() => {
           id: 'config',
           label: t('agent.options.config', { file: '.mcp.json' }),
           code: vscodeConfig,
+          language: 'json',
         },
         {
           id: 'prompt',
@@ -253,6 +272,7 @@ const agents = computed(() => {
           id: 'config',
           label: t('agent.options.genericConfig'),
           code: claudeConfig,
+          language: 'json',
         },
         {
           id: 'prompt',
@@ -347,13 +367,16 @@ onBeforeUnmount(() => {
               >
                 {{ t('agent.optionLabel', { n: index + 1, label: option.label }) }}
               </n-text>
-              <n-icon
+              <n-text
                 v-if="option.id === 'prompt'"
-                :component="PhSparkle"
-                :size="14"
+                depth="3"
                 class="agent-connect__option-ai"
                 aria-hidden="true"
-              />
+              >
+                <n-icon :size="14">
+                  <ph-star-four weight="fill" />
+                </n-icon>
+              </n-text>
             </header>
 
             <ol
@@ -372,7 +395,13 @@ onBeforeUnmount(() => {
               v-else
               class="agent-connect__code-box"
             >
-              <pre class="agent-connect__code"><code>{{ option.code }}</code></pre>
+              <n-code
+                class="agent-connect__code"
+                :code="option.code"
+                :language="option.language"
+                :hljs="hljs"
+                word-wrap
+              />
               <n-button
                 class="agent-connect__copy"
                 size="small"
@@ -427,15 +456,17 @@ onBeforeUnmount(() => {
   &__option-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    justify-content: flex-start;
+    gap: 8px;
     min-height: 22px;
     text-transform: uppercase;
   }
 
   &__option-ai {
+    display: inline-flex;
     flex: none;
-    color: var(--n-text-color-3);
+    align-items: center;
+    transform: translateY(-2px);
   }
 
   &__code-box {
@@ -445,22 +476,18 @@ onBeforeUnmount(() => {
     gap: 8px;
     padding: 8px;
     overflow: hidden;
-    border: 1px solid rgba(128, 128, 128, 0.22);
+    border: 1px solid rgba(128, 128, 128, 0.18);
     border-radius: 8px;
-    background: rgba(128, 128, 128, 0.08);
+    background: rgba(128, 128, 128, 0.04);
   }
 
   &__code {
     flex: 1;
     min-width: 0;
-    margin: 0;
     padding: 6px;
     overflow-x: auto;
-    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
     font-size: 13px;
     line-height: 1.55;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
   }
 
   &__copy {
