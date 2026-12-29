@@ -259,7 +259,8 @@
     "emailRequired": "Proszę podać e-mail",
     "passwordRequired": "Proszę podać hasło",
     "confirmPasswordRequired": "Proszę potwierdzić hasło",
-    "passwordMismatch": "Hasła nie są identyczne"
+    "passwordMismatch": "Hasła nie są identyczne",
+    "passwordTooLong": "Hasło może zawierać maksymalnie 128 znaków"
   },
   "errors": {
     "REQUEST_ERROR": "Nie udało się wykonać żądania. Spróbuj ponownie.",

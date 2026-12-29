@@ -58,7 +58,7 @@
 - **Public profiles and open collections** — opt-in read-only profile pages with per-category and per-list visibility controls.
 - **Collection migration** — one-time import from 12 external services plus native JSON/CSV import and export.
 - **Metadata search** — autocompletion powered by RAWG, TMDB, Jikan and the iTunes Search API.
-- **Privacy and accounts** — email/password login, optional Google sign-in, optional self-hosted ALTCHA captcha on registration, no ads or trackers.
+- **Privacy and accounts** — email/password login (passwords up to 128 characters, SHA-256 pre-hashed before bcrypt), optional Google sign-in, optional self-hosted ALTCHA captcha on registration, no ads or trackers.
 - **AI agents via MCP** — connect Claude, Cursor, VS Code, OpenCode and other MCP clients over Streamable HTTP with OAuth 2.1 to read and manage your collection.
 - **Interface** — eight languages (EN, DE, ES, FR, PL, RO, RU, UK), light/dark/system theme and reduced-motion preference synced to the account.
 - **Open source** — AGPL-3.0, self-hosted with Docker or plain Node.js.

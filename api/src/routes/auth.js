@@ -113,7 +113,7 @@ export default async function authRoutes(app) {
     schema: {
       tags: ['Auth'],
       summary: 'Register a new user',
-      description: 'Creates an account, returns an access token and sets the refresh cookie. When ALTCHA_HMAC_SECRET is configured, the `altcha` proof-of-work payload is required.',
+      description: 'Creates an account, returns an access token and sets the refresh cookie. Passwords are 8–128 characters and are SHA-256 pre-hashed before bcrypt so the full value is used. When ALTCHA_HMAC_SECRET is configured, the `altcha` proof-of-work payload is required.',
       security: [],
       body: {
         type: 'object',
@@ -193,7 +193,7 @@ export default async function authRoutes(app) {
     schema: {
       tags: ['Auth'],
       summary: 'Log in',
-      description: 'Verifies credentials, returns an access token and sets the refresh cookie.',
+      description: 'Verifies credentials, returns an access token and sets the refresh cookie. Passwords are up to 128 characters and are SHA-256 pre-hashed before bcrypt so the full value is used.',
       security: [],
       body: {
         type: 'object',

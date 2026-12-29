@@ -259,7 +259,8 @@
     "emailRequired": "Please input your email",
     "passwordRequired": "Please input your password",
     "confirmPasswordRequired": "Please confirm your password",
-    "passwordMismatch": "Passwords do not match"
+    "passwordMismatch": "Passwords do not match",
+    "passwordTooLong": "Password must be at most 128 characters"
   },
   "errors": {
     "REQUEST_ERROR": "The request could not be completed. Please try again.",

@@ -259,7 +259,8 @@
     "emailRequired": "Veuillez saisir votre email",
     "passwordRequired": "Veuillez saisir votre mot de passe",
     "confirmPasswordRequired": "Veuillez confirmer votre mot de passe",
-    "passwordMismatch": "Les mots de passe ne correspondent pas"
+    "passwordMismatch": "Les mots de passe ne correspondent pas",
+    "passwordTooLong": "Le mot de passe ne doit pas dépasser 128 caractères"
   },
   "errors": {
     "REQUEST_ERROR": "La requête n'a pas pu être effectuée. Réessayez.",

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import {
   SignJWT,
   jwtVerify
@@ -17,6 +18,27 @@ import {
 } from 'drizzle-orm'
 
 const BCRYPT_ROUNDS = 12
+const PASSWORD_HASH_PREFIX = 'sha256$'
+
+export function prehashPassword(password) {
+  return createHash('sha256').update(password, 'utf8').digest('hex')
+}
+
+export async function hashPassword(password) {
+  const hash = await bcrypt.hash(prehashPassword(password), BCRYPT_ROUNDS)
+  return `${PASSWORD_HASH_PREFIX}${hash}`
+}
+
+export function verifyPassword(password, storedHash) {
+  if (typeof storedHash === 'string' && storedHash.startsWith(PASSWORD_HASH_PREFIX)) {
+    return bcrypt.compare(
+      prehashPassword(password),
+      storedHash.slice(PASSWORD_HASH_PREFIX.length)
+    )
+  }
+  // Legacy hashes were stored as raw bcrypt(password); bcrypt truncated at 72 bytes.
+  return bcrypt.compare(password, storedHash)
+}
 
 function accessSecret() {
   return new TextEncoder().encode(process.env.JWT_ACCESS_SECRET)
@@ -155,7 +177,7 @@ export async function createUser(email, password) {
     })
   }
 
-  const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS)
+  const passwordHash = await hashPassword(password)
 
   const [user] = await db
     .insert(users)
@@ -189,13 +211,25 @@ export async function verifyCredentials(email, password) {
   const [user] = await db.select().from(users).where(eq(users.email, email)).limit(1)
 
   const hash = user?.password ?? '$2b$12$invalidhashtopreventtimingattack000000000000000000000'
-  const match = await bcrypt.compare(password, hash)
+  const match = await verifyPassword(password, hash)
 
   if (!user || !match) {
     throw Object.assign(new Error('Invalid email or password'), {
       statusCode: 401,
       code: 'INVALID_CREDENTIALS' 
     })
+  }
+
+  // Upgrade legacy raw-bcrypt hashes on the first successful login.
+  if (!user.password.startsWith(PASSWORD_HASH_PREFIX)) {
+    const passwordHash = await hashPassword(password)
+    await db
+      .update(users)
+      .set({
+        password: passwordHash,
+        updatedAt: new Date()
+      })
+      .where(eq(users.id, user.id))
   }
 
   return { 

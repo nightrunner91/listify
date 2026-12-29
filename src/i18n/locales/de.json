@@ -259,7 +259,8 @@
     "emailRequired": "Bitte gib deine E-Mail-Adresse ein",
     "passwordRequired": "Bitte gib dein Passwort ein",
     "confirmPasswordRequired": "Bitte bestätige dein Passwort",
-    "passwordMismatch": "Passwörter stimmen nicht überein"
+    "passwordMismatch": "Passwörter stimmen nicht überein",
+    "passwordTooLong": "Das Passwort darf höchstens 128 Zeichen lang sein"
   },
   "errors": {
     "REQUEST_ERROR": "Die Anfrage konnte nicht abgeschlossen werden. Versuche es erneut.",

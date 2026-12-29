@@ -24,6 +24,7 @@ import { useAuthStore } from '@/stores/auth.store'
 import { useRecordsStore } from '@/stores/records.store'
 import { useThemeStore } from '@/stores/theme.store'
 import { errorMessage } from '@/utils/error-message'
+import { isPasswordTooLong } from '@/utils/password'
 import LyAuthShell from '@/features/auth/components/ly-auth-shell/LyAuthShell.vue'
 import {
   consumeRedirect,
@@ -92,11 +93,20 @@ const rules = {
     message: t('validation.emailRequired'),
     trigger: 'blur'
   },
-  password: {
-    required: true,
-    message: t('validation.passwordRequired'),
-    trigger: 'blur'
-  }
+  password: [
+    {
+      required: true,
+      message: t('validation.passwordRequired'),
+      trigger: 'blur'
+    },
+    {
+      trigger: 'blur',
+      validator: (rule, value) => {
+        if (value && isPasswordTooLong(value)) return new Error(t('validation.passwordTooLong'))
+        return true
+      }
+    }
+  ]
 }
 
 async function handleLogin() {

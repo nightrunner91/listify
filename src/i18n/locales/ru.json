@@ -259,7 +259,8 @@
     "emailRequired": "Пожалуйста, введите адрес электронной почты",
     "passwordRequired": "Пожалуйста, введите пароль",
     "confirmPasswordRequired": "Пожалуйста, подтвердите пароль",
-    "passwordMismatch": "Пароли не совпадают"
+    "passwordMismatch": "Пароли не совпадают",
+    "passwordTooLong": "Пароль должен быть не длиннее 128 символов"
   },
   "errors": {
     "REQUEST_ERROR": "Не удалось выполнить запрос. Попробуйте ещё раз.",

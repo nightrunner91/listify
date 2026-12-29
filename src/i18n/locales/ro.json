@@ -259,7 +259,8 @@
     "emailRequired": "Vă rugăm să introduceți adresa de email",
     "passwordRequired": "Vă rugăm să introduceți parola",
     "confirmPasswordRequired": "Vă rugăm să confirmați parola",
-    "passwordMismatch": "Parolele nu se potrivesc"
+    "passwordMismatch": "Parolele nu se potrivesc",
+    "passwordTooLong": "Parola nu poate depăși 128 de caractere"
   },
   "errors": {
     "REQUEST_ERROR": "Cererea nu a putut fi finalizată. Încercați din nou.",

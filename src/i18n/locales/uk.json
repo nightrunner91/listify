@@ -259,7 +259,8 @@
     "emailRequired": "Будь ласка, введіть ваш email",
     "passwordRequired": "Будь ласка, введіть ваш пароль",
     "confirmPasswordRequired": "Будь ласка, підтвердіть ваш пароль",
-    "passwordMismatch": "Паролі не збігаються"
+    "passwordMismatch": "Паролі не збігаються",
+    "passwordTooLong": "Пароль має бути не довшим за 128 символів"
   },
   "errors": {
     "REQUEST_ERROR": "Не вдалося виконати запит. Спробуйте ще раз.",
