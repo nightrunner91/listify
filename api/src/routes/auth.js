@@ -217,7 +217,6 @@ export default async function authRoutes(app) {
       email, password 
     } = request.body
     const user = await verifyCredentials(email.toLowerCase().trim(), password)
-    await deleteUserRefreshTokens(user.id)
     const accessToken = await signAccessToken(user.id)
     const refreshToken = await signRefreshToken(user.id)
     setRefreshCookie(reply, refreshToken)
@@ -373,7 +372,6 @@ export default async function authRoutes(app) {
       })
     }
 
-    await deleteUserRefreshTokens(user.id)
     const accessToken = await signAccessToken(user.id)
     const refreshToken = await signRefreshToken(user.id)
     setRefreshCookie(reply, refreshToken)
