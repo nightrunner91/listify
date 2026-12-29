@@ -1126,5 +1126,10 @@
     "loading": "Wczytywanie prośby o autoryzację...",
     "back": "Wróć do Listify",
     "error": "Nie udało się zakończyć autoryzacji."
+  },
+  "notFound": {
+    "title": "Nie znaleziono strony",
+    "description": "Strona, której szukasz, nie istnieje lub została przeniesiona.",
+    "home": "Wróć na stronę główną"
   }
 }

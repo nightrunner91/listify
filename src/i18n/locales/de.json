@@ -1126,5 +1126,10 @@
     "loading": "Autorisierungsanfrage wird geladen...",
     "back": "Zurück zu Listify",
     "error": "Autorisierung konnte nicht abgeschlossen werden."
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "description": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    "home": "Zurück zur Startseite"
   }
 }

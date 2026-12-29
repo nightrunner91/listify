@@ -121,6 +121,7 @@ function confirmDeleteList() {
       >
         <!-- begin::Top Header (Title+Sort) -->
         <n-space
+          v-if="!route.meta.hideHeader"
           justify="space-between"
           :wrap-item="false"
           align="center"

@@ -1126,5 +1126,10 @@
     "loading": "Se încarcă cererea de autorizare...",
     "back": "Înapoi la Listify",
     "error": "Nu s-a putut finaliza autorizarea."
+  },
+  "notFound": {
+    "title": "Pagina nu a fost găsită",
+    "description": "Pagina pe care o cauți nu există sau a fost mutată.",
+    "home": "Înapoi la pagina principală"
   }
 }

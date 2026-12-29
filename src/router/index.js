@@ -279,6 +279,16 @@ const router = createRouter({
         },
       ]
     },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'NotFound',
+      component: () => import('@/views/NotFoundPage.vue'),
+      meta: {
+        requiresAuth: true,
+        hideHeader: true,
+        title: 'notFound.title'
+      }
+    },
   ]
 })
 

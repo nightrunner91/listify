@@ -1126,5 +1126,10 @@
     "loading": "Cargando solicitud de autorización...",
     "back": "Volver a Listify",
     "error": "No se pudo completar la autorización."
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "description": "La página que buscas no existe o se ha movido.",
+    "home": "Volver al inicio"
   }
 }
