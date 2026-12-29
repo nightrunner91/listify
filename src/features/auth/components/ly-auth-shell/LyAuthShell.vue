@@ -5,6 +5,7 @@ import {
   NSpace,
   useThemeVars
 } from 'naive-ui'
+import LyBrandLogo from '@/components/base/ly-logo/LyBrandLogo.vue'
 import LyLanguageSwitcher from '@/components/base/ly-language-switcher/LyLanguageSwitcher.vue'
 import LyThemeSwitcher from '@/components/base/ly-theme-switcher/LyThemeSwitcher.vue'
 import { authBackdrop } from '@/theme.config.js'
@@ -29,7 +30,6 @@ const shellStyle = computed(() => {
     '--auth-card-border': tokens.cardBorder,
     '--auth-card-shadow': tokens.cardShadow,
     '--auth-card': themeVars.value.cardColor,
-    '--auth-ink': themeVars.value.textColor2,
   }
 })
 </script>
@@ -56,8 +56,9 @@ const shellStyle = computed(() => {
         <a
           class="auth-shell__brand"
           href="/"
+          aria-label="Listify"
         >
-          <span class="auth-shell__brand-mark">Li</span><span class="auth-shell__brand-name">stify</span>
+          <ly-brand-logo alt="" />
         </a>
         <n-space
           align="center"
@@ -182,17 +183,14 @@ const shellStyle = computed(() => {
 }
 
 .auth-shell__brand {
+  --ly-brand-logo-height: 28px;
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   border-radius: 4px;
-  color: var(--auth-ink);
-  font-size: 22px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.02em;
   text-decoration: none;
+  transition: opacity 0.2s ease;
 
-  &:hover .auth-shell__brand-mark {
+  &:hover {
     opacity: 0.82;
   }
 
@@ -200,11 +198,6 @@ const shellStyle = computed(() => {
     outline: 2px solid var(--auth-brand);
     outline-offset: 4px;
   }
-}
-
-.auth-shell__brand-mark {
-  color: var(--auth-brand);
-  transition: opacity 0.2s ease;
 }
 
 .auth-shell__body {

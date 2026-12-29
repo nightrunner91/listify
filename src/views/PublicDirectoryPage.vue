@@ -26,6 +26,7 @@ import {
 } from 'naive-ui'
 import SearchIcon from 'phosphor-vue/dist/esm/components/PhMagnifyingGlass.vue.js'
 import UsersIcon from 'phosphor-vue/dist/esm/components/PhUsersThree.vue.js'
+import LyBrandLogo from '@/components/base/ly-logo/LyBrandLogo.vue'
 import LyGithub from '@/components/base/ly-github/LyGithub.vue'
 import LyThemeSwitcher from '@/components/base/ly-theme-switcher/LyThemeSwitcher.vue'
 import LyLanguageSwitcher from '@/components/base/ly-language-switcher/LyLanguageSwitcher.vue'
@@ -80,7 +81,6 @@ const heroAvatarMoreStyle = {
   fontWeight: 600,
 }
 
-const goHome = () => { window.location.assign('/') }
 const goRegister = () => { window.location.assign('/cabinet/#/register') }
 
 const numberFormat = computed(() => new Intl.NumberFormat(locale.value))
@@ -247,15 +247,13 @@ onMounted(() => {
       class="directory__navbar w-100 d-flex justify-content-center align-items-center h-56"
     >
       <div class="directory__navbar-inner d-flex align-items-center justify-content-between w-100 max-w-1200 px-4 px-sm-6">
-        <div
-          class="d-flex fz-20 font-weight-500 no-select cursor-pointer"
-          @click="goHome"
+        <a
+          href="/"
+          class="directory__brand no-select"
+          aria-label="Listify"
         >
-          <span :style="{ color: logoColor }">Li</span>
-          <n-text depth="2">
-            stify
-          </n-text>
-        </div>
+          <ly-brand-logo alt="" />
+        </a>
         <div class="directory__actions">
           <ly-theme-switcher />
           <ly-language-switcher />
@@ -669,6 +667,23 @@ onMounted(() => {
 }
 
 .directory {
+  &__brand {
+    --ly-brand-logo-height: 26px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 4px;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.82;
+    }
+
+    &:focus-visible {
+      outline: 2px solid v-bind('logoColor');
+      outline-offset: 4px;
+    }
+  }
+
   &__navbar {
     transition: opacity 0.2s ease, background-color 0.2s ease;
   }

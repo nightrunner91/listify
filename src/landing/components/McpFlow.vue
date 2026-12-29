@@ -73,7 +73,11 @@
 
     <div ref="hubEl" class="mcp-hub">
       <div class="mcp-hub__head">
-        <span class="mcp-hub__logo"><b>Li</b>stify</span>
+        <ly-brand-logo
+          class="mcp-hub__logo"
+          inverse
+          alt=""
+        />
       </div>
       <ul class="mcp-hub__rows">
         <li
@@ -139,6 +143,7 @@ import {
   nextTick, onBeforeUnmount, onMounted, ref 
 } from 'vue'
 import { useI18n } from 'vue-i18n'
+import LyBrandLogo from '@/components/base/ly-logo/LyBrandLogo.vue'
 import {
   mcpClients, mcpHubRows, mcpSources 
 } from '../data/mcp.js'

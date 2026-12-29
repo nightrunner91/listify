@@ -255,15 +255,7 @@ html[data-motion="off"] .imports__preview {
 }
 
 .imp-sheet__brand {
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--lf-ink);
-}
-
-.imp-sheet__brand span {
-  color: var(--lf-teal-ink);
+  --ly-brand-logo-height: 14px;
 }
 
 .imp-sheet__body {

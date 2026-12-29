@@ -458,7 +458,7 @@ html[data-theme="dark"] .hero-stage__frame::after {
 }
 
 .lf-app--stage .lf-logo {
-  font-size: 19px;
+  --ly-brand-logo-height: 20px;
 }
 
 .lf-app--stage .lf-top__ic svg {

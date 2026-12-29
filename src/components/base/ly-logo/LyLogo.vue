@@ -1,22 +1,18 @@
 <script setup>
 import {
   NButton,
-  NH3,
-  NText
+  NH3
 } from 'naive-ui'
 import OpenIcon from 'phosphor-vue/dist/esm/components/PhList.vue.js'
 import CloseIcon from 'phosphor-vue/dist/esm/components/PhCaretLeft.vue.js'
-import { useRoute } from 'vue-router'
+import LyBrandLogo from '@/components/base/ly-logo/LyBrandLogo.vue'
 import { useMenuStore } from '@/stores/menu.store'
 import { useGridStore } from '@/stores/grid.store'
-import { useThemeStore } from '@/stores/theme.store'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
-const route = useRoute()
 const menuStore = useMenuStore()
 const gridStore = useGridStore()
-const themeStore = useThemeStore()
 </script>
 
 <template>
@@ -27,18 +23,10 @@ const themeStore = useThemeStore()
   >
     <router-link
       :to="{ name: 'Start' }"
-      style="text-decoration: none;"
+      class="ly-logo__link"
+      aria-label="Listify"
     >
-      <span class="ly-logo__container">
-        <n-text
-          class="ly-logo__prefix"
-          :style="{color: themeStore.categoryColor(route.meta.tag)}"
-        >Li</n-text>
-        <n-text
-          class="ly-logo__suffix"
-          depth="2"
-        >stify</n-text>
-      </span>
+      <ly-brand-logo alt="" />
     </router-link>
   </n-h3>
   <n-button
@@ -65,36 +53,23 @@ const themeStore = useThemeStore()
 
 <style lang="scss" scoped>
 .ly-logo {
-  &__container {
-    position: relative;
-    display: inline-block;
+  --ly-brand-logo-height: 26px;
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
 
     &:hover {
-      .ly-logo {
-        &__suffix {
-          transform: translateX(0);
-          opacity: 1;
-        }
-      }
+      opacity: 0.82;
     }
-  }
 
-  &__prefix {
-    position: relative;
-    transition: none !important;
-    z-index: 2;
-  }
-
-  &__suffix {
-    position: absolute;
-    top: 0;
-    left: 25px;
-    width: 100%;
-    display: block;
-    transform: translateX(-50%);
-    opacity: 0;
-    transition: transform 0.2s cubic-bezier(0.77,0,0.175,1), opacity 0.12s ease;
-    z-index: 1;
+    &:focus-visible {
+      outline: 2px solid var(--n-color-target, currentColor);
+      outline-offset: 4px;
+    }
   }
 }
 </style>

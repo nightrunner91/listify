@@ -41,8 +41,7 @@
   border-bottom: 1px solid var(--lf-line);
   color: var(--lf-muted);
 }
-.lf-logo { font-size: 17px; font-weight: 500; letter-spacing: -0.03em; color: var(--lf-ink); white-space: nowrap; }
-.lf-logo b { color: var(--lf-teal); font-weight: 500; }
+.lf-logo { --ly-brand-logo-height: 18px; }
 .lf-top__meta { font-size: 11.5px; color: var(--lf-muted); }
 .lf-top__sp { flex: 1; }
 .lf-top__ic { display: grid; place-items: center; width: 26px; height: 26px; color: var(--lf-soft); }

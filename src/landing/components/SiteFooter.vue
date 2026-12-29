@@ -15,7 +15,16 @@
       <div class="closing__links">
         <div class="grid">
           <div class="span-4 stack-4">
-            <a class="nav__logo" href="#top"><span class="nav__logo__pre">Li</span>stify</a>
+            <a
+              class="nav__logo"
+              href="#top"
+              aria-label="Listify"
+            >
+              <ly-brand-logo
+                inverse
+                alt=""
+              />
+            </a>
             <p class="footer__lede">
               {{ t('landing.footer.lede') }}
             </p>
@@ -58,6 +67,7 @@
 
 <script setup>
 import { useI18n } from 'vue-i18n'
+import LyBrandLogo from '@/components/base/ly-logo/LyBrandLogo.vue'
 
 const { t } = useI18n()
 </script>

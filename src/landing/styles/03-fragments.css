@@ -60,7 +60,7 @@
 /* a fragment on its own (the three step and feature cards) */
 .lf-frag { position: absolute; inset: 0; display: flex; flex-direction: column; min-height: 0; background: var(--lf-bg); overflow: hidden; }
 .lf-frag__head { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; flex: none; background: var(--lf-chrome); border-bottom: 1px solid var(--lf-line); color: var(--lf-muted); font-size: 10.5px; }
-.lf-frag__head .lf-logo { font-size: 13px; }
+.lf-frag__head .lf-logo { --ly-brand-logo-height: 13px; }
 .lf-frag__head .lf-top__ic { width: 18px; height: 18px; }
 .lf-frag__head .lf-top__ic svg { width: 12px; height: 12px; }
 .lf-frag__head .lf-avatar { width: 18px; height: 18px; font-size: 8px; }

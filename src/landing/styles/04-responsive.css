@@ -40,7 +40,7 @@
   .lf-card__num { font-size: 18px; }
   .lf-event:nth-of-type(n+3) { display: none; }
   .lf-top { height: 38px; padding: 0 11px; }
-  .lf-logo { font-size: 15px; }
+  .lf-logo { --ly-brand-logo-height: 15px; }
   .lf-top__ic { display: none; }
   .lf-frag__head { height: 30px; }
   .lf-frag__body { padding: 9px 10px; }

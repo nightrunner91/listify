@@ -323,17 +323,7 @@ html[data-motion="off"] .mcp-wire__pulse {
 }
 
 .mcp-hub__logo {
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-  white-space: nowrap;
-}
-
-.mcp-hub__logo b {
-  color: var(--accent);
-  font-weight: 500;
+  --ly-brand-logo-height: 17px;
 }
 
 .mcp-hub__rows {

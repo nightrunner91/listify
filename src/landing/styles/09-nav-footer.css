@@ -51,13 +51,14 @@
   }
 }
 
-/* the logo is the name itself: the first two letters in the brand teal, as in the app */
+/* the designer's lockup: mark and wordmark, 24px tall in the bar and 28 on the closing band */
 .nav__logo {
+  --ly-brand-logo-height: 24px;
   gap: 0;
 }
 
-.nav__logo__pre {
-  color: var(--accent);
+.footer .nav__logo {
+  --ly-brand-logo-height: 28px;
 }
 
 /* the name and the language control share the first track; the switcher sits right of the name */
@@ -511,6 +512,10 @@ html:not([data-theme="dark"]) .theme-toggle__moon {
   /* no menu sheet on this page: the bar keeps the name and the main button */
   .nav .nav__actions .btn {
     height: 44px;
+  }
+
+  .nav__logo {
+    --ly-brand-logo-height: 22px;
   }
 
   /* the phone bar has no room for the language code beside the name and the button; the flag still

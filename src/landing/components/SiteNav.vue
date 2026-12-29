@@ -3,7 +3,13 @@
     <div class="wrap nav__bar">
       <a class="skip-link" href="#top">{{ t('landing.nav.skip') }}</a>
       <div class="nav__brand">
-        <a class="nav__logo" href="#top"><span class="nav__logo__pre">Li</span>stify</a>
+        <a
+          class="nav__logo"
+          href="#top"
+          aria-label="Listify"
+        >
+          <ly-brand-logo alt="" />
+        </a>
         <LandingLanguageSwitcher />
       </div>
       <nav class="nav__links" :aria-label="t('landing.nav.sections')">
@@ -55,6 +61,7 @@ import {
   computed, onBeforeUnmount, onMounted, ref
 } from 'vue'
 import { useI18n } from 'vue-i18n'
+import LyBrandLogo from '@/components/base/ly-logo/LyBrandLogo.vue'
 import LandingLanguageSwitcher from './LandingLanguageSwitcher.vue'
 import { avatarUrl } from '@/utils/avatar'
 

@@ -65,7 +65,10 @@
             <div class="imp-sheet">
               <div class="imp-sheet__bar">
                 <span class="imp-sheet__title">{{ t('landing.imports.preview.title') }}</span>
-                <span class="imp-sheet__brand"><span>Li</span>stify</span>
+                <ly-brand-logo
+                  class="imp-sheet__brand"
+                  alt=""
+                />
               </div>
               <div class="imp-sheet__body">
                 <div class="imp-sheet__source">
@@ -127,6 +130,7 @@ import {
   computed, ref,
 } from 'vue'
 import { useI18n } from 'vue-i18n'
+import LyBrandLogo from '@/components/base/ly-logo/LyBrandLogo.vue'
 import {
   DEFAULT_IMPORT_SOURCE, importGroups, importSources,
 } from '../data/imports.js'

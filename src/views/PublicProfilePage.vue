@@ -34,6 +34,7 @@ import ArrowIcon from 'phosphor-vue/dist/esm/components/PhArrowRight.vue.js'
 import ActivityIcon from 'phosphor-vue/dist/esm/components/PhClockCounterClockwise.vue.js'
 import ListsIcon from 'phosphor-vue/dist/esm/components/PhListBullets.vue.js'
 import SearchIcon from 'phosphor-vue/dist/esm/components/PhMagnifyingGlass.vue.js'
+import LyBrandLogo from '@/components/base/ly-logo/LyBrandLogo.vue'
 import LyRecord from '@/features/records/components/ly-record/LyRecord.vue'
 import LyGithub from '@/components/base/ly-github/LyGithub.vue'
 import LyVersion from '@/components/base/ly-version/LyVersion.vue'
@@ -61,9 +62,6 @@ const route = useRoute()
 const router = useRouter()
 const themeVars = useThemeVars()
 const themeStore = useThemeStore()
-
-/** @description Back to the public landing page, outside the app's hash router */
-const goHome = () => { window.location.assign('/') }
 
 const logoColor = computed(() => (
   themeStore.currentTheme ? publicBrandColor.dark : publicBrandColor.light
@@ -416,15 +414,13 @@ watch(
       class="public-profile__navbar w-100 d-flex justify-content-center align-items-center h-56"
     >
       <div class="public-profile__navbar-inner d-flex align-items-center justify-content-between w-100 max-w-1200 px-4 px-sm-6">
-        <div
-          class="d-flex fz-20 font-weight-500 no-select cursor-pointer"
-          @click="goHome"
+        <a
+          href="/"
+          class="public-profile__brand no-select"
+          aria-label="Listify"
         >
-          <span :style="{ color: logoColor }">Li</span>
-          <n-text depth="2">
-            stify
-          </n-text>
-        </div>
+          <ly-brand-logo alt="" />
+        </a>
         <div class="public-profile__actions">
           <ly-theme-switcher />
           <ly-language-switcher />
@@ -788,6 +784,23 @@ watch(
 }
 
 .public-profile {
+  &__brand {
+    --ly-brand-logo-height: 26px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 4px;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.82;
+    }
+
+    &:focus-visible {
+      outline: 2px solid v-bind('logoColor');
+      outline-offset: 4px;
+    }
+  }
+
   &__actions {
     display: flex;
     align-items: center;
