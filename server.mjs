@@ -8,6 +8,12 @@ import {
 } from 'node:path'
 import { gzip } from 'node:zlib'
 import { promisify } from 'node:util'
+import {
+  inlineScriptHashes,
+  readBuildApiOrigin,
+  resolveApiOrigins,
+  securityHeaders,
+} from './csp.mjs'
 
 /* The production server for the built site.
 
@@ -52,11 +58,31 @@ const cacheFor = path => {
   return 'public, max-age=604800'
 }
 
+const API_ORIGINS = resolveApiOrigins(process.env.VITE_API_URL, readBuildApiOrigin(ROOT))
+
 const baseHeaders = {
+  ...securityHeaders({ apiOrigins: API_ORIGINS }),
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'X-Frame-Options': 'SAMEORIGIN',
-  'Strict-Transport-Security': 'max-age=31536000',
+}
+
+/* Inline scripts differ per prerendered page (JSON-LD per locale, the locale redirect), so the CSP
+   for an HTML document carries the hashes of the scripts that document actually contains. */
+const htmlCspCache = new Map()
+
+const cspForHtml = async (found, etag) => {
+  const key = `${found.file}:${etag}`
+  let hashes = htmlCspCache.get(key)
+  if (!hashes) {
+    hashes = inlineScriptHashes(await readFile(found.file, 'utf8'))
+    if (htmlCspCache.size > 200) htmlCspCache.clear()
+    htmlCspCache.set(key, hashes)
+  }
+  return securityHeaders({
+    scriptHashes: hashes,
+    apiOrigins: API_ORIGINS,
+  })['Content-Security-Policy']
 }
 
 const fileAt = async path => {
@@ -88,17 +114,20 @@ const gzCache = new Map()
 const serveFile = async (req, res, path, found) => {
   const ext = extname(found.file).toLowerCase()
   const etag = `W/"${found.info.size.toString(16)}-${Math.floor(found.info.mtimeMs).toString(16)}"`
+  const pageCsp = ext === '.html' ? await cspForHtml(found, etag) : null
   const headers = {
     'Content-Type': TYPES[ext] || 'application/octet-stream',
     'Cache-Control': cacheFor(path),
     ETag: etag,
     'Last-Modified': found.info.mtime.toUTCString(),
   }
+  if (pageCsp) headers['Content-Security-Policy'] = pageCsp
   if (path.startsWith('/cabinet/')) headers['X-Robots-Tag'] = 'noindex'
 
   if (req.headers['if-none-match'] === etag) {
     res.writeHead(304, {
       ...baseHeaders,
+      ...(pageCsp ? { 'Content-Security-Policy': pageCsp } : {}),
       'Cache-Control': headers['Cache-Control'],
       ETag: etag 
     })

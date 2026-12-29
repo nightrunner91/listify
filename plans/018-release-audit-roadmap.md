@@ -12,7 +12,7 @@
 | R02 | Несколько живых сессий на аккаунт | P0 | DONE (код и тесты) |
 | R03 | Refresh-токен без localStorage и без тела ответа | P0 | DONE (код и тесты) |
 | R04 | Локализация ошибок API по кодам | P0 | DONE (код и каталоги) |
-| R05 | CSP и Permissions-Policy на фронтенде | P0 | TODO |
+| R05 | CSP и Permissions-Policy на фронтенде | P0 | DONE (код и проверка в браузере) |
 | R06 | Индексируемые публичные профили и /collections | P1 | TODO |
 | R07 | Аватары DiceBear внутри своего домена | P1 | TODO |
 | R08 | bcrypt: предел 72 байта | P1 | TODO |

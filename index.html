@@ -36,7 +36,7 @@
   <meta name="theme-color" content="#f8f7f3">
   <link rel="preload" href="/assets/fonts/OnestRegular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/OnestMedium.woff2" as="font" type="font/woff2" crossorigin>
-  <script>if (location.hash.startsWith('#/')) location.replace('/cabinet/' + location.hash)</script>
+  <script src="/assets/bootstrap/hash-redirect.js"></script>
   <link rel="stylesheet" href="/assets/system.css">
   <link rel="stylesheet" href="/assets/ui/cards.css">
   <link rel="stylesheet" href="/assets/motion/motion.css">
@@ -45,22 +45,11 @@
   <link rel="stylesheet" href="/assets/layout/layout.css">
   <link rel="stylesheet" href="/assets/icons/icon.css">
   <link rel="stylesheet" href="/src/landing/styles/landing.css">
-  <script>
-    try {
-      var storedTheme = localStorage.getItem('theme');
-      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      var themeMode = storedTheme === 'dark' || (storedTheme === 'system' && prefersDark) ? 'dark' : 'light';
-      document.documentElement.dataset.theme = themeMode;
-      if (localStorage.getItem('motion') === 'off') document.documentElement.dataset.motion = 'off';
-      var themeMeta = document.querySelector('meta[name="theme-color"]');
-      var themePaper = getComputedStyle(document.documentElement).getPropertyValue('--p-bg').trim();
-      if (themeMeta && themePaper) themeMeta.setAttribute('content', themePaper);
-    } catch (e) { document.documentElement.dataset.theme = 'light'; }
-  </script>
+  <script src="/assets/bootstrap/landing-theme.js"></script>
   <!-- locale-redirect -->
-  <script>if (document.documentElement.dataset.motion !== 'off') { document.documentElement.classList.add('m-enter'); setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700) }</script>
+  <script src="/assets/bootstrap/landing-enter.js"></script>
   <script defer src="/assets/backgrounds/backgrounds.js"></script>
-  <script>document.documentElement.classList.add('mo-js'); setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500)</script>
+  <script src="/assets/bootstrap/landing-motion.js"></script>
   <link rel="modulepreload" href="/assets/moments/moments.js">
   <link rel="modulepreload" href="/assets/moments/lib.js">
   <link rel="modulepreload" href="/assets/moments/liquid-type/moment.js">
@@ -68,8 +57,7 @@
 </head>
 
 <body class="bg-paper bg-topglow">
-  <svg class="lf-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"
-    style="position:absolute;width:0;height:0;overflow:hidden">
+  <svg class="lf-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <symbol id="i-home" viewBox="0 0 256 256">
       <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
         <path

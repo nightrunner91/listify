@@ -10,6 +10,7 @@ import {
   SITE_URL, absoluteUrl
 } from '../site.config.mjs'
 import { faqItems } from '../src/landing/data/faq.mjs'
+import { apiOriginFromUrl } from '../csp.mjs'
 import {
   LANDING_LOCALES, landingLocaleCodes
 } from '../src/landing/locales.mjs'
@@ -231,6 +232,12 @@ for (const locale of LANDING_LOCALES) {
   await writeFile(file, html)
   console.log(`prerender: ${locale.code} -> ${file.slice(distDir.length + 1)} (${(markup.length / 1024).toFixed(1)} kB of markup)`)
 }
+
+/* The frontend's API origin is baked in at build time (VITE_API_URL); persist it next to the
+   static files so server.mjs and vite preview can put the right origin in connect-src without
+   needing the build variable in their own environment. */
+const cspMeta = { apiOrigin: apiOriginFromUrl(process.env.VITE_API_URL) }
+await writeFile(resolve(distDir, 'csp-meta.json'), `${JSON.stringify(cspMeta, null, 2)}\n`)
 
 /* The set of pages meant to be crawled. Public profiles live under /cabinet/ and stay blocked until
    they get real, server-rendered URLs of their own. */

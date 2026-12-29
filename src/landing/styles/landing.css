@@ -19,6 +19,14 @@
 @import "./15-profile.css";
 @import "./16-mcp.css";
 
+/* The shared icon sprite stays in the document but takes no space. */
+.lf-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
 /* Controls and disclosure headings are not prose: clicking them never leaves their labels selected. */
 a,
 button,
