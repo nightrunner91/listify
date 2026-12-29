@@ -2,11 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32x32.png?v=2" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+    <link rel="manifest" href="/site.webmanifest?v=2">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- public-meta -->
     <meta name="robots" content="noindex">
@@ -14,7 +14,50 @@
     <!-- /public-meta -->
     <script src="/assets/cabinet/theme.js"></script>
     <link rel="stylesheet" href="/assets/motion/off.css">
-    <link rel="stylesheet" href="/assets/cabinet/preloader.css">
+    <style>
+      :root {
+        --preloader-bg: #ffffff;
+      }
+      :root[data-theme="dark"] {
+        --preloader-bg: #121212;
+      }
+      body {
+        margin: 0;
+        background-color: var(--preloader-bg);
+      }
+      .preloader-container {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: var(--preloader-bg);
+      }
+      .preloader-brand {
+        line-height: 0;
+        animation: preloader-fade 1.5s ease-in-out infinite;
+      }
+      .preloader-logo {
+        display: block;
+        height: 38px;
+        width: auto;
+      }
+      .preloader-logo--dark {
+        display: none;
+      }
+      :root[data-theme="dark"] .preloader-logo--light {
+        display: none;
+      }
+      :root[data-theme="dark"] .preloader-logo--dark {
+        display: block;
+      }
+      @keyframes preloader-fade {
+        0% { opacity: 0.5; }
+        50% { opacity: 1; }
+        100% { opacity: 0.5; }
+      }
+    </style>
   </head>
   <body>
     <div id="app">
@@ -24,15 +67,15 @@
             class="preloader-logo preloader-logo--light"
             src="/assets/brand/listify-logo-light.svg"
             alt="Listify"
-            width="1516"
-            height="427"
+            width="135"
+            height="38"
           >
           <img
             class="preloader-logo preloader-logo--dark"
             src="/assets/brand/listify-logo-dark.svg"
             alt="Listify"
-            width="1516"
-            height="427"
+            width="135"
+            height="38"
           >
         </div>
       </div>

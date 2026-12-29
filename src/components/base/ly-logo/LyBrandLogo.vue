@@ -20,16 +20,16 @@ defineProps({
       class="ly-brand-logo__img ly-brand-logo__img--light"
       src="/assets/brand/listify-logo-light.svg"
       :alt="alt"
-      width="1516"
-      height="427"
+      width="142"
+      height="40"
       decoding="async"
     >
     <img
       class="ly-brand-logo__img ly-brand-logo__img--dark"
       src="/assets/brand/listify-logo-dark.svg"
       :alt="alt"
-      width="1516"
-      height="427"
+      width="142"
+      height="40"
       decoding="async"
     >
   </span>

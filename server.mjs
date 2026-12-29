@@ -62,7 +62,9 @@ const cacheFor = path => {
   if (path.startsWith('/assets/fonts/') || path.startsWith('/assets/icons/') || path.startsWith('/assets/avatars/')) {
     return 'public, max-age=31536000, immutable'
   }
-  return 'public, max-age=604800'
+  /* Public files keep stable names (favicons, manifest, brand SVGs, bootstrap CSS), so they must
+     revalidate through ETag instead of staying stale for a week after a deploy. */
+  return 'no-cache'
 }
 
 const API_ORIGINS = resolveApiOrigins(process.env.VITE_API_URL, readBuildApiOrigin(ROOT))
