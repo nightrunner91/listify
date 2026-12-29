@@ -9,6 +9,11 @@ import swaggerUi from '@fastify/swagger-ui'
 import Fastify from 'fastify'
 
 import { validateOAuthConfig } from './config/oauth.js'
+import {
+  GLOBAL_RATE_LIMIT,
+  parseTrustProxy,
+  rateLimitKeyGenerator,
+} from './config/rate-limit.js'
 import { checkDbConnection } from './db/index.js'
 import publicCorsPlugin from './plugins/public-cors.js'
 import i18nPlugin from './plugins/i18n.js'
@@ -28,6 +33,7 @@ export async function buildApp() {
   validateOAuthConfig()
 
   const app = Fastify({
+    trustProxy: parseTrustProxy(),
     logger: {
       level: process.env.NODE_ENV === 'production' ? 'info' : 'debug',
       transport: process.env.NODE_ENV !== 'production'
@@ -80,8 +86,9 @@ export async function buildApp() {
 
   await app.register(rateLimit, {
     global: true,
-    max: 200,
-    timeWindow: '1 minute',
+    max: GLOBAL_RATE_LIMIT.max,
+    timeWindow: GLOBAL_RATE_LIMIT.timeWindow,
+    keyGenerator: rateLimitKeyGenerator,
     errorResponseBuilder: (request) => {
       const error = new Error(
         request.t ? request.t('errors.RATE_LIMITED') : 'Too many requests, please try again later.',

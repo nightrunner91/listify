@@ -99,7 +99,13 @@ export default async function oauthRoutes(app) {
   // ─── GET /api/oauth/authorize ─────────────────────────────────────────────
 
   app.get('/api/oauth/authorize', {
-    config: PUBLIC_ROUTE_CONFIG,
+    config: {
+      cors: false,
+      rateLimit: {
+        max: 60,
+        timeWindow: '15 minutes',
+      },
+    },
     schema: {
       tags: ['OAuth'],
       summary: 'Start OAuth authorization (browser redirect)',
@@ -215,7 +221,13 @@ export default async function oauthRoutes(app) {
   // ─── POST /api/oauth/token ────────────────────────────────────────────────
 
   app.post('/api/oauth/token', {
-    config: PUBLIC_ROUTE_CONFIG,
+    config: {
+      cors: false,
+      rateLimit: {
+        max: 60,
+        timeWindow: '15 minutes',
+      },
+    },
     schema: {
       tags: ['OAuth'],
       summary: 'Exchange authorization code or refresh token',
@@ -281,7 +293,13 @@ export default async function oauthRoutes(app) {
   // ─── POST /api/oauth/revoke ───────────────────────────────────────────────
 
   app.post('/api/oauth/revoke', {
-    config: PUBLIC_ROUTE_CONFIG,
+    config: {
+      cors: false,
+      rateLimit: {
+        max: 30,
+        timeWindow: '15 minutes',
+      },
+    },
     schema: {
       tags: ['OAuth'],
       summary: 'Revoke an access or refresh token (RFC 7009)',

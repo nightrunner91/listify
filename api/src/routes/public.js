@@ -30,6 +30,12 @@ export default async function publicRoutes(app) {
   // ─── GET /api/public/check-handle/:handle ───────────────────────────────
 
   app.get('/check-handle/:handle', {
+    config: {
+      rateLimit: {
+        max: 60,
+        timeWindow: '1 minute',
+      },
+    },
     schema: {
       tags: ['Public'],
       summary: 'Check handle availability',
@@ -71,6 +77,12 @@ export default async function publicRoutes(app) {
   // ─── GET /api/public/users ────────────────────────────────────────────────
 
   app.get('/users', {
+    config: {
+      rateLimit: {
+        max: 60,
+        timeWindow: '1 minute',
+      },
+    },
     schema: {
       tags: ['Public'],
       summary: 'Public user directory',
@@ -206,6 +218,12 @@ export default async function publicRoutes(app) {
   // ─── GET /api/public/user/:identifier ─────────────────────────────────────
 
   app.get('/user/:identifier', {
+    config: {
+      rateLimit: {
+        max: 120,
+        timeWindow: '1 minute',
+      },
+    },
     schema: {
       tags: ['Public'],
       summary: 'Public profile',
