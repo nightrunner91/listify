@@ -20,6 +20,84 @@ import {
   sql
 } from 'drizzle-orm'
 import { RESERVED_HANDLES } from './users.js'
+import { renderProfileShareImage } from '../services/share-image.service.js'
+
+const publicUserSelect = {
+  id: users.id,
+  username: users.username,
+  handle: users.handle,
+  avatarStyle: users.avatarStyle,
+  avatarSeed: users.avatarSeed,
+  avatarOptions: users.avatarOptions,
+  backgroundColor: users.backgroundColor,
+  isPublic: users.isPublic,
+  publicCategories: users.publicCategories,
+  createdAt: users.createdAt,
+}
+
+/**
+ * Resolve a public profile by handle, full UUID or short UUID prefix.
+ * Returns `{ user }` for a public profile or `{ status, body }` describing the error.
+ */
+async function resolvePublicUser(identifier) {
+  const isFullUuid = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(identifier)
+  const isShortUuid = !isFullUuid && /^[0-9a-fA-F]{8,}$/.test(identifier)
+
+  let condition
+  if (isFullUuid) {
+    condition = eq(users.id, identifier)
+  } else {
+    // Try handle first, then fall back to short UUID prefix (cast uuid → text, then ILIKE)
+    const [byHandle] = await db
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.handle, identifier.toLowerCase()))
+      .limit(1)
+
+    if (byHandle) {
+      condition = eq(users.id, byHandle.id)
+    } else if (isShortUuid) {
+      // Resolve by UUID prefix: CAST(id AS TEXT) ILIKE 'abc12345%'
+      condition = sql`CAST(${users.id} AS TEXT) ILIKE ${identifier.toLowerCase() + '%'}`
+    } else {
+      return {
+        status: 404,
+        body: {
+          error: 'NOT_FOUND',
+          message: 'User not found'
+        }
+      }
+    }
+  }
+
+  const [user] = await db
+    .select(publicUserSelect)
+    .from(users)
+    .where(condition)
+    .limit(1)
+
+  if (!user) {
+    return {
+      status: 404,
+      body: {
+        error: 'NOT_FOUND',
+        message: 'User not found'
+      }
+    }
+  }
+
+  if (!user.isPublic) {
+    return {
+      status: 404,
+      body: {
+        error: 'PROFILE_PRIVATE',
+        message: 'This profile is private'
+      }
+    }
+  }
+
+  return { user }
+}
 
 /**
  * Public routes — no authentication required.
@@ -236,65 +314,11 @@ export default async function publicRoutes(app) {
       },
     },
   }, async (request, reply) => {
-    const { identifier } = request.params
-    const isFullUuid = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(identifier)
-    const isShortUuid = !isFullUuid && /^[0-9a-fA-F]{8,}$/.test(identifier)
-    
-    let condition
-    if (isFullUuid) {
-      condition = eq(users.id, identifier)
-    } else {
-      // Try handle first, then fall back to short UUID prefix (cast uuid → text, then ILIKE)
-      const [byHandle] = await db
-        .select({ id: users.id })
-        .from(users)
-        .where(eq(users.handle, identifier.toLowerCase()))
-        .limit(1)
-      
-      if (byHandle) {
-        condition = eq(users.id, byHandle.id)
-      } else if (isShortUuid) {
-        // Resolve by UUID prefix: CAST(id AS TEXT) ILIKE 'abc12345%'
-        condition = sql`CAST(${users.id} AS TEXT) ILIKE ${identifier.toLowerCase() + '%'}`
-      } else {
-        return reply.status(404).send({
-          error: 'NOT_FOUND',
-          message: 'User not found' 
-        })
-      }
+    const resolved = await resolvePublicUser(request.params.identifier)
+    if (!resolved.user) {
+      return reply.status(resolved.status).send(resolved.body)
     }
-
-    // Fetch user — only serve if they opted in to public visibility
-    const [user] = await db
-      .select({
-        id: users.id,
-        username: users.username,
-        handle: users.handle,
-        avatarStyle: users.avatarStyle,
-        avatarSeed: users.avatarSeed,
-        avatarOptions: users.avatarOptions,
-        backgroundColor: users.backgroundColor,
-        isPublic: users.isPublic,
-        publicCategories: users.publicCategories,
-        createdAt: users.createdAt,
-      })
-      .from(users)
-      .where(condition)
-      .limit(1)
-
-    if (!user) {
-      return reply.status(404).send({
-        error: 'NOT_FOUND',
-        message: 'User not found'
-      })
-    }
-
-    if (!user.isPublic) {
-      return reply.status(404).send({
-        error: 'PROFILE_PRIVATE',
-        message: 'This profile is private'
-      })
-    }
+    const { user } = resolved
 
     const publicCategories = VALID_CATEGORIES.filter(
       category => (user.publicCategories ?? []).includes(category)
@@ -402,5 +426,47 @@ export default async function publicRoutes(app) {
       customLists: publicCustomLists,
       activities: recentActivities,
     })
+  })
+
+  // ─── GET /api/public/user/:identifier/share.png ────────────────────────────
+
+  app.get('/user/:identifier/share.png', {
+    config: {
+      rateLimit: {
+        max: 120,
+        timeWindow: '1 minute',
+      },
+    },
+    schema: {
+      tags: ['Public'],
+      summary: 'Public profile share image',
+      description: 'Renders a 1200×630 PNG card with the user avatar and profile background colour for Open Graph and social previews.',
+      security: [],
+      params: {
+        type: 'object',
+        required: ['identifier'],
+        properties: {identifier: {type: 'string',}},
+      },
+    },
+  }, async (request, reply) => {
+    const resolved = await resolvePublicUser(request.params.identifier)
+    if (!resolved.user) {
+      return reply.status(resolved.status).send(resolved.body)
+    }
+
+    const { png, etag } = renderProfileShareImage(resolved.user)
+    const headers = {
+      'Content-Type': 'image/png',
+      'Cache-Control': 'public, max-age=300, stale-while-revalidate=3600',
+      'Cross-Origin-Resource-Policy': 'cross-origin',
+      'ETag': etag,
+      'X-Content-Type-Options': 'nosniff',
+    }
+
+    if (request.headers['if-none-match'] === etag) {
+      return reply.code(304).headers(headers).send()
+    }
+
+    return reply.headers(headers).send(png)
   })
 }

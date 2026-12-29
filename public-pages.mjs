@@ -184,6 +184,15 @@ export function avatarUrlForUser(user, apiBase) {
   })
 }
 
+/** Raster share card (avatar on the profile background colour) used as og:image. */
+export function shareImageUrlForUser(user, identifier, apiBase) {
+  if (!user) return null
+  const base = String(apiBase || resolvePublicAvatarBase()).replace(/\/+$/, '')
+  const key = user.handle || user.id || identifier
+  if (!base || !key) return null
+  return `${base}/public/user/${encodeURIComponent(key)}/share.png`
+}
+
 const jsonLdScript = data => (
   `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
 )
@@ -280,7 +289,8 @@ function profileHead(profile, identifier, locale, catalog, avatarBase) {
     stats: stats.join(' · '),
   })
   const avatar = avatarUrlForUser(user, avatarBase)
-  const image = avatar || absoluteUrl('/share.jpg')
+  const shareImage = avatar ? shareImageUrlForUser(user, identifier, avatarBase) : null
+  const image = shareImage || absoluteUrl('/share.jpg')
   const imageAlt = avatar
     ? `${displayName}${handle ? ` (@${handle})` : ''}`
     : translate(catalog, 'landing.meta.imageAlt')
@@ -307,7 +317,7 @@ function profileHead(profile, identifier, locale, catalog, avatarBase) {
         identifier: handle 
       } : {}),
       url: canonical,
-      ...(avatar ? { image: avatar } : {}),
+      image,
       description,
       ...(validCreatedAt ? { dateCreated: validCreatedAt } : {}),
     },
@@ -321,8 +331,8 @@ function profileHead(profile, identifier, locale, catalog, avatarBase) {
     ogType: 'profile',
     image,
     imageAlt,
-    imageWidth: avatar ? undefined : 1200,
-    imageHeight: avatar ? undefined : 630,
+    imageWidth: 1200,
+    imageHeight: 630,
     profileUsername: handle || undefined,
     jsonLd,
   })
