@@ -38,6 +38,7 @@ import LyBrandLogo from '@/components/base/ly-logo/LyBrandLogo.vue'
 import LyRecord from '@/features/records/components/ly-record/LyRecord.vue'
 import LyGithub from '@/components/base/ly-github/LyGithub.vue'
 import LyVersion from '@/components/base/ly-version/LyVersion.vue'
+import { publicApiBase } from '@/utils/public-api.js'
 import LyThemeSwitcher from '@/components/base/ly-theme-switcher/LyThemeSwitcher.vue'
 import LyLanguageSwitcher from '@/components/base/ly-language-switcher/LyLanguageSwitcher.vue'
 import LyScroller from '@/components/base/ly-scroller/LyScroller.vue'
@@ -168,12 +169,7 @@ async function fetchPublicProfile() {
   loading.value = true
   error.value = null
   try {
-    let apiBase = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:3001/api' : '/api')
-    if (apiBase && !apiBase.startsWith('http') && !apiBase.startsWith('/')) apiBase = `https://${apiBase}`
-    if (apiBase.endsWith('/')) apiBase = apiBase.slice(0, -1)
-    if (apiBase && !apiBase.endsWith('/api')) apiBase = `${apiBase}/api`
-
-    const response = await fetch(`${apiBase}/public/user/${route.params.identifier}`)
+    const response = await fetch(`${publicApiBase()}/public/user/${route.params.identifier}`)
     if (!response.ok) {
       const data = await response.json().catch(() => ({}))
       if (response.status === 404) {

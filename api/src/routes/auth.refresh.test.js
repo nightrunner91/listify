@@ -4,11 +4,15 @@ import {
   after, before, describe, test
 } from 'node:test'
 import assert from 'node:assert'
-import { eq } from 'drizzle-orm'
+import {
+  and, eq, lt
+} from 'drizzle-orm'
 import bcrypt from 'bcrypt'
 import { buildApp } from '../app.js'
 import { db } from '../db/index.js'
-import { refreshTokens, users } from '../db/schema.js'
+import {
+  refreshTokens, users 
+} from '../db/schema.js'
 import { createOAuthCode } from '../services/google.service.js'
 
 let app
@@ -119,9 +123,6 @@ describe('refresh token stays in the httpOnly cookie', () => {
     assert.ok(rotated)
     assert.notStrictEqual(rotated, original)
 
-    const reused = await refreshWith(original)
-    assert.strictEqual(reused.statusCode, 401)
-
     const bodyOnly = await app.inject({
       method: 'POST',
       url: '/api/auth/refresh',
@@ -130,12 +131,47 @@ describe('refresh token stays in the httpOnly cookie', () => {
     assert.strictEqual(bodyOnly.statusCode, 401)
     assert.strictEqual(cookie(bodyOnly, 'listify_refresh'), undefined)
 
+    // The rotated parent stays usable only for the short concurrency grace window.
+    await db
+      .update(refreshTokens)
+      .set({ expiresAt: new Date(Date.now() - 1000) })
+      .where(and(eq(refreshTokens.userId, userId), lt(refreshTokens.expiresAt, new Date(Date.now() + 5 * 60_000))))
+
+    const reused = await refreshWith(original)
+    assert.strictEqual(reused.statusCode, 401)
+
     const missing = await app.inject({
       method: 'POST',
       url: '/api/auth/refresh',
       payload: {},
     })
     assert.strictEqual(missing.statusCode, 401)
+  })
+
+  test('concurrent refreshes with the same cookie all succeed during the grace window', async () => {
+    const login = await app.inject({
+      method: 'POST',
+      url: '/api/auth/login',
+      payload: {
+        email,
+        password
+      },
+    })
+    const original = cookie(login, 'listify_refresh').value
+
+    const responses = await Promise.all(
+      Array.from({ length: 4 }, () => refreshWith(original))
+    )
+    for (const response of responses) {
+      assert.strictEqual(response.statusCode, 200, response.body)
+      assert.ok(response.json().accessToken)
+      const rotated = cookie(response, 'listify_refresh')
+      assert.ok(rotated?.value)
+      assert.notStrictEqual(rotated.value, original)
+    }
+
+    const next = await refreshWith(cookie(responses[0], 'listify_refresh').value)
+    assert.strictEqual(next.statusCode, 200, next.body)
   })
 
   test('legacy opaque refresh tokens are rejected even with the uid cookie', async () => {

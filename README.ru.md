@@ -225,7 +225,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"  # се
 > [!NOTE]
 > `GOOGLE_BOOKS_API_KEY` есть в `api/.env.example`, но текущий код её не использует: поиск книг работает через iTunes Search API. Jikan (аниме и манга) и iTunes (книги и музыка) не требуют API-ключей.
 
-Переменная сборки фронтенда `VITE_API_URL` задаёт origin API (например, `https://api.example.com`). Если её не указывать, кабинет обращается к `/api` на том же origin. Публичный адрес сайта для canonical-ссылок, Open Graph, `robots.txt` и `sitemap.xml` задаётся в `site.config.mjs`. Production-сервер (`server.mjs`) использует зашитый origin API для метаданных публичных профилей; задайте `API_URL` во время запуска, если origin API отличается от собранного или не зашит в сборку.
+Браузер всегда обращается к `/api` на origin кабинета. Переменная сборки фронтенда `VITE_API_URL` задаёт upstream-origin API (например, `https://api.example.com`), куда `server.mjs` проксирует `/api`: так httpOnly refresh-cookie остаётся first-party. Во время запуска origin можно переопределить через `API_URL`. Если `dist/` обслуживает статический хостинг, настройте там такой же rewrite `/api`; прямые cross-site запросы к API с cookie современные браузеры блокируют. Публичный адрес сайта для canonical-ссылок, Open Graph, `robots.txt` и `sitemap.xml` задаётся в `site.config.mjs`.
 
 ## Как это работает
 
@@ -317,7 +317,7 @@ npm run db:migrate:prod
 npm run start:prod
 ```
 
-3. Укажите публичный origin сайта в `SITE_URL` в `site.config.mjs`, затем соберите и запустите фронтенд. `VITE_API_URL` подставляется во время сборки, поэтому задайте её перед `npm run build`, если API находится на другом origin:
+3. Укажите публичный origin сайта в `SITE_URL` в `site.config.mjs`, затем соберите и запустите фронтенд. `VITE_API_URL` подставляется во время сборки как upstream для прокси `/api`, поэтому задайте её перед `npm run build`, если API находится на другом origin (или задайте `API_URL` во время запуска):
 
 ```bash
 npm ci
@@ -325,7 +325,7 @@ VITE_API_URL=https://api.example.com npm run build
 PORT=8080 npm start
 ```
 
-`npm start` запускает `server.mjs`, который отдаёт `dist/` с корректными 404, cache-заголовками и gzip. Вместо него `dist/` может обслуживать любой статический хостинг.
+`npm start` запускает `server.mjs`, который отдаёт `dist/` с корректными 404, cache-заголовками и gzip и проксирует `/api` на origin API. Вместо него `dist/` может обслуживать статический хостинг, если настроить такой же reverse proxy для `/api`.
 
 4. Если включён вход через Google, добавьте production-callback (`https://<api-host>/api/auth/google/callback`) в OAuth-клиент Google и задайте `GOOGLE_OAUTH_REDIRECT_URI` и `FRONTEND_URL`. В production cookie требуют HTTPS, а `FRONTEND_ORIGINS` должен содержать точный origin фронтенда.
 5. Для дополнительных функций метаданных добавьте `RAWG_API_KEY`, `TMDB_API_KEY`, `STEAM_API_KEY` или `ALTCHA_HMAC_SECRET`. Чтобы создать демо-аккаунты в production, запустите скрипт сида из `api/` (см. `api/scripts/seed-demo-users.js`).

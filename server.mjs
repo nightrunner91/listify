@@ -2,7 +2,10 @@ import {
   readFile, stat 
 } from 'node:fs/promises'
 import { createReadStream } from 'node:fs'
-import { createServer } from 'node:http'
+import {
+  createServer, request as httpRequest
+} from 'node:http'
+import { request as httpsRequest } from 'node:https'
 import {
   extname, resolve, sep 
 } from 'node:path'
@@ -67,7 +70,16 @@ const cacheFor = path => {
   return 'no-cache'
 }
 
-const API_ORIGINS = resolveApiOrigins(process.env.VITE_API_URL, readBuildApiOrigin(ROOT))
+const BUILD_API_ORIGIN = readBuildApiOrigin(ROOT)
+const API_ORIGINS = resolveApiOrigins(process.env.VITE_API_URL, BUILD_API_ORIGIN)
+/* Browser requests stay on this origin under /api; the cabinet's httpOnly refresh cookie is then
+   first-party even when the API lives on a separate Railway service. API_URL can override the
+   build-time origin at runtime (for example an internal service hostname). */
+const API_UPSTREAM = resolveApiOrigins(
+  process.env.API_URL,
+  process.env.VITE_API_URL,
+  BUILD_API_ORIGIN,
+)[0] || null
 const PUBLIC_API_BASES = resolvePublicApiBases({
   env: process.env,
   distRoot: ROOT,
@@ -160,6 +172,58 @@ const send = (res, status, headers, body = '') => {
     ...headers 
   })
   res.end(body)
+}
+
+const PROXY_STRIPPED_HEADERS = [
+  'connection',
+  'keep-alive',
+  'proxy-authenticate',
+  'proxy-authorization',
+  'te',
+  'trailer',
+  'transfer-encoding',
+  'upgrade',
+]
+
+const proxyApiRequest = (req, res, upstream, pathAndSearch) => {
+  const target = new URL(pathAndSearch, upstream)
+  const headers = {
+    ...req.headers,
+    host: target.host,
+  }
+  for (const name of PROXY_STRIPPED_HEADERS) delete headers[name]
+
+  const transport = target.protocol === 'https:' ? httpsRequest : httpRequest
+  const upstreamReq = transport(target, {
+    method: req.method,
+    headers,
+  }, (upstreamRes) => {
+    const responseHeaders = {...upstreamRes.headers,}
+    for (const name of PROXY_STRIPPED_HEADERS) delete responseHeaders[name]
+    res.writeHead(upstreamRes.statusCode || 502, responseHeaders)
+    upstreamRes.pipe(res)
+  })
+
+  upstreamReq.on('error', (error) => {
+    console.error('listify: API proxy request failed:', error.message)
+    if (res.headersSent) {
+      res.destroy()
+      return
+    }
+    const body = JSON.stringify({
+      error: 'API_UNAVAILABLE',
+      message: 'API is temporarily unavailable',
+    })
+    res.writeHead(502, {
+      ...baseHeaders,
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'Content-Length': Buffer.byteLength(body),
+    })
+    res.end(body)
+  })
+  req.on('aborted', () => upstreamReq.destroy())
+  req.pipe(upstreamReq)
 }
 
 const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.mjs', '.json', '.xml', '.txt', '.svg'])
@@ -255,22 +319,42 @@ const notFound = async (req, res) => {
 }
 
 const server = createServer(async (req, res) => {
+  let path
+  let search = ''
+  let pathAndSearch = ''
+  try {
+    const url = new URL(req.url, 'http://localhost')
+    pathAndSearch = `${url.pathname}${url.search}`
+    path = decodeURIComponent(url.pathname)
+    search = url.search
+  } catch {
+    send(res, 400, { 'Content-Type': 'text/plain; charset=utf-8' }, 'Bad request\n')
+    return
+  }
+
+  /* Keep browser API calls same-origin so the refresh cookie is first-party. */
+  if (path === '/api' || path.startsWith('/api/')) {
+    if (!API_UPSTREAM) {
+      const body = JSON.stringify({
+        error: 'API_UNAVAILABLE',
+        message: 'API upstream is not configured',
+      })
+      send(res, 502, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'Content-Length': Buffer.byteLength(body),
+      }, body)
+      return
+    }
+    proxyApiRequest(req, res, API_UPSTREAM, pathAndSearch)
+    return
+  }
+
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     send(res, 405, {
       Allow: 'GET, HEAD',
       'Content-Type': 'text/plain; charset=utf-8' 
     }, 'Method not allowed\n')
-    return
-  }
-
-  let path
-  let search = ''
-  try {
-    const url = new URL(req.url, 'http://localhost')
-    path = decodeURIComponent(url.pathname)
-    search = url.search
-  } catch {
-    send(res, 400, { 'Content-Type': 'text/plain; charset=utf-8' }, 'Bad request\n')
     return
   }
 

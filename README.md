@@ -225,7 +225,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"  # cook
 > [!NOTE]
 > `GOOGLE_BOOKS_API_KEY` is present in `api/.env.example` but is not read by the current code; book search uses the iTunes Search API. Jikan (anime and manga) and iTunes (books and music) need no API keys.
 
-The frontend build variable `VITE_API_URL` sets the API origin (for example `https://api.example.com`). If omitted, the cabinet calls `/api` on the same origin. The public site URL used for canonical links, Open Graph, `robots.txt` and `sitemap.xml` is defined in `site.config.mjs`. The production server (`server.mjs`) reuses the baked API origin for public profile metadata; set `API_URL` at runtime if the API origin differs from the build-time value or is not baked in.
+The browser always calls `/api` on the cabinet origin. The frontend build variable `VITE_API_URL` sets the upstream API origin (for example `https://api.example.com`) that `server.mjs` proxies `/api` to, keeping the httpOnly refresh cookie first-party. Set `API_URL` at runtime to override the baked origin. If `dist/` is served by a static host instead, configure the same `/api` rewrite there; direct cross-site API calls with cookies are blocked by modern browsers. The public site URL used for canonical links, Open Graph, `robots.txt` and `sitemap.xml` is defined in `site.config.mjs`.
 
 ## How It Works
 
@@ -317,7 +317,7 @@ npm run db:migrate:prod
 npm run start:prod
 ```
 
-3. Set `SITE_URL` in `site.config.mjs` to your public site origin, then build and serve the frontend. `VITE_API_URL` is baked in at build time, so set it before `npm run build` when the API is on another origin:
+3. Set `SITE_URL` in `site.config.mjs` to your public site origin, then build and serve the frontend. `VITE_API_URL` is baked in at build time as the upstream for the `/api` proxy, so set it before `npm run build` when the API is on another origin (or set `API_URL` at runtime):
 
 ```bash
 npm ci
@@ -325,7 +325,7 @@ VITE_API_URL=https://api.example.com npm run build
 PORT=8080 npm start
 ```
 
-`npm start` runs `server.mjs`, which serves `dist/` with proper 404s, cache headers and gzip. Any static host can serve `dist/` instead.
+`npm start` runs `server.mjs`, which serves `dist/` with proper 404s, cache headers and gzip and proxies `/api` to the API origin. A static host can serve `dist/` instead if it provides the same `/api` reverse proxy.
 
 4. If Google sign-in is enabled, add the production callback URI (`https://<api-host>/api/auth/google/callback`) to the Google OAuth client and set `GOOGLE_OAUTH_REDIRECT_URI` and `FRONTEND_URL`. Production cookies require HTTPS and `FRONTEND_ORIGINS` must contain the exact frontend origin.
 5. For optional metadata features add `RAWG_API_KEY`, `TMDB_API_KEY`, `STEAM_API_KEY` or `ALTCHA_HMAC_SECRET`. To seed demo accounts in production, run the seeding script from `api/` (see `api/scripts/seed-demo-users.js`).

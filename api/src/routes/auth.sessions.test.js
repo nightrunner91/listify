@@ -4,10 +4,14 @@ import {
   after, before, describe, test
 } from 'node:test'
 import assert from 'node:assert'
-import { eq } from 'drizzle-orm'
+import {
+  and, eq, lt
+} from 'drizzle-orm'
 import { buildApp } from '../app.js'
 import { db } from '../db/index.js'
-import { users } from '../db/schema.js'
+import {
+  refreshTokens, users
+} from '../db/schema.js'
 
 let app
 let userId
@@ -59,7 +63,10 @@ describe('multiple live sessions', () => {
     const register = await app.inject({
       method: 'POST',
       url: '/api/auth/register',
-      payload: { email, password },
+      payload: {
+        email,
+        password 
+      },
     })
     assert.strictEqual(register.statusCode, 201, register.body)
     userId = register.json().user.id
@@ -69,7 +76,10 @@ describe('multiple live sessions', () => {
     const firstLogin = await app.inject({
       method: 'POST',
       url: '/api/auth/login',
-      payload: { email, password },
+      payload: {
+        email,
+        password 
+      },
     })
     assert.strictEqual(firstLogin.statusCode, 200, firstLogin.body)
     const firstCookie = cookie(firstLogin, 'listify_refresh')
@@ -78,7 +88,10 @@ describe('multiple live sessions', () => {
     const secondLogin = await app.inject({
       method: 'POST',
       url: '/api/auth/login',
-      payload: { email, password },
+      payload: {
+        email,
+        password 
+      },
     })
     assert.strictEqual(secondLogin.statusCode, 200, secondLogin.body)
     const secondCookie = cookie(secondLogin, 'listify_refresh')
@@ -100,7 +113,12 @@ describe('multiple live sessions', () => {
     const rotatedSecond = cookie(fromSecond, 'listify_refresh')
     assert.ok(rotatedSecond?.value)
 
-    // Reusing an already rotated token is rejected.
+    // Once the rotation grace window has passed, reusing an already rotated token is rejected.
+    await db
+      .update(refreshTokens)
+      .set({ expiresAt: new Date(Date.now() - 1000) })
+      .where(and(eq(refreshTokens.userId, userId), lt(refreshTokens.expiresAt, new Date(Date.now() + 5 * 60_000))))
+
     const reused = await refreshWith(firstCookie.value)
     assert.strictEqual(reused.statusCode, 401)
 
@@ -122,7 +140,10 @@ describe('multiple live sessions', () => {
     const badLogin = await app.inject({
       method: 'POST',
       url: '/api/auth/login',
-      payload: { email, password: 'wrong-password' },
+      payload: {
+        email,
+        password: 'wrong-password' 
+      },
     })
     assert.strictEqual(badLogin.statusCode, 401)
     assert.strictEqual(badLogin.json().error, 'INVALID_CREDENTIALS')

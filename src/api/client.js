@@ -1,6 +1,11 @@
 import { useAuthStore } from '@/stores/auth.store'
 
-let API_BASE = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:3001/api' : '/api')
+/* Browsers always talk to the same-origin /api. In production server.mjs proxies it to the API,
+   so the httpOnly refresh cookie stays first-party instead of being blocked as a third-party
+   cookie when the API lives on another host. */
+let API_BASE = import.meta.env.DEV
+  ? (import.meta.env.VITE_API_URL || 'http://localhost:3001/api')
+  : '/api'
 if (API_BASE && !API_BASE.startsWith('http') && !API_BASE.startsWith('/')) {
   API_BASE = `https://${API_BASE}`
 }

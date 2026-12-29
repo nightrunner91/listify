@@ -17,12 +17,16 @@ import {
   and,
   gt,
   lt,
+  lte,
   desc
 } from 'drizzle-orm'
 
 const BCRYPT_ROUNDS = 12
 const PASSWORD_HASH_PREFIX = 'sha256$'
 const USER_AGENT_MAX_LENGTH = 512
+/* Concurrent tabs can refresh with the same cookie at the same moment. Keep the rotated row
+   valid briefly so the losing request still gets a working token instead of a 401 logout. */
+const REFRESH_ROTATION_GRACE_MS = 60_000
 
 export const LOGIN_EVENT_RETENTION_DAYS = 90
 export const LOGIN_HISTORY_LIMIT = 20
@@ -128,17 +132,26 @@ export async function rotateRefreshToken(rawToken) {
   const {
     userId, jti
   } = token
+  const now = new Date()
   const allValid = await db
     .select()
     .from(refreshTokens)
-    .where(and(eq(refreshTokens.userId, userId), gt(refreshTokens.expiresAt, new Date())))
+    .where(and(eq(refreshTokens.userId, userId), gt(refreshTokens.expiresAt, now)))
 
   for (const row of allValid) {
     const match = await bcrypt.compare(jti, row.tokenHash)
     if (match) {
-      await db.delete(refreshTokens).where(eq(refreshTokens.id, row.id))
+      const graceEnd = new Date(now.getTime() + REFRESH_ROTATION_GRACE_MS)
+      const nextExpiry = row.expiresAt < graceEnd ? row.expiresAt : graceEnd
+      await db
+        .update(refreshTokens)
+        .set({ expiresAt: nextExpiry })
+        .where(eq(refreshTokens.id, row.id))
       const accessToken = await signAccessToken(userId)
       const refreshToken = await signRefreshToken(userId)
+      await db
+        .delete(refreshTokens)
+        .where(and(eq(refreshTokens.userId, userId), lte(refreshTokens.expiresAt, now)))
       return {
         accessToken,
         refreshToken,
