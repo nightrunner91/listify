@@ -454,7 +454,8 @@
     "visibilityDisableAction": "Ocultar perfil",
     "visibilityEnabled": "El perfil ahora es público",
     "visibilityDisabled": "El perfil ahora es privado",
-    "visibilityError": "No se pudo cambiar la visibilidad del perfil"
+    "visibilityError": "No se pudo cambiar la visibilidad del perfil",
+    "metaDescription": "Colección abierta de {name} en Listify: {stats}."
   },
   "landing": {
     "meta": {

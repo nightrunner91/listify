@@ -75,8 +75,8 @@ const activityLabel = computed(() => {
 </script>
 
 <template>
-  <router-link
-    :to="`/u/${user.handle}`"
+  <a
+    :href="`/u/${user.handle}`"
     class="member-card"
     :style="{ '--member-color': memberColor }"
   >
@@ -164,7 +164,7 @@ const activityLabel = computed(() => {
         </div>
       </div>
     </n-card>
-  </router-link>
+  </a>
 </template>
 
 <style lang="scss" scoped>

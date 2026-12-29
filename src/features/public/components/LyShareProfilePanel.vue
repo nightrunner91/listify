@@ -36,13 +36,12 @@ const isPublic = computed(() => user.value?.isPublic ?? false)
 
 const profileUrl = computed(() => {
   if (!user.value?.id) return ''
-  const base = window.location.origin + '/cabinet/'
   const identifier = user.value.handle || user.value.id.substring(0, 8)
-  return `${base}#/u/${identifier}`
+  return `${window.location.origin}/u/${identifier}`
 })
 
 const displayPrefix = computed(() => {
-  const baseUrl = `${window.location.origin}/cabinet/#/u/`
+  const baseUrl = `${window.location.origin}/u/`
   return gridStore.screenLargerThen('xl') ? baseUrl : '@'
 })
 

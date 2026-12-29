@@ -183,7 +183,7 @@ Create an account at `/cabinet/#/register` or sign in with Google when it is con
 
 **Import from other services.** Open `Settings → Import → From other services` and pick one of 12 sources: IMDb, Letterboxd and MyShows (films and TV); Steam, HowLongToBeat and MyVideoGameList (games); MyAnimeList and Shikimori (anime and manga); Goodreads and The StoryGraph (books); Spotify and Apple Music (music). Provide the service export file or a public profile, review the preview and confirm. Existing records stay, duplicates by normalized title are skipped, and uploaded files are parsed in memory (10 MB limit). External IDs and tokens are not stored.
 
-**Public pages.** A profile stays private until you enable it. When public, choose which categories and custom lists are visible; open profiles are listed in the `/collections` directory. Native export/import of the complete Listify collection is available as JSON or CSV under `Settings → Export` and `Settings → Import`.
+**Public pages.** A profile stays private until you enable it. When public, choose which categories and custom lists are visible; open profiles have clean, shareable URLs under `/u/<handle>` and are listed in the `/collections` directory. These public pages are served with server-rendered title, description, Open Graph/Twitter cards and JSON-LD, and public profiles are added to `sitemap.xml`. Native export/import of the complete Listify collection is available as JSON or CSV under `Settings → Export` and `Settings → Import`.
 
 ## Configuration
 
@@ -223,11 +223,11 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"  # cook
 > [!NOTE]
 > `GOOGLE_BOOKS_API_KEY` is present in `api/.env.example` but is not read by the current code; book search uses the iTunes Search API. Jikan (anime and manga) and iTunes (books and music) need no API keys.
 
-The frontend build variable `VITE_API_URL` sets the API origin (for example `https://api.example.com`). If omitted, the cabinet calls `/api` on the same origin. The public site URL used for canonical links, Open Graph, `robots.txt` and `sitemap.xml` is defined in `site.config.mjs`.
+The frontend build variable `VITE_API_URL` sets the API origin (for example `https://api.example.com`). If omitted, the cabinet calls `/api` on the same origin. The public site URL used for canonical links, Open Graph, `robots.txt` and `sitemap.xml` is defined in `site.config.mjs`. The production server (`server.mjs`) reuses the baked API origin for public profile metadata; set `API_URL` at runtime if the API origin differs from the build-time value or is not baked in.
 
 ## How It Works
 
-The frontend is a Vue 3 single-page application built by Vite; the landing page is prerendered per locale at build time, and the cabinet uses hash routing under `/cabinet/`. The Fastify API stores users, records, custom lists, activities and appearance preferences in PostgreSQL through Drizzle ORM. Authentication uses short-lived JWT access tokens and an httpOnly refresh cookie that is rotated on refresh.
+The frontend is a Vue 3 single-page application built by Vite; the landing page is prerendered per locale at build time, the cabinet uses hash routing under `/cabinet/`, and the public profile and directory routes (`/u/<handle>`, `/collections`) use clean URLs with server-rendered metadata. The Fastify API stores users, records, custom lists, activities and appearance preferences in PostgreSQL through Drizzle ORM. Authentication uses short-lived JWT access tokens and an httpOnly refresh cookie that is rotated on refresh.
 
 External metadata search is proxied through the API: RAWG for games, TMDB for films and TV, Jikan for anime and manga, and the iTunes Search API for books and music. External imports follow the same preview-then-commit flow: the server parses a file or reads a public profile in memory, returns normalized preview entries with duplicates marked, and only inserts records after confirmation in a transaction.
 

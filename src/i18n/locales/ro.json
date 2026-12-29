@@ -454,7 +454,8 @@
     "visibilityDisableAction": "Ascunde profilul",
     "visibilityEnabled": "Profilul este acum public",
     "visibilityDisabled": "Profilul este acum privat",
-    "visibilityError": "Nu am putut schimba vizibilitatea profilului"
+    "visibilityError": "Nu am putut schimba vizibilitatea profilului",
+    "metaDescription": "Colecția deschisă a lui {name} pe Listify: {stats}."
   },
   "landing": {
     "meta": {

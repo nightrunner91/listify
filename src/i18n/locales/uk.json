@@ -454,7 +454,8 @@
     "visibilityDisableAction": "Приховати профіль",
     "visibilityEnabled": "Профіль тепер публічний",
     "visibilityDisabled": "Профіль тепер приватний",
-    "visibilityError": "Не вдалося змінити видимість профілю"
+    "visibilityError": "Не вдалося змінити видимість профілю",
+    "metaDescription": "Відкрита колекція {name} у Listify: {stats}."
   },
   "landing": {
     "meta": {

@@ -239,15 +239,20 @@ for (const locale of LANDING_LOCALES) {
 const cspMeta = { apiOrigin: apiOriginFromUrl(process.env.VITE_API_URL) }
 await writeFile(resolve(distDir, 'csp-meta.json'), `${JSON.stringify(cspMeta, null, 2)}\n`)
 
-/* The set of pages meant to be crawled. Public profiles live under /cabinet/ and stay blocked until
-   they get real, server-rendered URLs of their own. */
-const sitemapEntries = LANDING_LOCALES.map(locale => {
-  const links = [
-    ...LANDING_LOCALES.map(other => `    <xhtml:link rel="alternate" hreflang="${other.code}" href="${SITE_URL}${other.path}" />`),
-    `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/" />`,
-  ].join('\n')
-  return `  <url>\n    <loc>${SITE_URL}${locale.path}</loc>\n${links}\n  </url>`
-}).join('\n')
+/* The set of pages meant to be crawled. Public profiles and the directory live on clean URLs
+   (/u/:handle, /collections); the directory is listed here, while server.mjs extends the runtime
+   sitemap.xml with the public profiles it can read from the API. The cabinet under /cabinet/ stays
+   blocked. */
+const sitemapEntries = [
+  ...LANDING_LOCALES.map(locale => {
+    const links = [
+      ...LANDING_LOCALES.map(other => `    <xhtml:link rel="alternate" hreflang="${other.code}" href="${SITE_URL}${other.path}" />`),
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/" />`,
+    ].join('\n')
+    return `  <url>\n    <loc>${SITE_URL}${locale.path}</loc>\n${links}\n  </url>`
+  }),
+  `  <url>\n    <loc>${SITE_URL}/collections</loc>\n  </url>`,
+].join('\n')
 
 await writeFile(resolve(distDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -257,6 +262,8 @@ ${sitemapEntries}
 
 await writeFile(resolve(distDir, 'robots.txt'), `User-agent: *
 Allow: /
+Allow: /collections
+Allow: /u/
 Disallow: /cabinet/
 
 Sitemap: ${SITE_URL}/sitemap.xml

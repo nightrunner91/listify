@@ -46,6 +46,9 @@ services:
       dockerfile: Dockerfile.dev
     container_name: listify_web
     restart: unless-stopped
+    environment:
+      # Server-side metadata lookups run inside this container, where the API is `api`, not localhost.
+      API_URL: http://api:3001/api
     ports:
       - "5173:5173"
     volumes:

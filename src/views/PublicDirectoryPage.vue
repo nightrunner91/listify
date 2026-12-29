@@ -6,7 +6,6 @@ import {
   watch
 } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
 import {
   NAvatar,
   NAvatarGroup,
@@ -50,7 +49,6 @@ const emptyCategoryStats = () => Object.fromEntries(CATEGORIES.map(category => [
 const {
   t, locale 
 } = useI18n()
-const router = useRouter()
 const message = useMessage()
 const authStore = useAuthStore()
 const themeStore = useThemeStore()
@@ -82,7 +80,7 @@ const heroAvatarMoreStyle = {
 }
 
 const goHome = () => { window.location.assign('/') }
-const goRegister = () => router.push('/register')
+const goRegister = () => { window.location.assign('/cabinet/#/register') }
 
 const numberFormat = computed(() => new Intl.NumberFormat(locale.value))
 const formatNumber = (value) => numberFormat.value.format(Number(value) || 0)
@@ -257,9 +255,9 @@ onMounted(() => {
         <div class="directory__actions">
           <ly-theme-switcher />
           <ly-language-switcher />
-          <router-link
+          <a
             v-if="authStore.user"
-            :to="{ name: 'Start' }"
+            href="/cabinet/#/start"
             class="directory__account"
             :aria-label="t('landing.nav.account')"
             :title="t('landing.nav.account')"
@@ -270,19 +268,19 @@ onMounted(() => {
               :src="avatarUrl(authStore.user)"
               :img-props="{ alt: '' }"
             />
-          </router-link>
+          </a>
           <n-space
             v-else
             :wrap-item="false"
             align="center"
             :size="14"
           >
-            <router-link
-              to="/login"
+            <a
+              href="/cabinet/#/login"
               class="directory__navlink"
             >
               {{ t('directory.signIn') }}
-            </router-link>
+            </a>
             <n-button
               type="primary"
               size="small"

@@ -165,7 +165,7 @@ async function fetchPublicProfile() {
   loading.value = true
   error.value = null
   try {
-    let apiBase = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:3001/api' : '')
+    let apiBase = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:3001/api' : '/api')
     if (apiBase && !apiBase.startsWith('http')) apiBase = `https://${apiBase}`
     if (apiBase.endsWith('/')) apiBase = apiBase.slice(0, -1)
     if (apiBase && !apiBase.endsWith('/api')) apiBase = `${apiBase}/api`
@@ -392,11 +392,11 @@ function scrollToBottom() {
 
 // Update page title
 watch(
-  [() => profileData.value?.user?.username, locale],
-  ([username]) => {
+  [() => profileData.value?.user?.username, () => profileData.value?.user?.handle, locale],
+  ([username, handle]) => {
     if (profileData.value?.user) {
       const name = username || t('publicProfile.defaultUsername') || 'Listify User'
-      document.title = `${name} - Listify`
+      document.title = handle ? `${name} (@${handle}) - Listify` : `${name} - Listify`
     }
   },
   { immediate: true }
@@ -423,12 +423,12 @@ watch(
         <div class="public-profile__actions">
           <ly-theme-switcher />
           <ly-language-switcher />
-          <router-link
-            to="/collections"
+          <a
+            href="/collections"
             class="public-profile__navlink"
           >
             {{ t('publicProfile.viewCommunity') }}
-          </router-link>
+          </a>
         </div>
       </div>
     </n-layout-header>

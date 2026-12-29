@@ -454,7 +454,8 @@
     "visibilityDisableAction": "Hide profile",
     "visibilityEnabled": "Profile is now public",
     "visibilityDisabled": "Profile is now private",
-    "visibilityError": "Could not update profile visibility"
+    "visibilityError": "Could not update profile visibility",
+    "metaDescription": "{name}'s open collection on Listify: {stats}."
   },
   "landing": {
     "meta": {

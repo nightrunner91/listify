@@ -14,6 +14,11 @@ import {
   resolveApiOrigins,
   securityHeaders,
 } from './csp.mjs'
+import {
+  buildPublicSitemapXml,
+  resolvePublicApiBases,
+  resolvePublicPage,
+} from './public-pages.mjs'
 
 /* The production server for the built site.
 
@@ -59,6 +64,47 @@ const cacheFor = path => {
 }
 
 const API_ORIGINS = resolveApiOrigins(process.env.VITE_API_URL, readBuildApiOrigin(ROOT))
+const PUBLIC_API_BASES = resolvePublicApiBases({
+  env: process.env,
+  distRoot: ROOT,
+})
+const CABINET_SHELL = resolve(ROOT, 'cabinet/index.html')
+let cabinetShellCache = null
+
+const readCabinetShell = async () => {
+  const info = await stat(CABINET_SHELL)
+  const key = `${info.size}:${Math.floor(info.mtimeMs)}`
+  if (cabinetShellCache?.key === key) return cabinetShellCache.text
+  const text = await readFile(CABINET_SHELL, 'utf8')
+  cabinetShellCache = {
+    key,
+    text,
+  }
+  return text
+}
+
+const sendHtml = (req, res, html, {
+  status = 200, cacheControl = 'no-cache', extraHeaders = {}
+} = {}) => {
+  const body = Buffer.from(html)
+  const csp = securityHeaders({
+    scriptHashes: inlineScriptHashes(html),
+    apiOrigins: API_ORIGINS,
+  })['Content-Security-Policy']
+  res.writeHead(status, {
+    ...baseHeaders,
+    'Content-Type': 'text/html; charset=utf-8',
+    'Cache-Control': cacheControl,
+    'Content-Length': body.length,
+    'Content-Security-Policy': csp,
+    ...extraHeaders,
+  })
+  if (req.method === 'HEAD') {
+    res.end()
+    return
+  }
+  res.end(body)
+}
 
 const baseHeaders = {
   ...securityHeaders({ apiOrigins: API_ORIGINS }),
@@ -209,8 +255,11 @@ const server = createServer(async (req, res) => {
   }
 
   let path
+  let search = ''
   try {
-    path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
+    const url = new URL(req.url, 'http://localhost')
+    path = decodeURIComponent(url.pathname)
+    search = url.search
   } catch {
     send(res, 400, { 'Content-Type': 'text/plain; charset=utf-8' }, 'Bad request\n')
     return
@@ -227,6 +276,84 @@ const server = createServer(async (req, res) => {
   }
   if (path.endsWith('/index.html')) {
     send(res, 301, { Location: path.slice(0, -'index.html'.length) })
+    return
+  }
+
+  /* Legacy public links move to the clean routes. */
+  if (path === '/community' || path === '/community/') {
+    send(res, 301, { Location: `/collections${search}` })
+    return
+  }
+  const legacyProfile = /^\/(?:profile|user)\/([^/]+)\/?$/.exec(path)
+  if (legacyProfile) {
+    send(res, 301, { Location: `/u/${legacyProfile[1]}${search}` })
+    return
+  }
+
+  /* Public profiles and the directory are real URLs with server-rendered metadata. */
+  if (path === '/collections' || path === '/collections/' || path.startsWith('/u/')) {
+    try {
+      const shell = await readCabinetShell()
+      const result = await resolvePublicPage({
+        pathname: path,
+        acceptLanguage: req.headers['accept-language'] || '',
+        cookie: req.headers.cookie || '',
+        shell,
+        apiBases: PUBLIC_API_BASES,
+        distRoot: ROOT,
+      })
+      if (result?.kind === 'redirect') {
+        send(res, result.status || 301, { Location: `${result.location}${search}` })
+        return
+      }
+      if (result?.kind === 'html') {
+        sendHtml(req, res, result.html, { status: result.status || 200 })
+        return
+      }
+      if (result?.kind === 'not-found') {
+        await notFound(req, res)
+        return
+      }
+      if (result?.kind === 'unavailable') {
+        send(res, 503, {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'no-store',
+          'X-Robots-Tag': 'noindex',
+        }, 'Service unavailable\n')
+        return
+      }
+    } catch (error) {
+      console.error('listify: public page render failed:', error)
+      await notFound(req, res)
+      return
+    }
+  }
+
+  /* The static sitemap lists the landing and /collections; add live public profiles at runtime. */
+  if (path === '/sitemap.xml') {
+    const staticFile = await fileAt('/sitemap.xml')
+    const staticXml = staticFile ? await readFile(staticFile.file, 'utf8') : ''
+    let xml = staticXml
+    try {
+      xml = await buildPublicSitemapXml({
+        staticXml,
+        apiBases: PUBLIC_API_BASES,
+      })
+    } catch (error) {
+      console.error('listify: sitemap update failed:', error)
+    }
+    const body = Buffer.from(xml)
+    res.writeHead(200, {
+      ...baseHeaders,
+      'Content-Type': 'application/xml; charset=utf-8',
+      'Cache-Control': 'public, max-age=300',
+      'Content-Length': body.length,
+    })
+    if (req.method === 'HEAD') {
+      res.end()
+      return
+    }
+    res.end(body)
     return
   }
 

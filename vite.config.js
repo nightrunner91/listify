@@ -16,6 +16,11 @@ import {
   resolveApiOrigins,
   securityHeaders,
 } from './csp.mjs'
+import {
+  buildPublicSitemapXml,
+  resolvePublicApiBases,
+  resolvePublicPage,
+} from './public-pages.mjs'
 import { SITE_URL } from './site.config.mjs'
 
 /* Fills __SITE_URL__ in the HTML inputs at serve and build time, so index.html can carry absolute
@@ -83,6 +88,186 @@ const securityHeadersPlugin = () => {
   }
 }
 
+/* Serves /u/:handle and /collections with the same server-rendered metadata as server.mjs, so
+   dev and preview show the real social cards and clean URLs instead of a blank/fallback page. */
+const publicPagesPlugin = () => {
+  const distRoot = resolve('dist')
+  const previewApiBases = resolvePublicApiBases({ distRoot })
+  const devApiBases = resolvePublicApiBases({
+    env: {
+      ...process.env,
+      VITE_API_URL: process.env.VITE_API_URL || 'http://localhost:3001',
+    },
+    distRoot,
+  })
+
+  const apply = (res, headers) => {
+    for (const [name, value] of Object.entries(headers)) res.setHeader(name, value)
+  }
+
+  const handle = ({
+    dev, transformHtml, apiBases
+  }) => async (req, res, next) => {
+    const apiOrigins = resolveApiOrigins(...apiBases)
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      next()
+      return
+    }
+
+    let url
+    try {
+      url = new URL(req.url, 'http://localhost')
+    } catch {
+      next()
+      return
+    }
+    let pathname
+    try {
+      pathname = decodeURIComponent(url.pathname)
+    } catch {
+      next()
+      return
+    }
+    const search = url.search
+
+    if (pathname === '/community' || pathname === '/community/') {
+      res.statusCode = 301
+      res.setHeader('Location', `/collections${search}`)
+      res.end()
+      return
+    }
+    const legacyProfile = /^\/(?:profile|user)\/([^/]+)\/?$/.exec(pathname)
+    if (legacyProfile) {
+      res.statusCode = 301
+      res.setHeader('Location', `/u/${legacyProfile[1]}${search}`)
+      res.end()
+      return
+    }
+
+    if (pathname === '/sitemap.xml') {
+      try {
+        const staticXml = dev
+          ? ''
+          : await readFile(resolve(distRoot, 'sitemap.xml'), 'utf8').catch(() => '')
+        const xml = await buildPublicSitemapXml({
+          staticXml,
+          apiBases,
+        })
+        apply(res, {
+          'Content-Type': 'application/xml; charset=utf-8',
+          'Cache-Control': 'public, max-age=300',
+        })
+        res.statusCode = 200
+        res.end(req.method === 'HEAD' ? undefined : xml)
+      } catch {
+        next()
+      }
+      return
+    }
+
+    if (pathname !== '/collections' && pathname !== '/collections/' && !pathname.startsWith('/u/')) {
+      next()
+      return
+    }
+
+    let shell
+    try {
+      const shellFile = dev
+        ? resolve('cabinet/index.html')
+        : resolve(distRoot, 'cabinet/index.html')
+      shell = await readFile(shellFile, 'utf8')
+    } catch {
+      next()
+      return
+    }
+
+    let result
+    try {
+      result = await resolvePublicPage({
+        pathname,
+        acceptLanguage: req.headers['accept-language'] || '',
+        cookie: req.headers.cookie || '',
+        shell,
+        apiBases,
+        distRoot,
+      })
+    } catch {
+      next()
+      return
+    }
+    if (!result) {
+      next()
+      return
+    }
+
+    if (result.kind === 'redirect') {
+      res.statusCode = result.status || 301
+      res.setHeader('Location', `${result.location}${search}`)
+      res.end()
+      return
+    }
+
+    if (result.kind === 'html') {
+      let html = result.html
+      if (dev && transformHtml) html = await transformHtml(req.url, html)
+      apply(res, {
+        ...securityHeaders({
+          scriptHashes: inlineScriptHashes(html),
+          apiOrigins,
+          dev,
+        }),
+        'X-Content-Type-Options': 'nosniff',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+        'X-Frame-Options': 'SAMEORIGIN',
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-cache',
+      })
+      res.statusCode = result.status || 200
+      res.end(req.method === 'HEAD' ? undefined : html)
+      return
+    }
+
+    const status = result.kind === 'unavailable' ? 503 : 404
+    try {
+      const pageFile = dev
+        ? resolve('public/404.html')
+        : resolve(distRoot, '404.html')
+      const html = await readFile(pageFile, 'utf8').catch(() => '')
+      apply(res, {
+        ...securityHeaders({
+          scriptHashes: inlineScriptHashes(html),
+          apiOrigins,
+          dev,
+        }),
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex',
+      })
+      res.statusCode = status
+      res.end(req.method === 'HEAD' ? undefined : html)
+    } catch {
+      next()
+    }
+  }
+
+  return {
+    name: 'public-pages',
+    configureServer(server) {
+      server.middlewares.use(handle({
+        dev: true,
+        apiBases: devApiBases,
+        transformHtml: (url, html) => server.transformIndexHtml(url, html),
+      }))
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(handle({
+        dev: false,
+        apiBases: previewApiBases,
+      }))
+    },
+  }
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
   // The landing's templates point at public assets by their served path (/assets/icons/...).
@@ -93,7 +278,7 @@ export default defineConfig({
       transformAssetUrls: false,
       compilerOptions: { isCustomElement: tag => tag === 'altcha-widget' },
     },
-  }), siteUrl(), securityHeadersPlugin()],
+  }), siteUrl(), securityHeadersPlugin(), publicPagesPlugin()],
   base: '/',
   build: {
     rollupOptions: {

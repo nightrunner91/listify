@@ -1,7 +1,7 @@
 <template>
   <a
     class="ppl-card"
-    :href="`/cabinet/#/u/${person.handle}`"
+    :href="`/u/${person.handle}`"
     :style="{ '--u': person.colour }"
   >
     <span class="ppl-card__top">

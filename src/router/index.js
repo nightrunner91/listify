@@ -1,6 +1,7 @@
 import {
   createRouter,
-  createWebHashHistory
+  createWebHashHistory,
+  createWebHistory
 } from 'vue-router'
 import RecordsPage from '@/views/RecordsPage.vue'
 import StartingPage from '@/views/StartingPage.vue'
@@ -17,8 +18,23 @@ function isProfileTabChange(to, from) {
   )
 }
 
+/* The cabinet keeps hash routing under /cabinet/. Public profiles and the directory are real URLs
+   served by server.mjs with server-rendered metadata, so those documents use web history instead;
+   internal router-links then stay on clean URLs. */
+const cleanPublicPath = typeof window !== 'undefined' && (
+  window.location.pathname === '/collections' ||
+  window.location.pathname === '/collections/' ||
+  window.location.pathname.startsWith('/u/') ||
+  window.location.pathname.startsWith('/profile/') ||
+  window.location.pathname.startsWith('/user/') ||
+  window.location.pathname === '/community' ||
+  window.location.pathname === '/community/'
+)
+
 const router = createRouter({
-  history: createWebHashHistory(import.meta.env.BASE_URL),
+  history: cleanPublicPath
+    ? createWebHistory(import.meta.env.BASE_URL)
+    : createWebHashHistory(import.meta.env.BASE_URL),
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition
     if (isProfileTabChange(to, from)) return false

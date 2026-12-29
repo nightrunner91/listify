@@ -454,7 +454,8 @@
     "visibilityDisableAction": "Profil verbergen",
     "visibilityEnabled": "Profil ist jetzt öffentlich",
     "visibilityDisabled": "Profil ist jetzt privat",
-    "visibilityError": "Sichtbarkeit des Profils konnte nicht geändert werden"
+    "visibilityError": "Sichtbarkeit des Profils konnte nicht geändert werden",
+    "metaDescription": "Offene Sammlung von {name} auf Listify: {stats}."
   },
   "landing": {
     "meta": {
