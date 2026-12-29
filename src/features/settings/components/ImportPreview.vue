@@ -56,7 +56,7 @@ const warnings = computed(() => {
 
 const commitErrorText = computed(() => {
   if (!importStore.error) return ''
-  return importErrorMessage(t, te, importStore.error)
+  return importErrorMessage(t, importStore.error)
 })
 
 async function confirm() {

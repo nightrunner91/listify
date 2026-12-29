@@ -1318,7 +1318,7 @@ export const useRecordsStore = defineStore('records', () => {
     const notificationsStore = useNotificationsStore()
     try {
       const categories = Object.keys(obj)
-      const errorMsg = 'Looks like your collection is corrupted.'
+      const errorMsg = i18n.global.t('store.notifications.importInvalid')
 
       const errors = []
 

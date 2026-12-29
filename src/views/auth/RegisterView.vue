@@ -33,6 +33,7 @@ import { useAuthStore } from '@/stores/auth.store'
 import { useRecordsStore } from '@/stores/records.store'
 import { useThemeStore } from '@/stores/theme.store'
 import { getContrastTextColor } from '@/utils/color'
+import { errorMessage } from '@/utils/error-message'
 import LyAuthShell from '@/features/auth/components/ly-auth-shell/LyAuthShell.vue'
 import {
   consumeRedirect,
@@ -174,7 +175,7 @@ async function handleRegister() {
         const storedTarget = consumeRedirect('/')
         router.replace(queryTarget || storedTarget)
       } catch (error) {
-        message.error(error.message || t('auth.register.errorMessage'))
+        message.error(errorMessage(error, t, 'auth.register.errorMessage'))
         if (captchaEnabled.value) resetCaptcha()
       } finally {
         loading.value = false
@@ -219,7 +220,7 @@ async function handleRegister() {
             aria-hidden="true"
           >
             <label>
-              Website
+              {{ t('auth.register.websiteLabel') }}
               <input
                 v-model="formModel.website"
                 type="text"

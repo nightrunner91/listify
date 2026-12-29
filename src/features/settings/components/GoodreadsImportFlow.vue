@@ -20,16 +20,14 @@ import { useImportStore } from '@/stores/import.store'
 import { importErrorMessage } from '@/features/settings/importErrors'
 import ImportPreview from './ImportPreview.vue'
 
-const {
-  t, te
-} = useI18n()
+const { t } = useI18n()
 const importStore = useImportStore()
 
 const goodreadsUrl = 'https://www.goodreads.com/review/import'
 
 const errorText = computed(() => {
   if (!importStore.error) return ''
-  return importErrorMessage(t, te, importStore.error)
+  return importErrorMessage(t, importStore.error)
 })
 
 function handleBeforeUpload(data) {

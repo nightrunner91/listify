@@ -16,6 +16,7 @@ import {
   CATEGORY_ICONS,
   useRecordsStore
 } from '@/stores/records.store'
+import { errorMessage } from '@/utils/error-message'
 import SettingsCategoryRow from './SettingsCategoryRow.vue'
 
 const { t } = useI18n()
@@ -60,7 +61,7 @@ async function toggleCategory(category, nextPublic) {
       ? t('settings.privacy.categories.publicSaved')
       : t('settings.privacy.categories.privateSaved'))
   } catch (error) {
-    message.error(error?.message || t('settings.privacy.categories.saveError'))
+    message.error(errorMessage(error, t, 'settings.privacy.categories.saveError'))
   } finally {
     saving.value = null
   }

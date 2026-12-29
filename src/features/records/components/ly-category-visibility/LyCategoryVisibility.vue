@@ -21,6 +21,7 @@ import {
   CATEGORIES,
   useRecordsStore
 } from '@/stores/records.store'
+import { errorMessage } from '@/utils/error-message'
 
 const props = defineProps({
   category: {
@@ -89,7 +90,7 @@ async function saveVisibility(value) {
       : t('categoryVisibility.privateSaved'))
     return true
   } catch (error) {
-    message.error(error?.message || t('categoryVisibility.visibilitySaveError'))
+    message.error(errorMessage(error, t, 'categoryVisibility.visibilitySaveError'))
     return false
   } finally {
     saving.value = false

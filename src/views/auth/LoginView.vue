@@ -23,6 +23,7 @@ import {
 import { useAuthStore } from '@/stores/auth.store'
 import { useRecordsStore } from '@/stores/records.store'
 import { useThemeStore } from '@/stores/theme.store'
+import { errorMessage } from '@/utils/error-message'
 import LyAuthShell from '@/features/auth/components/ly-auth-shell/LyAuthShell.vue'
 import {
   consumeRedirect,
@@ -68,7 +69,7 @@ function goToRegister() {
 onMounted(async () => {
   const query = router.currentRoute.value.query
   if (query.oauthError) {
-    message.error(t('auth.login.errorMessage'))
+    message.error(errorMessage({ code: query.oauthError }, t, 'auth.login.errorMessage'))
     const redirect = sanitizeRedirect(query.redirect, '')
     router.replace({
       path: '/login',
@@ -113,7 +114,7 @@ async function handleLogin() {
         const storedTarget = consumeRedirect('/')
         router.replace(queryTarget || storedTarget)
       } catch (error) {
-        message.error(error.message || t('auth.login.errorMessage'))
+        message.error(errorMessage(error, t, 'auth.login.errorMessage'))
       } finally {
         loading.value = false
       }

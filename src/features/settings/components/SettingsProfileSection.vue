@@ -24,6 +24,7 @@ import { useAuthStore } from '@/stores/auth.store'
 import {
   CATEGORIES, useRecordsStore 
 } from '@/stores/records.store'
+import { errorMessage } from '@/utils/error-message'
 import LyProfileHero from '@/features/public/components/LyProfileHero.vue'
 import LyShareProfile from '@/features/public/components/LyShareProfile.vue'
 import LyAvatarPicker from '@/components/layout/ly-header/LyAvatarPicker.vue'
@@ -229,7 +230,7 @@ async function saveChanges() {
     return true
   } catch (error) {
     console.error('Failed to update profile:', error)
-    message.error(error?.message || t('settings.profile.saveError'))
+    message.error(errorMessage(error, t, 'settings.profile.saveError'))
     return false
   } finally {
     saving.value = false

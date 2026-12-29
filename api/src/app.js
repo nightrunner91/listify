@@ -8,6 +8,7 @@ import swagger from '@fastify/swagger'
 import swaggerUi from '@fastify/swagger-ui'
 import Fastify from 'fastify'
 
+import { ERROR_MESSAGES } from './config/errors.js'
 import { validateOAuthConfig } from './config/oauth.js'
 import {
   GLOBAL_RATE_LIMIT,
@@ -243,9 +244,12 @@ export async function buildApp() {
     // marked as `expose` may use 5xx status codes (e.g. upstream failures) and
     // are still returned with their application code instead of INTERNAL_ERROR.
     if (statusCode < 500 || error.expose === true) {
+      const code = typeof error.code === 'string' && Object.hasOwn(ERROR_MESSAGES, error.code)
+        ? error.code
+        : 'REQUEST_ERROR'
       return reply.status(statusCode).send({
-        error: error.code ?? 'REQUEST_ERROR',
-        message: error.message,
+        error: code,
+        message: error.message || ERROR_MESSAGES[code],
       })
     }
 
@@ -253,7 +257,7 @@ export async function buildApp() {
     request.log.error(error)
     return reply.status(500).send({
       error: 'INTERNAL_ERROR',
-      message: request.t ? request.t('errors.INTERNAL_ERROR') : 'Something went wrong.',
+      message: request.t ? request.t('errors.INTERNAL_ERROR') : ERROR_MESSAGES.INTERNAL_ERROR,
     })
   })
 

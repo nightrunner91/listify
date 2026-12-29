@@ -32,7 +32,7 @@ async function handleResponse(response) {
     throw new ApiError(
       response.status,
       data?.message || response.statusText,
-      data?.error || 'UNKNOWN_ERROR'
+      data?.error || 'UNKNOWN'
     )
   }
 

@@ -146,14 +146,10 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function updateProfile(profileData) {
-    try {
-      const updated = await api.patch('/users/profile', profileData)
-      user.value = updated
-      saveUserToStorage(updated)
-      return true
-    } catch {
-      return false
-    }
+    const updated = await api.patch('/users/profile', profileData)
+    user.value = updated
+    saveUserToStorage(updated)
+    return true
   }
 
   return {

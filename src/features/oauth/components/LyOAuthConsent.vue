@@ -23,6 +23,7 @@ import {
   PhCheck, PhX
 } from 'phosphor-vue'
 import { api } from '@/api/client'
+import { errorMessage as resolveErrorMessage } from '@/utils/error-message'
 import { scopeItems } from '@/utils/oauth-scopes'
 
 const route = useRoute()
@@ -52,11 +53,11 @@ const permissionItems = computed(() => (
   scopeItems(scopes.value, t, 'oauthConsent.scopes')
 ))
 
-const errorMessage = computed(() => {
-  const key = `oauthConsent.errors.${errorCode.value}`
-  if (errorCode.value && t(key) !== key) return t(key)
-  return t('oauthConsent.error')
-})
+const errorText = computed(() => resolveErrorMessage(
+  errorCode.value ? { code: errorCode.value } : null,
+  t,
+  'oauthConsent.error',
+))
 
 async function loadConsent() {
   if (!requestId.value) {
@@ -101,7 +102,7 @@ async function decide(decision) {
       state.value = 'error'
       return
     }
-    message.error(error?.message || t('oauthConsent.error'))
+    message.error(resolveErrorMessage(error, t, 'oauthConsent.error'))
   } finally {
     submitting.value = false
   }
@@ -135,7 +136,7 @@ onMounted(loadConsent)
         class="oauth-consent__center"
       >
         <n-alert type="error">
-          {{ errorMessage }}
+          {{ errorText }}
         </n-alert>
         <n-button
           secondary

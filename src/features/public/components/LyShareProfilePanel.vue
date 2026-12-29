@@ -19,6 +19,7 @@ import {
 import { api } from '@/api/client'
 import { useAuthStore } from '@/stores/auth.store'
 import { useGridStore } from '@/stores/grid.store'
+import { errorMessage } from '@/utils/error-message'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
@@ -128,7 +129,7 @@ async function saveHandle() {
       message.error(t('publicProfile.handleSaveError'))
     }
   } catch (e) {
-    message.error(e.message || t('publicProfile.handleSaveError'))
+    message.error(errorMessage(e, t, 'publicProfile.handleSaveError'))
   } finally {
     isUpdating.value = false
   }
@@ -154,7 +155,7 @@ async function updateVisibility(newValue) {
     }
   } catch (e) {
     console.error('Failed to update visibility:', e)
-    message.error(e?.message || t('publicProfile.visibilityError'))
+    message.error(errorMessage(e, t, 'publicProfile.visibilityError'))
   } finally {
     visibilityUpdating.value = false
   }

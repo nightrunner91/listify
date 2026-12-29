@@ -13,6 +13,7 @@ import {
 import { useAuthStore } from '@/stores/auth.store'
 import { useRecordsStore } from '@/stores/records.store'
 import { useThemeStore } from '@/stores/theme.store'
+import { errorMessage } from '@/utils/error-message'
 import LyAuthShell from '@/features/auth/components/ly-auth-shell/LyAuthShell.vue'
 import {
   consumeRedirect,
@@ -59,7 +60,7 @@ onMounted(async () => {
     router.replace(consumeRedirect('/'))
   } catch (error) {
     failed.value = true
-    message.error(error.message || t('auth.login.errorMessage'))
+    message.error(errorMessage(error, t, 'auth.login.errorMessage'))
     redirectToLogin()
   }
 })

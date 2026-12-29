@@ -4,6 +4,7 @@
  * The functions in this module are intentionally free of side effects where
  * possible so they can be reused by both routes and tests.
  */
+import { getErrorMessage } from '../config/errors.js'
 import { db } from '../db/index.js'
 import { records } from '../db/schema.js'
 
@@ -80,7 +81,7 @@ function getSourceCategories(config) {
  * including errors with status codes >= 500 (e.g. upstream failures).
  */
 export function createImportError(statusCode, code, message) {
-  const error = new Error(message)
+  const error = new Error(message ?? getErrorMessage(code))
   error.statusCode = statusCode
   error.code = code
   error.expose = true

@@ -203,7 +203,7 @@ onBeforeRouteLeave(async () => {
                   @scroll-bottom="gridStore.handleScrollBottom"
                 />
                 <n-text depth="3">
-                  or
+                  {{ t('records.or') }}
                 </n-text>
                 <ly-import />
               </n-space>

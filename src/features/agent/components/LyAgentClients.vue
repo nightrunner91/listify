@@ -18,6 +18,7 @@ import {
   PhRobot,
 } from 'phosphor-vue'
 import { api } from '@/api/client'
+import { errorMessage } from '@/utils/error-message'
 import { scopeItems } from '@/utils/oauth-scopes'
 
 const {
@@ -99,7 +100,7 @@ async function revokeGrant(grant) {
     grants.value = grants.value.filter(item => item.id !== grant.id)
     message.success(t('agent.revoked'))
   } catch (error) {
-    message.error(error?.message || t('agent.revokeError'))
+    message.error(errorMessage(error, t, 'agent.revokeError'))
   }
 }
 

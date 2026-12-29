@@ -14,6 +14,7 @@ import {
 } from 'phosphor-vue'
 import { useRecordsStore } from '@/stores/records.store'
 import { useAuthStore } from '@/stores/auth.store'
+import { errorMessage } from '@/utils/error-message'
 
 function resolveListId(listId) {
   return typeof listId === 'function' ? listId() : unref(listId)
@@ -72,7 +73,7 @@ export function useCustomListVisibility(listId) {
       message.success(value ? t('customLists.publicSaved') : t('customLists.privateSaved'))
       return true
     } catch (error) {
-      message.error(error?.message || t('customLists.visibilitySaveError'))
+      message.error(errorMessage(error, t, 'customLists.visibilitySaveError'))
       return false
     } finally {
       visibilitySaving.value = false
