@@ -23,6 +23,12 @@ Audit of `index.html` (landing) at commit `f8bab32`, executed in two batches:
 | 011 | [Align the page's hand-typed motion to the shared tokens](011-align-the-page-to-the-motion-tokens.md) | LOW | DONE |
 | 012 | [Stop the decorative pills from answering the pointer](012-cat-pills-are-not-controls.md) | LOW | REVERTED |
 
+## Release readiness roadmap
+
+[018](018-release-audit-roadmap.md) — тикеты по итогам аудита перед публикацией: rate limit,
+сессии, refresh-токены, локализация ошибок, CSP, индексируемые публичные страницы, аватары,
+вес кабинета и уборка репозитория. Статус: **TODO**.
+
 ## Landing modernization roadmap
 
 Not part of the animation audit above. [013](013-landing-modernization.md) covers the work needed
