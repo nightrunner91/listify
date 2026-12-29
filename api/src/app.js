@@ -207,11 +207,6 @@ export async function buildApp() {
               in: 'cookie',
               name: 'listify_refresh',
             },
-            uidCookie: {
-              type: 'apiKey',
-              in: 'cookie',
-              name: 'listify_uid',
-            },
           },
         },
         security: [{ bearerAuth: [] }],

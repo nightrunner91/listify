@@ -5,9 +5,10 @@ import {
 } from 'node:test'
 import assert from 'node:assert'
 import { eq } from 'drizzle-orm'
+import bcrypt from 'bcrypt'
 import { buildApp } from '../app.js'
 import { db } from '../db/index.js'
-import { users } from '../db/schema.js'
+import { refreshTokens, users } from '../db/schema.js'
 import { createOAuthCode } from '../services/google.service.js'
 
 let app
@@ -70,6 +71,7 @@ describe('refresh token stays in the httpOnly cookie', () => {
     userId = register.json().user.id
     assert.ok(register.json().accessToken)
     assert.strictEqual('refreshToken' in register.json(), false)
+    assert.strictEqual(cookie(register, 'listify_uid'), undefined)
 
     const registerCookie = cookie(register, 'listify_refresh')
     assert.ok(registerCookie?.value)
@@ -94,6 +96,7 @@ describe('refresh token stays in the httpOnly cookie', () => {
     assert.ok(login.json().accessToken)
     assert.strictEqual('refreshToken' in login.json(), false)
     assert.ok(cookie(login, 'listify_refresh')?.value)
+    assert.strictEqual(cookie(login, 'listify_uid'), undefined)
   })
 
   test('refresh reads only the cookie, rotates it and omits it from the body', async () => {
@@ -133,6 +136,34 @@ describe('refresh token stays in the httpOnly cookie', () => {
       payload: {},
     })
     assert.strictEqual(missing.statusCode, 401)
+  })
+
+  test('legacy opaque refresh tokens are rejected even with the uid cookie', async () => {
+    const opaqueToken = `legacy-opaque-${Date.now()}`
+    const [row] = await db
+      .insert(refreshTokens)
+      .values({
+        userId,
+        tokenHash: await bcrypt.hash(opaqueToken, 10),
+        expiresAt: new Date(Date.now() + 60_000),
+      })
+      .returning({ id: refreshTokens.id })
+
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/auth/refresh',
+      payload: {},
+      cookies: {
+        listify_refresh: opaqueToken,
+        listify_uid: String(userId),
+      },
+    })
+
+    await db.delete(refreshTokens).where(eq(refreshTokens.id, row.id))
+
+    assert.strictEqual(response.statusCode, 401)
+    assert.strictEqual(response.json().error, 'INVALID_REFRESH_TOKEN')
+    assert.strictEqual(cookie(response, 'listify_refresh'), undefined)
   })
 
   test('Google exchange returns only the access token and sets the cookie', async () => {

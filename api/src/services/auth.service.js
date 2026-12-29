@@ -107,57 +107,35 @@ async function verifyRefreshTokenJWT(token) {
   }
 }
 
-export async function rotateRefreshToken(rawToken, fallbackUserId) {
-  // Try new JWT format first
+export async function rotateRefreshToken(rawToken) {
+  let token
   try {
-    const {
-      userId, jti 
-    } = await verifyRefreshTokenJWT(rawToken)
-    const allValid = await db
-      .select()
-      .from(refreshTokens)
-      .where(and(eq(refreshTokens.userId, userId), gt(refreshTokens.expiresAt, new Date())))
-
-    for (const row of allValid) {
-      const match = await bcrypt.compare(jti, row.tokenHash)
-      if (match) {
-        await db.delete(refreshTokens).where(eq(refreshTokens.id, row.id))
-        const accessToken = await signAccessToken(userId)
-        const refreshToken = await signRefreshToken(userId)
-        return {
-          accessToken,
-          refreshToken,
-          userId,
-        }
-      }
-    }
+    token = await verifyRefreshTokenJWT(rawToken)
   } catch {
-    // Not a valid JWT, fall through to opaque token format
-  }
-
-  // Fall back to old opaque token format (backward compatibility)
-  if (!fallbackUserId) {
-    throw Object.assign(new Error('Session information missing'), {
+    throw Object.assign(new Error('Invalid or expired refresh token'), {
       statusCode: 401,
-      code: 'UNAUTHORIZED'
+      code: 'INVALID_REFRESH_TOKEN'
     })
   }
 
+  const {
+    userId, jti
+  } = token
   const allValid = await db
     .select()
     .from(refreshTokens)
-    .where(and(eq(refreshTokens.userId, fallbackUserId), gt(refreshTokens.expiresAt, new Date())))
+    .where(and(eq(refreshTokens.userId, userId), gt(refreshTokens.expiresAt, new Date())))
 
   for (const row of allValid) {
-    const match = await bcrypt.compare(rawToken, row.tokenHash)
+    const match = await bcrypt.compare(jti, row.tokenHash)
     if (match) {
       await db.delete(refreshTokens).where(eq(refreshTokens.id, row.id))
-      const accessToken = await signAccessToken(fallbackUserId)
-      const refreshToken = await signRefreshToken(fallbackUserId)
+      const accessToken = await signAccessToken(userId)
+      const refreshToken = await signRefreshToken(userId)
       return {
         accessToken,
         refreshToken,
-        userId: fallbackUserId,
+        userId,
       }
     }
   }
