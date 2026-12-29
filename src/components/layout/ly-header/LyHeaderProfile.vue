@@ -17,6 +17,10 @@ import {
   PhGearSix as SettingsIcon
 } from 'phosphor-vue'
 import { useAuthStore } from '@/stores/auth.store'
+import {
+  avatarInitials,
+  avatarUrl as buildAvatarUrl,
+} from '@/utils/avatar'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 
@@ -28,20 +32,8 @@ const showPopover = ref(false)
 const user = computed(() => authStore.user)
 
 /** Computed avatar URL from user profile settings */
-const avatarUrl = computed(() => {
-  const style = user.value?.avatarStyle || 'adventurer-neutral'
-  const seed = user.value?.avatarSeed || 'default'
-  const options = user.value?.avatarOptions || {}
-
-  const query = new URLSearchParams({
-    seed,
-    flip: (options.flip ?? false).toString(),
-    rotate: (options.rotate ?? 0).toString(),
-    scale: (options.scale ?? 100).toString(),
-  })
-
-  return `https://api.dicebear.com/9.x/${style}/svg?${query.toString()}`
-})
+const avatarUrl = computed(() => buildAvatarUrl(user.value))
+const avatarFallback = computed(() => avatarInitials(user.value))
 
 function goToSettings() {
   showPopover.value = false
@@ -76,7 +68,13 @@ async function handleLogout() {
           :size="32"
           :src="avatarUrl"
           class="cursor-pointer"
-        />
+        >
+          <template #fallback>
+            <span class="d-flex align-items-center justify-content-center w-100 h-100">
+              {{ avatarFallback }}
+            </span>
+          </template>
+        </n-avatar>
       </template>
 
       <div class="w-300 no-overflow rounded-small">
@@ -91,7 +89,13 @@ async function handleLogout() {
             round
             :size="48"
             :src="avatarUrl"
-          />
+          >
+            <template #fallback>
+              <span class="d-flex align-items-center justify-content-center w-100 h-100">
+                {{ avatarFallback }}
+              </span>
+            </template>
+          </n-avatar>
           <n-space
             vertical
             :size="0"

@@ -17,6 +17,7 @@ import {
 import {
   buildPublicSitemapXml,
   resolvePublicApiBases,
+  resolvePublicAvatarBase,
   resolvePublicPage,
 } from './public-pages.mjs'
 
@@ -67,6 +68,11 @@ const API_ORIGINS = resolveApiOrigins(process.env.VITE_API_URL, readBuildApiOrig
 const PUBLIC_API_BASES = resolvePublicApiBases({
   env: process.env,
   distRoot: ROOT,
+})
+const PUBLIC_AVATAR_BASE = resolvePublicAvatarBase({
+  env: process.env,
+  distRoot: ROOT,
+  apiBases: PUBLIC_API_BASES,
 })
 const CABINET_SHELL = resolve(ROOT, 'cabinet/index.html')
 let cabinetShellCache = null
@@ -300,6 +306,7 @@ const server = createServer(async (req, res) => {
         cookie: req.headers.cookie || '',
         shell,
         apiBases: PUBLIC_API_BASES,
+        avatarBase: PUBLIC_AVATAR_BASE,
         distRoot: ROOT,
       })
       if (result?.kind === 'redirect') {

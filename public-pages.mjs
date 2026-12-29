@@ -6,6 +6,7 @@ import {
 } from './site.config.mjs'
 import { readBuildApiOrigin } from './csp.mjs'
 import { LANDING_LOCALES } from './src/landing/locales.mjs'
+import { buildAvatarUrl } from './src/utils/avatar-url.mjs'
 
 /* Server-side metadata for the clean public URLs /u/:handle and /collections.
 
@@ -175,21 +176,56 @@ async function fetchPublicJson(bases, path, timeoutMs = 3000) {
   }
 }
 
-/** Mirrors src/utils/avatar.js so the server-rendered metadata matches the rendered page. */
-export function avatarUrlForUser(user) {
+/**
+ * Public origin the browser uses for API-served avatars. Mirrors the frontend's VITE_API_URL
+ * resolution so Open Graph images match the avatar rendered by the page.
+ */
+export function resolvePublicAvatarBase({
+  env = process.env,
+  distRoot = resolve(PROJECT_ROOT, 'dist'),
+  apiBases = [],
+} = {}) {
+  const candidates = [
+    env.VITE_API_URL,
+    readBuildApiOrigin(distRoot),
+    env.PUBLIC_API_URL,
+    env.API_PUBLIC_URL,
+    env.API_BASE_URL,
+  ]
+  if (env.NODE_ENV === 'production') candidates.push(env.API_URL)
+
+  for (const candidate of candidates) {
+    const base = normalizeApiBase(candidate)
+    if (!base) continue
+    if (env.NODE_ENV === 'production') {
+      try {
+        const host = new URL(base).hostname
+        if (!host.includes('.') || host === 'localhost' || host === '127.0.0.1' || host === '[::1]') continue
+      } catch {
+        continue
+      }
+    }
+    return base
+  }
+
+  if (env.NODE_ENV === 'production') return `${SITE_URL}/api`
+  return apiBases.find(base => base.startsWith('http://localhost'))
+    || apiBases.find(base => base.startsWith('http://127.0.0.1'))
+    || 'http://localhost:3001/api'
+}
+
+/** Absolute avatar URL for server-rendered metadata; null when the profile has no avatar fields. */
+export function avatarUrlForUser(user, apiBase) {
   if (!user) return null
   const options = user.avatarOptions || {}
   const hasAvatar = Boolean(user.avatarStyle || user.avatarSeed || Object.keys(options).length > 0)
   if (!hasAvatar) return null
-  const style = user.avatarStyle || 'adventurer-neutral'
-  const seed = user.avatarSeed || 'default'
-  const query = new URLSearchParams({
-    seed,
-    flip: (options.flip ?? false).toString(),
-    rotate: (options.rotate ?? 0).toString(),
-    scale: (options.scale ?? 100).toString(),
+  return buildAvatarUrl({
+    style: user.avatarStyle,
+    seed: user.avatarSeed,
+    options,
+    apiBase: apiBase || resolvePublicAvatarBase(),
   })
-  return `https://api.dicebear.com/9.x/${encodeURIComponent(style)}/svg?${query.toString()}`
 }
 
 const jsonLdScript = data => (
@@ -256,7 +292,7 @@ export function injectPublicHead(shell, head, locale) {
   return html.replace(/<\/head>/i, `${head}\n</head>`)
 }
 
-function profileHead(profile, identifier, locale, catalog) {
+function profileHead(profile, identifier, locale, catalog, avatarBase) {
   const user = profile.user || {}
   const defaultName = translate(catalog, 'publicProfile.defaultUsername')
   const displayName = (user.username || '').trim() || defaultName
@@ -287,7 +323,7 @@ function profileHead(profile, identifier, locale, catalog) {
     name: displayName,
     stats: stats.join(' · '),
   })
-  const avatar = avatarUrlForUser(user)
+  const avatar = avatarUrlForUser(user, avatarBase)
   const image = avatar || absoluteUrl('/share.jpg')
   const imageAlt = avatar
     ? `${displayName}${handle ? ` (@${handle})` : ''}`
@@ -415,6 +451,7 @@ export async function resolvePublicPage({
   cookie = '',
   shell,
   apiBases,
+  avatarBase,
   distRoot,
 } = {}) {
   if (typeof pathname !== 'string') return null
@@ -466,7 +503,11 @@ export async function resolvePublicPage({
   }
   if (!result.ok || !result.data?.user) return { kind: 'unavailable' }
 
-  const head = profileHead(result.data, identifier, locale, catalog)
+  const publicAvatarBase = avatarBase || resolvePublicAvatarBase({
+    distRoot,
+    apiBases: bases,
+  })
+  const head = profileHead(result.data, identifier, locale, catalog, publicAvatarBase)
   return {
     kind: 'html',
     status: 200,

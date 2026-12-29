@@ -15,7 +15,10 @@ import {
   CATEGORY_ICONS
 } from '@/stores/records.store'
 import { useThemeStore } from '@/stores/theme.store'
-import { avatarUrl } from '@/utils/avatar'
+import {
+  avatarInitials,
+  avatarUrl,
+} from '@/utils/avatar'
 import { getContrastTextColor } from '@/utils/color'
 import { darkThemeOverrides } from '@/theme.config.js'
 
@@ -35,6 +38,7 @@ const themeVars = useThemeVars()
 const memberColor = computed(() => props.user.backgroundColor || darkThemeOverrides.Categories.startColor)
 const memberTextColor = computed(() => getContrastTextColor(memberColor.value))
 const avatarSrc = computed(() => avatarUrl(props.user))
+const avatarFallback = computed(() => avatarInitials(props.user))
 const displayName = computed(() => props.user.username || t('publicProfile.defaultUsername'))
 
 const totalChipStyle = computed(() => (
@@ -107,7 +111,13 @@ const activityLabel = computed(() => {
             :style="{ backgroundColor: user.backgroundColor || undefined }"
             :img-props="{ alt: '' }"
             class="member-card__avatar"
-          />
+          >
+            <template #fallback>
+              <span class="d-flex align-items-center justify-content-center w-100 h-100">
+                {{ avatarFallback }}
+              </span>
+            </template>
+          </n-avatar>
         </div>
 
         <div class="member-card__head">

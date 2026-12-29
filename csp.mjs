@@ -74,13 +74,13 @@ export function buildCsp({
   const connect = ["'self'", ...apiOrigins]
   if (dev) connect.push('ws:', 'wss:')
   const scripts = ["'self'", ...scriptHashes]
+  const images = ["'self'", 'data:', 'blob:', ...apiOrigins]
 
   return [
     "default-src 'self'",
     `script-src ${[...new Set(scripts)].join(' ')}`,
     "style-src 'self' 'unsafe-inline'",
-    /* DiceBear avatars are still requested until R07 serves them from our own origin. */
-    "img-src 'self' data: blob: https://api.dicebear.com",
+    `img-src ${[...new Set(images)].join(' ')}`,
     "font-src 'self'",
     `connect-src ${[...new Set(connect)].join(' ')}`,
     "media-src 'self'",

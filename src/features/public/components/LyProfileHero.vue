@@ -9,7 +9,10 @@ import {
   PhPencilSimple as EditIcon
 } from 'phosphor-vue'
 import { useI18n } from 'vue-i18n'
-import { avatarUrl as buildAvatarUrl } from '@/utils/avatar'
+import {
+  avatarInitials as buildAvatarInitials,
+  avatarUrl as buildAvatarUrl,
+} from '@/utils/avatar'
 import { getContrastTextColor } from '@/utils/color'
 import { darkThemeOverrides } from '@/theme.config.js'
 
@@ -40,6 +43,7 @@ const {
 
 const userColor = computed(() => props.user?.backgroundColor || darkThemeOverrides.Categories.startColor)
 const avatarUrl = computed(() => buildAvatarUrl(props.user))
+const avatarFallback = computed(() => buildAvatarInitials(props.user))
 const headerTextColor = computed(() => getContrastTextColor(userColor.value))
 const statChipColor = computed(() => ({
   color: headerTextColor.value === '#000000' ? 'rgba(0, 0, 0, 0.1)' : 'rgba(255, 255, 255, 0.18)',
@@ -94,7 +98,13 @@ const memberSince = computed(() => {
           :src="avatarUrl"
           :img-props="{ alt: displayName }"
           class="profile-hero__avatar"
-        />
+        >
+          <template #fallback>
+            <span class="d-flex align-items-center justify-content-center w-100 h-100">
+              {{ avatarFallback }}
+            </span>
+          </template>
+        </n-avatar>
         <span
           class="profile-hero__avatar-icon"
           aria-hidden="true"
@@ -112,7 +122,13 @@ const memberSince = computed(() => {
         :src="avatarUrl"
         :img-props="{ alt: displayName }"
         class="profile-hero__avatar"
-      />
+      >
+        <template #fallback>
+          <span class="d-flex align-items-center justify-content-center w-100 h-100">
+            {{ avatarFallback }}
+          </span>
+        </template>
+      </n-avatar>
       <div class="profile-hero__body">
         <div class="profile-hero__identity">
           <button

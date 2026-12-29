@@ -21,6 +21,7 @@ import i18nPlugin from './plugins/i18n.js'
 import mcpRoutes from './mcp/server.js'
 import activitiesRoutes from './routes/activities.js'
 import authRoutes from './routes/auth.js'
+import avatarRoutes from './routes/avatars.js'
 import customListsRoutes from './routes/custom-lists.js'
 import externalRoutes from './routes/external.js'
 import importRoutes from './routes/import.js'
@@ -150,6 +151,10 @@ export async function buildApp() {
             description: 'Register, log in, refresh and revoke tokens, current user' 
           },
           {
+            name: 'Avatars',
+            description: 'Self-hosted deterministic avatar SVGs'
+          },
+          {
             name: 'Records',
             description: 'Media records per category (games, TV shows, films, anime, manga, books, music)' 
           },
@@ -273,6 +278,7 @@ export async function buildApp() {
   // ─── Routes ────────────────────────────────────────────────────────────────
 
   await app.register(authRoutes, { prefix: '/api/auth' })
+  await app.register(avatarRoutes, { prefix: '/api/avatars' })
   await app.register(oauthRoutes)
   await app.register(mcpRoutes)
   await app.register(recordsRoutes, { prefix: '/api/records' })

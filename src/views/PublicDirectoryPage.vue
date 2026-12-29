@@ -39,7 +39,10 @@ import {
 } from '@/stores/records.store'
 import { useAuthStore } from '@/stores/auth.store'
 import { useThemeStore } from '@/stores/theme.store'
-import { avatarUrl } from '@/utils/avatar'
+import {
+  avatarInitials,
+  avatarUrl,
+} from '@/utils/avatar'
 import { publicGet } from '@/utils/public-api'
 
 const PAGE_SIZE = 48
@@ -145,7 +148,10 @@ function compareActivity(a, b) {
 }
 
 const recentUsers = computed(() => [...users.value].sort(compareActivity))
-const heroAvatarOptions = computed(() => recentUsers.value.map(user => ({src: avatarUrl(user),})))
+const heroAvatarOptions = computed(() => recentUsers.value.map(user => ({
+  src: avatarUrl(user),
+  initial: avatarInitials(user),
+})))
 
 const filteredUsers = computed(() => {
   const query = searchQuery.value.trim().toLowerCase()
@@ -267,7 +273,13 @@ onMounted(() => {
               :size="36"
               :src="avatarUrl(authStore.user)"
               :img-props="{ alt: '' }"
-            />
+            >
+              <template #fallback>
+                <span class="d-flex align-items-center justify-content-center w-100 h-100">
+                  {{ avatarInitials(authStore.user) }}
+                </span>
+              </template>
+            </n-avatar>
           </a>
           <n-space
             v-else
@@ -310,7 +322,21 @@ onMounted(() => {
             :options="heroAvatarOptions"
             :max-style="heroAvatarMoreStyle"
             aria-hidden="true"
-          />
+          >
+            <template #avatar="{ option }">
+              <n-avatar
+                round
+                :size="44"
+                :src="option.src"
+              >
+                <template #fallback>
+                  <span class="d-flex align-items-center justify-content-center w-100 h-100">
+                    {{ option.initial }}
+                  </span>
+                </template>
+              </n-avatar>
+            </template>
+          </n-avatar-group>
 
           <span class="directory-hero__eyebrow">{{ t('directory.eyebrow') }}</span>
           <h1 class="directory-hero__title">

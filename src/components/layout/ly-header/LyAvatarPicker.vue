@@ -25,6 +25,11 @@ import {
 } from 'phosphor-vue'
 import { renderIcon } from '@/utils/render-icon'
 import { getContrastTextColor } from '@/utils/color'
+import { getApiBaseUrl } from '@/api/client'
+import {
+  avatarInitials,
+  buildAvatarUrl,
+} from '@/utils/avatar-url.mjs'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
@@ -148,16 +153,14 @@ const previewStyle = computed(() => {
   }
 })
 
-const previewUrl = computed(() => {
-  const query = new URLSearchParams({
-    seed: selectedSeed.value,
-    flip: options.flip.toString(),
-    rotate: options.rotate.toString(),
-    scale: options.scale.toString(),
-  })
+const previewUrl = computed(() => buildAvatarUrl({
+  style: selectedStyle.value,
+  seed: selectedSeed.value,
+  options,
+  apiBase: getApiBaseUrl(),
+}))
 
-  return `https://api.dicebear.com/9.x/${selectedStyle.value}/svg?${query.toString()}`
-})
+const previewInitials = computed(() => avatarInitials({ username: selectedSeed.value }))
 
 function randomizeSeed() {
   selectedSeed.value = generateRandomSeed()
@@ -211,7 +214,13 @@ function handleSave() {
             :src="previewUrl"
             :img-props="{ alt: t('avatarPicker.modalTitle') }"
             class="avatar-picker-preview__avatar"
-          />
+          >
+            <template #fallback>
+              <span class="d-flex align-items-center justify-content-center w-100 h-100">
+                {{ previewInitials }}
+              </span>
+            </template>
+          </n-avatar>
         </n-space>
         <n-space
           justify="center"

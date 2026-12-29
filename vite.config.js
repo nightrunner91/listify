@@ -19,6 +19,7 @@ import {
 import {
   buildPublicSitemapXml,
   resolvePublicApiBases,
+  resolvePublicAvatarBase,
   resolvePublicPage,
 } from './public-pages.mjs'
 import { SITE_URL } from './site.config.mjs'
@@ -93,12 +94,23 @@ const securityHeadersPlugin = () => {
 const publicPagesPlugin = () => {
   const distRoot = resolve('dist')
   const previewApiBases = resolvePublicApiBases({ distRoot })
+  const devEnv = {
+    ...process.env,
+    VITE_API_URL: process.env.VITE_API_URL || 'http://localhost:3001',
+  }
   const devApiBases = resolvePublicApiBases({
-    env: {
-      ...process.env,
-      VITE_API_URL: process.env.VITE_API_URL || 'http://localhost:3001',
-    },
+    env: devEnv,
     distRoot,
+  })
+  const devAvatarBase = resolvePublicAvatarBase({
+    env: devEnv,
+    distRoot,
+    apiBases: devApiBases,
+  })
+  const previewAvatarBase = resolvePublicAvatarBase({
+    env: process.env,
+    distRoot,
+    apiBases: previewApiBases,
   })
 
   const apply = (res, headers) => {
@@ -106,7 +118,7 @@ const publicPagesPlugin = () => {
   }
 
   const handle = ({
-    dev, transformHtml, apiBases
+    dev, transformHtml, apiBases, avatarBase
   }) => async (req, res, next) => {
     const apiOrigins = resolveApiOrigins(...apiBases)
     if (req.method !== 'GET' && req.method !== 'HEAD') {
@@ -189,6 +201,7 @@ const publicPagesPlugin = () => {
         cookie: req.headers.cookie || '',
         shell,
         apiBases,
+        avatarBase,
         distRoot,
       })
     } catch {
@@ -256,6 +269,7 @@ const publicPagesPlugin = () => {
       server.middlewares.use(handle({
         dev: true,
         apiBases: devApiBases,
+        avatarBase: devAvatarBase,
         transformHtml: (url, html) => server.transformIndexHtml(url, html),
       }))
     },
@@ -263,6 +277,7 @@ const publicPagesPlugin = () => {
       server.middlewares.use(handle({
         dev: false,
         apiBases: previewApiBases,
+        avatarBase: previewAvatarBase,
       }))
     },
   }
