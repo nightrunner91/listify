@@ -7,6 +7,7 @@ import {
 import { useI18n } from 'vue-i18n'
 import SettingsCustomListsSection from './SettingsCustomListsSection.vue'
 import SettingsCategoriesSection from './SettingsCategoriesSection.vue'
+import SettingsLoginHistorySection from './SettingsLoginHistorySection.vue'
 
 const { t } = useI18n()
 </script>
@@ -25,6 +26,7 @@ const { t } = useI18n()
       </n-text>
       <settings-categories-section />
       <settings-custom-lists-section />
+      <settings-login-history-section />
     </n-space>
   </n-card>
 </template>

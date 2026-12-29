@@ -9,16 +9,23 @@ import { db } from '../db/index.js'
 import {
   users,
   refreshTokens,
-  userSettings
+  userSettings,
+  loginEvents
 } from '../db/schema.js'
 import {
   eq,
   and,
-  gt
+  gt,
+  lt,
+  desc
 } from 'drizzle-orm'
 
 const BCRYPT_ROUNDS = 12
 const PASSWORD_HASH_PREFIX = 'sha256$'
+const USER_AGENT_MAX_LENGTH = 512
+
+export const LOGIN_EVENT_RETENTION_DAYS = 90
+export const LOGIN_HISTORY_LIMIT = 20
 
 export function prehashPassword(password) {
   return createHash('sha256').update(password, 'utf8').digest('hex')
@@ -249,6 +256,103 @@ export async function getUserById(id) {
 
 export async function deleteUserRefreshTokens(userId) {
   await db.delete(refreshTokens).where(eq(refreshTokens.userId, userId))
+}
+
+function detectBrowser(ua) {
+  if (/Edg(?:e|A|iOS)?\//i.test(ua)) return 'Edge'
+  if (/OPR\/|Opera/i.test(ua)) return 'Opera'
+  if (/Chrome\/|CriOS\//i.test(ua)) return 'Chrome'
+  if (/FxiOS\/|Firefox\//i.test(ua)) return 'Firefox'
+  if (/Version\/[\d.]+.*Safari\//i.test(ua)) return 'Safari'
+  return null
+}
+
+function detectOs(ua) {
+  if (/iPhone|iPad|iPod/i.test(ua)) return 'iOS'
+  if (/Android/i.test(ua)) return 'Android'
+  if (/Windows NT/i.test(ua)) return 'Windows'
+  if (/Mac OS X/i.test(ua)) return 'macOS'
+  if (/CrOS/i.test(ua)) return 'ChromeOS'
+  if (/Linux/i.test(ua)) return 'Linux'
+  return null
+}
+
+function detectDeviceType(ua, os) {
+  if (/iPad/i.test(ua)) return 'tablet'
+  if (/Android/i.test(ua) && !/Mobile/i.test(ua)) return 'tablet'
+  if (/iPhone|iPod|Android|Mobile/i.test(ua)) return 'mobile'
+  if (['Windows', 'macOS', 'ChromeOS', 'Linux'].includes(os)) return 'desktop'
+  return 'unknown'
+}
+
+/**
+ * Compress a raw User-Agent header into stable browser/OS/device labels.
+ * The full header is stored only truncated for audit, not shown in the UI.
+ */
+export function parseUserAgent(userAgent) {
+  const ua = typeof userAgent === 'string' ? userAgent : ''
+  if (!ua.trim()) {
+    return {
+      browser: null,
+      os: null,
+      deviceType: 'unknown',
+    }
+  }
+  const os = detectOs(ua)
+  return {
+    browser: detectBrowser(ua),
+    os,
+    deviceType: detectDeviceType(ua, os),
+  }
+}
+
+export async function recordLoginEvent({
+  userId,
+  ip,
+  userAgent,
+  source,
+}) {
+  const trimmedAgent = typeof userAgent === 'string'
+    ? userAgent.replace(/[\r\n]+/g, ' ').trim().slice(0, USER_AGENT_MAX_LENGTH)
+    : null
+
+  await db.insert(loginEvents).values({
+    userId,
+    ip: String(ip ?? 'unknown').slice(0, 64),
+    userAgent: trimmedAgent || null,
+    source: source === 'google' ? 'google' : 'password',
+  })
+}
+
+export async function listLoginEvents(userId, limit = LOGIN_HISTORY_LIMIT) {
+  const safeLimit = Math.min(Math.max(Number(limit) || LOGIN_HISTORY_LIMIT, 1), 50)
+  const cutoff = new Date(Date.now() - LOGIN_EVENT_RETENTION_DAYS * 24 * 60 * 60 * 1000)
+
+  const rows = await db
+    .select({
+      id: loginEvents.id,
+      ip: loginEvents.ip,
+      userAgent: loginEvents.userAgent,
+      source: loginEvents.source,
+      createdAt: loginEvents.createdAt,
+    })
+    .from(loginEvents)
+    .where(and(eq(loginEvents.userId, userId), gt(loginEvents.createdAt, cutoff)))
+    .orderBy(desc(loginEvents.createdAt))
+    .limit(safeLimit)
+
+  return rows.map((row) => ({
+    id: row.id,
+    ip: row.ip,
+    source: row.source,
+    createdAt: row.createdAt,
+    ...parseUserAgent(row.userAgent),
+  }))
+}
+
+export async function purgeExpiredLoginEvents(retentionDays = LOGIN_EVENT_RETENTION_DAYS) {
+  const cutoff = new Date(Date.now() - retentionDays * 24 * 60 * 60 * 1000)
+  await db.delete(loginEvents).where(lt(loginEvents.createdAt, cutoff))
 }
 
 export async function updateUserProfile(userId, data) {

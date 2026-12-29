@@ -120,6 +120,13 @@
       "when": 1798448642765,
       "tag": "0016_good_nebula",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1798489330137,
+      "tag": "0017_login_events",
+      "breakpoints": true
     }
   ]
 }

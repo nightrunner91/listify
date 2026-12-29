@@ -824,6 +824,16 @@
         "publicSaved": "Categoría publicada",
         "privateSaved": "Categoría oculta",
         "saveError": "No se pudo guardar la visibilidad de la categoría"
+      },
+      "loginHistory": {
+        "title": "Historial de inicios de sesión",
+        "description": "Inicios de sesión recientes en tu cuenta. Las direcciones IP y los detalles del dispositivo se guardan durante 90 días y solo los ves tú.",
+        "empty": "Aún no hay inicios de sesión registrados.",
+        "error": "No se pudo cargar el historial de inicios de sesión.",
+        "retry": "Reintentar",
+        "unknownDevice": "Dispositivo desconocido",
+        "sourcePassword": "Contraseña",
+        "sourceGoogle": "Google"
       }
     },
     "importExport": {

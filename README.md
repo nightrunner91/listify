@@ -58,7 +58,7 @@
 - **Public profiles and open collections** — opt-in read-only profile pages with per-category and per-list visibility controls.
 - **Collection migration** — one-time import from 12 external services plus native JSON/CSV import and export.
 - **Metadata search** — autocompletion powered by RAWG, TMDB, Jikan and the iTunes Search API.
-- **Privacy and accounts** — email/password login (passwords up to 128 characters, SHA-256 pre-hashed before bcrypt), optional Google sign-in, optional self-hosted ALTCHA captcha on registration, no ads or trackers.
+- **Privacy and accounts** — email/password login (passwords up to 128 characters, SHA-256 pre-hashed before bcrypt), optional Google sign-in, optional self-hosted ALTCHA captcha on registration, per-IP and per-account login limits, a 90-day sign-in history (IP and device) visible in settings, no ads or trackers.
 - **AI agents via MCP** — connect Claude, Cursor, VS Code, OpenCode and other MCP clients over Streamable HTTP with OAuth 2.1 to read and manage your collection.
 - **Interface** — eight languages (EN, DE, ES, FR, PL, RO, RU, UK), light/dark/system theme and reduced-motion preference synced to the account.
 - **Open source** — AGPL-3.0, self-hosted with Docker or plain Node.js.
@@ -180,6 +180,8 @@ The frontend dev server expects the API at `http://localhost:3001`. The landing 
 ## Usage
 
 Create an account at `/cabinet/#/register` or sign in with Google when it is configured. After login, add titles to any of the seven categories from the cabinet, rate and mark them, and group extras into custom lists. Appearance settings under `/cabinet/#/settings/appearance` control theme, language and animation preferences.
+
+**Login history and privacy.** Successful password and Google sign-ins are recorded with the time, client IP address (taken from the proxy-aware `request.ip`), source and a truncated User-Agent header. The server keeps these events for 90 days and purges older rows automatically; the latest 20 are shown only to the account owner under `Settings → Privacy → Login history`. IP addresses and device details are personal data used solely for this account-security view and are never shown on public pages or shared with third parties. Login attempts are limited per IP (20 per 15 minutes) and per account (5 failed attempts lock that account for 15 minutes, so a shared NAT address does not block other accounts).
 
 **Import from other services.** Open `Settings → Import → From other services` and pick one of 12 sources: IMDb, Letterboxd and MyShows (films and TV); Steam, HowLongToBeat and MyVideoGameList (games); MyAnimeList and Shikimori (anime and manga); Goodreads and The StoryGraph (books); Spotify and Apple Music (music). Provide the service export file or a public profile, review the preview and confirm. Existing records stay, duplicates by normalized title are skipped, and uploaded files are parsed in memory (10 MB limit). External IDs and tokens are not stored.
 

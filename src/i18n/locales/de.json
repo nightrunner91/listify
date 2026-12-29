@@ -824,6 +824,16 @@
         "publicSaved": "Kategorie veröffentlicht",
         "privateSaved": "Kategorie verborgen",
         "saveError": "Sichtbarkeit der Kategorie konnte nicht gespeichert werden"
+      },
+      "loginHistory": {
+        "title": "Anmeldeverlauf",
+        "description": "Letzte Anmeldungen in deinem Konto. IP-Adressen und Gerätedetails werden 90 Tage lang gespeichert und sind nur für dich sichtbar.",
+        "empty": "Noch keine Anmeldungen aufgezeichnet.",
+        "error": "Anmeldeverlauf konnte nicht geladen werden.",
+        "retry": "Erneut versuchen",
+        "unknownDevice": "Unbekanntes Gerät",
+        "sourcePassword": "Passwort",
+        "sourceGoogle": "Google"
       }
     },
     "importExport": {

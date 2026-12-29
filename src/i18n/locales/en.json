@@ -824,6 +824,16 @@
         "publicSaved": "Category published",
         "privateSaved": "Category hidden",
         "saveError": "Could not save category visibility"
+      },
+      "loginHistory": {
+        "title": "Login history",
+        "description": "Recent sign-ins to your account. IP addresses and device details are kept for 90 days and visible only to you.",
+        "empty": "No sign-ins recorded yet.",
+        "error": "Could not load login history.",
+        "retry": "Try again",
+        "unknownDevice": "Unknown device",
+        "sourcePassword": "Password",
+        "sourceGoogle": "Google"
       }
     },
     "importExport": {

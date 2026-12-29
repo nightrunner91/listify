@@ -3,6 +3,23 @@ export const GLOBAL_RATE_LIMIT = {
   timeWindow: '1 minute',
 }
 
+/** Per-IP login limit shared by the route and its tests. */
+export const LOGIN_IP_RATE_LIMIT = {
+  max: 20,
+  timeWindow: '15 minutes',
+}
+
+/**
+ * Per-account brute-force protection. Complements the per-IP limit so that a
+ * shared NAT address does not block everyone and an attacker rotating IPs
+ * still hits a threshold on the target account.
+ */
+export const LOGIN_ACCOUNT_THROTTLE = {
+  maxFailures: 5,
+  windowMs: 15 * 60 * 1000,
+  lockMs: 15 * 60 * 1000,
+}
+
 /**
  * Parse TRUST_PROXY into a value Fastify accepts for `trustProxy`.
  * Production sits behind the Railway edge, which overwrites X-Forwarded-For

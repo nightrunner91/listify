@@ -50,6 +50,20 @@ export const refreshTokens = pgTable('refresh_tokens', {
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
 })
 
+// ─── Login Events ────────────────────────────────────────────────────────────
+
+export const loginEvents = pgTable('login_events', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  ip: varchar('ip', { length: 64 }).notNull(),
+  userAgent: varchar('user_agent', { length: 512 }),
+  source: varchar('source', { length: 20 }).notNull(), // 'password' | 'google'
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+}, (table) => [
+  index('login_events_user_id_created_at_idx').on(table.userId, table.createdAt.desc()),
+  index('login_events_created_at_idx').on(table.createdAt),
+])
+
 // ─── OAuth Codes ─────────────────────────────────────────────────────────────
 
 // Short-lived one-time codes handed to the SPA after a successful OAuth callback.

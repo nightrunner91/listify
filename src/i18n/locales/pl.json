@@ -824,6 +824,16 @@
         "publicSaved": "Kategoria opublikowana",
         "privateSaved": "Kategoria ukryta",
         "saveError": "Nie udało się zapisać widoczności kategorii"
+      },
+      "loginHistory": {
+        "title": "Historia logowań",
+        "description": "Ostatnie logowania do konta. Adresy IP i szczegóły urządzenia są przechowywane przez 90 dni i widoczne tylko dla Ciebie.",
+        "empty": "Brak zapisanych logowań.",
+        "error": "Nie udało się wczytać historii logowań.",
+        "retry": "Spróbuj ponownie",
+        "unknownDevice": "Nieznane urządzenie",
+        "sourcePassword": "Hasło",
+        "sourceGoogle": "Google"
       }
     },
     "importExport": {

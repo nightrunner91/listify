@@ -6,8 +6,14 @@ import {
   rotateRefreshToken,
   getUserById,
   deleteUserRefreshTokens,
-  parseExpiresInSeconds
+  parseExpiresInSeconds,
+  recordLoginEvent,
+  listLoginEvents,
+  purgeExpiredLoginEvents,
+  LOGIN_HISTORY_LIMIT
 } from '../services/auth.service.js'
+import { LOGIN_IP_RATE_LIMIT } from '../config/rate-limit.js'
+import { loginThrottle } from '../services/login-throttle.js'
 import { authenticate } from '../middleware/authenticate.js'
 import {
   isGoogleOAuthConfigured,
@@ -58,8 +64,43 @@ function clearRefreshCookie(reply) {
   reply.clearCookie(COOKIE_NAME, getCookieOpts())
 }
 
+function normalizeEmail(value) {
+  return String(value ?? '').toLowerCase().trim()
+}
+
+async function recordLoginSafely(request, userId, source) {
+  try {
+    await recordLoginEvent({
+      userId,
+      ip: request.ip,
+      userAgent: request.headers['user-agent'],
+      source,
+    })
+  } catch (err) {
+    request.log.warn({ err }, 'Failed to record login event')
+  }
+}
+
+function purgeExpiredEventsSafely(log) {
+  return purgeExpiredLoginEvents().catch((err) => {
+    log.warn({ err }, 'Failed to purge expired login events')
+  })
+}
+
 export default async function authRoutes(app) {
   const captcha = await createCaptcha()
+
+  // Keep the login history within the retention window even without new logins.
+  const loginEventCleanupTimer = setInterval(() => {
+    purgeExpiredEventsSafely(app.log)
+  }, 24 * 60 * 60 * 1000)
+  loginEventCleanupTimer.unref?.()
+  app.addHook('onReady', async () => {
+    await purgeExpiredEventsSafely(app.log)
+  })
+  app.addHook('onClose', async () => {
+    clearInterval(loginEventCleanupTimer)
+  })
 
   // ─── GET /api/auth/captcha/challenge ──────────────────────────────────────
 
@@ -156,10 +197,13 @@ export default async function authRoutes(app) {
       }
     }
 
-    const user = await createUser(email.toLowerCase().trim(), password)
+    const normalizedEmail = normalizeEmail(email)
+    const user = await createUser(normalizedEmail, password)
+    loginThrottle.reset(normalizedEmail)
     const accessToken = await signAccessToken(user.id)
     const refreshToken = await signRefreshToken(user.id)
     setRefreshCookie(reply, refreshToken)
+    await recordLoginSafely(request, user.id, 'password')
     return reply.status(201).send({
       user,
       accessToken,
@@ -171,8 +215,8 @@ export default async function authRoutes(app) {
   app.post('/login', {
     config: {
       rateLimit: {
-        max: 20,
-        timeWindow: '15 minutes' 
+        max: LOGIN_IP_RATE_LIMIT.max,
+        timeWindow: LOGIN_IP_RATE_LIMIT.timeWindow,
       },
     },
     schema: {
@@ -199,17 +243,49 @@ export default async function authRoutes(app) {
       },
     },
   }, async (request, reply) => {
-    const {
-      email, password 
-    } = request.body
-    const user = await verifyCredentials(email.toLowerCase().trim(), password)
+    const email = normalizeEmail(request.body.email)
+    const { password } = request.body
+
+    const throttle = loginThrottle.check(email)
+    if (!throttle.allowed) {
+      reply.header('Retry-After', String(Math.max(1, Math.ceil(throttle.retryAfterMs / 1000))))
+      return reply.status(429).send({
+        error: 'RATE_LIMITED',
+        message: request.t('errors.RATE_LIMITED'),
+      })
+    }
+
+    let user
+    try {
+      user = await verifyCredentials(email, password)
+    } catch (err) {
+      if (err.code === 'INVALID_CREDENTIALS') loginThrottle.recordFailure(email)
+      throw err
+    }
+    loginThrottle.reset(email)
+
     const accessToken = await signAccessToken(user.id)
     const refreshToken = await signRefreshToken(user.id)
     setRefreshCookie(reply, refreshToken)
+    await recordLoginSafely(request, user.id, 'password')
     return reply.send({
       user,
       accessToken,
     })
+  })
+
+  // ─── GET /api/auth/login-history ──────────────────────────────────────────
+
+  app.get('/login-history', {
+    schema: {
+      tags: ['Auth'],
+      summary: 'Recent sign-ins',
+      description: 'Returns the latest successful sign-ins for the current user, newest first. IP addresses and device details are kept for 90 days and visible only to the account owner.',
+    },
+    preHandler: authenticate,
+  }, async (request, reply) => {
+    const events = await listLoginEvents(request.user.id, LOGIN_HISTORY_LIMIT)
+    return reply.send(events)
   })
 
   // ─── GET /api/auth/providers ─────────────────────────────────────────────
@@ -359,6 +435,7 @@ export default async function authRoutes(app) {
     const accessToken = await signAccessToken(user.id)
     const refreshToken = await signRefreshToken(user.id)
     setRefreshCookie(reply, refreshToken)
+    await recordLoginSafely(request, user.id, 'google')
     return reply.send({
       user,
       accessToken,

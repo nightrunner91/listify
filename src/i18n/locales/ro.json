@@ -824,6 +824,16 @@
         "publicSaved": "Categorie publicată",
         "privateSaved": "Categorie ascunsă",
         "saveError": "Nu s-a putut salva vizibilitatea categoriei"
+      },
+      "loginHistory": {
+        "title": "Istoric autentificări",
+        "description": "Autentificările recente în cont. Adresele IP și detaliile dispozitivului sunt păstrate 90 de zile și sunt vizibile doar pentru tine.",
+        "empty": "Nu există autentificări înregistrate încă.",
+        "error": "Nu am putut încărca istoricul autentificărilor.",
+        "retry": "Încearcă din nou",
+        "unknownDevice": "Dispozitiv necunoscut",
+        "sourcePassword": "Parolă",
+        "sourceGoogle": "Google"
       }
     },
     "importExport": {

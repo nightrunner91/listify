@@ -824,6 +824,16 @@
         "publicSaved": "Catégorie publiée",
         "privateSaved": "Catégorie masquée",
         "saveError": "Impossible d’enregistrer la visibilité de la catégorie"
+      },
+      "loginHistory": {
+        "title": "Historique des connexions",
+        "description": "Connexions récentes à votre compte. Les adresses IP et détails de l’appareil sont conservés pendant 90 jours et visibles uniquement par vous.",
+        "empty": "Aucune connexion enregistrée pour le moment.",
+        "error": "Impossible de charger l’historique des connexions.",
+        "retry": "Réessayer",
+        "unknownDevice": "Appareil inconnu",
+        "sourcePassword": "Mot de passe",
+        "sourceGoogle": "Google"
       }
     },
     "importExport": {
