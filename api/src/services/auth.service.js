@@ -56,7 +56,7 @@ export async function signRefreshToken(userId) {
     .sign(refreshSecret())
 }
 
-function parseExpiresInSeconds(str) {
+export function parseExpiresInSeconds(str) {
   const match = str.match(/^(\d+)([smhdwy])$/)
   if (!match) return parseInt(str, 10) || 2592000
   const value = parseInt(match[1], 10)

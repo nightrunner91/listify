@@ -260,12 +260,29 @@ try {
     if (request.method() === 'PUT') {
       const body = request.postDataJSON()
       savedThemes.push(body.theme)
-      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(body),
+      })
     }
-    return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ theme: 'dark' }) })
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ theme: 'dark' }),
+    })
   })
+  await context.route('**/auth/refresh', route =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ accessToken: 'smoke-token' }),
+    }))
   await page.evaluate(() => {
-    localStorage.setItem('listify_access_token', 'smoke-token')
+    localStorage.setItem('listify_user', JSON.stringify({
+      id: 1,
+      username: 'Smoke',
+    }))
     localStorage.setItem('theme', 'light')
   })
   await page.reload({ waitUntil: 'load' })

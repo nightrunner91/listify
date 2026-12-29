@@ -11,9 +11,6 @@ if (API_BASE && !API_BASE.endsWith('/api')) {
   API_BASE = `${API_BASE}/api`
 }
 
-// Debug: log the resolved API base URL
-console.log('[API] Base URL:', API_BASE || '(same origin)')
-
 export function getApiBaseUrl() {
   return API_BASE
 }
@@ -70,6 +67,7 @@ export async function apiClient(endpoint, options = {}) {
 
   if (response.status === 401 && endpoint !== '/auth/refresh' && endpoint !== '/auth/login') {
     try {
+      // The refresh token lives in an httpOnly cookie; the store only holds the access token.
       const refreshed = await authStore.refresh()
       if (refreshed) {
         headers['Authorization'] = `Bearer ${authStore.accessToken}`

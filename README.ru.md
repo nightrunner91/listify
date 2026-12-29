@@ -205,7 +205,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"  # се
 | `JWT_ACCESS_SECRET` | да | Случайный hex-секрет из 64 байт для access-токенов. |
 | `JWT_REFRESH_SECRET` | да | Случайный hex-секрет из 64 байт для refresh-токенов. |
 | `JWT_ACCESS_EXPIRES_IN` | нет | Время жизни access-токена, по умолчанию `15m`. |
-| `JWT_REFRESH_EXPIRES_IN` | нет | Время жизни refresh-токена, по умолчанию `30d` (в примере указано `1y`). |
+| `JWT_REFRESH_EXPIRES_IN` | нет | Время жизни refresh-токена и refresh-cookie, по умолчанию `30d`. |
 | `COOKIE_SECRET` | да | Случайный hex-секрет из 32 байт для подписи cookie. |
 | `FRONTEND_ORIGINS` | production | Разрешённые origin фронтенда через запятую для CORS. |
 | `FRONTEND_URL` | нет | Публичный origin кабинета для редиректа после входа через Google и для перехода на экран согласия OAuth. |
@@ -242,7 +242,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"  # се
 | `/api/docs` | Swagger UI |
 | `/api/docs/json` | Исходный документ OpenAPI 3 |
 
-Чтобы вызывать защищённые эндпоинты, войдите через `POST /api/auth/login` (или зарегистрируйтесь), скопируйте `accessToken` из ответа, нажмите **Authorize** в Swagger UI и вставьте токен. Защищённые маршруты ожидают `Authorization: Bearer <token>`. Эндпоинт обновления `POST /api/auth/refresh` использует refresh-cookie при вызове с того же origin или принимает `refreshToken` в теле запроса.
+Чтобы вызывать защищённые эндпоинты, войдите через `POST /api/auth/login` (или зарегистрируйтесь), скопируйте `accessToken` из ответа, нажмите **Authorize** в Swagger UI и вставьте токен. Защищённые маршруты ожидают `Authorization: Bearer <token>`. Эндпоинт обновления `POST /api/auth/refresh` читает httpOnly refresh-cookie и ротирует её; refresh-токен никогда не возвращается в теле ответа.
 
 ## AI-агенты / MCP
 

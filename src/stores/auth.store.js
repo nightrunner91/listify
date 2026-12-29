@@ -4,43 +4,26 @@ import {
   api, ApiError, getApiBaseUrl
 } from '@/api/client'
 
-const STORAGE_KEY_ACCESS_TOKEN = 'listify_access_token'
-const STORAGE_KEY_REFRESH_TOKEN = 'listify_refresh_token'
 const STORAGE_KEY_USER = 'listify_user'
+const LEGACY_STORAGE_KEYS = ['listify_access_token', 'listify_refresh_token']
 
-function loadFromStorage() {
+function loadStoredUser() {
   try {
-    const accessToken = localStorage.getItem(STORAGE_KEY_ACCESS_TOKEN)
-    const refreshToken = localStorage.getItem(STORAGE_KEY_REFRESH_TOKEN)
+    for (const key of LEGACY_STORAGE_KEYS) localStorage.removeItem(key)
     const user = localStorage.getItem(STORAGE_KEY_USER)
-    const hasAccess = !!accessToken
-    const hasRefresh = !!refreshToken
-    console.log('[Auth] Loaded from storage:', {
-      hasAccess,
-      hasRefresh,
-      hasUser: !!user 
-    })
-    return {
-      accessToken: accessToken || null,
-      refreshToken: refreshToken || null,
-      user: user ? JSON.parse(user) : null,
-    }
+    return user ? JSON.parse(user) : null
   } catch {
-    return {
-      accessToken: null,
-      refreshToken: null,
-      user: null 
-    }
+    return null
   }
 }
 
-function saveToStorage(accessToken, refreshToken, user) {
-  if (accessToken) localStorage.setItem(STORAGE_KEY_ACCESS_TOKEN, accessToken)
-  else localStorage.removeItem(STORAGE_KEY_ACCESS_TOKEN)
-  if (refreshToken) localStorage.setItem(STORAGE_KEY_REFRESH_TOKEN, refreshToken)
-  else localStorage.removeItem(STORAGE_KEY_REFRESH_TOKEN)
-  if (user) localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(user))
-  else localStorage.removeItem(STORAGE_KEY_USER)
+function saveUserToStorage(user) {
+  try {
+    if (user) localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(user))
+    else localStorage.removeItem(STORAGE_KEY_USER)
+  } catch {
+    // Private mode: the in-memory session still works until reload.
+  }
 }
 
 function isAuthError(error) {
@@ -48,33 +31,23 @@ function isAuthError(error) {
 }
 
 export const useAuthStore = defineStore('auth', () => {
-  const stored = loadFromStorage()
-  const user = ref(stored.user)
-  const accessToken = ref(stored.accessToken)
-  const refreshToken = ref(stored.refreshToken)
+  const user = ref(loadStoredUser())
+  const accessToken = ref(null)
   const isInitialized = ref(false)
 
   // Prevents concurrent refresh attempts
   let refreshPromise = null
 
-  function setUser(u, token, refreshTok) {
+  function setUser(u, token) {
     user.value = u
     accessToken.value = token
-    if (refreshTok) refreshToken.value = refreshTok
-    saveToStorage(token, refreshTok || refreshToken.value, u)
-    console.log('[Auth] User set:', {
-      userId: u?.id,
-      hasToken: !!token,
-      hasRefresh: !!refreshToken.value 
-    })
+    saveUserToStorage(u)
   }
 
   function logoutLocally() {
-    console.log('[Auth] Logging out locally')
     user.value = null
     accessToken.value = null
-    refreshToken.value = null
-    saveToStorage(null, null, null)
+    saveUserToStorage(null)
     refreshPromise = null
   }
 
@@ -83,7 +56,7 @@ export const useAuthStore = defineStore('auth', () => {
       email,
       password 
     })
-    setUser(data.user, data.accessToken, data.refreshToken)
+    setUser(data.user, data.accessToken)
     return data
   }
 
@@ -93,7 +66,7 @@ export const useAuthStore = defineStore('auth', () => {
       password,
       ...extra
     })
-    setUser(data.user, data.accessToken, data.refreshToken)
+    setUser(data.user, data.accessToken)
     return data
   }
 
@@ -114,7 +87,7 @@ export const useAuthStore = defineStore('auth', () => {
 
   async function exchangeGoogleCode(code) {
     const data = await api.post('/auth/google/exchange', { code })
-    setUser(data.user, data.accessToken, data.refreshToken)
+    setUser(data.user, data.accessToken)
     return data
   }
 
@@ -132,18 +105,16 @@ export const useAuthStore = defineStore('auth', () => {
     try {
       const userData = await api.get('/auth/me')
       user.value = userData
-      saveToStorage(accessToken.value, refreshToken.value, userData)
+      saveUserToStorage(userData)
       return true
     } catch (error) {
       if (isAuthError(error)) {
-        // The apiClient interceptor already tried to refresh.
+        // The apiClient interceptor already tried to refresh via the cookie.
         // If we're here, the refresh also failed — session is truly invalid.
-        console.log('[Auth] fetchMe failed after refresh attempt, logging out')
         logoutLocally()
         return false
       }
-      // For network errors or server errors, keep the user logged in
-      // The user data from localStorage is still valid
+      // For network errors or server errors, keep the stored profile hint.
       return false
     } finally {
       isInitialized.value = true
@@ -154,22 +125,13 @@ export const useAuthStore = defineStore('auth', () => {
     // If a refresh is already in progress, return that promise
     if (refreshPromise) return refreshPromise
 
-    console.log('[Auth] Starting token refresh, hasRefreshToken:', !!refreshToken.value)
-
     refreshPromise = (async () => {
       try {
-        // Send refresh token in body as fallback for cross-origin scenarios
-        const data = await api.post('/auth/refresh', {refreshToken: refreshToken.value,})
+        const data = await api.post('/auth/refresh', {})
+        if (!data?.accessToken) return false
         accessToken.value = data.accessToken
-        // Always update stored refresh token (rotation)
-        if (data.refreshToken) {
-          refreshToken.value = data.refreshToken
-        }
-        saveToStorage(data.accessToken, refreshToken.value, user.value)
-        console.log('[Auth] Refresh successful')
         return true
       } catch (error) {
-        console.log('[Auth] Refresh failed:', error.message || error)
         // Only logout on actual auth failures, not transient errors
         if (isAuthError(error)) {
           logoutLocally()
@@ -187,10 +149,9 @@ export const useAuthStore = defineStore('auth', () => {
     try {
       const updated = await api.patch('/users/profile', profileData)
       user.value = updated
-      saveToStorage(accessToken.value, refreshToken.value, updated)
+      saveUserToStorage(updated)
       return true
-    } catch (e) {
-      console.error('Failed to update profile:', e)
+    } catch {
       return false
     }
   }
@@ -198,7 +159,6 @@ export const useAuthStore = defineStore('auth', () => {
   return {
     user,
     accessToken,
-    refreshToken,
     isInitialized,
     login,
     register,

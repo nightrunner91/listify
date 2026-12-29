@@ -1,13 +1,13 @@
 /* The landing's side of the per-user appearance settings. The cabinet uses the API client with a
-   Pinia store; the landing has neither, so it talks to the same /api/settings endpoint directly,
-   reading the tokens the cabinet stores on this origin and refreshing an expired access token
-   once. */
+   Pinia store; the landing has neither, so it talks to the same /api/settings endpoint directly.
+   The refresh token lives in an httpOnly cookie, so the landing keeps the access token in memory
+   for this page and asks /auth/refresh for a fresh one when needed. The stored profile is only a
+   hint that a session may exist. */
 
 import { isThemeMode } from './theme.js'
 import { publicApiBase } from './public-api.js'
 
-const ACCESS_KEY = 'listify_access_token'
-const REFRESH_KEY = 'listify_refresh_token'
+const USER_KEY = 'listify_user'
 
 const readStorage = key => {
   try {
@@ -17,30 +17,23 @@ const readStorage = key => {
   }
 }
 
-const writeStorage = (key, value) => {
-  try {
-    localStorage.setItem(key, value)
-  } catch { /* private mode: the in-memory call still has the value */ }
-}
+const hasSession = () => Boolean(readStorage(USER_KEY))
 
-const hasSession = () => Boolean(readStorage(ACCESS_KEY) || readStorage(REFRESH_KEY))
+let accessToken = null
 
 async function refreshAccessToken() {
-  const refreshToken = readStorage(REFRESH_KEY)
-  if (!refreshToken) return null
   try {
     const response = await fetch(`${publicApiBase()}/auth/refresh`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
-      body: JSON.stringify({ refreshToken }),
+      body: '{}',
     })
     if (!response.ok) return null
     const data = await response.json()
     if (!data?.accessToken) return null
-    writeStorage(ACCESS_KEY, data.accessToken)
-    if (data.refreshToken) writeStorage(REFRESH_KEY, data.refreshToken)
-    return data.accessToken
+    accessToken = data.accessToken
+    return accessToken
   } catch {
     return null
   }
@@ -62,7 +55,8 @@ async function requestSettings(options = {}) {
   })
 
   try {
-    let token = readStorage(ACCESS_KEY)
+    let token = accessToken || await refreshAccessToken()
+    if (!token) return null
     let response = await send(token)
     if (response.status === 401) {
       token = await refreshAccessToken()

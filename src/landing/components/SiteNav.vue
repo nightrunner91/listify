@@ -61,17 +61,16 @@ import { avatarUrl } from '@/utils/avatar'
 const { t } = useI18n()
 
 /* The landing and the cabinet share the origin, so the signed-in profile the cabinet stores in
-   localStorage is read directly. The server render keeps the guest actions; the browser swaps in
-   the avatar after mount and picks up changes made in another tab or on the way back from the
-   cabinet (bfcache / tab focus). */
+   localStorage is read directly; the session itself lives in memory and an httpOnly cookie. The
+   server render keeps the guest actions; the browser swaps in the avatar after mount and picks up
+   changes made in another tab or on the way back from the cabinet (bfcache / tab focus). */
 const user = ref(null)
 const avatarFailed = ref(false)
 
 const syncUser = () => {
   try {
-    const token = localStorage.getItem('listify_access_token')
     const raw = localStorage.getItem('listify_user')
-    const next = token && raw ? JSON.parse(raw) : null
+    const next = raw ? JSON.parse(raw) : null
     const nextUser = next && typeof next === 'object' ? next : null
     if (JSON.stringify(nextUser) !== JSON.stringify(user.value)) {
       user.value = nextUser

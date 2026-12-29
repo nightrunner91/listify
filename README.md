@@ -205,7 +205,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"  # cook
 | `JWT_ACCESS_SECRET` | yes | Random 64-byte hex secret for access tokens. |
 | `JWT_REFRESH_SECRET` | yes | Random 64-byte hex secret for refresh tokens. |
 | `JWT_ACCESS_EXPIRES_IN` | no | Access token lifetime, default `15m`. |
-| `JWT_REFRESH_EXPIRES_IN` | no | Refresh token lifetime, default `30d` (the example uses `1y`). |
+| `JWT_REFRESH_EXPIRES_IN` | no | Refresh token and refresh cookie lifetime, default `30d`. |
 | `COOKIE_SECRET` | yes | Random 32-byte hex secret used to sign cookies. |
 | `FRONTEND_ORIGINS` | production | Comma-separated allowed frontend origins for CORS. |
 | `FRONTEND_URL` | no | Public cabinet origin used after Google sign-in and for the OAuth consent screen redirect. |
@@ -242,7 +242,7 @@ Interactive OpenAPI documentation is served by the API when `NODE_ENV` is not `p
 | `/api/docs` | Swagger UI |
 | `/api/docs/json` | Raw OpenAPI 3 document |
 
-To call protected endpoints, log in with `POST /api/auth/login` (or register), copy `accessToken` from the response, click **Authorize** in Swagger UI and paste the token. Protected routes expect `Authorization: Bearer <token>`. The refresh endpoint `POST /api/auth/refresh` uses the refresh cookie when called from the same origin, or accepts `refreshToken` in the request body.
+To call protected endpoints, log in with `POST /api/auth/login` (or register), copy `accessToken` from the response, click **Authorize** in Swagger UI and paste the token. Protected routes expect `Authorization: Bearer <token>`. The refresh endpoint `POST /api/auth/refresh` reads the httpOnly refresh cookie and rotates it; the refresh token is never returned in a response body.
 
 ## AI agents / MCP
 

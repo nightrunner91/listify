@@ -1,0 +1,151 @@
+process.env.DATABASE_URL ??= 'postgresql://listify:listify@127.0.0.1:1/listify_test'
+
+import {
+  after, before, describe, test
+} from 'node:test'
+import assert from 'node:assert'
+import { eq } from 'drizzle-orm'
+import { buildApp } from '../app.js'
+import { db } from '../db/index.js'
+import { users } from '../db/schema.js'
+import { createOAuthCode } from '../services/google.service.js'
+
+let app
+let userId
+let email
+const password = 'password123'
+const savedEnv = {}
+
+function setEnv(key, value) {
+  if (!(key in savedEnv)) savedEnv[key] = process.env[key]
+  if (value === undefined) delete process.env[key]
+  else process.env[key] = value
+}
+
+function cookie(response, name) {
+  return response.cookies.find(c => c.name === name)
+}
+
+function refreshWith(token) {
+  return app.inject({
+    method: 'POST',
+    url: '/api/auth/refresh',
+    payload: {},
+    cookies: { listify_refresh: token },
+  })
+}
+
+before(async () => {
+  setEnv('NODE_ENV', 'production')
+  setEnv('SWAGGER_ENABLED', 'false')
+  setEnv('ALTCHA_HMAC_SECRET', undefined)
+  setEnv('API_PUBLIC_URL', 'https://api.example.com')
+  setEnv('JWT_REFRESH_EXPIRES_IN', undefined)
+  email = `refresh-test-${Date.now()}@example.com`
+  app = await buildApp()
+})
+
+after(async () => {
+  await app?.close()
+  if (userId) {
+    await db.delete(users).where(eq(users.id, userId))
+  }
+  for (const [key, value] of Object.entries(savedEnv)) {
+    if (value === undefined) delete process.env[key]
+    else process.env[key] = value
+  }
+})
+
+describe('refresh token stays in the httpOnly cookie', () => {
+  test('register and login return only the access token and set a 30-day cookie', async () => {
+    const register = await app.inject({
+      method: 'POST',
+      url: '/api/auth/register',
+      payload: {
+        email,
+        password
+      },
+    })
+    assert.strictEqual(register.statusCode, 201, register.body)
+    userId = register.json().user.id
+    assert.ok(register.json().accessToken)
+    assert.strictEqual('refreshToken' in register.json(), false)
+
+    const registerCookie = cookie(register, 'listify_refresh')
+    assert.ok(registerCookie?.value)
+    const setCookie = register.headers['set-cookie']
+    const refreshHeader = Array.isArray(setCookie)
+      ? setCookie.find(value => value.startsWith('listify_refresh='))
+      : setCookie
+    assert.match(refreshHeader, /HttpOnly/i)
+    assert.match(refreshHeader, /Secure/i)
+    assert.match(refreshHeader, /SameSite=None/i)
+    assert.match(refreshHeader, /Max-Age=2592000/i)
+
+    const login = await app.inject({
+      method: 'POST',
+      url: '/api/auth/login',
+      payload: {
+        email,
+        password
+      },
+    })
+    assert.strictEqual(login.statusCode, 200, login.body)
+    assert.ok(login.json().accessToken)
+    assert.strictEqual('refreshToken' in login.json(), false)
+    assert.ok(cookie(login, 'listify_refresh')?.value)
+  })
+
+  test('refresh reads only the cookie, rotates it and omits it from the body', async () => {
+    const login = await app.inject({
+      method: 'POST',
+      url: '/api/auth/login',
+      payload: {
+        email,
+        password
+      },
+    })
+    const original = cookie(login, 'listify_refresh').value
+
+    const refreshed = await refreshWith(original)
+    assert.strictEqual(refreshed.statusCode, 200, refreshed.body)
+    assert.ok(refreshed.json().accessToken)
+    assert.strictEqual('refreshToken' in refreshed.json(), false)
+
+    const rotated = cookie(refreshed, 'listify_refresh').value
+    assert.ok(rotated)
+    assert.notStrictEqual(rotated, original)
+
+    const reused = await refreshWith(original)
+    assert.strictEqual(reused.statusCode, 401)
+
+    const bodyOnly = await app.inject({
+      method: 'POST',
+      url: '/api/auth/refresh',
+      payload: { refreshToken: rotated },
+    })
+    assert.strictEqual(bodyOnly.statusCode, 401)
+    assert.strictEqual(cookie(bodyOnly, 'listify_refresh'), undefined)
+
+    const missing = await app.inject({
+      method: 'POST',
+      url: '/api/auth/refresh',
+      payload: {},
+    })
+    assert.strictEqual(missing.statusCode, 401)
+  })
+
+  test('Google exchange returns only the access token and sets the cookie', async () => {
+    const code = await createOAuthCode(userId)
+    const exchange = await app.inject({
+      method: 'POST',
+      url: '/api/auth/google/exchange',
+      payload: { code },
+    })
+    assert.strictEqual(exchange.statusCode, 200, exchange.body)
+    assert.ok(exchange.json().accessToken)
+    assert.ok(exchange.json().user)
+    assert.strictEqual('refreshToken' in exchange.json(), false)
+    assert.ok(cookie(exchange, 'listify_refresh')?.value)
+  })
+})

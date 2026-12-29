@@ -5,7 +5,8 @@ import {
   signRefreshToken,
   rotateRefreshToken,
   getUserById,
-  deleteUserRefreshTokens
+  deleteUserRefreshTokens,
+  parseExpiresInSeconds
 } from '../services/auth.service.js'
 import { authenticate } from '../middleware/authenticate.js'
 import {
@@ -40,13 +41,14 @@ function getOAuthStateCookieOpts() {
 
 function getCookieOpts() {
   const isDev = process.env.NODE_ENV !== 'production'
+  const maxAge = parseExpiresInSeconds(process.env.JWT_REFRESH_EXPIRES_IN ?? '30d')
   return {
     httpOnly: true,
     secure: !isDev,
     sameSite: isDev ? 'lax' : 'none',
     path: '/',
-    maxAge: ONE_YEAR_MS / 1000,
-    expires: new Date(Date.now() + ONE_YEAR_MS),
+    maxAge,
+    expires: new Date(Date.now() + maxAge * 1000),
   }
 }
 
@@ -176,7 +178,6 @@ export default async function authRoutes(app) {
     return reply.status(201).send({
       user,
       accessToken,
-      refreshToken,
     })
   })
 
@@ -224,7 +225,6 @@ export default async function authRoutes(app) {
     return reply.send({
       user,
       accessToken,
-      refreshToken,
     })
   })
 
@@ -340,7 +340,7 @@ export default async function authRoutes(app) {
     schema: {
       tags: ['Auth'],
       summary: 'Exchange one-time OAuth code for tokens',
-      description: 'Consumes the one-time code from the OAuth redirect and returns an access token, a refresh token and sets auth cookies.',
+      description: 'Consumes the one-time code from the OAuth redirect, sets the httpOnly refresh cookie and returns an access token.',
       security: [],
       body: {
         type: 'object',
@@ -379,7 +379,6 @@ export default async function authRoutes(app) {
     return reply.send({
       user,
       accessToken,
-      refreshToken,
     })
   })
 
@@ -395,35 +394,12 @@ export default async function authRoutes(app) {
     schema: {
       tags: ['Auth'],
       summary: 'Refresh access token',
-      description: 'Reads the refresh token from the `listify_refresh` cookie (or the request body), rotates it and returns a new access token.',
+      description: 'Reads the refresh token from the httpOnly `listify_refresh` cookie, rotates it and returns a new access token.',
       security: [{ refreshCookie: [] }],
-      body: {
-        type: 'object',
-        properties: {refreshToken: { type: 'string' },},
-        additionalProperties: false,
-      },
     },
   }, async (request, reply) => {
-    // Try cookie first (primary mechanism)
-    let rawToken = request.cookies[COOKIE_NAME]
-    const hasCookie = !!rawToken
-    const hasBodyToken = !!request.body?.refreshToken
-
-    app.log.debug({
-      msg: 'Refresh attempt',
-      hasCookie,
-      hasBodyToken,
-      cookieKeys: Object.keys(request.cookies),
-      origin: request.headers.origin,
-    })
-
-    // Fall back to body token (for cross-origin scenarios where cookies fail)
-    if (!rawToken && request.body?.refreshToken) {
-      rawToken = request.body.refreshToken
-    }
-
+    const rawToken = request.cookies[COOKIE_NAME]
     if (!rawToken) {
-      app.log.warn('Refresh failed: no token found')
       return reply.status(401).send({
         error: 'UNAUTHORIZED',
         message: 'No refresh token found' 
@@ -432,19 +408,13 @@ export default async function authRoutes(app) {
 
     const fallbackUserId = request.cookies[UID_COOKIE_NAME]
     const {
-      accessToken, refreshToken
+      accessToken,
+      refreshToken
     } = await rotateRefreshToken(rawToken, fallbackUserId)
 
-    // Always set cookie (works when request comes from same origin or proper proxy)
     setRefreshCookie(reply, refreshToken)
 
-    app.log.debug('Refresh successful')
-
-    // Always return refresh token in body (works for all scenarios)
-    return reply.send({
-      accessToken,
-      refreshToken,
-    })
+    return reply.send({ accessToken })
   })
 
   // ─── POST /api/auth/logout ────────────────────────────────────────────────

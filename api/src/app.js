@@ -129,9 +129,9 @@ export async function buildApp() {
           description: [
             'REST API for Listify — a personal tracker for games, TV shows, films, anime, manga, books and music.',
             '',
-            '**Authentication.** `POST /api/auth/login` returns `accessToken` and also sets an httpOnly `refreshToken` cookie. ' +
+            '**Authentication.** `POST /api/auth/login` returns `accessToken` and sets an httpOnly refresh cookie. ' +
             'Send the access token as `Authorization: Bearer <token>`. When it expires (15 min), call `POST /api/auth/refresh` ' +
-            '— the cookie is used automatically, or pass `refreshToken` in the body for cross-origin clients.',
+            '— the refresh cookie is used automatically and rotated.',
             '',
             '**Errors.** Every error response has the shape `{ "error": "CODE", "message": "human readable text" }`.',
           ].join('\n'),
