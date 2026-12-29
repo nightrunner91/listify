@@ -20,6 +20,7 @@ import {
   generateOAuthState,
   buildGoogleAuthUrl,
   getGoogleRedirectUri,
+  getFrontendUrl,
   exchangeGoogleCode,
   findOrCreateGoogleUser,
   createOAuthCode,
@@ -31,6 +32,20 @@ import { createCaptcha } from '../services/captcha.service.js'
 import { timingSafeEqual } from 'node:crypto'
 
 const COOKIE_NAME = 'listify_refresh'
+
+function isFrontendCallbackRequest(request) {
+  let frontendHost = null
+  try {
+    frontendHost = new URL(getFrontendUrl()).host
+  } catch {
+    frontendHost = null
+  }
+  const forwardedHost = String(request.headers['x-forwarded-host'] || '')
+    .split(',')[0]
+    .trim()
+  const requestHost = forwardedHost || String(request.headers.host || '')
+  return Boolean(frontendHost && requestHost === frontendHost)
+}
 
 function getOAuthStateCookieOpts() {
   const isDev = process.env.NODE_ENV !== 'production'
@@ -352,6 +367,16 @@ export default async function authRoutes(app) {
         state, code, error 
       } = request.query ?? {}
       const cookieState = request.cookies[OAUTH_STATE_COOKIE]
+
+      /* With the same-origin API proxy the state cookie lives on the frontend host, while Google
+         still redirects to the API origin. Bounce the browser through the frontend proxy once so
+         the callback can read that cookie. */
+      if (!cookieState && !isFrontendCallbackRequest(request)) {
+        const queryIndex = request.url.indexOf('?')
+        const query = queryIndex === -1 ? '' : request.url.slice(queryIndex)
+        return reply.redirect(`${getFrontendUrl()}/api/auth/google/callback${query}`)
+      }
+
       reply.clearCookie(OAUTH_STATE_COOKIE, getOAuthStateCookieOpts())
 
       if (error) {

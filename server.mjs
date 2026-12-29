@@ -190,6 +190,7 @@ const proxyApiRequest = (req, res, upstream, pathAndSearch) => {
   const headers = {
     ...req.headers,
     host: target.host,
+    'x-forwarded-host': req.headers['x-forwarded-host'] || req.headers.host || '',
   }
   for (const name of PROXY_STRIPPED_HEADERS) delete headers[name]
 
