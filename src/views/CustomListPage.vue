@@ -228,7 +228,10 @@ onBeforeRouteLeave(async () => {
           
           <template v-else>
             <!-- begin::Records List -->
-            <n-list :show-divider="!gridStore.screenLargerThen('m')">
+            <n-list
+              hoverable
+              :show-divider="!gridStore.screenLargerThen('m')"
+            >
               <dynamic-scroller
                 :items="sortedRecords"
                 key-field="id"

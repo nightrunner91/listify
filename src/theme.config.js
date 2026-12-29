@@ -87,6 +87,7 @@ export const lightThemeOverrides = {
     siderBorderColorInverted: 'rgb(239, 239, 245)',
   },
   Badge: { color: 'rgb(255, 89, 122)', },
+  Card: { ...globalOverrides.Card, borderColor: 'rgb(232, 232, 239)', },
   Drawer: { headerBorderBottom: 'rgb(239, 239, 245)', },
 }
 
@@ -107,6 +108,7 @@ export const darkThemeOverrides = {
   },
   Layout: { siderColorInverted: 'rgb(28, 28, 32)', },
   Badge: { color: 'rgb(215, 69, 98)', },
+  Card: { ...globalOverrides.Card, borderColor: 'rgba(255, 255, 255, 0.12)', },
   Drawer: { headerBorderBottom: 'rgba(255, 255, 255, 0.09)', },
 }
 
