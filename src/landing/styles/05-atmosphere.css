@@ -7,6 +7,10 @@
   --g-dots-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cg fill='%23f4f2ec' fill-opacity='.10'%3E%3Crect x='3' y='0' width='1' height='1'/%3E%3Crect x='0' y='3' width='1' height='1'/%3E%3C/g%3E%3C/svg%3E");
   --stage-r: 32px;
 }
+/* on the dark paper the ink dots vanish into the ground: swap the screen for the light one */
+html[data-theme="dark"] {
+  --g-dots: var(--g-dots-dark);
+}
 body.bg-paper {
   background-color: var(--p-bg);
   background-image: var(--g-dots);
