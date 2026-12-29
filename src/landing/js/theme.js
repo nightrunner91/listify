@@ -20,7 +20,9 @@ import {
 import {
   MOTION_KEY,
   MOTION_OFF,
+  MOTION_ON,
   readMotionPreference,
+  readMotionSetting,
   writeMotionPreference
 } from '@/utils/motion.js'
 import {
@@ -131,10 +133,15 @@ function apply(mode, persist = null) {
   if (flipped) root.dispatchEvent(new CustomEvent('themechange', { detail: { theme: mode } }))
 }
 
+/* The boot-time capability gate (landing-motion-auto.js) records its reason on <html>. A visitor
+   who explicitly chose motion ("on") overrides it; an absent or "off" choice respects the gate. */
+const motionAutoOff = () => Boolean(root.dataset.motionAuto) && readMotionSetting() !== MOTION_ON
+
 function applyMotion(off) {
-  root.dataset.motion = off ? MOTION_OFF : ''
-  if (off) root.classList.add('m-enter-done')
-  window.dispatchEvent(new CustomEvent('motionchange', { detail: { off } }))
+  const effective = off || motionAutoOff()
+  root.dataset.motion = effective ? MOTION_OFF : ''
+  if (effective) root.classList.add('m-enter-done')
+  window.dispatchEvent(new CustomEvent('motionchange', { detail: { off: effective } }))
 }
 
 apply(read())
@@ -196,7 +203,7 @@ const resync = () => {
     apply(next)
   }
   const off = readMotionPreference()
-  if ((root.dataset.motion === MOTION_OFF) !== off) applyMotion(off)
+  if ((root.dataset.motion === MOTION_OFF) !== (off || motionAutoOff())) applyMotion(off)
 }
 
 async function syncFromAccount() {
@@ -213,7 +220,7 @@ async function syncFromAccount() {
 
   let needsReload = false
   if (typeof settings.reduceMotion === 'boolean') {
-    const wasOff = root.dataset.motion === MOTION_OFF
+    const wasOff = readMotionPreference()
     const off = settings.reduceMotion
     if (off !== wasOff) {
       writeMotionPreference(off)

@@ -7,12 +7,16 @@ export const MOTION_KEY = 'motion'
 export const MOTION_OFF = 'off'
 export const MOTION_ON = 'on'
 
-export function readMotionPreference() {
+export function readMotionSetting() {
   try {
-    return localStorage.getItem(MOTION_KEY) === MOTION_OFF
+    return localStorage.getItem(MOTION_KEY)
   } catch {
-    return false
+    return null
   }
+}
+
+export function readMotionPreference() {
+  return readMotionSetting() === MOTION_OFF
 }
 
 export function writeMotionPreference(disabled) {

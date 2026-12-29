@@ -15,4 +15,11 @@ if (!isMotionOff() && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
   /* the page's own scripts take the same instance for anchor moves */
   window.__lenis = lenis
+
+  /* the capability guard can switch motion off after load; hand scrolling back to the browser */
+  window.addEventListener('motionchange', event => {
+    if (!event.detail?.off) return
+    lenis.destroy()
+    window.__lenis = null
+  })
 }
