@@ -786,6 +786,7 @@
     },
     "profile": {
       "title": "Profil",
+      "description": "Zmień wyświetlaną nazwę, awatar i okładkę. Poniżej możesz też skonfigurować swój publiczny profil.",
       "appearanceTitle": "Awatar i okładka",
       "saved": "Profil zaktualizowany",
       "saveError": "Nie udało się zaktualizować profilu",

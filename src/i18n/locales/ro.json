@@ -786,6 +786,7 @@
     },
     "profile": {
       "title": "Profil",
+      "description": "Schimbă numele afișat, avatarul și coperta. Mai jos poți configura și profilul public.",
       "appearanceTitle": "Avatar și copertă",
       "saved": "Profil actualizat",
       "saveError": "Nu am putut actualiza profilul",

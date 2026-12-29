@@ -3,6 +3,7 @@ import {ref} from 'vue'
 import {
   NCard,
   NSpace,
+  NText,
   NTabs,
   NTab
 } from 'naive-ui'
@@ -23,6 +24,10 @@ const activeTab = ref('external')
       vertical
       :size="16"
     >
+      <n-text depth="3">
+        {{ t('settings.external.description') }}
+      </n-text>
+
       <n-tabs
         :value="activeTab"
         type="segment"

@@ -786,6 +786,7 @@
     },
     "profile": {
       "title": "Perfil",
+      "description": "Cambia tu nombre visible, avatar y portada. Abajo también puedes configurar tu perfil público.",
       "appearanceTitle": "Avatar y portada",
       "saved": "Perfil actualizado",
       "saveError": "No se pudo actualizar el perfil",

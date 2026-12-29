@@ -47,10 +47,6 @@ onUnmounted(() => {
         vertical
         :size="20"
       >
-        <n-text depth="3">
-          {{ t('settings.external.description') }}
-        </n-text>
-
         <div class="source-groups">
           <section
             v-for="group in sourceGroups"

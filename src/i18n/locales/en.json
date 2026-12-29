@@ -786,6 +786,7 @@
     },
     "profile": {
       "title": "Profile",
+      "description": "Change your display name, avatar and cover. Below you can also set up your public profile.",
       "appearanceTitle": "Avatar & cover",
       "saved": "Profile updated",
       "saveError": "Failed to update profile",

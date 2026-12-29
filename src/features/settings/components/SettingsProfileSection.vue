@@ -306,15 +306,16 @@ onBeforeUnmount(() => {
       vertical
       :size="24"
     >
+      <n-text depth="3">
+        {{ t('settings.profile.description') }}
+      </n-text>
+
       <!-- begin::Appearance -->
       <n-space
         vertical
         :size="12"
       >
-        <n-text
-          depth="3"
-          class="fz-12 font-weight-600 letter-spacing-1 profile-section-title"
-        >
+        <n-text class="font-weight-500">
           {{ t('settings.profile.appearanceTitle') }}
         </n-text>
 
@@ -514,10 +515,6 @@ onBeforeUnmount(() => {
     visibility: hidden;
     pointer-events: none;
   }
-}
-
-.profile-section-title {
-  text-transform: uppercase;
 }
 
 .profile-meta {

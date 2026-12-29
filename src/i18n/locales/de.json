@@ -786,6 +786,7 @@
     },
     "profile": {
       "title": "Profil",
+      "description": "Ändere deinen Anzeigenamen, Avatar und dein Cover. Darunter kannst du außerdem dein öffentliches Profil einrichten.",
       "appearanceTitle": "Avatar & Cover",
       "saved": "Profil aktualisiert",
       "saveError": "Profil konnte nicht aktualisiert werden",
